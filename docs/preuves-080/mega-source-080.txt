@@ -1,0 +1,5 @@
+[2026/11/28 23:49:35.809] [SE]:[MEGA SOURCE 080] membre non leader transformé, chef et acteur OK
+[2026/11/28 23:49:35.811] [SE]:[MEGA SOURCE 080] retour forme initiale OK
+[2026/11/28 23:49:40.625] [SE]:[MEGA SOURCE 080] leader transformé et affichage actualisé OK
+[2026/11/28 23:49:40.625] [SE]:[MEGA SOURCE 080] refus QI et nettoyage OK
+[2026/11/28 23:49:40.626] [SE]:[MEGA SOURCE 080] FIN OK

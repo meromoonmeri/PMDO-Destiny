@@ -2,6 +2,7 @@
 require 'origin.menu.team.AssemblySelectMenu'
 local qi = require 'destiny.qi'
 local mega = require 'destiny.mega'
+local animation = require 'destiny.mega_animation_080'
 local M = {}
 
 local function selectionner()
@@ -57,7 +58,7 @@ function M.action(visite)
           end
           if option and confirmer('Faire Mégaévoluer ' .. pokemon:GetDisplayName(true) .. ' en ' .. option.nom .. ' ?') then
             local nom = pokemon:GetDisplayName(true)
-            local ok, raison = mega.evoluer(pokemon, option.forme)
+            local ok, raison = animation.evoluer(pokemon, option.forme)
             afficher_resultat(pokemon, ok, raison, nom .. ' a Mégaévolué en ' .. option.nom .. ' !')
           end
         end

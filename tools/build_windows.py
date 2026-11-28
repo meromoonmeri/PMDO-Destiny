@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Compile PMDO, merge the Destiny quest, and package a standalone Windows build."""
 from __future__ import annotations
 
@@ -129,6 +129,7 @@ def main() -> None:
     shutil.copy2(ROOT / 'docs' / 'reverie-planches-propres.md', publish_dir / 'PLANCHES_REVERIE.md')
     shutil.copy2(ROOT / 'docs' / 'BANQUES_PMU.md', publish_dir / 'BANQUES_PMU.md')
     shutil.copy2(ROOT / 'docs' / 'LICENCE_PMU.txt', publish_dir / 'LICENCE_PMU.txt')
+    shutil.copy2(ROOT / 'docs' / 'LICENCE_MEGA_STONES.txt', publish_dir / 'LICENCE_MEGA_STONES.txt')
     shutil.copytree(ROOT / 'art' / 'reverie' / 'tilesheets', publish_dir / 'Sources_Reverie' / 'Planches_PNG')
 
     # Vérifier la présence dans le build de toutes les cartes de la Quest et en
@@ -147,6 +148,9 @@ def main() -> None:
     # Structural checks on the actual package.
     required = [
         'Destiny.exe', 'Base/PathParams.xml', 'Content/UI/Title.png',
+        'Content/Particle/Destiny080_Mega_Eclipse.dir',
+        'Content/Sound/Battle/Destiny080_Mega_Evolution.ogg',
+        'Data/Script/destiny/mega_animation_080.lua', 'LICENCE_MEGA_STONES.txt',
         'Content/UI/Themes/Blue/MenuBorder.png',
         'Content/UI/Themes/Violet/MenuBorder.png',
         'Content/UI/Themes/PastelPink/MenuBorder.png',
