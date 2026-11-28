@@ -1,0 +1,33 @@
+[2026/11/28 22:02:17.723] [SE]:[LAME EN PEINE V6] début bas
+[2026/11/28 22:02:19.492] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction Down: 0
+[2026/11/28 22:02:20.183] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:22.219] [SE]:[LAME EN PEINE V6] bas cible=202->29 témoin=202->202 lanceur=1->87 soin-attendu=86 charges=9
+[2026/11/28 22:02:22.627] [SE]:[LAME EN PEINE V6] début bas-gauche
+[2026/11/28 22:02:23.748] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction DownLeft: 1
+[2026/11/28 22:02:24.448] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:26.476] [SE]:[LAME EN PEINE V6] bas-gauche cible=202->35 témoin=202->202 lanceur=1->84 soin-attendu=83 charges=9
+[2026/11/28 22:02:26.893] [SE]:[LAME EN PEINE V6] début gauche
+[2026/11/28 22:02:28.013] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction Left: 2
+[2026/11/28 22:02:28.714] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:30.743] [SE]:[LAME EN PEINE V6] gauche cible=202->42 témoin=202->202 lanceur=1->81 soin-attendu=80 charges=9
+[2026/11/28 22:02:31.159] [SE]:[LAME EN PEINE V6] début haut-gauche
+[2026/11/28 22:02:32.282] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction UpLeft: 3
+[2026/11/28 22:02:32.998] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:35.026] [SE]:[LAME EN PEINE V6] haut-gauche cible=202->40 témoin=202->202 lanceur=1->82 soin-attendu=81 charges=9
+[2026/11/28 22:02:35.443] [SE]:[LAME EN PEINE V6] début haut
+[2026/11/28 22:02:36.563] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction Up: 4
+[2026/11/28 22:02:37.265] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:39.293] [SE]:[LAME EN PEINE V6] haut cible=202->31 témoin=202->202 lanceur=1->86 soin-attendu=85 charges=9
+[2026/11/28 22:02:39.709] [SE]:[LAME EN PEINE V6] début haut-droite
+[2026/11/28 22:02:40.829] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction UpRight: 5
+[2026/11/28 22:02:41.530] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:43.559] [SE]:[LAME EN PEINE V6] haut-droite cible=202->38 témoin=202->202 lanceur=1->83 soin-attendu=82 charges=9
+[2026/11/28 22:02:43.976] [SE]:[LAME EN PEINE V6] début droite
+[2026/11/28 22:02:45.096] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction Right: 6
+[2026/11/28 22:02:45.797] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:47.826] [SE]:[LAME EN PEINE V6] droite cible=202->31 témoin=202->202 lanceur=1->86 soin-attendu=85 charges=9
+[2026/11/28 22:02:48.243] [SE]:[LAME EN PEINE V6] début bas-droite
+[2026/11/28 22:02:49.363] [SE]:[LAME V6] neuf rémanences et neuf slashs, direction DownRight: 7
+[2026/11/28 22:02:50.064] [SE]:[LAME V6] dernier coup distinct, séparation spirituelle, absorption
+[2026/11/28 22:02:52.193] [SE]:[LAME EN PEINE V6] bas-droite cible=202->36 témoin=202->202 lanceur=1->84 soin-attendu=83 charges=9
+[2026/11/28 22:02:53.359] [SE]:[LAME EN PEINE V6] FIN OK

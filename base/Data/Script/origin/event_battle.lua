@@ -822,5 +822,32 @@ function BATTLE_SCRIPT.LegendRecruitCheck(owner, ownerChar, context, args)
   end
 end
 
+-- Destiny 0.8.0 : visuels des capacités.
+-- Banc sans distorsion ni cage : rémanences, puis dernier coup d'âme.
+function BATTLE_SCRIPT.LameV6_Espace(owner, ownerChar, context, args)
+ local cible=context.Target;local user=context.User
+ local loc=RogueElements.Loc(cible.CharLoc.X*24+12,cible.CharLoc.Y*24+12)
+ local anim=RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData('LameV6_Ame',1),1)
+ anim:SetupEmitted(loc,0,user.CharDir);DUNGEON:PlayVFXAnim(anim,RogueEssence.Content.DrawLayer.Front)
+ PrintInfo('[LAME V6] neuf rémanences et neuf slashs, direction '..tostring(user.CharDir))
+ for i=1,9 do GAME:WaitFrames(4);SOUND:PlayBattleSE('DUN_Night_Slash') end
+ GAME:WaitFrames(6);SOUND:PlayBattleSE('DUN_Vacuum_Cut');SOUND:PlayBattleSE('DUN_Shadow_Force')
+ PrintInfo('[LAME V6] dernier coup distinct, séparation spirituelle, absorption')
+ GAME:WaitFrames(42)
+end
 
+-- La case finale est celle calculée par WaveMotionAction. Explosion purement graphique.
+function BATTLE_SCRIPT.CanonBlinde_Impact(owner, ownerChar, context, args)
+ local tiles=context.StrikeLandTiles
+ PrintInfo('[CANON BLINDE IMPACT] points='..tostring(tiles.Count))
+ if tiles.Count==0 then return end
+ local p=tiles[tiles.Count-1]
+ CANON_BLINDE_IMPACT_X=p.X;CANON_BLINDE_IMPACT_Y=p.Y
+ PrintInfo('[CANON BLINDE IMPACT] '..p.X..','..p.Y)
+ local anim=RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData('CanonBlindeV2_DestructionFeu',1),1)
+ anim:SetupEmitted(RogueElements.Loc(p.X*24+12,p.Y*24+12),0,context.User.CharDir)
+ DUNGEON:PlayVFXAnim(anim,RogueEssence.Content.DrawLayer.Front)
+ SOUND:PlayBattleSE('DUN_Self-Destruct')
+ GAME:WaitFrames(68)
+end
 

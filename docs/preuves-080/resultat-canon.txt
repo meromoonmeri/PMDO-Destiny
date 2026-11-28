@@ -1,0 +1,78 @@
+[2026/11/28 22:03:57.642] [SE]:[CANON BLINDE V2] espece=armarouge forme=0 attaque-base=flamethrower
+[2026/11/28 22:03:57.674] [SE]:[CANON BLINDE V2] début bas
+[2026/11/28 22:04:01.756] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:01.756] [SE]:[CANON BLINDE IMPACT] 4,7
+[2026/11/28 22:04:03.963] [SE]:[CANON BLINDE V2] bas cible=1 PV=202->140 brûlure=true charges=4
+[2026/11/28 22:04:03.964] [SE]:[CANON BLINDE V2] bas cible=2 PV=202->136 brûlure=true charges=4
+[2026/11/28 22:04:03.964] [SE]:[CANON BLINDE V2] bas cible=3 PV=202->136 brûlure=true charges=4
+[2026/11/28 22:04:03.964] [SE]:[CANON BLINDE V2] bas cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:03.964] [SE]:[CANON BLINDE V2] bas cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:03.965] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:04.538] [SE]:[CANON BLINDE V2] début bas-gauche
+[2026/11/28 22:04:08.488] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:08.489] [SE]:[CANON BLINDE IMPACT] 1,7
+[2026/11/28 22:04:10.621] [SE]:[CANON BLINDE V2] bas-gauche cible=1 PV=202->141 brûlure=true charges=4
+[2026/11/28 22:04:10.621] [SE]:[CANON BLINDE V2] bas-gauche cible=2 PV=202->142 brûlure=true charges=4
+[2026/11/28 22:04:10.621] [SE]:[CANON BLINDE V2] bas-gauche cible=3 PV=202->142 brûlure=true charges=4
+[2026/11/28 22:04:10.621] [SE]:[CANON BLINDE V2] bas-gauche cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:10.621] [SE]:[CANON BLINDE V2] bas-gauche cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:10.622] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:11.204] [SE]:[CANON BLINDE V2] début gauche
+[2026/11/28 22:04:15.154] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:15.154] [SE]:[CANON BLINDE IMPACT] 1,4
+[2026/11/28 22:04:17.304] [SE]:[CANON BLINDE V2] gauche cible=1 PV=202->142 brûlure=true charges=4
+[2026/11/28 22:04:17.304] [SE]:[CANON BLINDE V2] gauche cible=2 PV=202->141 brûlure=true charges=4
+[2026/11/28 22:04:17.305] [SE]:[CANON BLINDE V2] gauche cible=3 PV=202->142 brûlure=true charges=4
+[2026/11/28 22:04:17.305] [SE]:[CANON BLINDE V2] gauche cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:17.305] [SE]:[CANON BLINDE V2] gauche cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:17.305] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:17.888] [SE]:[CANON BLINDE V2] début haut-gauche
+[2026/11/28 22:04:21.838] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:21.838] [SE]:[CANON BLINDE IMPACT] 1,1
+[2026/11/28 22:04:23.971] [SE]:[CANON BLINDE V2] haut-gauche cible=1 PV=202->137 brûlure=true charges=4
+[2026/11/28 22:04:23.971] [SE]:[CANON BLINDE V2] haut-gauche cible=2 PV=202->143 brûlure=true charges=4
+[2026/11/28 22:04:23.971] [SE]:[CANON BLINDE V2] haut-gauche cible=3 PV=202->137 brûlure=true charges=4
+[2026/11/28 22:04:23.971] [SE]:[CANON BLINDE V2] haut-gauche cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:23.971] [SE]:[CANON BLINDE V2] haut-gauche cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:23.971] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:24.555] [SE]:[CANON BLINDE V2] début haut
+[2026/11/28 22:04:28.504] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:28.504] [SE]:[CANON BLINDE IMPACT] 4,1
+[2026/11/28 22:04:30.638] [SE]:[CANON BLINDE V2] haut cible=1 PV=202->143 brûlure=true charges=4
+[2026/11/28 22:04:30.638] [SE]:[CANON BLINDE V2] haut cible=2 PV=202->142 brûlure=true charges=4
+[2026/11/28 22:04:30.638] [SE]:[CANON BLINDE V2] haut cible=3 PV=202->139 brûlure=true charges=4
+[2026/11/28 22:04:30.638] [SE]:[CANON BLINDE V2] haut cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:30.638] [SE]:[CANON BLINDE V2] haut cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:30.639] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:31.221] [SE]:[CANON BLINDE V2] début haut-droite
+[2026/11/28 22:04:35.171] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:35.171] [SE]:[CANON BLINDE IMPACT] 7,1
+[2026/11/28 22:04:37.304] [SE]:[CANON BLINDE V2] haut-droite cible=1 PV=202->143 brûlure=true charges=4
+[2026/11/28 22:04:37.304] [SE]:[CANON BLINDE V2] haut-droite cible=2 PV=202->138 brûlure=true charges=4
+[2026/11/28 22:04:37.304] [SE]:[CANON BLINDE V2] haut-droite cible=3 PV=202->140 brûlure=true charges=4
+[2026/11/28 22:04:37.304] [SE]:[CANON BLINDE V2] haut-droite cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:37.304] [SE]:[CANON BLINDE V2] haut-droite cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:37.305] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:37.888] [SE]:[CANON BLINDE V2] début droite
+[2026/11/28 22:04:41.854] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:41.854] [SE]:[CANON BLINDE IMPACT] 7,4
+[2026/11/28 22:04:43.987] [SE]:[CANON BLINDE V2] droite cible=1 PV=202->143 brûlure=true charges=4
+[2026/11/28 22:04:43.988] [SE]:[CANON BLINDE V2] droite cible=2 PV=202->142 brûlure=true charges=4
+[2026/11/28 22:04:43.988] [SE]:[CANON BLINDE V2] droite cible=3 PV=202->140 brûlure=true charges=4
+[2026/11/28 22:04:43.988] [SE]:[CANON BLINDE V2] droite cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:43.988] [SE]:[CANON BLINDE V2] droite cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:43.988] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:44.571] [SE]:[CANON BLINDE V2] début bas-droite
+[2026/11/28 22:04:48.521] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:48.521] [SE]:[CANON BLINDE IMPACT] 7,7
+[2026/11/28 22:04:50.654] [SE]:[CANON BLINDE V2] bas-droite cible=1 PV=202->140 brûlure=true charges=4
+[2026/11/28 22:04:50.654] [SE]:[CANON BLINDE V2] bas-droite cible=2 PV=202->140 brûlure=true charges=4
+[2026/11/28 22:04:50.654] [SE]:[CANON BLINDE V2] bas-droite cible=3 PV=202->137 brûlure=true charges=4
+[2026/11/28 22:04:50.654] [SE]:[CANON BLINDE V2] bas-droite cible=4 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:50.654] [SE]:[CANON BLINDE V2] bas-droite cible=5 PV=202->202 brûlure=false charges=4
+[2026/11/28 22:04:50.655] [SE]:[CANON BLINDE V2] baisses def=-1 defspe=-1
+[2026/11/28 22:04:51.238] [SE]:[CANON BLINDE V2] début collision mur
+[2026/11/28 22:04:53.387] [SE]:[CANON BLINDE IMPACT] points=1
+[2026/11/28 22:04:53.388] [SE]:[CANON BLINDE IMPACT] 6,4
+[2026/11/28 22:04:55.522] [SE]:[CANON BLINDE V2] mur impact=6,4 attendu=6,4 derrière=202->202
+[2026/11/28 22:04:56.271] [SE]:[CANON BLINDE V2] FIN OK
