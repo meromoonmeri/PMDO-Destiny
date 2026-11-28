@@ -611,24 +611,20 @@ end
 
 -- helio-v1-effets.lua
 do
--- Banc séquentiel uniquement. Restaurer le drapeau d'origine après l'action.
-local cible=nil
-local precedent=nil
+-- Le filtrage du talent est local au traitement de la touche dans le moteur.
 function BATTLE_SCRIPT.HelioV1_Charge(owner,ownerChar,context,args)
- assert(cible==nil,'Une suspension précédente n’a pas été nettoyée')
  local c=context.User;local a=RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData('HelioV1_Charge',1),1)
  a:SetupEmitted(RogueElements.Loc(c.CharLoc.X*24+12,c.CharLoc.Y*24+12),0,c.CharDir);DUNGEON:PlayVFXAnim(a,RogueEssence.Content.DrawLayer.Front)
  SOUND:PlayBattleSE('DUN_Charge_Beam');GAME:WaitFrames(64)
 end
 function BATTLE_SCRIPT.HelioV1_IgnoreTalentEtBreche(owner,ownerChar,context,args)
- local t=context.Target;cible=t;precedent=t.IntrinsicDisabled;t.IntrinsicDisabled=true
- PrintInfo('[HELIO TALENT] avant='..tostring(precedent)..' suspendu='..tostring(t.IntrinsicDisabled))
+ local t=context.Target
  local a=RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData('HelioV1_Breche',1),1)
  a:SetupEmitted(RogueElements.Loc(t.CharLoc.X*24+12,t.CharLoc.Y*24+12),0,t.CharDir);DUNGEON:PlayVFXAnim(a,RogueEssence.Content.DrawLayer.Front)
  SOUND:PlayBattleSE('DUN_Flash_Cannon');GAME:WaitFrames(54)
 end
 function BATTLE_SCRIPT.HelioV1_RestaureTalent(owner,ownerChar,context,args)
- if cible then cible.IntrinsicDisabled=precedent;PrintInfo('[HELIO TALENT] restaure='..tostring(cible.IntrinsicDisabled));cible=nil;precedent=nil end
+ -- Aucun état du Pokémon à restaurer.
 end
 
 end
@@ -817,23 +813,20 @@ end
 
 -- trois-dernieres-z-v1-effets.lua
 do
--- Prototype séquentiel isolé. Suspension temporaire des talents ; non sûre à intégrer.
-local sauve={}
+-- Le moteur filtre le talent de la cible sans en changer l’état.
 local function lance(c,nom,layer,frames)
  local a=RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData(nom,1),1)
  a:SetupEmitted(RogueElements.Loc(c.CharLoc.X*24+12,c.CharLoc.Y*24+12),0,c.CharDir);DUNGEON:PlayVFXAnim(a,layer);GAME:WaitFrames(frames)
 end
 local function charge(context,tag,son)
- assert(sauve[tag]==nil,'Suspension précédente non nettoyée')
  SOUND:PlayBattleSE(son);lance(context.User,tag..'V1_Charge',RogueEssence.Content.DrawLayer.Front,54)
 end
 local function ignore(context,tag,breche)
- local t=context.Target;sauve[tag]={cible=t,etat=t.IntrinsicDisabled};t.IntrinsicDisabled=true
- PrintInfo('['..tag..' TALENT] suspendu='..tostring(t.IntrinsicDisabled))
+ local t=context.Target
  if breche then SOUND:PlayBattleSE('DUN_Flash_Cannon');lance(t,'HelioV1_Breche',RogueEssence.Content.DrawLayer.Front,54) end
 end
 local function restaure(tag)
- local s=sauve[tag];if s then s.cible.IntrinsicDisabled=s.etat;PrintInfo('['..tag..' TALENT] restaure='..tostring(s.cible.IntrinsicDisabled));sauve[tag]=nil end
+ -- Aucun état du Pokémon à restaurer.
 end
 function BATTLE_SCRIPT.SeleneV1_Charge(o,c,ctx,a) charge(ctx,'Selene','DUN_Shadow_Ball') end
 function BATTLE_SCRIPT.SeleneV1_Ignore(o,c,ctx,a) ignore(ctx,'Selene',true) end

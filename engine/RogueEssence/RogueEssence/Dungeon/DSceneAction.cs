@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RogueEssence.Content;
 using RogueElements;
@@ -354,6 +354,19 @@ namespace RogueEssence.Dungeon
 
         }
 
+        // These three Z moves bypass the target's intrinsic only while gathering
+        // hit effects. Never mutate Character.IntrinsicDisabled: an interrupted
+        // coroutine must not leave a persistent change on the target.
+        private static bool IgnoreZTargetIntrinsic(BattleData data, PassiveContext effect, Character target)
+        {
+            if (data == null || data.DataType != DataManager.DataType.Skill ||
+                !(effect.Passive is Intrinsic) || !ReferenceEquals(effect.EventChar, target))
+                return false;
+            return data.ID == "searing_sunraze_smash" ||
+                   data.ID == "menacing_moonraze_maelstrom" ||
+                   data.ID == "light_that_burns_the_sky";
+        }
+
         public IEnumerator<YieldInstruction> BeforeHit(BattleContext context)
         {
             EventEnqueueFunction<BattleEvent> function = (StablePriorityQueue<GameEventPriority, EventQueueElement<BattleEvent>> queue, Priority maxPriority, ref Priority nextPriority) =>
@@ -372,7 +385,8 @@ namespace RogueEssence.Dungeon
                 }
 
                 foreach (PassiveContext effectContext in context.Target.IteratePassives(GameEventPriority.TARGET_PORT_PRIORITY))
-                    effectContext.AddEventsToQueue(queue, maxPriority, ref nextPriority, effectContext.EventData.BeforeBeingHits, null);
+                    if (!IgnoreZTargetIntrinsic(context.Data, effectContext, context.Target))
+                        effectContext.AddEventsToQueue(queue, maxPriority, ref nextPriority, effectContext.EventData.BeforeBeingHits, null);
 
             };
             foreach (EventQueueElement<BattleEvent> effect in IterateEvents<BattleEvent>(function))
@@ -411,7 +425,8 @@ namespace RogueEssence.Dungeon
                 if (target != null)
                 {
                     foreach (PassiveContext effectContext in target.IteratePassives(GameEventPriority.TARGET_PORT_PRIORITY))
-                        effectContext.AddEventsToQueue<ElementEffectEvent>(queue, maxPriority, ref nextPriority, effectContext.EventData.TargetElementEffects, null);
+                        if (!IgnoreZTargetIntrinsic(action, effectContext, target))
+                            effectContext.AddEventsToQueue<ElementEffectEvent>(queue, maxPriority, ref nextPriority, effectContext.EventData.TargetElementEffects, null);
                 }
 
                 action.AddEventsToQueue<ElementEffectEvent>(queue, maxPriority, ref nextPriority, action.ElementEffects, null);
@@ -541,7 +556,8 @@ namespace RogueEssence.Dungeon
                 }
 
                 foreach (PassiveContext effectContext in context.Target.IteratePassives(GameEventPriority.TARGET_PORT_PRIORITY))
-                    effectContext.AddEventsToQueue(queue, maxPriority, ref nextPriority, effectContext.EventData.AfterBeingHits, null);
+                    if (!IgnoreZTargetIntrinsic(context.Data, effectContext, context.Target))
+                        effectContext.AddEventsToQueue(queue, maxPriority, ref nextPriority, effectContext.EventData.AfterBeingHits, null);
 
             };
             foreach (EventQueueElement<BattleEvent> effect in IterateEvents<BattleEvent>(function))

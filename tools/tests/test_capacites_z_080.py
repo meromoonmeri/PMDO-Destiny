@@ -24,4 +24,12 @@ for name in ['ApocalypseV1_Charge','SeleneV1_Charge','FaucheV1_Charge']:
     assert ('base/Content/Particle/'+name+'.dir') in manifest['banques']
 for rel,expected in manifest['banques'].items():
     assert hashlib.sha256((R/rel).read_bytes()).hexdigest()==expected,rel
+
+# Les trois Z ne doivent pas désactiver durablement le talent d'un Pokémon.
+assert 'IntrinsicDisabled' not in module
+engine=(R/'engine/RogueEssence/RogueEssence/Dungeon/DSceneAction.cs').read_text(encoding='utf-8-sig')
+assert engine.count('IgnoreZTargetIntrinsic(')==4
+assert 'effect.Passive is Intrinsic' in engine and 'ReferenceEquals(effect.EventChar, target)' in engine
+for ident in ('searing_sunraze_smash','menacing_moonraze_maelstrom','light_that_burns_the_sky'):
+    assert 'data.ID == "'+ident+'"' in engine
 print('OK : 35 fiches Z, scripts et 84 banques assemblées ; accès joueur non vérifié.')
