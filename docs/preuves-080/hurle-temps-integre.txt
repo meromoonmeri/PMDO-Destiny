@@ -1,0 +1,34 @@
+[2026/11/28 22:54:32.770] [SE]:[HURLE TEMPS V3] dimension=46x46
+[2026/11/28 22:54:32.885] [SE]:[HURLE TEMPS V3] début bas
+[2026/11/28 22:54:33.418] [SE]:[HURLE TEMPS V3] pose native prête Down: 0
+[2026/11/28 22:54:33.418] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:54:37.003] [SE]:[HURLE TEMPS V3] bas PV=202->138,202->142,202->144,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:54:37.412] [SE]:[HURLE TEMPS V3] début bas-gauche
+[2026/11/28 22:54:37.960] [SE]:[HURLE TEMPS V3] pose native prête DownLeft: 1
+[2026/11/28 22:54:37.960] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:54:40.877] [SE]:[HURLE TEMPS V3] bas-gauche PV=202->138,202->140,202->144,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:54:41.295] [SE]:[HURLE TEMPS V3] début gauche
+[2026/11/28 22:54:41.844] [SE]:[HURLE TEMPS V3] pose native prête Left: 2
+[2026/11/28 22:54:41.844] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:54:44.761] [SE]:[HURLE TEMPS V3] gauche PV=202->142,202->143,202->143,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:54:45.178] [SE]:[HURLE TEMPS V3] début haut-gauche
+[2026/11/28 22:54:45.727] [SE]:[HURLE TEMPS V3] pose native prête UpLeft: 3
+[2026/11/28 22:54:45.727] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:54:48.644] [SE]:[HURLE TEMPS V3] haut-gauche PV=202->142,202->138,202->138,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:54:49.061] [SE]:[HURLE TEMPS V3] début haut
+[2026/11/28 22:54:49.610] [SE]:[HURLE TEMPS V3] pose native prête Up: 4
+[2026/11/28 22:54:49.610] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:54:52.527] [SE]:[HURLE TEMPS V3] haut PV=202->143,202->139,202->143,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:54:52.945] [SE]:[HURLE TEMPS V3] début haut-droite
+[2026/11/28 22:54:53.494] [SE]:[HURLE TEMPS V3] pose native prête UpRight: 5
+[2026/11/28 22:54:53.494] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:54:56.411] [SE]:[HURLE TEMPS V3] haut-droite PV=202->140,202->144,202->143,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:54:56.828] [SE]:[HURLE TEMPS V3] début droite
+[2026/11/28 22:54:57.377] [SE]:[HURLE TEMPS V3] pose native prête Right: 6
+[2026/11/28 22:54:57.377] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:55:00.294] [SE]:[HURLE TEMPS V3] droite PV=202->140,202->141,202->142,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:55:00.711] [SE]:[HURLE TEMPS V3] début bas-droite
+[2026/11/28 22:55:01.260] [SE]:[HURLE TEMPS V3] pose native prête DownRight: 7
+[2026/11/28 22:55:01.260] [SE]:[HURLE TEMPS PORTEE V3] carte=46x46 limite=46
+[2026/11/28 22:55:04.177] [SE]:[HURLE TEMPS V3] bas-droite PV=202->144,202->144,202->140,122->122,202->202 murs=floor,floor temoin=wall PP=3
+[2026/11/28 22:55:05.344] [SE]:[HURLE TEMPS V3] FIN OK
