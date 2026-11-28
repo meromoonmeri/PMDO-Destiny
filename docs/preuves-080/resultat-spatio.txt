@@ -1,0 +1,17 @@
+[2026/11/28 22:17:05.041] [SE]:[SPATIO V2] début bas
+[2026/11/28 22:17:10.012] [SE]:[SPATIO V2] résultat bas 140->18,140->64,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:10.418] [SE]:[SPATIO V2] début bas-gauche
+[2026/11/28 22:17:13.567] [SE]:[SPATIO V2] résultat bas-gauche 140->62,140->60,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:13.984] [SE]:[SPATIO V2] début gauche
+[2026/11/28 22:17:17.017] [SE]:[SPATIO V2] résultat gauche 140->62,140->58,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:17.434] [SE]:[SPATIO V2] début haut-gauche
+[2026/11/28 22:17:20.584] [SE]:[SPATIO V2] résultat haut-gauche 140->62,140->61,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:21.001] [SE]:[SPATIO V2] début haut
+[2026/11/28 22:17:24.034] [SE]:[SPATIO V2] résultat haut 140->29,140->60,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:24.451] [SE]:[SPATIO V2] début haut-droite
+[2026/11/28 22:17:27.600] [SE]:[SPATIO V2] résultat haut-droite 140->57,140->60,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:28.017] [SE]:[SPATIO V2] début droite
+[2026/11/28 22:17:31.050] [SE]:[SPATIO V2] résultat droite 140->61,140->58,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:31.467] [SE]:[SPATIO V2] début bas-droite
+[2026/11/28 22:17:34.617] [SE]:[SPATIO V2] résultat bas-droite 140->26,140->59,122->122 charges=4 action=TurnTaken: 2
+[2026/11/28 22:17:35.783] [SE]:[SPATIO V2] FIN OK

@@ -1,0 +1,428 @@
+[
+  {
+    "id": "autotomize",
+    "atelier": "Allegement",
+    "prototype": "Capacites-de-base/Allegement/V1/autotomize-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/ActionFX"
+    ],
+    "empreinte_mecanique_sha256": "3f1595bb3b9d072a53e98f4772a70f2ebe1ff46882cd9f6c8c49d4bc633ff02f",
+    "banques": [
+      "base/Content/Particle/AllegementV1.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Allegement/V1/journal-natif.txt",
+      "Capacites-de-base/Allegement/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "magnitude",
+    "atelier": "Ampleur",
+    "prototype": "Capacites-de-base/Ampleur/V1/magnitude-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/ActionFX"
+    ],
+    "empreinte_mecanique_sha256": "c3d5b44b909b307c9053341f57a208f84402ba765306b98074db6263e21df0cc",
+    "banques": [
+      "base/Content/Particle/AmpleurV1_Fissures.dir",
+      "base/Content/Particle/AmpleurV1_Roches.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Ampleur/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "take_down",
+    "atelier": "Belier",
+    "prototype": "Capacites-de-base/Belier/V1/take_down-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "cca672d5ac1116f988f933a9420e76bc17c3dd4ac2508ab61164c7a870edec23",
+    "banques": [
+      "base/Content/Particle/BelierV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Belier/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "sleep_talk",
+    "atelier": "Blabla-Dodo",
+    "prototype": "Capacites-de-base/Blabla-Dodo/V2-fluide/sleep_talk-v2-test-only.json",
+    "champs_vfx": [
+      "Data/IntroFX"
+    ],
+    "empreinte_mecanique_sha256": "15af3567b0f46ec703e82271a0ce206ab24476cf1f709d7e83e8f3b0e552543f",
+    "banques": [
+      "base/Content/Particle/BlablaDodoV2.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Blabla-Dodo/V2-fluide/journal-v2.txt"
+    ]
+  },
+  {
+    "id": "camouflage",
+    "atelier": "Camouflage",
+    "prototype": "Capacites-de-base/Camouflage/V1/camouflage-v1-test-only.json",
+    "champs_vfx": [
+      "Data/IntroFX"
+    ],
+    "empreinte_mecanique_sha256": "e124544934f92342e99243cbffd702d590824d0f639fa4b673bae1873feb7ab2",
+    "banques": [
+      "base/Content/Particle/CamouflageV1_Prismes.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Camouflage/V1/journal-original.txt",
+      "Capacites-de-base/Camouflage/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "tackle",
+    "atelier": "Charge",
+    "prototype": "Capacites-de-base/Charge/V1/tackle-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "0f2fc81abe7880b90f229acb41fb45a6fcebaf39309fd14213464b8a64fe0d15",
+    "banques": [
+      "base/Content/Particle/ChargeV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Charge/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "tickle",
+    "atelier": "Chatouille",
+    "prototype": "Capacites-de-base/Chatouille/V1/tickle-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/Emitter",
+      "HitboxAction/TileEmitter",
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "601add987f2fdda5d19405f4f5b1d40aa3b6b53023e6ce30ac3740e14c6d5420",
+    "banques": [
+      "base/Content/Particle/ChatouilleV1_Nuage.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Chatouille/V1/journal-original.txt",
+      "Capacites-de-base/Chatouille/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "shift_gear",
+    "atelier": "Chgt-Vitesse",
+    "prototype": "Capacites-de-base/Chgt-Vitesse/V1/shift_gear-v1-test-only.json",
+    "champs_vfx": [
+      "Data/IntroFX"
+    ],
+    "empreinte_mecanique_sha256": "38f5516bdd7430f7dca6a3fb7c270f5dc4d6a94defed1c1138b6d99a92aaa3b5",
+    "banques": [
+      "base/Content/Particle/ChgtVitesseV1_Rouages.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Chgt-Vitesse/V1/journal-original.txt",
+      "Capacites-de-base/Chgt-Vitesse/V1/journal-v1-magearna.txt",
+      "Capacites-de-base/Chgt-Vitesse/V1/journal-v1-cliticlic-sprite-absent.txt"
+    ]
+  },
+  {
+    "id": "reflect_type",
+    "atelier": "Copie-Type",
+    "prototype": "Capacites-de-base/Copie-Type/V1/reflect_type-v1-test-only.json",
+    "champs_vfx": [
+      "Data/IntroFX"
+    ],
+    "empreinte_mecanique_sha256": "49b0167e11cd38cc521ded871e2c5fe17e3e073c792ef4eb769468fd262495e6",
+    "banques": [
+      "base/Content/Particle/CopieTypeV1_Miroir.dir",
+      "base/Content/Particle/CopieTypeV1_Reception.dir",
+      "base/Content/Particle/CopieTypeV1_Transfert.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Copie-Type/V1/journal-original.txt",
+      "Capacites-de-base/Copie-Type/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "vital_throw",
+    "atelier": "Corps-Perdu",
+    "prototype": "Capacites-de-base/Corps-Perdu/V2-propulsion/vital_throw-v2-test-only.json",
+    "champs_vfx": [
+      "Data/IntroFX"
+    ],
+    "empreinte_mecanique_sha256": "6233afa4ae9032845813ecfb14309df372934e5a2dc1d1c4dcde83695cf5cca6",
+    "banques": [
+      "base/Content/Particle/CorpsPerduV2_Courants.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Corps-Perdu/V2-propulsion/journal-v2.txt"
+    ]
+  },
+  {
+    "id": "cotton_guard",
+    "atelier": "Cotogarde",
+    "prototype": "Capacites-de-base/Cotogarde/V1/cotton_guard-v1-test-only.json",
+    "champs_vfx": [
+      "Data/IntroFX"
+    ],
+    "empreinte_mecanique_sha256": "6751963fa3f2e7dc074bd0211ea8a62a6d25fb981553cace91859918ee3b93f0",
+    "banques": [
+      "base/Content/Particle/CotogardeV1_Coton.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Cotogarde/V1/journal-original.txt",
+      "Capacites-de-base/Cotogarde/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "headbutt",
+    "atelier": "Coup-d-Boule",
+    "prototype": "Capacites-de-base/Coup-d-Boule/V1/headbutt-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "8204b821b4d14aa22c56ebd60dbe4332938ea83a7d4d8869f11fbda1a03cabb3",
+    "banques": [
+      "base/Content/Particle/CoupdBouleV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Coup-d-Boule/V1/journal-original.txt",
+      "Capacites-de-base/Coup-d-Boule/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "heart_stamp",
+    "atelier": "Creve-Coeur",
+    "prototype": "Capacites-de-base/Creve-Coeur/V1/heart_stamp-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/ActionFX",
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "50add4612d4767f1fe4a91c3a2bfc96775fd149eaf4022a6648e057f1da7eed3",
+    "banques": [
+      "base/Content/Particle/CreveCoeurV1_Charme.dir",
+      "base/Content/Particle/CreveCoeurV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Creve-Coeur/V1/journal-original.txt",
+      "Capacites-de-base/Creve-Coeur/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "teeter_dance",
+    "atelier": "Danse-Folle",
+    "prototype": "Capacites-de-base/Danse-Folle/V1/teeter_dance-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/ActionFX",
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "0e96479ff4fc349d581cee6027d8a3cf2892df1362664766d6cc01b6709d9a59",
+    "banques": [
+      "base/Content/Particle/DanseFolleV1_Rythme.dir",
+      "base/Content/Particle/DanseFolleV1_Tournis.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Danse-Folle/V1/journal-original.txt",
+      "Capacites-de-base/Danse-Folle/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "buzzy_buzz",
+    "atelier": "Evo-Dynamo",
+    "prototype": "Capacites-de-base/Evo-Dynamo/V2-generee/buzzy-buzz-v2-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/PreActions",
+      "HitboxAction/ActionFX",
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "4a0b0de45c87a34ab2727357a64092418e28dc370fda2b081d90f147f532d435",
+    "banques": [
+      "base/Content/Particle/EvoDynamoV2_Charge.dir",
+      "base/Content/Particle/EvoDynamoV2_Impact.dir",
+      "base/Content/Particle/EvoDynamoV2_Zone.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Evo-Dynamo/V2-generee/journal-v2.txt"
+    ]
+  },
+  {
+    "id": "secret_power",
+    "atelier": "Force-Cachee",
+    "prototype": "Capacites-de-base/Force-Cachee/V3-animation/secret_power-v3-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/ActionFX",
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "58089c7db75096b8c924dcc29db68625374cc3c2e391275fe4624101f91adb33",
+    "banques": [
+      "base/Content/Particle/ForceCacheeV3_Convergence.dir",
+      "base/Content/Particle/ForceCacheeV3_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Force-Cachee/V3-animation/journal-v3.txt"
+    ]
+  },
+  {
+    "id": "seismic_toss",
+    "atelier": "Frappe-Atlas",
+    "prototype": "Capacites-de-base/Frappe-Atlas/V2-animation/seismic_toss-v2-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "7d09fdf744504bf887b4b2d49fbe488ddf96b563b226874940bc00dc1940e9a0",
+    "banques": [
+      "base/Content/Particle/FrappeAtlasV2_Projection.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Frappe-Atlas/V2-animation/journal-v2.txt"
+    ]
+  },
+  {
+    "id": "ally_switch",
+    "atelier": "Interversion",
+    "prototype": "Capacites-de-base/Interversion/V1/ally_switch-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/ActionFX",
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "1ce9ff3aae42ddfc724105dea1b07554ca522a52ed361646dda5d2c7fdafd6fa",
+    "banques": [
+      "base/Content/Particle/InterversionV1_Psy.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Interversion/V1/journal-original-rapproche.txt",
+      "Capacites-de-base/Interversion/V1/journal-final.txt",
+      "Capacites-de-base/Interversion/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "luster_purge",
+    "atelier": "Lumi-Eclat",
+    "prototype": "Capacites-de-base/Lumi-Eclat/V1/luster_purge-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/PreActions",
+      "HitboxAction/ActionFX"
+    ],
+    "empreinte_mecanique_sha256": "52e327299df7fed9c88604027a5e647bc47e685a11048a66c69bcba16d214e23",
+    "banques": [
+      "base/Content/Particle/LumiEclatV1_Charge.dir",
+      "base/Content/Particle/LumiEclatV1_Rayon.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Lumi-Eclat/V1/journal-banc.txt"
+    ]
+  },
+  {
+    "id": "struggle",
+    "atelier": "Lutte",
+    "prototype": "Capacites-de-base/Lutte/V1/struggle-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "5d0309d50c631cbaaa3ff00b0efbe0d3a923ed7caf62fc0695853e7112f219ad",
+    "banques": [
+      "base/Content/Particle/LutteV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Lutte/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "tail_whip",
+    "atelier": "Mimi-Queue",
+    "prototype": "Capacites-de-base/Mimi-Queue/V1/tail_whip-v1-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/PreActions"
+    ],
+    "empreinte_mecanique_sha256": "7cb777d71a2eb9487717255f6f7d68e7f7eaa7c7232160a2c1d765b7806a4273",
+    "banques": [
+      "base/Content/Particle/MimiQueueV1_Scintille.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Mimi-Queue/V1/journal-final.txt",
+      "Capacites-de-base/Mimi-Queue/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "peck",
+    "atelier": "Picpic",
+    "prototype": "Capacites-de-base/Picpic/V1/peck-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "9260c519b1cc7f66d160a79321664d2d1c809a4a6d7ed08823ebd332cbba32fa",
+    "banques": [
+      "base/Content/Particle/PicpicV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Picpic/V1/journal-premier.txt",
+      "Capacites-de-base/Picpic/V1/journal-final.txt"
+    ]
+  },
+  {
+    "id": "body_slam",
+    "atelier": "Plaquage",
+    "prototype": "Capacites-de-base/Plaquage/V1/body_slam-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "6773fbe8054871c494842ec9966b1babea8759029a33bd229259e18c2a4fee4b",
+    "banques": [
+      "base/Content/Particle/PlaquageV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Plaquage/V1/journal-paralysie.txt",
+      "Capacites-de-base/Plaquage/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "tail_slap",
+    "atelier": "Plumo-Queue",
+    "prototype": "Capacites-de-base/Plumo-Queue/V1/tail_slap-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "e9aeb8edd91b2a058b2460717fc7a95334c637bbce1d8f163aad34c45958c317",
+    "banques": [
+      "base/Content/Particle/PlumoQueueV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Plumo-Queue/V1/journal-large.txt",
+      "Capacites-de-base/Plumo-Queue/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "circle_throw",
+    "atelier": "Projection",
+    "prototype": "Capacites-de-base/Projection/V1/circle_throw-v1-test-only.json",
+    "champs_vfx": [
+      "Data/HitFX"
+    ],
+    "empreinte_mecanique_sha256": "3266339349c14f1b43060521eeab00d683916d3f019ccc4fe2447c138caa0f3a",
+    "banques": [
+      "base/Content/Particle/ProjectionV1_Impact.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Projection/V1/journal-v1.txt"
+    ]
+  },
+  {
+    "id": "spacial_rend",
+    "atelier": "Spatio-Rift",
+    "prototype": "Capacites-de-base/Spatio-Rift/V2-zone/spacial_rend-v2-test-only.json",
+    "champs_vfx": [
+      "HitboxAction/PreActions",
+      "HitboxAction/ActionFX"
+    ],
+    "empreinte_mecanique_sha256": "bf7585b0f0b3c58ec1135bf56d5aca940f38194eee3e1515e17eb4e71f4681ed",
+    "banques": [
+      "base/Content/Particle/SpatioV2_Eclatement.dir",
+      "base/Content/Particle/SpatioV2_Fissures.dir"
+    ],
+    "journaux_historiques": [
+      "Capacites-de-base/Spatio-Rift/V2-zone/journal-v2.txt"
+    ]
+  }
+]

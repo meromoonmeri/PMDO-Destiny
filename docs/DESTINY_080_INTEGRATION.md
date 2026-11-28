@@ -17,6 +17,14 @@ Les fichiers de gameplay destinés à la branche ont été installés temporaire
 
 Ces bancs ne couvrent pas toutes les immunités, les interruptions, les murs diagonaux, la progression ou les sauvegardes en jeu. Un test CI contrôle la cohérence des fiches, index, scripts, ressources et déclarations d'apprentissage, pas le moteur complet.
 
+## Premier lot de 26 animations de capacités de base
+
+Les fiches suivantes utilisent leurs nouveaux effets, sans changer leurs règles de combat ni leur disponibilité d'origine : Allègement, Ampleur, Bélier, Blabla Dodo, Camouflage, Charge, Chatouille, Chgt Vitesse, Copie-Type, Corps Perdu, Cotogarde, Coup d’Boule, Crève-Cœur, Danse Folle, Évo-Dynamo, Force Cachée, Frappe Atlas, Interversion, Lumi-Éclat, Lutte, Mimi-Queue, Picpic, Plaquage, Plumo-Queue, Projection et Spatio-Rift. Les émetteurs, sons et délais visuels sont remplacés ; ils peuvent modifier le rythme apparent. Les fiches natives restent la source des mécaniques. Le manifeste `integration-080-lot-visuel.json` détaille les banques et champs modifiés.
+
+Chaque prototype retenu possède un journal antérieur de banc isolé terminant par FIN OK ; ces essais ne sont pas une nouvelle validation exhaustive du lot assemblé. La fiche intégrée de Spatio-Rift a été retestée dans les huit directions : deux cibles et l’immunité Fée, charges et témoins, FIN OK (`preuves-080/resultat-spatio.txt`). Les autres animations n'ont pas été retestées ensemble dans une partie complète. Le test CI compare l'empreinte des parties non visuelles à la fiche d'origine et vérifie les banques ; ce n'est pas un test d'exécution du jeu.
+
+Les limites déjà documentées demeurent, notamment le comportement natif de Corps Perdu face à un Pokémon Spectre observé dans le banc, les effets visuels pouvant déborder sur les murs, ainsi que les grandes textures de Lumi-Éclat dont les performances restent à vérifier. Aucun changement de mécanique n'a été fait pour masquer ces problèmes.
+
 ## Reste à réaliser
 
 La téracristallisation, l'ensemble des capacités Z et des autres capacités de base, ainsi que les autres travaux de guilde et de Méga restent à intégrer et tester avant de présenter une 0.8.0 comme mise à jour complète. Les prototypes archivés ne sont pas automatiquement jouables. Aucun projet de supprimer ou remplacer les sauvegardes du joueur.
