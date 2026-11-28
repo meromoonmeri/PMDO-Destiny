@@ -1,0 +1,18 @@
+[2026/11/28 22:31:20.982] [SE]:[DRACO V4] debut bas
+[2026/11/28 22:31:23.169] [SE]:[DRACO V4] resultat bas cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:23.504] [SE]:[DRACO V4] debut bas-gauche
+[2026/11/28 22:31:25.635] [SE]:[DRACO V4] resultat bas-gauche cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:25.970] [SE]:[DRACO V4] debut gauche
+[2026/11/28 22:31:28.118] [SE]:[DRACO V4] resultat gauche cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:28.453] [SE]:[DRACO V4] debut haut-gauche
+[2026/11/28 22:31:30.585] [SE]:[DRACO V4] resultat haut-gauche cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:30.919] [SE]:[DRACO V4] debut haut
+[2026/11/28 22:31:33.052] [SE]:[DRACO V4] resultat haut cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:33.386] [SE]:[DRACO V4] debut haut-droite
+[2026/11/28 22:31:35.518] [SE]:[DRACO V4] resultat haut-droite cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:35.853] [SE]:[DRACO V4] debut droite
+[2026/11/28 22:31:37.985] [SE]:[DRACO V4] resultat droite cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:38.320] [SE]:[DRACO V4] debut bas-droite
+[2026/11/28 22:31:40.452] [SE]:[DRACO V4] resultat bas-droite cible=300->296 recul=4 fee=235->235 feeRecul=0 allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:31:40.785] [SE]:[DRACO V4] bilan touches=8 recul4=8
+[2026/11/28 22:31:41.452] [SE]:[DRACO V4] FIN OK

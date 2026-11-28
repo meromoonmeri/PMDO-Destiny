@@ -38,3 +38,9 @@ Ces bancs utilisaient une copie isolée restaurée après chaque essai. Les fich
 ## Reste à réaliser
 
 La téracristallisation, l'ensemble des capacités Z et des autres capacités de base, ainsi que les autres travaux de guilde et de Méga restent à intégrer et tester avant de présenter une 0.8.0 comme mise à jour complète. Les prototypes archivés ne sont pas automatiquement jouables. Aucun projet de supprimer ou remplacer les sauvegardes du joueur.
+
+## Draco-Queue, Frappe Psy et Hurle-Temps
+
+Draco-Queue reprend le sprite Drakkarmin V4 et son action avec repli Swing, Frappe Psy ses sphères V2 et Hurle-Temps sa pose et son rayon V3. Les journaux des bancs disponibles sont dans `preuves-080/`. Draco-Queue a été exécutée avec Pikachu dans les huit directions ; ce test ne valide pas visuellement le repli. Frappe Psy et Hurle-Temps ont été testés dans leurs bancs antérieurs, pas ensemble dans une partie complète.
+
+Hurle-Temps détruit les murs et utilise une portée calculée sur la carte ; son traitement des cases risque de déclencher des pièges à distance, et sa texture large peut poser des problèmes sur certaines machines. Le dessin de Frappe Psy précède la résolution de la touche, même en cas d'esquive ou d'immunité. Les poses dédiées sont calibrées sur les formes normales respectives.

@@ -637,6 +637,7 @@
     <Name>Special31</Name>
     <Dash>False</Dash>
   </Action>
+  <Action><Name>DracoTailEnergy</Name><Dash>false</Dash><Fallback>Swing</Fallback></Action>
 </Actions>
 <HurtAction>4</HurtAction>
 <WalkAction>2</WalkAction>

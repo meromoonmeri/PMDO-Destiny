@@ -893,3 +893,74 @@ function BATTLE_SCRIPT.HateV2_Reflets(owner, ownerChar, context, args)
  PrintInfo('[HATE V2] images rémanentes du sprite réel affichées')
 end
 
+
+-- Prototype strictement visuel : les cibles et dégâts restent ceux du hitbox natif.
+function BATTLE_SCRIPT.FrappePsyV2_Spheres(owner, ownerChar, context, args)
+ local d=RogueEssence.Dungeon;local c=RogueEssence.Content;local user=context.User;local map=_ZONE.CurrentMap
+ local seen={};local targets={}
+ for loc in luanet.each(LUA_ENGINE:MakeList(context.HitboxAction:GetPreTargets(user,user.CharDir,0))) do
+  local target=map:GetCharAtLoc(loc)
+  if target and d.DungeonScene.Instance:IsTargeted(user,target,context.HitboxAction.TargetAlignments) then
+   local key=tostring(target.CharLoc.X)..','..tostring(target.CharLoc.Y)
+   if not seen[key] then seen[key]=true;table.insert(targets,target) end
+  end
+ end
+ _G.FRAPPE_PSY_V2_NB=#targets
+ local origin=RogueElements.Loc(user.CharLoc.X*24+12,user.CharLoc.Y*24+4);local positions={}
+ for _,target in ipairs(targets) do
+  local dx=target.CharLoc.X-user.CharLoc.X;local dy=target.CharLoc.Y-user.CharLoc.Y;local l=math.sqrt(dx*dx+dy*dy)
+  table.insert(positions,{x=dx/l,y=dy/l,target=target,start=RogueElements.Loc(origin.X+math.floor(13*dx/l+.5),origin.Y+math.floor(13*dy/l+.5))})
+ end
+ if #positions==0 then table.insert(positions,{x=0,y=0,start=origin}) end
+ PrintInfo('[FRAPPE V2 VISUEL] cibles='..#targets..' groupes='..#positions)
+ local function move(name,startloc,endloc,duration,result)
+  local anim=c.MoveToAnim(c.AnimData(name,name=='FrappePsyV2_Fuite' and 1 or 2),result or c.EmptyFiniteEmitter(),c.DrawLayer.Front,duration,startloc,endloc,0,0,0,0,user.CharDir)
+  DUNGEON:PlayVFXAnim(anim,c.DrawLayer.Front)
+ end
+ local function static(name,loc)
+  local anim=c.StaticAnim(c.AnimData(name,1),1);anim:SetupEmitted(loc,0,user.CharDir);DUNGEON:PlayVFXAnim(anim,c.DrawLayer.Front)
+ end
+ local n=math.max(3,math.floor(18/#positions));SOUND:PlayBattleSE('DUN_Psych_Up')
+ for j,p in ipairs(positions) do
+  for i=1,n do
+   local angle=(i-1)*math.pi*2/n+j*.71;local radius=34+(i%3)*8
+   local start=RogueElements.Loc(origin.X+math.floor(math.cos(angle)*radius),origin.Y+math.floor(math.sin(angle)*radius*.8))
+   move('FrappePsyV2_Petite',start,p.start,32,c.EmptyFiniteEmitter())
+  end
+ end
+ GAME:WaitFrames(21)
+ for _,p in ipairs(positions) do static('FrappePsyV2_Formation',p.start) end
+ GAME:WaitFrames(15)
+ if #targets>0 then
+  SOUND:PlayBattleSE('DUN_Energy_Ball')
+  for _,p in ipairs(positions) do
+   local targetpos=RogueElements.Loc(p.target.CharLoc.X*24+12,p.target.CharLoc.Y*24+4)
+   local explosion=c.StaticAnim(c.AnimData('FrappePsyV2_Impact',1),1)
+   move('FrappePsyV2_Sphere',p.start,targetpos,16,explosion)
+  end
+  GAME:WaitFrames(16);SOUND:PlayBattleSE('DUN_Energy_Ball_3')
+  -- Rémanence traversante uniquement visuelle : aucun hitbox ni dégâts ajoutés.
+  for _,p in ipairs(positions) do
+   local loc=RogueElements.Loc(p.target.CharLoc.X*24+12,p.target.CharLoc.Y*24+4)
+   local dest=RogueElements.Loc(loc.X+math.floor(p.x*24+.5),loc.Y+math.floor(p.y*24+.5))
+   move('FrappePsyV2_Fuite',loc,dest,14,c.EmptyFiniteEmitter())
+  end
+  GAME:WaitFrames(18)
+ else GAME:WaitFrames(18) end
+end
+
+
+-- Effet isolé : portée dynamique et préparation de la pose native gueule ouverte.
+function BATTLE_SCRIPT.HurleTemps_PorteeEtage(owner, ownerChar, context, args)
+ local map=_ZONE.CurrentMap
+ context.HitboxAction.Range=math.max(map.Width,map.Height)
+ local ch=context.User
+ if ch.BaseForm.Species=='dialga' and ch.BaseForm.Form==0 then
+  local pose=RogueEssence.Dungeon.CharAnimPose(ch.CharLoc,ch.CharDir,7,0)
+  DUNGEON:CharSetAction(ch,pose)
+  GAME:WaitFrames(18)
+  PrintInfo('[HURLE TEMPS V3] pose native prête '..tostring(ch.CharDir))
+ end
+ PrintInfo('[HURLE TEMPS PORTEE V3] carte='..map.Width..'x'..map.Height..' limite='..context.HitboxAction.Range)
+end
+

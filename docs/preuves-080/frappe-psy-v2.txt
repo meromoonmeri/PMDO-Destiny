@@ -1,0 +1,52 @@
+[2026/11/27 15:33:12.472] [SE]:[FRAPPE V2 TEST] debut seule bas
+[2026/11/27 15:33:12.808] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:16.375] [SE]:[FRAPPE V2 TEST] resultat seule bas groupes=1 lapras=270->225,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:16.819] [SE]:[FRAPPE V2 TEST] debut seule bas-gauche
+[2026/11/27 15:33:17.069] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:19.867] [SE]:[FRAPPE V2 TEST] resultat seule bas-gauche groupes=1 lapras=270->222,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:20.251] [SE]:[FRAPPE V2 TEST] debut seule gauche
+[2026/11/27 15:33:20.501] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:23.567] [SE]:[FRAPPE V2 TEST] resultat seule gauche groupes=1 lapras=270->222,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:23.951] [SE]:[FRAPPE V2 TEST] debut seule haut-gauche
+[2026/11/27 15:33:24.293] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:27.171] [SE]:[FRAPPE V2 TEST] resultat seule haut-gauche groupes=1 lapras=270->222,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:27.751] [SE]:[FRAPPE V2 TEST] debut seule haut
+[2026/11/27 15:33:28.018] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:30.739] [SE]:[FRAPPE V2 TEST] resultat seule haut groupes=1 lapras=270->221,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:31.228] [SE]:[FRAPPE V2 TEST] debut seule haut-droite
+[2026/11/27 15:33:31.561] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:33.802] [SE]:[FRAPPE V2 TEST] resultat seule haut-droite groupes=1 lapras=270->270,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:34.297] [SE]:[FRAPPE V2 TEST] debut seule droite
+[2026/11/27 15:33:34.630] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:37.424] [SE]:[FRAPPE V2 TEST] resultat seule droite groupes=1 lapras=270->225,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:37.884] [SE]:[FRAPPE V2 TEST] debut seule bas-droite
+[2026/11/27 15:33:38.134] [SE]:[FRAPPE V2 VISUEL] cibles=1 groupes=1
+[2026/11/27 15:33:41.197] [SE]:[FRAPPE V2 TEST] resultat seule bas-droite groupes=1 lapras=270->226,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:41.723] [SE]:[FRAPPE V2 TEST] debut multiple bas
+[2026/11/27 15:33:42.044] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:33:45.310] [SE]:[FRAPPE V2 TEST] resultat multiple bas groupes=3 lapras=270->222,270->226 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:45.844] [SE]:[FRAPPE V2 TEST] debut multiple bas-gauche
+[2026/11/27 15:33:46.084] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:33:49.584] [SE]:[FRAPPE V2 TEST] resultat multiple bas-gauche groupes=3 lapras=270->225,270->226 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:49.969] [SE]:[FRAPPE V2 TEST] debut multiple gauche
+[2026/11/27 15:33:50.249] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:33:53.517] [SE]:[FRAPPE V2 TEST] resultat multiple gauche groupes=3 lapras=270->224,270->226 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:54.132] [SE]:[FRAPPE V2 TEST] debut multiple haut-gauche
+[2026/11/27 15:33:54.484] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:33:58.098] [SE]:[FRAPPE V2 TEST] resultat multiple haut-gauche groupes=3 lapras=270->225,270->221 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:33:58.601] [SE]:[FRAPPE V2 TEST] debut multiple haut
+[2026/11/27 15:33:58.851] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:34:02.500] [SE]:[FRAPPE V2 TEST] resultat multiple haut groupes=3 lapras=270->224,270->223 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:34:02.884] [SE]:[FRAPPE V2 TEST] debut multiple haut-droite
+[2026/11/27 15:34:03.155] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:34:07.229] [SE]:[FRAPPE V2 TEST] resultat multiple haut-droite groupes=3 lapras=270->222,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:34:08.029] [SE]:[FRAPPE V2 TEST] debut multiple droite
+[2026/11/27 15:34:08.424] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:34:12.201] [SE]:[FRAPPE V2 TEST] resultat multiple droite groupes=3 lapras=270->270,270->223 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:34:12.828] [SE]:[FRAPPE V2 TEST] debut multiple bas-droite
+[2026/11/27 15:34:13.173] [SE]:[FRAPPE V2 VISUEL] cibles=3 groupes=3
+[2026/11/27 15:34:16.239] [SE]:[FRAPPE V2 TEST] resultat multiple bas-droite groupes=3 lapras=270->270,270->222 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:34:16.760] [SE]:[FRAPPE V2 TEST] debut aucune bas
+[2026/11/27 15:34:17.131] [SE]:[FRAPPE V2 VISUEL] cibles=0 groupes=1
+[2026/11/27 15:34:19.214] [SE]:[FRAPPE V2 TEST] resultat aucune bas groupes=0 lapras=270->270,270->270 immune=235->235 allie=270->270 temoin=270->270 PP=9
+[2026/11/27 15:34:20.497] [SE]:[FRAPPE V2 TEST] FIN OK
