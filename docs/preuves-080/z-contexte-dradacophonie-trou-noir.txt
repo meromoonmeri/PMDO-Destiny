@@ -1,0 +1,10 @@
+[2026/11/28 23:46:17.782] [SE]:[DRACACO BONUS] activer=true
+[2026/11/28 23:46:17.782] [SE]:[DRACACO BONUS] activer=false
+[2026/11/28 23:46:17.783] [SE]:[Z CONTEXTE] appels NLua et deux actions indépendantes OK
+[2026/11/28 23:46:19.624] [SE]:[DRACACO BONUS] activer=false
+[2026/11/28 23:46:20.456] [SE]:[Z CONTEXTE] attaque sans cible : pas de bonus OK
+[2026/11/28 23:46:22.774] [SE]:[DRACACO BONUS] activer=true
+[2026/11/28 23:46:25.359] [SE]:[Z CONTEXTE] dégâts et cinq bonus OK
+[2026/11/28 23:46:25.861] [SE]:[TROU NOIR V2 TERRAIN] murs standards détruits=1 centre=X:7 Y:7: 0
+[2026/11/28 23:46:26.040] [SE]:[Z CONTEXTE] Trou Noir : même carte et mur standard OK
+[2026/11/28 23:46:26.040] [SE]:[Z CONTEXTE] FIN OK

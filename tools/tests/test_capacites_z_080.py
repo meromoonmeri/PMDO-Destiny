@@ -32,4 +32,9 @@ assert engine.count('IgnoreZTargetIntrinsic(')==4
 assert 'effect.Passive is Intrinsic' in engine and 'ReferenceEquals(effect.EventChar, target)' in engine
 for ident in ('searing_sunraze_smash','menacing_moonraze_maelstrom','light_that_burns_the_sky'):
     assert 'data.ID == "'+ident+'"' in engine
+# Pas de variables de touche partagées entre utilisateurs/actions.
+assert 'local cible_avant' not in module and 'local hp_avant' not in module
+assert 'PMDC.Dungeon.TotalHPLost' in module
+assert 'context:GetContextStateInt(total,true,0)' in module
+assert 'object.ReferenceEquals(map, _ZONE.CurrentMap)' in module
 print('OK : 35 fiches Z, scripts et 84 banques assemblées ; accès joueur non vérifié.')

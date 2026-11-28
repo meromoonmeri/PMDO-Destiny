@@ -31,25 +31,19 @@ end
 
 -- dracacophonie-v1-effets.lua
 do
--- État de banc séquentiel : un lancement à la fois, remis à zéro avant chaque action.
-local touche=false
-local cible_avant=nil
-local hp_avant=nil
+-- Les dégâts sont conservés par le BattleContext de cette action, pas en variable globale.
 function BATTLE_SCRIPT.Dracaco_Charge(owner,ownerChar,context,args)
- touche=false;cible_avant=nil;hp_avant=nil
  local c=context.User;local v=RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData('Dracaco_Charge',1),1)
  v:SetupEmitted(RogueElements.Loc(c.CharLoc.X*24+12,c.CharLoc.Y*24+12),0,c.CharDir)
  DUNGEON:PlayVFXAnim(v,RogueEssence.Content.DrawLayer.Front)
  SOUND:PlayBattleSE('_UNK_DUN_Clank');GAME:WaitFrames(72)
 end
-function BATTLE_SCRIPT.Dracaco_Avant(owner,ownerChar,context,args)
- cible_avant=context.Target;hp_avant=context.Target.HP
-end
-function BATTLE_SCRIPT.Dracaco_Apres(owner,ownerChar,context,args)
- if cible_avant==context.Target and hp_avant and context.Target.HP<hp_avant then touche=true end
- PrintInfo('[DRACACO DEGATS] avant='..tostring(hp_avant)..' apres='..tostring(context.Target.HP)..' touche='..tostring(touche))
-end
+-- Maintenues comme points d'entrée sans état : les dégâts sont rapportés par le moteur.
+function BATTLE_SCRIPT.Dracaco_Avant(owner,ownerChar,context,args) end
+function BATTLE_SCRIPT.Dracaco_Apres(owner,ownerChar,context,args) end
 function CONDITION_SCRIPT.Dracaco_BonusSiTouche(owner,ownerChar,context,args)
+ local total=luanet.ctype(PMDC.Dungeon.TotalHPLost)
+ local touche=context:GetContextStateInt(total,true,0)>0
  PrintInfo('[DRACACO BONUS] activer='..tostring(touche))
  -- L'itérateur du moteur ne transmet qu'une valeur yield, pas return.
  if touche then coroutine.yield(true) end
@@ -854,6 +848,12 @@ function BATTLE_SCRIPT.TrouNoirV2_BriserMurs(owner, ownerChar, context, args)
   TASK:BranchCoroutine(function()
     -- Le vortex a le temps de naître avant la destruction. Le hitbox est lancé plus tard.
     GAME:WaitFrames(30)
+    -- Une coroutine retardée ne doit jamais modifier une carte quittée.
+    local object=luanet.import_type('System.Object')
+    if not object.ReferenceEquals(map, _ZONE.CurrentMap) then
+      PrintInfo('[TROU NOIR V2 TERRAIN] carte changée : destruction annulée')
+      return
+    end
     local count = 0
     for dy=-2,2 do
       for dx=-2,2 do

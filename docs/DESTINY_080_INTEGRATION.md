@@ -60,3 +60,9 @@ Banc réalisé avec les fichiers exacts du jeu assemblé : 21 actions (18 types,
 Les 35 fiches, 84 banques et fonctions de combat disponibles sont installées dans la base avec leurs index synchronisés. Les 33 fonctions nommées par les fiches se chargent dans le moteur (`preuves-080/z-chargement.txt`), sans que ce contrôle ne teste leur exécution. Les 35 fiches et résumés restent désactivés : le système de choix, les cristaux, les restrictions et l'utilisation en partie ne sont pas encore implémentés. Ces fichiers installés ne constituent donc pas des capacités Z jouables.
 
 Pour trois capacités Z, le moteur filtre désormais les événements directs du talent de la cible pendant la touche, sans modifier le drapeau permanent du Pokémon. Ce raccordement n'a pas encore été retesté en combat ; les talents non contournables, les événements indirects et les interruptions restent à vérifier. Le pli spatial, les dépendances de banc de Patati-Patattrape et les fonctions à état partagé doivent encore être validés ou corrigés avant activation. Les effets visuels ont déjà été validés par l'utilisateur et n'ont pas besoin d'une nouvelle approbation.
+
+## Isolation des actions Z
+
+Dracacophonie lit désormais les PV réellement perdus dans le contexte propre à chaque action, au lieu d'une variable Lua globale. En banc dans le moteur Linux 0.8.12, deux contextes indépendants, une action sans cible et une action avec dégâts et cinq bonus ont réussi (`preuves-080/z-contexte-dradacophonie-trou-noir.txt`). La fiche reste désactivée, donc ce test ne démontre pas l'accès joueur.
+
+La destruction différée de Trou Noir vérifie que la carte active est toujours la carte d'origine. Un mur standard a été détruit sur la même carte dans le moteur ; le changement de carte pendant l'attente n'a pas encore été reproduit. Patati utilise toujours un masquage de banc non adapté au jeu et doit être corrigée.
