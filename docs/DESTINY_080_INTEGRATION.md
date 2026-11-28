@@ -48,3 +48,7 @@ Hurle-Temps détruit les murs et utilise une portée calculée sur la carte ; so
 ## Rendu de Psycho-Pulvérisation EX
 
 Le moteur inclut désormais le rendu de pli local réalisé pour Psycho-Pulvérisation EX, appelé après le dessin du donjon ; les effets expirent et sont écartés en cas de changement de carte. Ce raccordement technique ne rend pas encore la capacité Z accessible au joueur. Le code du rendu a été compilé isolément contre les bibliothèques du moteur ; le moteur complet et l'activation via une capacité Z doivent encore être vérifiés dans le build de la branche. Le rendu prélève de petits rectangles de l'image du jeu : ses performances sur d'autres machines et ses éventuels recouvrements avec l'interface restent à mesurer.
+
+## Téra Explosion
+
+La fiche, son index, le module et les 57 banques de charge, pluie et impact sont raccordés aux données du jeu. La capacité et l'index restent désactivés : la commande de téracristallisation, la distribution des objets et l'accès du joueur à la capacité ne sont pas encore en place. Sans état Téra actif, l'attaque reste de type Normal ; les 18 types existants sont pris en charge en sélection dynamique. Stellaire reste visuel uniquement car il n'existe pas dans les éléments du moteur. La catégorie reste spéciale : la sélection physique/spéciale n'est pas encore implémentée.

@@ -964,3 +964,6 @@ function BATTLE_SCRIPT.HurleTemps_PorteeEtage(owner, ownerChar, context, args)
  PrintInfo('[HURLE TEMPS PORTEE V3] carte='..map.Width..'x'..map.Height..' limite='..context.HitboxAction.Range)
 end
 
+
+-- Téra Explosion : chargement des fonctions de combat.
+require 'destiny.tera_080'

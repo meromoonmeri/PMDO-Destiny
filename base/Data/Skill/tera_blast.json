@@ -1,141 +1,234 @@
-﻿{
-"Version": "0.8.12.0",
-"Object": {
-"$type": "RogueEssence.Data.SkillData, RogueEssence",
-"Name": {
-"DefaultText": "Tera Blast",
-"LocalTexts": {
-"es": "Teraexplosión",
-"it": "Terascoppio",
-"ja": "テラバースト",
-"ja-jp": "テラバースト",
-"zh-hans": "太晶爆发",
-"zh-hant": "太晶爆发"
-}
-},
-"Desc": {
-"DefaultText": "",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"IndexNum": 851,
-"BaseCharges": 10,
-"Strikes": 1,
-"HitboxAction": {
-"$type": "RogueEssence.Dungeon.AttackAction, RogueEssence",
-"HitTiles": false,
-"BurstTiles": 0,
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"WideAngle": 0,
-"CharAnimData": {
-"$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
-"ActionType": 5
-},
-"TargetAlignments": 4,
-"TileEmitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"PreActions": [],
-"ActionFX": {
-"Delay": 0,
-"AbsoluteDelay": false,
-"Sound": "",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"ScreenMovement": {
-"MinShake": 0,
-"MaxShake": 0,
-"MaxShakeTime": 0
-}
-},
-"LagBehindTime": 0
-},
-"Explosion": {
-"TargetAlignments": 4,
-"HitTiles": false,
-"Range": 0,
-"Speed": 0,
-"TileEmitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
-"LocHeight": 0
-},
-"IntroFX": [],
-"ExplodeFX": {
-"Delay": 0,
-"AbsoluteDelay": false,
-"Sound": "",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"ScreenMovement": {
-"MinShake": 0,
-"MaxShake": 0,
-"MaxShakeTime": 0
-}
-}
-},
-"Data": {
-"Element": "normal",
-"Category": 2,
-"HitRate": 100,
-"SkillStates": [
 {
-"$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
-"Power": 80
-}
-],
-"BeforeTryActions": [],
-"BeforeActions": [],
-"OnActions": [],
-"BeforeExplosions": [],
-"BeforeHits": [],
-"OnHits": [
-{
-"Key": {
-"str": [
--1
-]
-},
-"Value": {
-"$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
-}
-}
-],
-"OnHitTiles": [],
-"AfterActions": [],
-"ElementEffects": [],
-"IntroFX": [],
-"HitFX": {
-"Delay": 0,
-"AbsoluteDelay": false,
-"Sound": "",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"ScreenMovement": {
-"MinShake": 0,
-"MaxShake": 0,
-"MaxShakeTime": 0
-}
-},
-"HitCharAction": {
-"$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
-"Process": 0,
-"AnimOverride": 0
-}
-}
-}
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Tera Blast",
+      "LocalTexts": {
+        "es": "Teraexplosión",
+        "it": "Terascoppio",
+        "ja": "テラバースト",
+        "ja-jp": "テラバースト",
+        "zh-hans": "太晶爆发",
+        "zh-hant": "太晶爆发",
+        "fr": "Téra Explosion"
+      }
+    },
+    "Desc": {
+      "DefaultText": "Blasts nearby foes with crystalline energy. Its type follows the active Tera type.",
+      "LocalTexts": {
+        "fr": "Libère une pluie de cristaux sur les ennemis proches. Son type suit le type Téra actif."
+      }
+    },
+    "Released": false,
+    "Comment": "",
+    "IndexNum": 851,
+    "BaseCharges": 10,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 32
+      },
+      "TargetAlignments": 4,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [
+        {
+          "Delay": 65,
+          "AbsoluteDelay": false,
+          "Sound": "DUN_Power_Gem",
+          "Emitter": {
+            "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
+            "LocHeight": 0,
+            "finished": false,
+            "Offset": 0,
+            "Anim": {
+              "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "Teraz_Charge_Normal",
+                "FrameTime": 1,
+                "StartFrame": 0,
+                "EndFrame": 63,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            },
+            "Layer": 2,
+            "UseDest": false
+          },
+          "ScreenMovement": {
+            "MinShake": 0,
+            "MaxShake": 0,
+            "MaxShakeTime": 0
+          }
+        }
+      ],
+      "ActionFX": {
+        "Delay": 30,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Draco_Meteor",
+        "Emitter": {
+          "$type": "RogueEssence.Content.FiniteOverlayEmitter, RogueEssence",
+          "LocHeight": 0,
+          "finished": false,
+          "Offset": 0,
+          "Anim": {
+            "AnimIndex": "Teraz_Pluie_Normal",
+            "FrameTime": 1,
+            "StartFrame": 0,
+            "EndFrame": 0,
+            "AnimDir": -1,
+            "Alpha": 230,
+            "AnimFlip": 0
+          },
+          "Movement": {
+            "X": -18,
+            "Y": 235
+          },
+          "RepeatX": true,
+          "RepeatY": true,
+          "FadeIn": 8,
+          "FadeOut": 20,
+          "TotalTime": 120,
+          "Layer": 4,
+          "Color": "255, 255, 255, 255"
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "normal",
+      "Category": 2,
+      "HitRate": -1,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 80
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              -5
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "Tera080_Preparer",
+            "ArgTable": "{}"
+          }
+        }
+      ],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 18,
+        "AbsoluteDelay": true,
+        "Sound": "DUN_Power_Gem_2",
+        "Emitter": {
+          "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
+          "LocHeight": 0,
+          "finished": false,
+          "Offset": 0,
+          "Anim": {
+            "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+            "Anim": {
+              "AnimIndex": "Teraz_Impact_Normal",
+              "FrameTime": 1,
+              "StartFrame": 0,
+              "EndFrame": 75,
+              "AnimDir": -1,
+              "Alpha": 255,
+              "AnimFlip": 0
+            },
+            "TotalTime": 0,
+            "Cycles": 1,
+            "FrameOffset": 0
+          },
+          "Layer": 2,
+          "UseDest": false
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
+        "Process": 0,
+        "AnimOverride": 0
+      }
+    }
+  }
 }

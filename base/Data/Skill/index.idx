@@ -30236,11 +30236,13 @@
       "Category": 2,
       "BasePower": 80,
       "BaseCharges": 10,
-      "HitRate": 100,
-      "RangeDescription": "Foe in Front",
+      "HitRate": -1,
+      "RangeDescription": "Foes in area (4 tiles)",
       "Description": {
-        "DefaultText": "",
-        "LocalTexts": {}
+        "DefaultText": "Blasts nearby foes with crystalline energy. Its type follows the active Tera type.",
+        "LocalTexts": {
+          "fr": "Libère une pluie de cristaux sur les ennemis proches. Son type suit le type Téra actif."
+        }
       },
       "Name": {
         "DefaultText": "Tera Blast",
@@ -30250,7 +30252,8 @@
           "ja": "テラバースト",
           "ja-jp": "テラバースト",
           "zh-hans": "太晶爆发",
-          "zh-hant": "太晶爆发"
+          "zh-hant": "太晶爆发",
+          "fr": "Téra Explosion"
         }
       },
       "Released": false,
