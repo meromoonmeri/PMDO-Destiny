@@ -1,0 +1,314 @@
+{
+  "fiches": [
+    {
+      "id": "corkscrew_crash",
+      "scripts": [],
+      "fiche_source": "Prototypes/Vrille-Maximum/Generation-PMDO/corkscrew_crash-test-only.json"
+    },
+    {
+      "id": "all_out_pummeling",
+      "scripts": [],
+      "fiche_source": "Prototypes/Combo-Hyper-Furie/Generation-PMDO/all_out_pummeling-v2-test-only.json"
+    },
+    {
+      "id": "devastating_drake",
+      "scripts": [],
+      "fiche_source": "Prototypes/Chaos-Draconique/Generation-PMDO/devastating_drake-test-only.json"
+    },
+    {
+      "id": "hydro_vortex",
+      "scripts": [],
+      "fiche_source": "Prototypes/Super-Tourbillon-Abyssal/V2-PMDO/hydro_vortex-test-only.json"
+    },
+    {
+      "id": "gigavolt_havoc",
+      "scripts": [],
+      "fiche_source": "Prototypes/Fulguro-Lance-Gigavolt/Generation-PMDO/gigavolt_havoc-test-only.json"
+    },
+    {
+      "id": "twinkle_tackle",
+      "scripts": [
+        "ChoupinovaV2_Rotation"
+      ],
+      "fiche_source": "Prototypes/Impact-Choupinova/Generation-PMDO/twinkle_tackle-v2-test-only.json"
+    },
+    {
+      "id": "inferno_overdrive",
+      "scripts": [],
+      "fiche_source": "Prototypes/Pyro-Explosion-Cataclysmique/V2-PMDO/inferno_overdrive-test-only.json"
+    },
+    {
+      "id": "subzero_slammer",
+      "scripts": [],
+      "fiche_source": "Prototypes/Laser-Cryogenique/Generation-PMDO/subzero_slammer-test-only.json"
+    },
+    {
+      "id": "savage_spin_out",
+      "scripts": [],
+      "fiche_source": "Prototypes/Cocon-Fatal/Generation-PMDO/savage_spin_out-test-only.json"
+    },
+    {
+      "id": "breakneck_blitz",
+      "scripts": [],
+      "fiche_source": "Prototypes/Turbo-Charge-Bulldozer/V3-native/breakneck_blitz-test-only.json"
+    },
+    {
+      "id": "bloom_doom",
+      "scripts": [],
+      "fiche_source": "Prototypes/Petalexplosion-Eblouissante/Generation-PMDO/bloom_doom-test-only.json"
+    },
+    {
+      "id": "acid_downpour",
+      "scripts": [],
+      "fiche_source": "Prototypes/Deluge-Causti-Toxique/Generation-PMDO/acid_downpour-test-only.json"
+    },
+    {
+      "id": "shattered_psyche",
+      "scripts": [
+        "PsychoPli_Cible",
+        "PsychoPli_Concentration"
+      ],
+      "fiche_source": "Prototypes/Psycho-Pulverisation-EX/Generation-PMDO/shattered_psyche-pli-test-only.json"
+    },
+    {
+      "id": "continental_crush",
+      "scripts": [],
+      "fiche_source": "Prototypes/Apocalypse-Gigalithique/Generation-PMDO/continental_crush-test-only.json"
+    },
+    {
+      "id": "tectonic_rage",
+      "scripts": [
+        "GeoSismiqueV2_Preparer"
+      ],
+      "fiche_source": "Prototypes/Eruption-Geo-Sismique/Generation-PMDO/tectonic_rage-v2-test-only.json"
+    },
+    {
+      "id": "never_ending_nightmare",
+      "scripts": [],
+      "fiche_source": "Prototypes/Appel-des-Ombres-Eternelles/Generation-PMDO/never_ending_nightmare-zone-test-only.json"
+    },
+    {
+      "id": "black_hole_eclipse",
+      "scripts": [
+        "TrouNoirV2_BriserMurs"
+      ],
+      "fiche_source": "Prototypes/Trou-Noir-des-Ombres/Generation-PMDO/black_hole_eclipse-v2-test-only.json"
+    },
+    {
+      "id": "supersonic_skystrike",
+      "scripts": [
+        "PiqueSuperV2_Decollage"
+      ],
+      "fiche_source": "Prototypes/Pique-Supersonique/Generation-PMDO/supersonic_skystrike-v2-test-only.json"
+    },
+    {
+      "id": "catastropika",
+      "scripts": [],
+      "fiche_source": "Prototypes/Pikachute-Foudroyante/Generation-PMDO/catastropika-test-only.json"
+    },
+    {
+      "id": "ten_million_volt_thunderbolt",
+      "scripts": [
+        "GigaTonnerre_Charge"
+      ],
+      "fiche_source": "Prototypes/Giga-Tonnerre/Generation-PMDO/ten_million_volt_thunderbolt-v5-test-only.json"
+    },
+    {
+      "id": "stoked_sparksurfer",
+      "scripts": [
+        "ElectroSurfV5_Charge"
+      ],
+      "fiche_source": "Prototypes/Electro-Surf-Survolte/Generation-PMDO/stoked_sparksurfer-v5-test-only.json"
+    },
+    {
+      "id": "extreme_evoboost",
+      "scripts": [
+        "NeufPourUnV2_Visuel"
+      ],
+      "fiche_source": "Prototypes/Neuf-pour-Un/Generation-PMDO/extreme_evoboost-v2-test-only.json"
+    },
+    {
+      "id": "pulverizing_pancake",
+      "scripts": [],
+      "fiche_source": "Prototypes/Gare-au-Ronflex/Generation-PMDO/pulverizing_pancake-v1-test-only.json"
+    },
+    {
+      "id": "genesis_supernova",
+      "scripts": [],
+      "fiche_source": "Prototypes/Supernova-Originelle/Generation-PMDO/genesis_supernova-test-only.json"
+    },
+    {
+      "id": "sinister_arrow_raid",
+      "scripts": [
+        "FureurPlumesV2_Charge"
+      ],
+      "fiche_source": "Prototypes/Fureur-des-Plumes-Spectrales/Generation-PMDO/sinister_arrow_raid-v2-test-only.json"
+    },
+    {
+      "id": "malicious_moonsault",
+      "scripts": [
+        "DarkBodyV2_Charge"
+      ],
+      "fiche_source": "Prototypes/Dark-Body-Press/Generation-PMDO/malicious_moonsault-v3-test-only.json"
+    },
+    {
+      "id": "oceanic_operetta",
+      "scripts": [
+        "OndinesV2_Charge"
+      ],
+      "fiche_source": "Prototypes/Symphonie-des-Ondines/Generation-PMDO/oceanic_operetta-v3-test-only.json"
+    },
+    {
+      "id": "splintered_stormshards",
+      "scripts": [
+        "RochesLames_EffacerChamps",
+        "RochesLames_Hurlement"
+      ],
+      "fiche_source": "Prototypes/Hurlement-des-Roches-Lames/Generation-PMDO/V3/splintered_stormshards-v3-test-only.json"
+    },
+    {
+      "id": "lets_snuggle_forever",
+      "scripts": [
+        "PatatiV5_ChanceKO",
+        "PatatiV5_Sac",
+        "Patati_Charge"
+      ],
+      "fiche_source": "Prototypes/Patati-Patattrape/Generation-PMDO/V5/lets_snuggle_forever-v5-test-only.json"
+    },
+    {
+      "id": "clangorous_soulblaze",
+      "scripts": [
+        "Dracaco_Apres",
+        "Dracaco_Avant",
+        "Dracaco_BonusSiTouche",
+        "Dracaco_Charge"
+      ],
+      "fiche_source": "Prototypes/Dracacophonie-Flamboyante/Generation-PMDO/clangorous_soulblaze-v1-test-only.json"
+    },
+    {
+      "id": "guardian_of_alola",
+      "scripts": [
+        "ColereV1_Charge"
+      ],
+      "fiche_source": "Prototypes/Colere-du-Gardien-d-Alola/Generation-PMDO/guardian_of_alola-v1-test-only.json"
+    },
+    {
+      "id": "searing_sunraze_smash",
+      "scripts": [
+        "HelioV1_Charge",
+        "HelioV1_IgnoreTalentEtBreche",
+        "HelioV1_RestaureTalent"
+      ],
+      "fiche_source": "Prototypes/Helio-Choc-Devastateur/Generation-PMDO/searing_sunraze_smash-v1-test-only.json"
+    },
+    {
+      "id": "menacing_moonraze_maelstrom",
+      "scripts": [
+        "SeleneV1_Charge",
+        "SeleneV1_Ignore",
+        "SeleneV1_Restaure"
+      ],
+      "fiche_source": "Prototypes/Rayons-Seleno-Explosifs/Generation-PMDO/menacing_moonraze_maelstrom-v1-test-only.json"
+    },
+    {
+      "id": "light_that_burns_the_sky",
+      "scripts": [
+        "ApocalypseV1_Categorie",
+        "ApocalypseV1_Charge",
+        "ApocalypseV1_Ignore",
+        "ApocalypseV1_Restaure"
+      ],
+      "fiche_source": "Prototypes/Apocalypsis-Luminis/Generation-PMDO/light_that_burns_the_sky-v1-test-only.json"
+    },
+    {
+      "id": "soul_stealing_7_star_strike",
+      "scripts": [
+        "FaucheV1_Charge"
+      ],
+      "fiche_source": "Prototypes/Fauche-Ame-des-Sept-Etoiles/Generation-PMDO/soul_stealing_7_star_strike-v1-test-only.json"
+    }
+  ],
+  "banques": {
+    "base/Content/BG/DelugeToxique_Pluie.dir": "d551b919283f4b075cdb71e55f90c2bb8783994f8a974d08edca90aa873d2601",
+    "base/Content/BG/Supernova_Constellation.dir": "e078467991ea570d56d76c86b146bebc9af868f00778c2c794c6dce9c976aa00",
+    "base/Content/Beam/ElectroSurfV5_Sphere.beam": "945f4309d59f2e332e5b84aaeef77ab25e661f09f0aab78cdaf1d6c08da1ed9f",
+    "base/Content/Beam/GigaV5_Colonne.beam": "de8c69ef8a7972e47ac175b030e00b39ea7db344b6a519188b7642dbf5c58dad",
+    "base/Content/Particle/ApocalypseV1_Impact.dir": "62bfbb0dae8392417e5f6235c58608d5c42b3af23be616952a48607ae128eb61",
+    "base/Content/Particle/Chaos_Draconique_IA_Impact.dir": "9dfcc2dd791655021243a0a3fe29b22af1d2eeb7129c5f7701f06a0fa1d85fb8",
+    "base/Content/Particle/ChoupinovaV2_Aura.dir": "a4858f1566ed1cc481d9160a88900203640d8593bdb4ed2b95939fe828b400e6",
+    "base/Content/Particle/ChoupinovaV2_Coeurs_Impact.dir": "e5fe220832da2c32ed99e85ba908ee0b8ce4a0bb233995e1f533102b3ccd47eb",
+    "base/Content/Particle/ChoupinovaV2_VentFeerique.dir": "66b7e30be5a83298dc1eab879664e7f48e93b0897b92a36e6f26d6b5e1353146",
+    "base/Content/Particle/Cocon_Fatal_IA.dir": "016c1e1923894c658e4d279b9ca0b75c26d70d578bf30faac890a09f1b7640fd",
+    "base/Content/Particle/ColereV1_Arriere.dir": "531eb02fd32830365ea47f8bb99cb559a65d1df9e45c8fb35a43bbab8fcbc1a0",
+    "base/Content/Particle/ColereV1_Avant.dir": "a3285720a2c1314798247fcbaf677249b5629f07f4c9372a2626875db507d3a5",
+    "base/Content/Particle/Combo_HyperFurie_V2_Dir8.dir": "9ca962e1bcc59350a96dcb800c9614617afbae33afeed7c65e959d04274eb1ad",
+    "base/Content/Particle/Cryo_IA_Impact.dir": "034fe6e4ca67c66e62e3abb4199c3648c4091dfe4e3b3121b484f959314adb13",
+    "base/Content/Particle/DarkBodyV2_Charge.dir": "f6e59854ba6defba97a22bd98ff67988e4956bfc6c2ae8b712e40f1e67307fec",
+    "base/Content/Particle/DarkBodyV3_Impact.dir": "a93ce31e9510776a3630e223eef281b554b46be19315b99223981fa7bb987cbd",
+    "base/Content/Particle/DelugeToxique_Impact.dir": "3ea44b630438979cba2e6f6b2d24a68b8fd7713c92c02b77c2221d5d683ca448",
+    "base/Content/Particle/Dracaco_Charge.dir": "7655dfc893ca34a9479d4591248878514daf348806aaa8aeab53a82ad1dda865",
+    "base/Content/Particle/Dracaco_Onde.dir": "fc930c05a5d01bf9ff7a7e067eb9e48c9321f7db4128515f8f6ec66ad980e2aa",
+    "base/Content/Particle/ElectroSurfV5_Charge.dir": "b5b37a63f75a7b650fd44795b4f2ee16710b4f0c6b60ba56990a399d9fa92790",
+    "base/Content/Particle/FaucheV1_Impact.dir": "e34bd0152e4a35810975984ef44e862aa038b2a5bea40046a00269eb2e9c6cdf",
+    "base/Content/Particle/Fulguro_IA_Impact.dir": "ed2ae170eafc41c11d6f23109ecd0867e3515857eb7c9553ac21cb3060a7ed91",
+    "base/Content/Particle/FureurV2_Charge.dir": "24f2daa8f5e73212016d1c55b585f98ff9f04c7b0208a9e01421089e8f79d8dc",
+    "base/Content/Particle/FureurV2_Impact.dir": "fdd133f7f50c75a798c62a73d7aa3e24c268fb70feabf81aa13392d0d18afce7",
+    "base/Content/Particle/GeoV2_Fissure_bleute.dir": "04f4adca6e0ffa599ff0192109c93b8569734cc3bae64337a397fc99cb459711",
+    "base/Content/Particle/GeoV2_Fissure_foret.dir": "ad1969ab45e9601628b089670ac6288699d7b915636c5ad67e22a040182f784e",
+    "base/Content/Particle/GeoV2_Fissure_neige.dir": "a8c9ee431141c7a0a3d30cf977a11b0054dd79c0af31e2e864e66ff6b9f4fb4f",
+    "base/Content/Particle/GeoV2_Fissure_pierre.dir": "065fbddae824b8593141b8ce1c8f5301996cf747cb09ea43fe231e1f133f0f65",
+    "base/Content/Particle/GeoV2_Fissure_sable.dir": "d3d07ef0f05b008fc6c2978f6153ac258500003e0a817ccfdb4f4d165e22e0fa",
+    "base/Content/Particle/GeoV2_Fissure_sombre.dir": "658d64a463a9e826456ca56d87718375867206516d65e87298a5fc27bd9cddc2",
+    "base/Content/Particle/GeoV2_Fissure_terre.dir": "1a9c7a5a7b12eb8d2f72021940e7f03ffba1f17f3a9fe54c92ab01c00a4b0084",
+    "base/Content/Particle/GeoV2_Fissure_verdure.dir": "7c1de9d8d4e57874ef61cbd4324c8d97fd811711784beee9f9c514b08013047d",
+    "base/Content/Particle/GeoV2_Fissure_volcan.dir": "7a089ee8d58c629c27c494b324dd22cac99822fb3859a83d1d0ccbcac2414708",
+    "base/Content/Particle/GeoV2_Pointe_bleute.dir": "7075301aeab63cb2b48ef405370c4ccf1a430e8486278035674314087f6faad0",
+    "base/Content/Particle/GeoV2_Pointe_foret.dir": "10ce25df609512efa5df20334eed4e7bd0ad729b4ef2ec46be23cdfdf0b9755a",
+    "base/Content/Particle/GeoV2_Pointe_neige.dir": "eb2c7414605544fe82224463f41cae4ab88ea61f426b03d685e3ccbd5fcc1c7e",
+    "base/Content/Particle/GeoV2_Pointe_pierre.dir": "e80d645a3572ff495abd1be621e5d22201cfab5c6aee6bd35303bad9f0c69fff",
+    "base/Content/Particle/GeoV2_Pointe_sable.dir": "c521f88426ecac84b8126a40a8c3d74bcd9001385b43f92035f9eb355c67cef2",
+    "base/Content/Particle/GeoV2_Pointe_sombre.dir": "cb77d11cfe069f3f3ba0871a2908b100977922ca7968a2f15c02339b21ca2234",
+    "base/Content/Particle/GeoV2_Pointe_terre.dir": "91f74ac6d011596b9790c49a9d7b36d7f4faede4929ee1123c73d18adc9de91a",
+    "base/Content/Particle/GeoV2_Pointe_verdure.dir": "26356ef73973daa604707b80b8c049982f77fb760e2c5530c7123f466c454170",
+    "base/Content/Particle/GeoV2_Pointe_volcan.dir": "47e84d1d47ffe79aefb529801b0ef92e0617e322707089cc60f75aaa42cf5d57",
+    "base/Content/Particle/GigaTonnerre_Charge.dir": "95971525190cc1d5565753c65305929353c17636f3039a9112ed68c6acf6bf87",
+    "base/Content/Particle/GigaV5_Colonne.dir": "e6e3159d36c56ea9c7bb658c5ca34dab14a49a8453f604e8fb668d6f8bd74dca",
+    "base/Content/Particle/Gigalithe_IA.dir": "bea85fa806ba07007f377ef1d315e06e07ade048911833d15d614dbc6268127f",
+    "base/Content/Particle/HelioV1_Breche.dir": "e9c1fdfb9cb952def0f88bca0ebb5bd87cdfa40b5a9a452ff3c88409f2b98698",
+    "base/Content/Particle/HelioV1_Charge.dir": "be6e2094a26b46e00aa1c1193944585890648f04d454d361bebe7e83ee0e3432",
+    "base/Content/Particle/HelioV1_Impact.dir": "fd1d986847f78f99f703a6021f14792a18759808114f7b497e91657ab67163d0",
+    "base/Content/Particle/NeufPourUnV2_Evolitions.dir": "5f986b3664596b4fa5bf99ba4ac6fb2ab77f4aa76c1da735680a9543a3d61b9d",
+    "base/Content/Particle/NeufPourUnV2_Rayons.dir": "9503a4c91aebe9773f567208cea75609ee5c0c07fe2acfcfe96d61608d771f8a",
+    "base/Content/Particle/Ombres_Zone_Arriere.dir": "0b24e110af30bf245aac8671b8a28bf338babbca85c17c3fa8f0636a10eee49e",
+    "base/Content/Particle/Ombres_Zone_Avant.dir": "7e5eae8352f3e3493facbf3d17500c6a5fb1fe152ccc0e4869c0e0e2e2b5f088",
+    "base/Content/Particle/OndinesV2_Charge.dir": "5012d723fb2f102931acc82d0a76f080136fdc81af6d7c35e7de58fd7116683f",
+    "base/Content/Particle/OndinesV2_Impact.dir": "6d709e759ec910707b914cd533f86188d47daf4038e48866a3dcf652063c9de8",
+    "base/Content/Particle/OndinesV3_Sphere.dir": "36a33ad7d7aaf6dbb008e2efd77c358ef64899012fd55b2f9d88c87a7734bd99",
+    "base/Content/Particle/PatatiV5_Sac.dir": "5b90d874ddee219b7dc512a13f1f072f02f27820c688b109884cd3dfd963feb8",
+    "base/Content/Particle/PatatiV5_Yeux.dir": "5b20ed7bf08ec11f75d6fc906085100b6f05294ae429d326c558d96711da30ba",
+    "base/Content/Particle/Petalexplosion_IA_Impact.dir": "200aac50a113902ce2bf08c8e45ff34a730817319d16f2473fcfb2372030fb3d",
+    "base/Content/Particle/Pikachute_Aura_IA.dir": "ee6ad15c5b07079b0dd23e70f46979d55a9299979e137ad0c0034e61a30142a9",
+    "base/Content/Particle/PiqueSuperV2_Impact.dir": "45d23e795c07f1ca2f8e198ef48fefbe8ccdbd3bcfa203998af8e87115506a2b",
+    "base/Content/Particle/PiqueSuperV2_Plumes.dir": "c91bf7759aa5e4a002b1660be02299395d095b9423e54c76302f48ddb50c876a",
+    "base/Content/Particle/PiqueSuperV2_Sillage.dir": "738e05b68210e6889dfec24a68a5ec36190e1510fe8b95cad5a9bdd09cc08e66",
+    "base/Content/Particle/PsychoEX_Concentration.dir": "9a3aafc16160437b71b039de4f8c09a924a6cb349a787f13ec6bc23f0373afda",
+    "base/Content/Particle/PsychoEX_Fragment.dir": "f3bce0d1290803177c39acdc36b793dc20459c9b7df5f4cc53e7bafe747bbfa3",
+    "base/Content/Particle/PsychoEX_Impact.dir": "bdc3db0b8d94233cec2bb851d3ad7fcda0a08616d35a2a2ab842a4936206a7b4",
+    "base/Content/Particle/Pyro_PMDO_Impact.dir": "4408ca902f8b021158a497d4e0d54a9ee100e9c733d6c9647f6ce111b3901091",
+    "base/Content/Particle/Pyro_PMDO_Projectile.dir": "37cd31c536b0455cd5e85029b7a0c449f4571a910d98a3f5e824d062b3141f6c",
+    "base/Content/Particle/RochesLamesV3_Impact.dir": "810dbd2918fe89dba91504921215925ffb2621b7bd3f2adb2029054b93c2208e",
+    "base/Content/Particle/RochesLamesV3_Onde.dir": "d25135b2f66ee9670ca0cb0e5517669acf5a19bf7f1548625d72cdaf345defe6",
+    "base/Content/Particle/Ronflex_Impact_Normal_IA.dir": "1375562d9cb41be80f71aa17c228cb8778573947f910b86bc2fc17135e99ff7b",
+    "base/Content/Particle/SeleneV1_Impact.dir": "a1331761b9a5851076fe9974aef453d42f379ff5374fa9dccea7854768d71ec3",
+    "base/Content/Particle/Supernova_Orbite.dir": "d320d24cf016d9186d0eb46c83276c194a8d5e87147abc48e3be41d1bedc70c1",
+    "base/Content/Particle/Tourbillon_PMDO_Arriere.dir": "54d41dd02409b750b1b7e3195d27d85610e1669af4349165fb1862de2e3aa46b",
+    "base/Content/Particle/Tourbillon_PMDO_Avant.dir": "c74169acabddbbaa309c095025a5f8c86c8974c3285283624c54d6b928ac770d",
+    "base/Content/Particle/Trou_Noir_5x5_V2.dir": "5205813d793e011757d615315b59e4787be8e8ceb6d35e8604b75225cde80c5b",
+    "base/Content/Particle/Trou_Noir_Vide.dir": "d52194c112028af960f349cdf6698b130e1678aaa5a16c5e6c3b07e195af3d2f",
+    "base/Content/Particle/Turbo_V3_Charge_Arriere.dir": "263f36362dc532f7361124c8aeee654371190a95b702f24015919264df469938",
+    "base/Content/Particle/Turbo_V3_Charge_Avant.dir": "4d8e6d28f440fe58308860ba77c98235ffa4f83519aba5b7531a2222f650a41c",
+    "base/Content/Particle/Turbo_V3_Impact_Arriere.dir": "f1d24dab5a09a28837a863a3432d030caa4f9eaedea001e9c7f323b51b937078",
+    "base/Content/Particle/Turbo_V3_Impact_Avant.dir": "6704b3272351b0e5b68065514b2f040e775d8d02b195f0ce281dbf4e3e28b995",
+    "base/Content/Particle/Vrille_IA_Impact.dir": "821eb223acb2fc241259f46f21723dc8bac668a82c67a55344e6e4f4a26690ca"
+  }
+}

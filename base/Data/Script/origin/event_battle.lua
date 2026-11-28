@@ -967,3 +967,6 @@ end
 
 -- Téra Explosion : chargement des fonctions de combat.
 require 'destiny.tera_080'
+
+-- Fonctions des capacités Z.
+require 'origin.destiny_z080'

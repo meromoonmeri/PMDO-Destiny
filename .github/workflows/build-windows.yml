@@ -61,6 +61,8 @@ jobs:
         run: python tools/run_ci_check.py tools/tests/test_pli_spatial_080.py
       - name: Check Destiny 0.8.0 Tera Blast assets
         run: python tools/run_ci_check.py tools/tests/test_tera_080_integration.py
+      - name: Check Destiny 0.8.0 Z ability resources
+        run: python tools/run_ci_check.py tools/tests/test_capacites_z_080.py
       - name: Check Lost Wood DTEF
         run: python tools/run_ci_check.py tools/tests/test_lost_wood_dtef.py
       - name: Check Lost Wood autotile edges

@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Vérifie les fiches, banques et fonctions Z assemblées dans la base."""
+from pathlib import Path
+import json, re, hashlib
+R=Path(__file__).resolve().parents[2]
+def read(path):return json.loads((R/path).read_text(encoding='utf-8-sig'))['Object']
+manifest=json.loads((R/'docs/manifest-capacites-z-080.json').read_text(encoding='utf-8'))
+rows=manifest['fiches'];assert len(rows)==35 and len({x['id'] for x in rows})==35
+index=read('base/Data/Skill/index.idx')
+module=(R/'base/Data/Script/origin/destiny_z080.lua').read_text(encoding='utf-8-sig')
+events=(R/'base/Data/Script/origin/event_battle.lua').read_text(encoding='utf-8-sig')
+assert "require 'origin.destiny_z080'" in events
+assert "luanet.load_assembly('RogueEssence')" in module
+for row in rows:
+    o=read('base/Data/Skill/'+row['id']+'.json');s=index[row['id']]
+    assert not o['Released'] and not s['Released'],row['id']
+    assert o['Name']==s['Name'] and o['Desc']==s['Description'],row['id']
+    assert o['Data']['Element']==s['Element'] and o['Data']['Category']==s['Category'],row['id']
+    assert o['Data']['HitRate']==s['HitRate'] and o['BaseCharges']==s['BaseCharges'],row['id']
+    for name in row['scripts']:
+        assert len(re.findall(r'function\s+(?:BATTLE_SCRIPT|CONDITION_SCRIPT)\.'+re.escape(name)+r'\s*\(',module))==1,name
+assert len(manifest['banques'])==81
+for rel,expected in manifest['banques'].items():
+    assert hashlib.sha256((R/rel).read_bytes()).hexdigest()==expected,rel
+print('OK : 35 fiches Z, scripts et 81 banques assemblées ; accès joueur non vérifié.')
