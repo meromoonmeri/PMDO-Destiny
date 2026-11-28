@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RogueEssence.LevelGen;
@@ -451,6 +451,7 @@ namespace RogueEssence.Dungeon
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.PointClamp, null, null, null, Matrix.CreateScale(new Vector3(matrixScale, matrixScale, 1)));
 
             spriteBatch.Draw(gameScreen, new Vector2(), Color.White);
+            PliSpatial.Effet.Dessiner(this, spriteBatch, gameScreen, drawScale);
 
             spriteBatch.End();
 
