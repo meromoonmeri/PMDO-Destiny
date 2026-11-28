@@ -309,6 +309,9 @@
     "base/Content/Particle/Turbo_V3_Charge_Avant.dir": "4d8e6d28f440fe58308860ba77c98235ffa4f83519aba5b7531a2222f650a41c",
     "base/Content/Particle/Turbo_V3_Impact_Arriere.dir": "f1d24dab5a09a28837a863a3432d030caa4f9eaedea001e9c7f323b51b937078",
     "base/Content/Particle/Turbo_V3_Impact_Avant.dir": "6704b3272351b0e5b68065514b2f040e775d8d02b195f0ce281dbf4e3e28b995",
-    "base/Content/Particle/Vrille_IA_Impact.dir": "821eb223acb2fc241259f46f21723dc8bac668a82c67a55344e6e4f4a26690ca"
+    "base/Content/Particle/Vrille_IA_Impact.dir": "821eb223acb2fc241259f46f21723dc8bac668a82c67a55344e6e4f4a26690ca",
+    "base/Content/Particle/ApocalypseV1_Charge.dir": "1b943fd611142a866a855069494e1e4a531f7c88c5df38b284911383b92fab9d",
+    "base/Content/Particle/SeleneV1_Charge.dir": "e79565786e907e47cecff53ecf9a8987c53ac7f4fc9072215a8fcc33bf2e9ec2",
+    "base/Content/Particle/FaucheV1_Charge.dir": "88f0cba6120bc1d7df46c2eb2df273bfc11694465ede0050b6eb7e7cbd4a0307"
   }
 }

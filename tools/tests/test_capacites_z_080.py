@@ -19,7 +19,9 @@ for row in rows:
     assert o['Data']['HitRate']==s['HitRate'] and o['BaseCharges']==s['BaseCharges'],row['id']
     for name in row['scripts']:
         assert len(re.findall(r'function\s+(?:BATTLE_SCRIPT|CONDITION_SCRIPT)\.'+re.escape(name)+r'\s*\(',module))==1,name
-assert len(manifest['banques'])==81
+assert len(manifest['banques'])==84
+for name in ['ApocalypseV1_Charge','SeleneV1_Charge','FaucheV1_Charge']:
+    assert ('base/Content/Particle/'+name+'.dir') in manifest['banques']
 for rel,expected in manifest['banques'].items():
     assert hashlib.sha256((R/rel).read_bytes()).hexdigest()==expected,rel
-print('OK : 35 fiches Z, scripts et 81 banques assemblées ; accès joueur non vérifié.')
+print('OK : 35 fiches Z, scripts et 84 banques assemblées ; accès joueur non vérifié.')

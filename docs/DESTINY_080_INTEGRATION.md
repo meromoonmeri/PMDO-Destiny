@@ -57,6 +57,6 @@ Banc réalisé avec les fichiers exacts du jeu assemblé : 21 actions (18 types,
 
 ## Fichiers des capacités Z
 
-Les 35 fiches, 81 banques et fonctions de combat disponibles sont installées dans la base avec leurs index synchronisés. Les 33 fonctions nommées par les fiches se chargent dans le moteur (`preuves-080/z-chargement.txt`), sans que ce contrôle ne teste leur exécution. Les 35 fiches et résumés restent désactivés : le système de choix, les cristaux, les restrictions et l'utilisation en partie ne sont pas encore implémentés. Ces fichiers installés ne constituent donc pas des capacités Z jouables.
+Les 35 fiches, 84 banques et fonctions de combat disponibles sont installées dans la base avec leurs index synchronisés. Les 33 fonctions nommées par les fiches se chargent dans le moteur (`preuves-080/z-chargement.txt`), sans que ce contrôle ne teste leur exécution. Les 35 fiches et résumés restent désactivés : le système de choix, les cristaux, les restrictions et l'utilisation en partie ne sont pas encore implémentés. Ces fichiers installés ne constituent donc pas des capacités Z jouables.
 
 Avant activation, il faut notamment remplacer les suspensions de talents à état partagé de trois capacités par un mécanisme sûr en cas d'interruption, raccorder le pli spatial au code de la capacité et supprimer les dépendances de banc de Patati-Patattrape ; les fonctions à état partagé doivent être rendues réentrantes. Les effets visuels ont déjà été validés par l'utilisateur et n'ont pas besoin d'une nouvelle approbation.
