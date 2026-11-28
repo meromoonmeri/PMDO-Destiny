@@ -1,0 +1,135 @@
+[
+  {
+    "nom": "Normal",
+    "element": "normal",
+    "charge": "Teraz_Charge_Normal",
+    "pluie": "Teraz_Pluie_Normal",
+    "impact": "Teraz_Impact_Normal"
+  },
+  {
+    "nom": "Feu",
+    "element": "fire",
+    "charge": "Teraz_Charge_Feu",
+    "pluie": "Teraz_Pluie_Feu",
+    "impact": "Teraz_Impact_Feu"
+  },
+  {
+    "nom": "Eau",
+    "element": "water",
+    "charge": "Teraz_Charge_Eau",
+    "pluie": "Teraz_Pluie_Eau",
+    "impact": "Teraz_Impact_Eau"
+  },
+  {
+    "nom": "Plante",
+    "element": "grass",
+    "charge": "Teraz_Charge_Plante",
+    "pluie": "Teraz_Pluie_Plante",
+    "impact": "Teraz_Impact_Plante"
+  },
+  {
+    "nom": "Electrik",
+    "element": "electric",
+    "charge": "Teraz_Charge_Electrik",
+    "pluie": "Teraz_Pluie_Electrik",
+    "impact": "Teraz_Impact_Electrik"
+  },
+  {
+    "nom": "Glace",
+    "element": "ice",
+    "charge": "Teraz_Charge_Glace",
+    "pluie": "Teraz_Pluie_Glace",
+    "impact": "Teraz_Impact_Glace"
+  },
+  {
+    "nom": "Combat",
+    "element": "fighting",
+    "charge": "Teraz_Charge_Combat",
+    "pluie": "Teraz_Pluie_Combat",
+    "impact": "Teraz_Impact_Combat"
+  },
+  {
+    "nom": "Poison",
+    "element": "poison",
+    "charge": "Teraz_Charge_Poison",
+    "pluie": "Teraz_Pluie_Poison",
+    "impact": "Teraz_Impact_Poison"
+  },
+  {
+    "nom": "Sol",
+    "element": "ground",
+    "charge": "Teraz_Charge_Sol",
+    "pluie": "Teraz_Pluie_Sol",
+    "impact": "Teraz_Impact_Sol"
+  },
+  {
+    "nom": "Vol",
+    "element": "flying",
+    "charge": "Teraz_Charge_Vol",
+    "pluie": "Teraz_Pluie_Vol",
+    "impact": "Teraz_Impact_Vol"
+  },
+  {
+    "nom": "Psy",
+    "element": "psychic",
+    "charge": "Teraz_Charge_Psy",
+    "pluie": "Teraz_Pluie_Psy",
+    "impact": "Teraz_Impact_Psy"
+  },
+  {
+    "nom": "Insecte",
+    "element": "bug",
+    "charge": "Teraz_Charge_Insecte",
+    "pluie": "Teraz_Pluie_Insecte",
+    "impact": "Teraz_Impact_Insecte"
+  },
+  {
+    "nom": "Roche",
+    "element": "rock",
+    "charge": "Teraz_Charge_Roche",
+    "pluie": "Teraz_Pluie_Roche",
+    "impact": "Teraz_Impact_Roche"
+  },
+  {
+    "nom": "Spectre",
+    "element": "ghost",
+    "charge": "Teraz_Charge_Spectre",
+    "pluie": "Teraz_Pluie_Spectre",
+    "impact": "Teraz_Impact_Spectre"
+  },
+  {
+    "nom": "Dragon",
+    "element": "dragon",
+    "charge": "Teraz_Charge_Dragon",
+    "pluie": "Teraz_Pluie_Dragon",
+    "impact": "Teraz_Impact_Dragon"
+  },
+  {
+    "nom": "Tenebres",
+    "element": "dark",
+    "charge": "Teraz_Charge_Tenebres",
+    "pluie": "Teraz_Pluie_Tenebres",
+    "impact": "Teraz_Impact_Tenebres"
+  },
+  {
+    "nom": "Acier",
+    "element": "steel",
+    "charge": "Teraz_Charge_Acier",
+    "pluie": "Teraz_Pluie_Acier",
+    "impact": "Teraz_Impact_Acier"
+  },
+  {
+    "nom": "Fee",
+    "element": "fairy",
+    "charge": "Teraz_Charge_Fee",
+    "pluie": "Teraz_Pluie_Fee",
+    "impact": "Teraz_Impact_Fee"
+  },
+  {
+    "nom": "Stellaire",
+    "element": null,
+    "charge": "Teraz_Charge_Stellaire",
+    "pluie": "Teraz_Pluie_Stellaire",
+    "impact": "Teraz_Impact_Stellaire"
+  }
+]

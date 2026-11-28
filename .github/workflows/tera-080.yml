@@ -1,0 +1,23 @@
+name: Tera 0.8.0 experimental static checks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['wip/destiny-0.8.0']
+    paths: ['experiments/destiny-0.8.0/**', '.github/workflows/tera-080.yml']
+  pull_request:
+    paths: ['experiments/destiny-0.8.0/**', '.github/workflows/tera-080.yml']
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python experiments/destiny-0.8.0/verifier.py

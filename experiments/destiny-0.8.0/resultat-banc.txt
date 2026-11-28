@@ -1,0 +1,13 @@
+[2026/11/28 20:10:53.039] [SE]:[TERA 080] PREPARER actif=false element=normal variante=Normal
+[2026/11/28 20:11:02.005] [SE]:[TERA 080 TEST] OK input=fire actif=false attendu=normal six-cibles témoins cache
+[2026/11/28 20:11:02.008] [SE]:[TERA 080] PREPARER actif=true element=fire variante=Feu
+[2026/11/28 20:11:10.922] [SE]:[TERA 080 TEST] OK input=fire actif=true attendu=fire six-cibles témoins cache
+[2026/11/28 20:11:10.923] [SE]:[TERA 080] PREPARER actif=true element=water variante=Eau
+[2026/11/28 20:11:19.838] [SE]:[TERA 080 TEST] OK input=water actif=true attendu=water six-cibles témoins cache
+[2026/11/28 20:11:19.839] [SE]:[TERA 080] PREPARER actif=true element=ghost variante=Spectre
+[2026/11/28 20:11:28.755] [SE]:[TERA 080 TEST] OK input=ghost actif=true attendu=ghost six-cibles témoins cache
+[2026/11/28 20:11:28.756] [SE]:[TERA 080] PREPARER actif=true element=normal variante=Normal
+[2026/11/28 20:11:37.655] [SE]:[TERA 080 TEST] OK input=stellar actif=true attendu=normal six-cibles témoins cache
+[2026/11/28 20:11:37.656] [SE]:[TERA 080] PREPARER actif=false element=normal variante=Normal
+[2026/11/28 20:11:46.555] [SE]:[TERA 080 TEST] OK input=water actif=false attendu=normal six-cibles témoins cache
+[2026/11/28 20:11:46.555] [SE]:[TERA 080 TEST] FIN OK : selection et 6 actions

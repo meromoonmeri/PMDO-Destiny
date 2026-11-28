@@ -1,0 +1,6 @@
+stack traceback:
+[2026/11/28 20:08:36.274] [SE]:[TERA 080] PREPARER actif=false element=normal variante=Normal
+[2026/11/28 20:08:45.251] [SE]:[TERA 080 TEST] OK input=fire actif=false attendu=normal six-cibles témoins cache
+[2026/11/28 20:08:45.253] [SE]:[TERA 080] PREPARER actif=true element=fire variante=Feu
+[2026/11/28 20:08:54.168] [SE]:...e/PMDO-Destiny/Data/Script/origin/test_ere_glaciaire.lua:33: charge globale modifiee
+stack traceback:
