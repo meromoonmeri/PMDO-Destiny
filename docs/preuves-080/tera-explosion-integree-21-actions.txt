@@ -1,0 +1,43 @@
+[2026/11/28 23:16:56.194] [SE]:[TERA 080] PREPARER actif=false element=normal variante=Normal
+[2026/11/28 23:17:05.175] [SE]:[TERA 080 TEST] OK input=fire actif=false attendu=normal six-cibles témoins cache
+[2026/11/28 23:17:05.178] [SE]:[TERA 080] PREPARER actif=true element=normal variante=Normal
+[2026/11/28 23:17:14.075] [SE]:[TERA 080 TEST] OK input=normal actif=true attendu=normal six-cibles témoins cache
+[2026/11/28 23:17:14.076] [SE]:[TERA 080] PREPARER actif=true element=fire variante=Feu
+[2026/11/28 23:17:22.991] [SE]:[TERA 080 TEST] OK input=fire actif=true attendu=fire six-cibles témoins cache
+[2026/11/28 23:17:22.992] [SE]:[TERA 080] PREPARER actif=true element=water variante=Eau
+[2026/11/28 23:17:31.908] [SE]:[TERA 080 TEST] OK input=water actif=true attendu=water six-cibles témoins cache
+[2026/11/28 23:17:31.909] [SE]:[TERA 080] PREPARER actif=true element=grass variante=Plante
+[2026/11/28 23:17:40.858] [SE]:[TERA 080 TEST] OK input=grass actif=true attendu=grass six-cibles témoins cache
+[2026/11/28 23:17:40.859] [SE]:[TERA 080] PREPARER actif=true element=electric variante=Electrik
+[2026/11/28 23:17:49.774] [SE]:[TERA 080 TEST] OK input=electric actif=true attendu=electric six-cibles témoins cache
+[2026/11/28 23:17:49.775] [SE]:[TERA 080] PREPARER actif=true element=ice variante=Glace
+[2026/11/28 23:17:58.691] [SE]:[TERA 080 TEST] OK input=ice actif=true attendu=ice six-cibles témoins cache
+[2026/11/28 23:17:58.692] [SE]:[TERA 080] PREPARER actif=true element=fighting variante=Combat
+[2026/11/28 23:18:07.608] [SE]:[TERA 080 TEST] OK input=fighting actif=true attendu=fighting six-cibles témoins cache
+[2026/11/28 23:18:07.609] [SE]:[TERA 080] PREPARER actif=true element=poison variante=Poison
+[2026/11/28 23:18:16.525] [SE]:[TERA 080 TEST] OK input=poison actif=true attendu=poison six-cibles témoins cache
+[2026/11/28 23:18:16.525] [SE]:[TERA 080] PREPARER actif=true element=ground variante=Sol
+[2026/11/28 23:18:25.441] [SE]:[TERA 080 TEST] OK input=ground actif=true attendu=ground six-cibles témoins cache
+[2026/11/28 23:18:25.442] [SE]:[TERA 080] PREPARER actif=true element=flying variante=Vol
+[2026/11/28 23:18:34.358] [SE]:[TERA 080 TEST] OK input=flying actif=true attendu=flying six-cibles témoins cache
+[2026/11/28 23:18:34.359] [SE]:[TERA 080] PREPARER actif=true element=psychic variante=Psy
+[2026/11/28 23:18:43.275] [SE]:[TERA 080 TEST] OK input=psychic actif=true attendu=psychic six-cibles témoins cache
+[2026/11/28 23:18:43.276] [SE]:[TERA 080] PREPARER actif=true element=bug variante=Insecte
+[2026/11/28 23:18:52.191] [SE]:[TERA 080 TEST] OK input=bug actif=true attendu=bug six-cibles témoins cache
+[2026/11/28 23:18:52.192] [SE]:[TERA 080] PREPARER actif=true element=rock variante=Roche
+[2026/11/28 23:19:01.108] [SE]:[TERA 080 TEST] OK input=rock actif=true attendu=rock six-cibles témoins cache
+[2026/11/28 23:19:01.110] [SE]:[TERA 080] PREPARER actif=true element=ghost variante=Spectre
+[2026/11/28 23:19:10.041] [SE]:[TERA 080 TEST] OK input=ghost actif=true attendu=ghost six-cibles témoins cache
+[2026/11/28 23:19:10.042] [SE]:[TERA 080] PREPARER actif=true element=dragon variante=Dragon
+[2026/11/28 23:19:18.958] [SE]:[TERA 080 TEST] OK input=dragon actif=true attendu=dragon six-cibles témoins cache
+[2026/11/28 23:19:18.959] [SE]:[TERA 080] PREPARER actif=true element=dark variante=Tenebres
+[2026/11/28 23:19:27.875] [SE]:[TERA 080 TEST] OK input=dark actif=true attendu=dark six-cibles témoins cache
+[2026/11/28 23:19:27.876] [SE]:[TERA 080] PREPARER actif=true element=steel variante=Acier
+[2026/11/28 23:19:36.791] [SE]:[TERA 080 TEST] OK input=steel actif=true attendu=steel six-cibles témoins cache
+[2026/11/28 23:19:36.792] [SE]:[TERA 080] PREPARER actif=true element=fairy variante=Fee
+[2026/11/28 23:19:45.708] [SE]:[TERA 080 TEST] OK input=fairy actif=true attendu=fairy six-cibles témoins cache
+[2026/11/28 23:19:45.709] [SE]:[TERA 080] PREPARER actif=true element=normal variante=Normal
+[2026/11/28 23:19:54.608] [SE]:[TERA 080 TEST] OK input=stellar actif=true attendu=normal six-cibles témoins cache
+[2026/11/28 23:19:54.609] [SE]:[TERA 080] PREPARER actif=false element=normal variante=Normal
+[2026/11/28 23:20:03.525] [SE]:[TERA 080 TEST] OK input=water actif=false attendu=normal six-cibles témoins cache
+[2026/11/28 23:20:03.525] [SE]:[TERA 080 TEST] FIN OK : selection et 21 actions

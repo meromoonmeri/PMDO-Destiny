@@ -52,3 +52,5 @@ Le moteur inclut désormais le rendu de pli local réalisé pour Psycho-Pulvéri
 ## Téra Explosion
 
 La fiche, son index, le module et les 57 banques de charge, pluie et impact sont raccordés aux données du jeu. La capacité et l'index restent désactivés : la commande de téracristallisation, la distribution des objets et l'accès du joueur à la capacité ne sont pas encore en place. Sans état Téra actif, l'attaque reste de type Normal ; les 18 types existants sont pris en charge en sélection dynamique. Stellaire reste visuel uniquement car il n'existe pas dans les éléments du moteur. La catégorie reste spéciale : la sélection physique/spéciale n'est pas encore implémentée.
+
+Banc réalisé avec les fichiers exacts du jeu assemblé : 21 actions (18 types, deux essais inactifs et repli Stellaire), six ennemis, un ennemi hors zone et un allié témoins ; le cache partagé de la fiche et de l'animation est resté intact. FIN OK, voir `preuves-080/tera-explosion-integree-21-actions.txt`. L'état actif était fourni par le banc : cet essai ne valide pas une commande de joueur ni les immunités et tous les terrains.
