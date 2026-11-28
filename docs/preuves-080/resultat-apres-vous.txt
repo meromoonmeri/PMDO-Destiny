@@ -1,0 +1,19 @@
+[2026/11/28 22:20:49.307] [SE]:[APRESVOUS V2] solo OK PP=15
+[2026/11/28 22:20:49.562] [SE]:[APRESVOUS V2] debut direction=1
+[2026/11/28 22:20:51.696] [SE]:[APRESVOUS V2] direction=1 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:20:52.062] [SE]:[APRESVOUS V2] debut direction=2
+[2026/11/28 22:20:54.179] [SE]:[APRESVOUS V2] direction=2 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:20:54.545] [SE]:[APRESVOUS V2] debut direction=3
+[2026/11/28 22:20:56.662] [SE]:[APRESVOUS V2] direction=3 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:20:57.029] [SE]:[APRESVOUS V2] debut direction=4
+[2026/11/28 22:20:59.145] [SE]:[APRESVOUS V2] direction=4 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:20:59.512] [SE]:[APRESVOUS V2] debut direction=5
+[2026/11/28 22:21:01.629] [SE]:[APRESVOUS V2] direction=5 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:21:01.995] [SE]:[APRESVOUS V2] debut direction=6
+[2026/11/28 22:21:04.112] [SE]:[APRESVOUS V2] direction=6 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:21:04.479] [SE]:[APRESVOUS V2] debut direction=7
+[2026/11/28 22:21:06.595] [SE]:[APRESVOUS V2] direction=7 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:21:06.962] [SE]:[APRESVOUS V2] debut direction=8
+[2026/11/28 22:21:09.079] [SE]:[APRESVOUS V2] direction=8 lanceur=3 proche=3 loin=3 invite=3 autreEquipe=0 ennemi=0 PP=15
+[2026/11/28 22:21:09.846] [SE]:[APRESVOUS V2] plafond OK PP=15
+[2026/11/28 22:21:10.429] [SE]:[APRESVOUS V2] FIN OK

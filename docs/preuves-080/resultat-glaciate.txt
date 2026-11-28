@@ -1,0 +1,26 @@
+[2026/11/28 22:24:55.538] [SE]:[ERE V8] debut bas
+[2026/11/28 22:25:01.635] [SE]:[ERE V8] resultat bas cibles=300->281,300->281 vitesses=true,true arriere=300->281 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:01.635] [SE]:[ERE V8] glace=2 ralentis=3 arriereTouches=1
+[2026/11/28 22:25:02.042] [SE]:[ERE V8] debut bas-gauche
+[2026/11/28 22:25:06.724] [SE]:[ERE V8] resultat bas-gauche cibles=300->282,300->282 vitesses=true,true arriere=300->280 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:06.724] [SE]:[ERE V8] glace=2 ralentis=6 arriereTouches=2
+[2026/11/28 22:25:07.110] [SE]:[ERE V8] debut gauche
+[2026/11/28 22:25:11.673] [SE]:[ERE V8] resultat gauche cibles=300->282,300->281 vitesses=true,true arriere=300->281 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:11.673] [SE]:[ERE V8] glace=2 ralentis=9 arriereTouches=3
+[2026/11/28 22:25:12.061] [SE]:[ERE V8] debut haut-gauche
+[2026/11/28 22:25:16.823] [SE]:[ERE V8] resultat haut-gauche cibles=300->282,300->281 vitesses=true,true arriere=300->282 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:16.823] [SE]:[ERE V8] glace=3 ralentis=12 arriereTouches=4
+[2026/11/28 22:25:17.207] [SE]:[ERE V8] debut haut
+[2026/11/28 22:25:21.907] [SE]:[ERE V8] resultat haut cibles=300->281,300->281 vitesses=true,true arriere=300->281 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:21.907] [SE]:[ERE V8] glace=4 ralentis=15 arriereTouches=5
+[2026/11/28 22:25:22.290] [SE]:[ERE V8] debut haut-droite
+[2026/11/28 22:25:26.923] [SE]:[ERE V8] resultat haut-droite cibles=300->281,300->282 vitesses=true,true arriere=300->282 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:26.923] [SE]:[ERE V8] glace=4 ralentis=18 arriereTouches=6
+[2026/11/28 22:25:27.309] [SE]:[ERE V8] debut droite
+[2026/11/28 22:25:31.840] [SE]:[ERE V8] resultat droite cibles=300->282,300->281 vitesses=true,true arriere=300->280 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:31.840] [SE]:[ERE V8] glace=4 ralentis=21 arriereTouches=7
+[2026/11/28 22:25:32.225] [SE]:[ERE V8] debut bas-droite
+[2026/11/28 22:25:36.873] [SE]:[ERE V8] resultat bas-droite cibles=300->280,300->281 vitesses=true,true arriere=300->282 loin=270->270 allie=270->270 PP=11
+[2026/11/28 22:25:36.873] [SE]:[ERE V8] glace=4 ralentis=24 arriereTouches=8
+[2026/11/28 22:25:37.256] [SE]:[ERE V8] bilan-gel=4 arriereTouches=8
+[2026/11/28 22:25:37.923] [SE]:[ERE V8] FIN OK

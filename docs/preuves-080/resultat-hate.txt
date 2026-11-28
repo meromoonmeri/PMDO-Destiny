@@ -1,0 +1,33 @@
+[2026/11/28 22:26:39.860] [SE]:[HATE V2] debut bas
+[2026/11/28 22:26:41.331] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:26:43.967] [SE]:[HATE V2] bas soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:26:44.216] [SE]:[HATE V2] debut bas-gauche
+[2026/11/28 22:26:45.665] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:26:48.215] [SE]:[HATE V2] bas-gauche soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:26:48.465] [SE]:[HATE V2] debut gauche
+[2026/11/28 22:26:49.915] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:26:52.470] [SE]:[HATE V2] gauche soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:26:52.716] [SE]:[HATE V2] debut haut-gauche
+[2026/11/28 22:26:54.165] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:26:56.717] [SE]:[HATE V2] haut-gauche soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:26:56.965] [SE]:[HATE V2] debut haut
+[2026/11/28 22:26:58.415] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:00.965] [SE]:[HATE V2] haut soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:27:01.218] [SE]:[HATE V2] debut haut-droite
+[2026/11/28 22:27:02.665] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:05.215] [SE]:[HATE V2] haut-droite soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:27:05.472] [SE]:[HATE V2] debut droite
+[2026/11/28 22:27:06.915] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:09.471] [SE]:[HATE V2] droite soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:27:09.715] [SE]:[HATE V2] debut bas-droite
+[2026/11/28 22:27:11.181] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:13.748] [SE]:[HATE V2] bas-droite soi=1 proche=1 bord=1 coin=1 loin=0 ennemi=0 PP=14
+[2026/11/28 22:27:15.198] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:16.548] [SE]:[HATE V2] cumul 1 vitesse=2
+[2026/11/28 22:27:17.748] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:19.098] [SE]:[HATE V2] cumul 2 vitesse=3
+[2026/11/28 22:27:20.299] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:21.648] [SE]:[HATE V2] cumul 3 vitesse=3
+[2026/11/28 22:27:22.848] [SE]:[HATE V2] images rémanentes du sprite réel affichées
+[2026/11/28 22:27:24.198] [SE]:[HATE V2] cumul 4 vitesse=3
+[2026/11/28 22:27:24.698] [SE]:[HATE V2] FIN OK

@@ -53,6 +53,8 @@ jobs:
         run: python tools/run_ci_check.py tools/tests/test_capacites_080.py
       - name: Check Destiny 0.8.0 visual ability integration
         run: python tools/run_ci_check.py tools/tests/test_capacites_080_visuels.py
+      - name: Check Destiny 0.8.0 special ability integration
+        run: python tools/run_ci_check.py tools/tests/test_capacites_080_speciales.py
       - name: Check Lost Wood DTEF
         run: python tools/run_ci_check.py tools/tests/test_lost_wood_dtef.py
       - name: Check Lost Wood autotile edges

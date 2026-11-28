@@ -25,6 +25,16 @@ Chaque prototype retenu possède un journal antérieur de banc isolé terminant 
 
 Les limites déjà documentées demeurent, notamment le comportement natif de Corps Perdu face à un Pokémon Spectre observé dans le banc, les effets visuels pouvant déborder sur les murs, ainsi que les grandes textures de Lumi-Éclat dont les performances restent à vérifier. Aucun changement de mécanique n'a été fait pour masquer ces problèmes.
 
+## Lot complémentaire : capacités de base
+
+- **Après Vous** agit sur toute l'équipe du lanceur sur l'étage, invité compris ; autres équipes et ennemis ne sont pas ciblés. Son index et sa description correspondent à ce nouveau fonctionnement. Les huit directions, le jeu en solo, les membres éloignés, les témoins et le plafond de vitesse ont été retestés en copie isolée (`preuves-080/resultat-apres-vous.txt`).
+- **Ère Glaciaire V8** utilise son animation circulaire et conserve la zone carrée de portée 4, ralentissement et chance de gel. Huit directions, témoins et diminution de vitesse retestés (`resultat-glaciate.txt`).
+- **Maléfice Sylvain V3** blesse et immobilise les ennemis autour du lanceur et ajoute le type Plante. Huit directions, dégâts, statuts et témoins retestés (`resultat-sylvain.txt`). Les probabilités, immunités et toutes les conditions d'interruption ne sont pas établies par ce banc.
+- **Hâte V2** utilise ses rémanences du sprite, sans changer les règles de vitesse ; huit directions et plafond de vitesse retestés (`resultat-hate.txt`). La pose du reflet n'est pas validée pour toutes les espèces.
+- **Chute Libre, Copie et Encornebois** reprennent leurs effets de banc sans changer les mécaniques. Les tests antérieurs se sont terminés par FIN OK ; ils ne remplacent pas une partie naturelle avec l'ensemble des modifications.
+
+Ces bancs utilisaient une copie isolée restaurée après chaque essai. Les fiches et l'index sont également vérifiés structurellement en CI ; la CI ne reproduit pas ces combats.
+
 ## Reste à réaliser
 
 La téracristallisation, l'ensemble des capacités Z et des autres capacités de base, ainsi que les autres travaux de guilde et de Méga restent à intégrer et tester avant de présenter une 0.8.0 comme mise à jour complète. Les prototypes archivés ne sont pas automatiquement jouables. Aucun projet de supprimer ou remplacer les sauvegardes du joueur.

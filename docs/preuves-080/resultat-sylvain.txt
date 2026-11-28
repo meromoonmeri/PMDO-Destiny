@@ -1,0 +1,18 @@
+[2026/11/28 22:23:01.374] [SE]:[SYLVAIN V3] debut bas
+[2026/11/28 22:23:06.869] [SE]:[SYLVAIN V3] resultat bas avant=300->298 arriere=300->298 cote=300->298 immob=true,true,true allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:07.203] [SE]:[SYLVAIN V3] debut bas-gauche
+[2026/11/28 22:23:11.551] [SE]:[SYLVAIN V3] resultat bas-gauche avant=300->300 arriere=300->298 cote=300->298 immob=false,true,true allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:11.886] [SE]:[SYLVAIN V3] debut gauche
+[2026/11/28 22:23:16.085] [SE]:[SYLVAIN V3] resultat gauche avant=300->298 arriere=300->300 cote=300->298 immob=true,false,true allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:16.419] [SE]:[SYLVAIN V3] debut haut-gauche
+[2026/11/28 22:23:20.768] [SE]:[SYLVAIN V3] resultat haut-gauche avant=300->297 arriere=300->297 cote=300->300 immob=true,true,false allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:21.102] [SE]:[SYLVAIN V3] debut haut
+[2026/11/28 22:23:25.301] [SE]:[SYLVAIN V3] resultat haut avant=300->298 arriere=300->298 cote=300->300 immob=true,true,false allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:25.636] [SE]:[SYLVAIN V3] debut haut-droite
+[2026/11/28 22:23:29.985] [SE]:[SYLVAIN V3] resultat haut-droite avant=300->300 arriere=300->298 cote=300->298 immob=false,true,true allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:30.319] [SE]:[SYLVAIN V3] debut droite
+[2026/11/28 22:23:34.535] [SE]:[SYLVAIN V3] resultat droite avant=300->300 arriere=300->297 cote=300->298 immob=false,true,true allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:34.869] [SE]:[SYLVAIN V3] debut bas-droite
+[2026/11/28 22:23:39.218] [SE]:[SYLVAIN V3] resultat bas-droite avant=300->298 arriere=300->300 cote=300->298 immob=true,false,true allie=300->300 loin=300->300 PP=14
+[2026/11/28 22:23:39.551] [SE]:[SYLVAIN V3] bilan blesses=17 immobilises=17
+[2026/11/28 22:23:40.218] [SE]:[SYLVAIN V3] FIN OK

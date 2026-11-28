@@ -408,13 +408,11 @@
       "BasePower": -1,
       "BaseCharges": 16,
       "HitRate": -1,
-      "RangeDescription": "Ally in Front, Cuts Corners",
+      "RangeDescription": "Entire team on the floor",
       "Description": {
-        "DefaultText": "The user helps the target and raises its Movement Speed to the highest level.",
+        "DefaultText": "Raises the movement speed of all living members of the user’s team on the floor to the maximum.",
         "LocalTexts": {
-          "de": "Anwender hilft dem Ziel und erhöht dessen Bewegungsgeschwindigkeit auf den höchsten Wert.",
-          "ko": "대상이 되는 동료의 행동을 도와서 행동속도를 최대로 만든다.",
-          "zh-hans": "支援我方的行动，将移动速度提升到最高。"
+          "fr": "Augmente au maximum la vitesse de déplacement de tous les membres vivants de l’équipe sur l’étage."
         }
       },
       "Name": {
@@ -10425,23 +10423,15 @@
     "forests_curse": {
       "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
       "Element": "grass",
-      "Category": 3,
-      "BasePower": -1,
+      "Category": 2,
+      "BasePower": 30,
       "BaseCharges": 15,
       "HitRate": 100,
-      "RangeDescription": "Others in 5-Tile Beam, Passes Walls",
+      "RangeDescription": "Foes within 5 tiles",
       "Description": {
-        "DefaultText": "The user puts a forest curse on the target. Afflicted targets are now Grass type as well.",
+        "DefaultText": "Cursed brambles spread all around, damage and immobilize foes, and add the Grass type.",
         "LocalTexts": {
-          "fr": "La cible est charmée par l’esprit de la forêt. Le type Plante est ajouté à ses types actuels.",
-          "de": "Der Anwender belegt das Ziel mit einem Waldesfluch, durch den dieses zusätzlich den Typ Pflanze annimmt.",
-          "es": "El objetivo es presa de la maldición del bosque, añadiendo el tipo Planta a sus tipos habituales.",
-          "it": "Chi la usa invoca la maledizione del bosco sul bersaglio, che acquisisce così anche il tipo Erba.",
-          "ko": "상대에게 숲의 저주를 건다. 저주에 걸린 상대는 타입에 풀타입이 추가된다.",
-          "ja": "あいてに　もりののろいを　かける。 のろいを　かけられた　あいては タイプに　くさタイプが　ついかされる。",
-          "ja-jp": "相手に　森ののろいを　かける。 のろいを　かけられた　相手は タイプに　くさタイプが　追加される。",
-          "zh-hans": "向对手施加森林诅咒。中了诅咒的对手会被追加草属性。",
-          "zh-hant": "向對手施加森林詛咒。 中了詛咒的對手 會被追加草屬性。"
+          "fr": "Blesse et immobilise les ennemis autour du lanceur et leur ajoute le type Plante."
         }
       },
       "Name": {
@@ -11394,13 +11384,11 @@
       "BasePower": 60,
       "BaseCharges": 12,
       "HitRate": 100,
-      "RangeDescription": "Foes in 4-Tile Cone",
+      "RangeDescription": "Foes within 4 tiles",
       "Description": {
-        "DefaultText": "The user attacks by blowing freezing cold air at opposing Pokémon. This lowers their Movement Speed.",
+        "DefaultText": "The user unleashes freezing air all around, lowering Movement Speed and sometimes freezing opponents.",
         "LocalTexts": {
-          "de": "Anwender greift an, indem er dem Ziel klirrend kalte Luft entgegenbläst. Dies verringert dessen Bewegungsgeschwindigkeit.",
-          "ko": "차가운 냉기를 상대에게 내뿜어 공격한다. 상대의 행동속도를 떨어뜨린다.",
-          "zh-hans": "将冰冻的冷气吹向对手进行攻击。会降低对手的移动速度。"
+          "fr": "Frappe les ennemis à portée, baisse leur vitesse et peut les geler."
         }
       },
       "Name": {

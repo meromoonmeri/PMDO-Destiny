@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sky_drop",
+    "source": "Capacites-de-base/Chute-Libre/V1/sky_drop-v1-test-only.json",
+    "empreinte_mecanique_sha256": "887bde59314f240e5eb3bf469555abe8fd578959ef10660cbe14828b37843ae2",
+    "banques": [
+      "base/Content/Particle/ChuteLibreV1_Envol.dir",
+      "base/Content/Particle/ChuteLibreV1_Impact.dir"
+    ]
+  },
+  {
+    "id": "mimic",
+    "source": "Capacites-de-base/Copie/V1/mimic-v1-test-only.json",
+    "empreinte_mecanique_sha256": "beca8e9b48d3c791ffe5704b6bbe6759d2558a71be2b357c40c86f6ce2ab36f9",
+    "banques": [
+      "base/Content/Particle/CopieV1_Reflet.dir",
+      "base/Content/Particle/CopieV1_Scan.dir"
+    ]
+  },
+  {
+    "id": "horn_leech",
+    "source": "Capacites-de-base/Encornebois/V1/horn-leech-v1-test-only.json",
+    "empreinte_mecanique_sha256": "06a1d761c45e7de2aa2b8ee8fabf28ed6a10745c6ed5d8aa058991d1efd53fef",
+    "banques": [
+      "base/Content/Particle/EncorneboisV1_Cornes.dir",
+      "base/Content/Particle/EncorneboisV1_Feuilles.dir"
+    ]
+  }
+]

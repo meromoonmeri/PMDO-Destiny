@@ -851,3 +851,45 @@ function BATTLE_SCRIPT.CanonBlinde_Impact(owner, ownerChar, context, args)
  GAME:WaitFrames(68)
 end
 
+-- Après Vous : animation et bonus pour l’équipe.
+-- Prototype Après Vous : tous les membres vivants de l'équipe du lanceur,
+-- joueurs et invités présents sur l'étage, sans test de distance.
+function BATTLE_SCRIPT.ApresVousEquipeV2(owner, ownerChar, context, args)
+  local d=RogueEssence.Dungeon;local c=RogueEssence.Content
+  local members=LUA_ENGINE:MakeList(context.User.MemberTeam:EnumerateChars())
+  for i=0,members.Count-1 do
+    local membre=members[i]
+    if not membre.Dead then
+      local anim=c.SingleEmitter(c.AnimData('ApresVousV2_Eclat',2))
+      anim.Layer=c.DrawLayer.Front
+      anim:SetupEmit(membre.MapLoc,membre.MapLoc,membre.CharDir)
+      _DUNGEON:CreateAnim(anim,c.DrawLayer.NoDraw)
+      local statut=d.StatusEffect('mod_speed');statut:LoadFromData()
+      statut.StatusStates:Set(d.StackState(6))
+      TASK:WaitTask(membre:AddStatusEffect(context.User,statut,nil,true,true))
+    end
+  end
+end
+
+
+-- Hâte : rémanences visuelles.
+-- Visuel seul : copies du sprite réel, pas de déplacement ni de nouveau personnage.
+function BATTLE_SCRIPT.HateV2_Reflets(owner, ownerChar, context, args)
+ local c=context.User
+ if c.Unidentifiable then return end
+ local d=RogueEssence.Content.DrawLayer
+ -- Les silhouettes se séparent, glissent par étapes et rejoignent le lanceur.
+ local distances={0,3,6,9,12,15,18,21,24,26,26,24,20,16,12,8,4,0}
+ for i,dx in ipairs(distances) do
+  local x,y=c.MapLoc.X,c.MapLoc.Y-c.LocHeight
+  local alpha=math.floor(155*math.min(1,i/3)*math.min(1,(#distances-i+1)/4))
+  for _,sgn in ipairs({-1,1}) do
+   local loc=RogueElements.Loc(x+sgn*dx,y)
+   local ghost=RogueEssence.Content.CharAfterImage(loc,c.Appearance:ToCharID(),0,0,c.CharDir,0,7,alpha,0)
+   DUNGEON:PlayVFXAnim(ghost,d.Back)
+  end
+  GAME:WaitFrames(4)
+ end
+ PrintInfo('[HATE V2] images rémanentes du sprite réel affichées')
+end
+

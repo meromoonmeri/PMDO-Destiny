@@ -1,178 +1,368 @@
-﻿{
-"Version": "0.8.12.0",
-"Object": {
-"$type": "RogueEssence.Data.SkillData, RogueEssence",
-"Name": {
-"DefaultText": "Glaciate",
-"LocalTexts": {
-"fr": "Ère Glaciaire",
-"de": "Eiszeit",
-"es": "Mundo Gélido",
-"it": "Gelamondo",
-"ko": "얼다세계",
-"ja": "こごえるせかい",
-"ja-jp": "こごえるせかい",
-"zh-hans": "冰封世界",
-"zh-hant": "冰封世界"
-}
-},
-"Desc": {
-"DefaultText": "The user attacks by blowing freezing cold air at opposing Pokémon. This lowers their Movement Speed.",
-"LocalTexts": {
-"de": "Anwender greift an, indem er dem Ziel klirrend kalte Luft entgegenbläst. Dies verringert dessen Bewegungsgeschwindigkeit.",
-"ko": "차가운 냉기를 상대에게 내뿜어 공격한다. 상대의 행동속도를 떨어뜨린다.",
-"zh-hans": "将冰冻的冷气吹向对手进行攻击。会降低对手的移动速度。"
-}
-},
-"Released": true,
-"Comment": "No Anim",
-"IndexNum": 549,
-"BaseCharges": 12,
-"Strikes": 1,
-"HitboxAction": {
-"$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
-"LocHeight": 0
-},
-"HitTiles": true,
-"BurstTiles": 0,
-"HitArea": 1,
-"Range": 4,
-"Speed": 10,
-"CharAnimData": {
-"$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
-"ActionType": 36
-},
-"TargetAlignments": 4,
-"TileEmitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"PreActions": [],
-"ActionFX": {
-"Delay": 0,
-"AbsoluteDelay": false,
-"Sound": "",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"ScreenMovement": {
-"MinShake": 0,
-"MaxShake": 0,
-"MaxShakeTime": 0
-}
-},
-"LagBehindTime": 0
-},
-"Explosion": {
-"TargetAlignments": 4,
-"HitTiles": false,
-"Range": 0,
-"Speed": 0,
-"TileEmitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
-"LocHeight": 0
-},
-"IntroFX": [],
-"ExplodeFX": {
-"Delay": 0,
-"AbsoluteDelay": false,
-"Sound": "",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"ScreenMovement": {
-"MinShake": 0,
-"MaxShake": 0,
-"MaxShakeTime": 0
-}
-}
-},
-"Data": {
-"Element": "ice",
-"Category": 2,
-"HitRate": 100,
-"SkillStates": [
 {
-"$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
-"Power": 60
-},
-{
-"$type": "PMDC.Dungeon.AdditionalEffectState, PMDC",
-"EffectChance": 100
-}
-],
-"BeforeTryActions": [],
-"BeforeActions": [],
-"OnActions": [],
-"BeforeExplosions": [],
-"BeforeHits": [],
-"OnHits": [
-{
-"Key": {
-"str": [
--1
-]
-},
-"Value": {
-"$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
-}
-},
-{
-"Key": {
-"str": [
-0
-]
-},
-"Value": {
-"$type": "PMDC.Dungeon.AdditionalEvent, PMDC",
-"BaseEvents": [
-{
-"$type": "PMDC.Dungeon.StatusStackBattleEvent, PMDC",
-"Stack": -1,
-"StatusID": "mod_speed",
-"AffectTarget": true,
-"SelfInflicted": false,
-"SilentCheck": true,
-"Anonymous": false,
-"TriggerMsg": {
-"Key": null
-},
-"Anims": []
-}
-]
-}
-}
-],
-"OnHitTiles": [],
-"AfterActions": [],
-"ElementEffects": [],
-"IntroFX": [],
-"HitFX": {
-"Delay": 0,
-"AbsoluteDelay": false,
-"Sound": "",
-"Emitter": {
-"$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
-"LocHeight": 0
-},
-"ScreenMovement": {
-"MinShake": 0,
-"MaxShake": 0,
-"MaxShakeTime": 0
-}
-},
-"HitCharAction": {
-"$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
-"ActionType": 0
-}
-}
-}
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Glaciate",
+      "LocalTexts": {
+        "fr": "Ère Glaciaire",
+        "de": "Eiszeit",
+        "es": "Mundo Gélido",
+        "it": "Gelamondo",
+        "ko": "얼다세계",
+        "ja": "こごえるせかい",
+        "ja-jp": "こごえるせかい",
+        "zh-hans": "冰封世界",
+        "zh-hant": "冰封世界"
+      }
+    },
+    "Desc": {
+      "DefaultText": "The user unleashes freezing air all around, lowering Movement Speed and sometimes freezing opponents.",
+      "LocalTexts": {
+        "fr": "Frappe les ennemis à portée, baisse leur vitesse et peut les geler."
+      }
+    },
+    "Released": true,
+    "Comment": "No Anim",
+    "IndexNum": 549,
+    "BaseCharges": 12,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "HitTiles": true,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 36
+      },
+      "TargetAlignments": 4,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [
+        {
+          "Delay": 34,
+          "AbsoluteDelay": true,
+          "Sound": "DUN_Charge",
+          "Emitter": {
+            "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
+            "LocHeight": 0,
+            "finished": false,
+            "Offset": 0,
+            "Anim": {
+              "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "EreGlaciaireV3_Charge",
+                "FrameTime": 1,
+                "StartFrame": -1,
+                "EndFrame": -1,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            },
+            "Layer": 2,
+            "UseDest": false
+          },
+          "ScreenMovement": {
+            "MinShake": 0,
+            "MaxShake": 0,
+            "MaxShakeTime": 0
+          }
+        }
+      ],
+      "ActionFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Howling_Wind",
+        "Emitter": {
+          "$type": "RogueEssence.Content.ListEmitter, RogueEssence",
+          "LocHeight": 0,
+          "finished": false,
+          "Offset": 0,
+          "Anim": [
+            {
+              "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
+              "LocHeight": 0,
+              "finished": false,
+              "Offset": 0,
+              "Anim": {
+                "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+                "Anim": {
+                  "AnimIndex": "EreGlaciaireV8_Sol",
+                  "FrameTime": 3,
+                  "StartFrame": -1,
+                  "EndFrame": -1,
+                  "AnimDir": -1,
+                  "Alpha": 255,
+                  "AnimFlip": 0
+                },
+                "TotalTime": 0,
+                "Cycles": 1,
+                "FrameOffset": 0
+              },
+              "Layer": 0,
+              "UseDest": false
+            },
+            {
+              "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
+              "LocHeight": 0,
+              "finished": false,
+              "Offset": 0,
+              "Anim": {
+                "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+                "Anim": {
+                  "AnimIndex": "EreGlaciaireV8_Pics",
+                  "FrameTime": 3,
+                  "StartFrame": -1,
+                  "EndFrame": -1,
+                  "AnimDir": -1,
+                  "Alpha": 255,
+                  "AnimFlip": 0
+                },
+                "TotalTime": 0,
+                "Cycles": 1,
+                "FrameOffset": 0
+              },
+              "Layer": 1,
+              "UseDest": false
+            },
+            {
+              "$type": "RogueEssence.Content.FiniteOverlayEmitter, RogueEssence",
+              "LocHeight": 0,
+              "finished": false,
+              "Offset": 0,
+              "Anim": {
+                "AnimIndex": "EreGlaciaireV3_Tempete",
+                "FrameTime": 1,
+                "StartFrame": 0,
+                "EndFrame": 0,
+                "AnimDir": -1,
+                "Alpha": 230,
+                "AnimFlip": 0
+              },
+              "Movement": {
+                "X": -280,
+                "Y": 180
+              },
+              "RepeatX": true,
+              "RepeatY": true,
+              "FadeIn": 12,
+              "FadeOut": 24,
+              "TotalTime": 105,
+              "Layer": 4,
+              "Color": "255, 255, 255, 255"
+            }
+          ],
+          "Layer": 2,
+          "UseDest": false
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "ice",
+      "Category": 2,
+      "HitRate": 100,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 60
+        },
+        {
+          "$type": "PMDC.Dungeon.AdditionalEffectState, PMDC",
+          "EffectChance": 100
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        },
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.AdditionalEvent, PMDC",
+            "BaseEvents": [
+              {
+                "$type": "PMDC.Dungeon.StatusStackBattleEvent, PMDC",
+                "Stack": -1,
+                "StatusID": "mod_speed",
+                "AffectTarget": true,
+                "SelfInflicted": false,
+                "SilentCheck": true,
+                "Anonymous": false,
+                "TriggerMsg": {
+                  "Key": null
+                },
+                "Anims": []
+              }
+            ]
+          }
+        },
+        {
+          "Key": {
+            "str": [
+              1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.OnHitEvent, PMDC",
+            "BaseEvents": [
+              {
+                "$type": "PMDC.Dungeon.StatusBattleEvent, PMDC",
+                "StatusID": "freeze",
+                "AffectTarget": true,
+                "SelfInflicted": false,
+                "SilentCheck": true,
+                "Anonymous": false,
+                "TriggerMsg": {
+                  "Key": null
+                },
+                "Anims": []
+              }
+            ],
+            "RequireDamage": true,
+            "RequireContact": false,
+            "Chance": 9
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Ice_Beam_2",
+        "Emitter": {
+          "$type": "RogueEssence.Content.FiniteReleaseEmitter, RogueEssence",
+          "LocHeight": 0,
+          "Anims": [
+            {
+              "$type": "RogueEssence.Content.ParticleAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "Ice_Pieces",
+                "FrameTime": 6,
+                "StartFrame": 0,
+                "EndFrame": 0,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            },
+            {
+              "$type": "RogueEssence.Content.ParticleAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "Ice_Pieces",
+                "FrameTime": 12,
+                "StartFrame": 1,
+                "EndFrame": 1,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            },
+            {
+              "$type": "RogueEssence.Content.ParticleAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "Ice_Pieces",
+                "FrameTime": 12,
+                "StartFrame": 1,
+                "EndFrame": 1,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            }
+          ],
+          "Speed": 60,
+          "Bursts": 4,
+          "ParticlesPerBurst": 4,
+          "BurstTime": 2,
+          "StartDistance": 4,
+          "Layer": 2
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 0
+      }
+    }
+  }
 }
