@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RogueEssence.Data;
 using RogueElements;
@@ -2634,6 +2634,22 @@ namespace RogueEssence.Dungeon
             currentCharAction.OnUpdateHitboxes(elapsedTime);
         }
 
+        // Purely visual, bounded and not serialized: interruptions cannot leave
+        // either participant permanently invisible or alter an unrelated status.
+        [JsonIgnore]
+        private ulong destinyHiddenUntil;
+        [JsonIgnore]
+        public bool DestinySpriteHidden => GraphicsManager.TotalFrameTick < destinyHiddenUntil;
+
+        public void DestinyHideSprite(int frames)
+        {
+            int duration = Math.Min(600, Math.Max(0, frames));
+            if (duration == 0) return;
+            ulong expiry = GraphicsManager.TotalFrameTick + (ulong)FrameTick.FrameToTick(duration);
+            destinyHiddenUntil = Math.Max(destinyHiddenUntil, expiry);
+            UpdateFrame();
+        }
+
         public void UpdateFrame()
         {
             currentCharAction.UpdateFrame();
@@ -2645,6 +2661,8 @@ namespace RogueEssence.Dungeon
 
             if (Unidentifiable)
                 drawEffects.Add(DrawEffect.Transparent);
+            if (DestinySpriteHidden)
+                drawEffects.Add(DrawEffect.Absent);
 
             currentCharAction.UpdateDrawEffects(drawEffects);
         }

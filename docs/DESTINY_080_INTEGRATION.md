@@ -65,8 +65,12 @@ Pour trois capacités Z, le moteur filtre désormais les événements directs du
 
 Dracacophonie lit désormais les PV réellement perdus dans le contexte propre à chaque action, au lieu d'une variable Lua globale. En banc dans le moteur Linux 0.8.12, deux contextes indépendants, une action sans cible et une action avec dégâts et cinq bonus ont réussi (`preuves-080/z-contexte-dradacophonie-trou-noir.txt`). La fiche reste désactivée, donc ce test ne démontre pas l'accès joueur.
 
-La destruction différée de Trou Noir vérifie que la carte active est toujours la carte d'origine. Un mur standard a été détruit sur la même carte dans le moteur ; le changement de carte pendant l'attente n'a pas encore été reproduit. Patati utilise toujours un masquage de banc non adapté au jeu et doit être corrigée.
+La destruction différée de Trou Noir vérifie que la carte active est toujours la carte d'origine. Un mur standard a été détruit sur la même carte dans le moteur ; le changement de carte pendant l'attente n'a pas encore été reproduit. Patati ne modifie plus le statut `none` et utilise un masquage temporaire purement visuel, borné et non sérialisé ; les PV perdus sont propres au contexte de la touche.
 
 ## Méga à la Source
 
 Le menu de la Source appelle la séquence Éclipse-Prisme V2 avant de promouvoir le Pokémon choisi. Un acteur temporaire représente le membre sélectionné sans changer le chef ; le son Mega Stones et sa licence sont inclus. Un banc du moteur Linux a vérifié Dracaufeu non-leader, retour à la forme initiale, Dracaufeu leader et refus si le QI est insuffisant (`preuves-080/mega-source-080.txt`). Il ne couvre pas les autres espèces ni l'interaction complète du menu en partie naturelle. La séquence est une reconstitution V2 des ressources disponibles, pas les scripts originaux de la variante 04 perdus.
+
+## Patati-Patattrape
+
+Le banc `patati-masquage-et-combat.txt` a vérifié l'expiration automatique du masquage, la réapparition des deux personnages sans ajouter le statut `none` et une attaque complète avec dégâts et tirage de l'effet secondaire. Il emploie un moteur Linux recompilé à partir d'une variante locale de RogueEssence 0.8.12 avec le même raccord de masquage ; le build de la branche entière reste à vérifier. Le tirage rare KO ne s'est pas déclenché dans cet essai et l'interruption réelle de la coroutine n'a pas été reproduite. La fiche Z reste désactivée en attendant l'accès joueur.

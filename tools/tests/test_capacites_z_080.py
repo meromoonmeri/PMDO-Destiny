@@ -37,4 +37,13 @@ assert 'local cible_avant' not in module and 'local hp_avant' not in module
 assert 'PMDC.Dungeon.TotalHPLost' in module
 assert 'context:GetContextStateInt(total,true,0)' in module
 assert 'object.ReferenceEquals(map, _ZONE.CurrentMap)' in module
+# Patati ne doit ni modifier le statut global none, ni stocker une cible globale.
+assert 'patati_hp_avant' not in module and 'patati_cible' not in module
+assert "StatusEffects:Add('none'" not in module
+assert 'target:DestinyHideSprite(120)' in module and 'user:DestinyHideSprite(120)' in module
+assert 'luanet.ctype(PMDC.Dungeon.HPLost)' in module
+char=(R/'engine/RogueEssence/RogueEssence/Dungeon/Characters/Character.cs').read_text(encoding='utf-8-sig')
+assert '[JsonIgnore]\n        private ulong destinyHiddenUntil' in char
+assert 'public bool DestinySpriteHidden' in char and 'Math.Min(600, Math.Max(0, frames))' in char
+assert 'if (DestinySpriteHidden)\n                drawEffects.Add(DrawEffect.Absent)' in char
 print('OK : 35 fiches Z, scripts et 84 banques assemblées ; accès joueur non vérifié.')

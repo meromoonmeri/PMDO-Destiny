@@ -1,0 +1,5 @@
+[2026/11/28 23:58:10.627] [SE]:[PATATI INTEGREE] masquage borné sans statut OK
+[2026/11/28 23:58:13.626] [SE]:[PATATI INTEGREE] deux participants réapparaissent sans statut OK
+[2026/11/28 23:58:17.773] [SE]:[PATATI V5 KO] tirage=468/1000
+[2026/11/28 23:58:18.453] [SE]:[PATATI INTEGREE] attaque complète, dégâts et nettoyage OK
+[2026/11/28 23:58:18.453] [SE]:[PATATI INTEGREE] FIN OK
