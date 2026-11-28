@@ -1,0 +1,107 @@
+name: Publish Destiny 0.8.0
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Build Windows run for the final 0.8.0 commit
+        required: true
+        type: string
+      target_sha:
+        description: Exact final commit SHA on wip/destiny-0.8.0
+        required: true
+        type: string
+      confirm:
+        description: Type PUBLIER 0.8.0 to publish the final release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run_id }}
+      TARGET: ${{ inputs.target_sha }}
+      CONFIRM: ${{ inputs.confirm }}
+    steps:
+      - name: Validate final branch and successful build
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CONFIRM" == 'PUBLIER 0.8.0' ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$TARGET" =~ ^[0-9a-f]{40}$ ]]
+          run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
+          [ "$(jq -r '.name' <<<"$run")" = 'Build Windows' ]
+          [ "$(jq -r '.path' <<<"$run")" = '.github/workflows/build-windows.yml' ]
+          [ "$(jq -r '.event' <<<"$run")" = 'workflow_dispatch' ]
+          [ "$(jq -r '.head_branch' <<<"$run")" = 'wip/destiny-0.8.0' ]
+          [ "$(jq -r '.head_sha' <<<"$run")" = "$TARGET" ]
+          [ "$(jq -r '.status' <<<"$run")" = completed ]
+          [ "$(jq -r '.conclusion' <<<"$run")" = success ]
+          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/wip/destiny-0.8.0" --jq '.[] | select(.ref == "refs/heads/wip/destiny-0.8.0") | .object.sha')
+          [ "$ref" = "$TARGET" ]
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v0.8.0" >/dev/null 2>&1; then
+            echo 'Le tag v0.8.0 existe déjà : publication arrêtée.' >&2
+            exit 1
+          fi
+          prev=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v0.7.8")
+          [ "$(jq -r '.draft' <<<"$prev")" = false ]
+          jq -e '.assets | any(.name == "PMDO-Destiny-Windows-x64-0.7.8.zip") and any(.name == "PMDO-Destiny-Windows-x64-0.7.8.zip.sha256")' <<<"$prev" >/dev/null
+      - name: Checkout the verified commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_sha }}
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            tools/build_update_zip.py
+            docs/DESTINY_080_RELEASE.md
+          sparse-checkout-cone-mode: false
+      - name: Require final release notes
+        shell: bash
+        run: test -s docs/DESTINY_080_RELEASE.md
+      - name: Download verified Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: PMDO-Destiny-Windows-x64
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: release-artifact
+      - name: Build and verify both release ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p previous
+          gh release download v0.7.8 --repo "$GITHUB_REPOSITORY" --dir previous --pattern 'PMDO-Destiny-Windows-x64-0.7.8.zip' --pattern 'PMDO-Destiny-Windows-x64-0.7.8.zip.sha256'
+          expected=$(awk 'NR==1 {print $1}' previous/PMDO-Destiny-Windows-x64-0.7.8.zip.sha256)
+          [[ "$expected" =~ ^[0-9a-fA-F]{64}$ ]]
+          actual=$(sha256sum previous/PMDO-Destiny-Windows-x64-0.7.8.zip | cut -d' ' -f1)
+          [ "${actual,,}" = "${expected,,}" ]
+          mv release-artifact/PMDO-Destiny-Windows-x64.zip release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip
+          full=release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip
+          update=release-artifact/PMDO-Destiny-Update-0.7.8-to-0.8.0.zip
+          unzip -tq "$full" >/dev/null
+          python3 tools/build_update_zip.py --new-zip "$full" --prev-zip previous/PMDO-Destiny-Windows-x64-0.7.8.zip --prev-version 0.7.8 --new-version 0.8.0 --output "$update" --summary-file release-artifact/update-summary.json --include-engine
+          unzip -tq "$update" >/dev/null
+          ( cd release-artifact; sha256sum PMDO-Destiny-Windows-x64-0.8.0.zip > PMDO-Destiny-Windows-x64-0.8.0.zip.sha256; sha256sum PMDO-Destiny-Update-0.7.8-to-0.8.0.zip > PMDO-Destiny-Update-0.7.8-to-0.8.0.zip.sha256 )
+      - name: Publish final release
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/wip/destiny-0.8.0" --jq '.[] | select(.ref == "refs/heads/wip/destiny-0.8.0") | .object.sha')
+          [ "$ref" = "$TARGET" ]
+          cp docs/DESTINY_080_RELEASE.md release-notes.md
+          printf '\n\nBuild vérifié : https://github.com/%s/actions/runs/%s\n' "$GITHUB_REPOSITORY" "$RUN_ID" >> release-notes.md
+          gh release create v0.8.0 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title 'Pokémon Mystery Dungeon: Destiny 0.8.0' --notes-file release-notes.md \
+            release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip \
+            release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip.sha256 \
+            release-artifact/PMDO-Destiny-Update-0.7.8-to-0.8.0.zip \
+            release-artifact/PMDO-Destiny-Update-0.7.8-to-0.8.0.zip.sha256
