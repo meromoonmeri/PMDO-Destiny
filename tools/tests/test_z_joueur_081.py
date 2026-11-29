@@ -10,9 +10,10 @@ assert len(rules)==35 and len({r['crystal'] for r in rules})==35
 items=obj('base/Data/Item/index.idx')
 for r in rules:
  assert items[r['crystal']]['Released'] and obj('base/Data/Item/'+r['crystal']+'.json')['Released'],r['id']
-u=obj('base/Data/Universal.json')
-for key,name in [('InitActionData','Z081_Preparer'),('OnActions','Z081_Engager')]:
- assert sum(e['Value'].get('Script')==name for e in u[key])==1
+for path in ('base/Data/Universal.json','game/Data/Universal.json'):
+ u=obj(path)
+ for key,name in [('InitActionData','Z081_Preparer'),('OnActions','Z081_Engager')]:
+  assert sum(e['Value'].get('Script')==name for e in u[key])==1,(path,name)
 s=read('base/Data/Script/destiny/z_joueur_081.lua')
 for token in ('context.DestinyZRequest','regles.options(context.User,context.UsageSlot)','RogueEssence.Data.BattleData(entry.Data)','SV.Destiny.Z081Utilisee=true','copy.Category=baseCategory'):assert token in s,token
 menu=read('base/Data/Script/origin/services/menu_tools/init.lua')
