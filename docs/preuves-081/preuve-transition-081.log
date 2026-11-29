@@ -1,0 +1,193 @@
+[2026/11/29 16:45:03.421] =========================================
+
+[2026/11/29 16:45:03.428] SESSION STARTED: 2026/11/29 16:45:03
+
+[2026/11/29 16:45:03.429] Version: 0.0.0.0
+
+[2026/11/29 16:45:03.429] .NET 8.0.34
+
+[2026/11/29 16:45:03.429] =========================================
+
+[2026/11/29 16:45:03.452] -----------------------------------------
+
+[2026/11/29 16:45:03.453] -----------------------------------------
+
+[2026/11/29 16:45:03.609] FNA3D Driver: OpenGL
+
+[2026/11/29 16:45:03.609] OpenGL Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+
+[2026/11/29 16:45:03.609] OpenGL Driver: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+
+[2026/11/29 16:45:03.609] OpenGL Vendor: Mesa
+
+[2026/11/29 16:45:03.610] MojoShader Profile: glsl120
+
+[2026/11/29 16:45:03.639] [SE]:Initialized Lua 5.4
+
+[2026/11/29 16:45:03.639] [SE]:Importing .NET packages..
+
+[2026/11/29 16:45:03.646] [SE]: **- Lua engine started! -**
+
+[2026/11/29 16:45:06.176] [SE]:Exposing game engine components instances..
+
+[2026/11/29 16:45:06.193] [SE]:Exposing script interface..
+
+[2026/11/29 16:45:06.197] [SE]:Setting up lua globals..
+
+[2026/11/29 16:45:06.197] [SE]:Setting up lua paths..
+
+[2026/11/29 16:45:06.201] [SE]:Setting up lua functions...
+
+[2026/11/29 16:45:06.201] [SE]:Setting up debug functions...
+
+[2026/11/29 16:45:06.204] [SE]:Setting up default script vars...
+
+[2026/11/29 16:45:06.208] [SE]:Caching common lib...
+
+[2026/11/29 16:45:06.227] [SE]:Loading events...
+
+[2026/11/29 16:45:06.244] [SE]:Installing game interface functions..
+
+[2026/11/29 16:45:06.250] [SE]:DebugTools:initialize()
+
+[2026/11/29 16:45:06.252] [SE]:Registered service DebugTools!
+
+[2026/11/29 16:45:06.253] [SE]:UpgradeTools:initialize()
+
+[2026/11/29 16:45:06.253] [SE]:Registered service UpgradeTools!
+
+[2026/11/29 16:45:06.255] [SE]:MenuTools:initialize()
+
+[2026/11/29 16:45:06.255] [SE]:Registered service MenuTools!
+
+[2026/11/29 16:45:06.255] [SE]:[PMD:Destiny] Service destiny_title_anim (Jour & Nuit separes + Opening) initialise.
+
+[2026/11/29 16:45:06.256] [SE]:Registered service DestinyTitleAnim!
+
+[2026/11/29 16:45:06.257] [SE]:Registered service StatueKangourex!
+
+[2026/11/29 16:45:06.260] [SE]:Registered service NiloTemoin!
+
+[2026/11/29 16:45:06.263] [SE]: **- Lua engine ready! -**
+
+[2026/11/29 16:45:06.264] [SE]:
+<!> ExampleSvc: Init..
+
+[2026/11/29 16:45:55.683] LuaEngine.OnMusicChange()..
+
+[2026/11/29 16:45:59.458] LuaEngine.LoadSavedData()..
+
+[2026/11/29 16:45:59.459] LuaEngine.LoadSavedData()..
+
+[2026/11/29 16:46:04.059] LuaEngine.LoadSavedData()..
+
+[2026/11/29 16:46:04.113] Zone Seed: 7037767495077720041
+
+[2026/11/29 16:46:04.114] Zone.OnInit(): Initializing the zone..
+
+[2026/11/29 16:46:04.118] Loading rsground file: intro_halo
+
+[2026/11/29 16:46:04.197] Completed file load.
+
+[2026/11/29 16:46:04.204] GroundMap.OnInit(): Initializing the map..
+
+[2026/11/29 16:46:04.208] GroundMap.LoadScriptEvents(): Added event Init to map intro_halo!
+
+[2026/11/29 16:46:04.209] GroundMap.LoadScriptEvents(): Added event Enter to map intro_halo!
+
+[2026/11/29 16:46:04.209] GroundMap.LoadScriptEvents(): Added event Exit to map intro_halo!
+
+[2026/11/29 16:46:04.209] GroundMap.LoadScriptEvents(): Added event Update to map intro_halo!
+
+[2026/11/29 16:46:04.209] GroundMap.LoadScriptEvents(): Added event GameSave to map intro_halo!
+
+[2026/11/29 16:46:04.209] GroundMap.LoadScriptEvents(): Added event GameLoad to map intro_halo!
+
+[2026/11/29 16:46:04.214] LuaEngine.OnGroundMapInit()..
+
+[2026/11/29 16:46:04.256] LuaEngine.SaveData()..
+
+[2026/11/29 16:46:04.413] LuaEngine.SaveData()..
+
+[2026/11/29 16:46:04.428] LuaEngine.OnGroundMapEnter()..
+
+[2026/11/29 16:46:04.429] LuaEngine.OnGroundMapExit()..
+
+[2026/11/29 16:46:04.430] GroundMap.~GroundMap(): Finalizing intro_halo..
+
+[2026/11/29 16:46:04.430] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Init!
+
+[2026/11/29 16:46:04.430] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Enter!
+
+[2026/11/29 16:46:04.430] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Exit!
+
+[2026/11/29 16:46:04.430] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Update!
+
+[2026/11/29 16:46:04.430] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.GameSave!
+
+[2026/11/29 16:46:04.430] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.GameLoad!
+
+[2026/11/29 16:46:04.433] Zone.~Zone(): Finalizing personality_test..
+
+[2026/11/29 16:46:04.827] Zone Seed: 733456103338323272
+
+[2026/11/29 16:46:04.827] Zone.OnInit(): Initializing the zone..
+
+[2026/11/29 16:46:04.828] Zone.LoadScriptEvents(): Added event Init to zone ambush_forest!
+
+[2026/11/29 16:46:04.829] Zone.LoadScriptEvents(): Added event EnterSegment to zone ambush_forest!
+
+[2026/11/29 16:46:04.829] Zone.LoadScriptEvents(): Added event ExitSegment to zone ambush_forest!
+
+[2026/11/29 16:46:04.829] Zone.LoadScriptEvents(): Added event Rescued to zone ambush_forest!
+
+[2026/11/29 16:46:04.829] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.Init!
+
+[2026/11/29 16:46:04.829] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.EnterSegment!
+
+[2026/11/29 16:46:04.829] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.ExitSegment!
+
+[2026/11/29 16:46:04.829] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.Rescued!
+
+[2026/11/29 16:46:04.830] [SE]:=>> Init_ambush_forest
+
+[2026/11/29 16:46:04.831] Zone Seed: 733456103338323272
+
+[2026/11/29 16:46:04.836] Map Count: 0
+
+[2026/11/29 16:46:04.836] Map Seed: 0
+
+[2026/11/29 16:46:05.113] Steps:
+
+
+[2026/11/29 16:46:05.152] Map.OnInit(): Initializing the map..
+
+[2026/11/29 16:46:05.153] LuaEngine.OnDungeonMapInit()..
+
+[2026/11/29 16:46:05.886] LuaEngine.OnMusicChange()..
+
+[2026/11/29 16:46:07.253] LuaEngine.OnDungeonMapEnter()..
+
+[2026/11/29 16:46:08.568] [SE]:[TRANSITION 081] ENTER segment=0 floor=0 Z=false Tera=nil
+
+[2026/11/29 16:46:10.543] [SE]:[TRANSITION 081] PRET : marcher à droite vers escalier natif 12,11 puis confirmer
+
+[2026/11/29 16:46:42.203] Zone Seed: 733456103338323272
+
+[2026/11/29 16:46:42.203] Map Count: 0
+
+[2026/11/29 16:46:42.203] Map Seed: 4294967296
+
+[2026/11/29 16:46:42.281] Steps:
+
+
+[2026/11/29 16:46:42.285] Map.OnInit(): Initializing the map..
+
+[2026/11/29 16:46:42.285] LuaEngine.OnDungeonMapInit()..
+
+[2026/11/29 16:46:44.284] LuaEngine.OnDungeonMapEnter()..
+
+[2026/11/29 16:46:45.601] [SE]:[TRANSITION 081] ENTER segment=0 floor=1 Z=true Tera=nil
+
+[2026/11/29 16:46:45.601] [SE]:[TRANSITION 081] FIN OK escalier naturel : Z conservée, Téra retirée
+
