@@ -1,0 +1,532 @@
+[2026/11/29 17:20:48.039] =========================================
+
+[2026/11/29 17:20:48.056] SESSION STARTED: 2026/11/29 17:20:48
+
+[2026/11/29 17:20:48.056] Version: 0.8.12.0
+
+[2026/11/29 17:20:48.057] .NET 8.0.34
+
+[2026/11/29 17:20:48.057] =========================================
+
+[2026/11/29 17:20:48.090] -----------------------------------------
+
+[2026/11/29 17:20:48.090] -----------------------------------------
+
+[2026/11/29 17:20:48.421] FNA3D Driver: OpenGL
+
+[2026/11/29 17:20:48.421] OpenGL Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+
+[2026/11/29 17:20:48.421] OpenGL Driver: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+
+[2026/11/29 17:20:48.421] OpenGL Vendor: Mesa
+
+[2026/11/29 17:20:48.422] MojoShader Profile: glsl120
+
+[2026/11/29 17:20:48.466] [SE]:Initialized Lua 5.4
+
+[2026/11/29 17:20:48.466] [SE]:Importing .NET packages..
+
+[2026/11/29 17:20:48.473] [SE]: **- Lua engine started! -**
+
+[2026/11/29 17:20:51.421] [SE]:Exposing game engine components instances..
+
+[2026/11/29 17:20:51.441] [SE]:Exposing script interface..
+
+[2026/11/29 17:20:51.446] [SE]:Setting up lua globals..
+
+[2026/11/29 17:20:51.446] [SE]:Setting up lua paths..
+
+[2026/11/29 17:20:51.451] [SE]:Setting up lua functions...
+
+[2026/11/29 17:20:51.451] [SE]:Setting up debug functions...
+
+[2026/11/29 17:20:51.456] [SE]:Setting up default script vars...
+
+[2026/11/29 17:20:51.461] [SE]:Caching common lib...
+
+[2026/11/29 17:20:51.484] [SE]:Loading events...
+
+[2026/11/29 17:20:51.505] [SE]:Installing game interface functions..
+
+[2026/11/29 17:20:51.510] [SE]:DebugTools:initialize()
+
+[2026/11/29 17:20:51.513] [SE]:Registered service DebugTools!
+
+[2026/11/29 17:20:51.514] [SE]:UpgradeTools:initialize()
+
+[2026/11/29 17:20:51.514] [SE]:Registered service UpgradeTools!
+
+[2026/11/29 17:20:51.516] [SE]:MenuTools:initialize()
+
+[2026/11/29 17:20:51.516] [SE]:Registered service MenuTools!
+
+[2026/11/29 17:20:51.517] [SE]:[PMD:Destiny] Service destiny_title_anim (Jour & Nuit separes + Opening) initialise.
+
+[2026/11/29 17:20:51.518] [SE]:Registered service DestinyTitleAnim!
+
+[2026/11/29 17:20:51.520] [SE]:Registered service StatueKangourex!
+
+[2026/11/29 17:20:51.523] [SE]:Registered service NiloTemoin!
+
+[2026/11/29 17:20:51.527] [SE]: **- Lua engine ready! -**
+
+[2026/11/29 17:20:51.561] [SE]:
+<!> ExampleSvc: Init..
+
+[2026/11/29 17:21:22.609] LuaEngine.OnMusicChange()..
+
+[2026/11/29 17:21:27.471] LuaEngine.LoadSavedData()..
+
+[2026/11/29 17:21:27.472] LuaEngine.LoadSavedData()..
+
+[2026/11/29 17:21:31.171] LuaEngine.LoadSavedData()..
+
+[2026/11/29 17:21:31.222] Zone Seed: 13887236281941463796
+
+[2026/11/29 17:21:31.224] Zone.OnInit(): Initializing the zone..
+
+[2026/11/29 17:21:31.227] Loading rsground file: intro_halo
+
+[2026/11/29 17:21:31.303] Completed file load.
+
+[2026/11/29 17:21:31.314] GroundMap.OnInit(): Initializing the map..
+
+[2026/11/29 17:21:31.316] GroundMap.LoadScriptEvents(): Added event Init to map intro_halo!
+
+[2026/11/29 17:21:31.317] GroundMap.LoadScriptEvents(): Added event Enter to map intro_halo!
+
+[2026/11/29 17:21:31.317] GroundMap.LoadScriptEvents(): Added event Exit to map intro_halo!
+
+[2026/11/29 17:21:31.317] GroundMap.LoadScriptEvents(): Added event Update to map intro_halo!
+
+[2026/11/29 17:21:31.318] GroundMap.LoadScriptEvents(): Added event GameSave to map intro_halo!
+
+[2026/11/29 17:21:31.318] GroundMap.LoadScriptEvents(): Added event GameLoad to map intro_halo!
+
+[2026/11/29 17:21:31.322] LuaEngine.OnGroundMapInit()..
+
+[2026/11/29 17:21:31.363] LuaEngine.SaveData()..
+
+[2026/11/29 17:21:31.485] LuaEngine.SaveData()..
+
+[2026/11/29 17:21:31.500] LuaEngine.OnGroundMapEnter()..
+
+[2026/11/29 17:21:31.500] LuaEngine.OnGroundMapExit()..
+
+[2026/11/29 17:21:31.501] GroundMap.~GroundMap(): Finalizing intro_halo..
+
+[2026/11/29 17:21:31.501] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Init!
+
+[2026/11/29 17:21:31.502] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Enter!
+
+[2026/11/29 17:21:31.502] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Exit!
+
+[2026/11/29 17:21:31.502] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Update!
+
+[2026/11/29 17:21:31.502] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.GameSave!
+
+[2026/11/29 17:21:31.502] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.GameLoad!
+
+[2026/11/29 17:21:31.504] Zone.~Zone(): Finalizing personality_test..
+
+[2026/11/29 17:21:31.927] Zone Seed: 15145065344903178841
+
+[2026/11/29 17:21:31.927] Zone.OnInit(): Initializing the zone..
+
+[2026/11/29 17:21:31.929] Zone.LoadScriptEvents(): Added event Init to zone ambush_forest!
+
+[2026/11/29 17:21:31.930] Zone.LoadScriptEvents(): Added event EnterSegment to zone ambush_forest!
+
+[2026/11/29 17:21:31.930] Zone.LoadScriptEvents(): Added event ExitSegment to zone ambush_forest!
+
+[2026/11/29 17:21:31.930] Zone.LoadScriptEvents(): Added event Rescued to zone ambush_forest!
+
+[2026/11/29 17:21:31.930] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.Init!
+
+[2026/11/29 17:21:31.930] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.EnterSegment!
+
+[2026/11/29 17:21:31.931] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.ExitSegment!
+
+[2026/11/29 17:21:31.931] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.Rescued!
+
+[2026/11/29 17:21:31.931] [SE]:=>> Init_ambush_forest
+
+[2026/11/29 17:21:31.933] Zone Seed: 15145065344903178841
+
+[2026/11/29 17:21:31.941] Map Count: 0
+
+[2026/11/29 17:21:31.941] Map Seed: 0
+
+[2026/11/29 17:21:32.252] Steps:
+
+
+[2026/11/29 17:21:32.293] Map.OnInit(): Initializing the map..
+
+[2026/11/29 17:21:32.294] LuaEngine.OnDungeonMapInit()..
+
+[2026/11/29 17:21:33.017] LuaEngine.OnMusicChange()..
+
+[2026/11/29 17:21:34.380] LuaEngine.OnDungeonMapEnter()..
+
+[2026/11/29 17:21:35.775] [SE]:[TERA VISUEL 081] TYPE normal BANQUE TeraGen_Normal DEBUT
+
+[2026/11/29 17:21:36.008] [SE]:[TERA VISUEL 081] TYPE normal bas OK
+
+[2026/11/29 17:21:36.258] [SE]:[TERA VISUEL 081] TYPE normal bas-gauche OK
+
+[2026/11/29 17:21:36.508] [SE]:[TERA VISUEL 081] TYPE normal gauche OK
+
+[2026/11/29 17:21:36.758] [SE]:[TERA VISUEL 081] TYPE normal haut-gauche OK
+
+[2026/11/29 17:21:37.010] [SE]:[TERA VISUEL 081] TYPE normal haut OK
+
+[2026/11/29 17:21:37.258] [SE]:[TERA VISUEL 081] TYPE normal haut-droite OK
+
+[2026/11/29 17:21:37.508] [SE]:[TERA VISUEL 081] TYPE normal droite OK
+
+[2026/11/29 17:21:37.758] [SE]:[TERA VISUEL 081] TYPE normal bas-droite OK
+
+[2026/11/29 17:21:37.759] [SE]:[TERA VISUEL 081] TYPE normal FIN OK
+
+[2026/11/29 17:21:37.762] [SE]:[TERA VISUEL 081] TYPE fire BANQUE TeraGen_Feu DEBUT
+
+[2026/11/29 17:21:38.008] [SE]:[TERA VISUEL 081] TYPE fire bas OK
+
+[2026/11/29 17:21:38.258] [SE]:[TERA VISUEL 081] TYPE fire bas-gauche OK
+
+[2026/11/29 17:21:38.508] [SE]:[TERA VISUEL 081] TYPE fire gauche OK
+
+[2026/11/29 17:21:38.758] [SE]:[TERA VISUEL 081] TYPE fire haut-gauche OK
+
+[2026/11/29 17:21:39.008] [SE]:[TERA VISUEL 081] TYPE fire haut OK
+
+[2026/11/29 17:21:39.258] [SE]:[TERA VISUEL 081] TYPE fire haut-droite OK
+
+[2026/11/29 17:21:39.508] [SE]:[TERA VISUEL 081] TYPE fire droite OK
+
+[2026/11/29 17:21:39.758] [SE]:[TERA VISUEL 081] TYPE fire bas-droite OK
+
+[2026/11/29 17:21:39.758] [SE]:[TERA VISUEL 081] TYPE fire FIN OK
+
+[2026/11/29 17:21:39.761] [SE]:[TERA VISUEL 081] TYPE water BANQUE TeraGen_Eau DEBUT
+
+[2026/11/29 17:21:40.008] [SE]:[TERA VISUEL 081] TYPE water bas OK
+
+[2026/11/29 17:21:40.258] [SE]:[TERA VISUEL 081] TYPE water bas-gauche OK
+
+[2026/11/29 17:21:40.508] [SE]:[TERA VISUEL 081] TYPE water gauche OK
+
+[2026/11/29 17:21:40.758] [SE]:[TERA VISUEL 081] TYPE water haut-gauche OK
+
+[2026/11/29 17:21:41.008] [SE]:[TERA VISUEL 081] TYPE water haut OK
+
+[2026/11/29 17:21:41.258] [SE]:[TERA VISUEL 081] TYPE water haut-droite OK
+
+[2026/11/29 17:21:41.508] [SE]:[TERA VISUEL 081] TYPE water droite OK
+
+[2026/11/29 17:21:41.758] [SE]:[TERA VISUEL 081] TYPE water bas-droite OK
+
+[2026/11/29 17:21:41.758] [SE]:[TERA VISUEL 081] TYPE water FIN OK
+
+[2026/11/29 17:21:41.761] [SE]:[TERA VISUEL 081] TYPE grass BANQUE TeraGen_Plante DEBUT
+
+[2026/11/29 17:21:42.008] [SE]:[TERA VISUEL 081] TYPE grass bas OK
+
+[2026/11/29 17:21:42.258] [SE]:[TERA VISUEL 081] TYPE grass bas-gauche OK
+
+[2026/11/29 17:21:42.508] [SE]:[TERA VISUEL 081] TYPE grass gauche OK
+
+[2026/11/29 17:21:42.758] [SE]:[TERA VISUEL 081] TYPE grass haut-gauche OK
+
+[2026/11/29 17:21:43.008] [SE]:[TERA VISUEL 081] TYPE grass haut OK
+
+[2026/11/29 17:21:43.258] [SE]:[TERA VISUEL 081] TYPE grass haut-droite OK
+
+[2026/11/29 17:21:43.508] [SE]:[TERA VISUEL 081] TYPE grass droite OK
+
+[2026/11/29 17:21:43.758] [SE]:[TERA VISUEL 081] TYPE grass bas-droite OK
+
+[2026/11/29 17:21:43.758] [SE]:[TERA VISUEL 081] TYPE grass FIN OK
+
+[2026/11/29 17:21:43.761] [SE]:[TERA VISUEL 081] TYPE electric BANQUE TeraV7_CouronneElectrik DEBUT
+
+[2026/11/29 17:21:44.008] [SE]:[TERA VISUEL 081] TYPE electric bas OK
+
+[2026/11/29 17:21:44.258] [SE]:[TERA VISUEL 081] TYPE electric bas-gauche OK
+
+[2026/11/29 17:21:44.508] [SE]:[TERA VISUEL 081] TYPE electric gauche OK
+
+[2026/11/29 17:21:44.758] [SE]:[TERA VISUEL 081] TYPE electric haut-gauche OK
+
+[2026/11/29 17:21:45.008] [SE]:[TERA VISUEL 081] TYPE electric haut OK
+
+[2026/11/29 17:21:45.258] [SE]:[TERA VISUEL 081] TYPE electric haut-droite OK
+
+[2026/11/29 17:21:45.508] [SE]:[TERA VISUEL 081] TYPE electric droite OK
+
+[2026/11/29 17:21:45.758] [SE]:[TERA VISUEL 081] TYPE electric bas-droite OK
+
+[2026/11/29 17:21:45.758] [SE]:[TERA VISUEL 081] TYPE electric FIN OK
+
+[2026/11/29 17:21:45.762] [SE]:[TERA VISUEL 081] TYPE ice BANQUE TeraGen_Glace DEBUT
+
+[2026/11/29 17:21:46.008] [SE]:[TERA VISUEL 081] TYPE ice bas OK
+
+[2026/11/29 17:21:46.258] [SE]:[TERA VISUEL 081] TYPE ice bas-gauche OK
+
+[2026/11/29 17:21:46.508] [SE]:[TERA VISUEL 081] TYPE ice gauche OK
+
+[2026/11/29 17:21:46.758] [SE]:[TERA VISUEL 081] TYPE ice haut-gauche OK
+
+[2026/11/29 17:21:47.008] [SE]:[TERA VISUEL 081] TYPE ice haut OK
+
+[2026/11/29 17:21:47.258] [SE]:[TERA VISUEL 081] TYPE ice haut-droite OK
+
+[2026/11/29 17:21:47.508] [SE]:[TERA VISUEL 081] TYPE ice droite OK
+
+[2026/11/29 17:21:47.758] [SE]:[TERA VISUEL 081] TYPE ice bas-droite OK
+
+[2026/11/29 17:21:47.758] [SE]:[TERA VISUEL 081] TYPE ice FIN OK
+
+[2026/11/29 17:21:47.762] [SE]:[TERA VISUEL 081] TYPE fighting BANQUE TeraGen_Combat DEBUT
+
+[2026/11/29 17:21:48.008] [SE]:[TERA VISUEL 081] TYPE fighting bas OK
+
+[2026/11/29 17:21:48.258] [SE]:[TERA VISUEL 081] TYPE fighting bas-gauche OK
+
+[2026/11/29 17:21:48.508] [SE]:[TERA VISUEL 081] TYPE fighting gauche OK
+
+[2026/11/29 17:21:48.758] [SE]:[TERA VISUEL 081] TYPE fighting haut-gauche OK
+
+[2026/11/29 17:21:49.008] [SE]:[TERA VISUEL 081] TYPE fighting haut OK
+
+[2026/11/29 17:21:49.258] [SE]:[TERA VISUEL 081] TYPE fighting haut-droite OK
+
+[2026/11/29 17:21:49.508] [SE]:[TERA VISUEL 081] TYPE fighting droite OK
+
+[2026/11/29 17:21:49.758] [SE]:[TERA VISUEL 081] TYPE fighting bas-droite OK
+
+[2026/11/29 17:21:49.758] [SE]:[TERA VISUEL 081] TYPE fighting FIN OK
+
+[2026/11/29 17:21:49.761] [SE]:[TERA VISUEL 081] TYPE poison BANQUE TeraGen_Poison DEBUT
+
+[2026/11/29 17:21:50.008] [SE]:[TERA VISUEL 081] TYPE poison bas OK
+
+[2026/11/29 17:21:50.258] [SE]:[TERA VISUEL 081] TYPE poison bas-gauche OK
+
+[2026/11/29 17:21:50.508] [SE]:[TERA VISUEL 081] TYPE poison gauche OK
+
+[2026/11/29 17:21:50.758] [SE]:[TERA VISUEL 081] TYPE poison haut-gauche OK
+
+[2026/11/29 17:21:51.008] [SE]:[TERA VISUEL 081] TYPE poison haut OK
+
+[2026/11/29 17:21:51.258] [SE]:[TERA VISUEL 081] TYPE poison haut-droite OK
+
+[2026/11/29 17:21:51.508] [SE]:[TERA VISUEL 081] TYPE poison droite OK
+
+[2026/11/29 17:21:51.758] [SE]:[TERA VISUEL 081] TYPE poison bas-droite OK
+
+[2026/11/29 17:21:51.758] [SE]:[TERA VISUEL 081] TYPE poison FIN OK
+
+[2026/11/29 17:21:51.761] [SE]:[TERA VISUEL 081] TYPE ground BANQUE TeraGen_Sol DEBUT
+
+[2026/11/29 17:21:52.008] [SE]:[TERA VISUEL 081] TYPE ground bas OK
+
+[2026/11/29 17:21:52.258] [SE]:[TERA VISUEL 081] TYPE ground bas-gauche OK
+
+[2026/11/29 17:21:52.508] [SE]:[TERA VISUEL 081] TYPE ground gauche OK
+
+[2026/11/29 17:21:52.758] [SE]:[TERA VISUEL 081] TYPE ground haut-gauche OK
+
+[2026/11/29 17:21:53.008] [SE]:[TERA VISUEL 081] TYPE ground haut OK
+
+[2026/11/29 17:21:53.258] [SE]:[TERA VISUEL 081] TYPE ground haut-droite OK
+
+[2026/11/29 17:21:53.508] [SE]:[TERA VISUEL 081] TYPE ground droite OK
+
+[2026/11/29 17:21:53.758] [SE]:[TERA VISUEL 081] TYPE ground bas-droite OK
+
+[2026/11/29 17:21:53.758] [SE]:[TERA VISUEL 081] TYPE ground FIN OK
+
+[2026/11/29 17:21:53.761] [SE]:[TERA VISUEL 081] TYPE flying BANQUE TeraGen_Vol DEBUT
+
+[2026/11/29 17:21:54.008] [SE]:[TERA VISUEL 081] TYPE flying bas OK
+
+[2026/11/29 17:21:54.258] [SE]:[TERA VISUEL 081] TYPE flying bas-gauche OK
+
+[2026/11/29 17:21:54.508] [SE]:[TERA VISUEL 081] TYPE flying gauche OK
+
+[2026/11/29 17:21:54.758] [SE]:[TERA VISUEL 081] TYPE flying haut-gauche OK
+
+[2026/11/29 17:21:55.008] [SE]:[TERA VISUEL 081] TYPE flying haut OK
+
+[2026/11/29 17:21:55.258] [SE]:[TERA VISUEL 081] TYPE flying haut-droite OK
+
+[2026/11/29 17:21:55.508] [SE]:[TERA VISUEL 081] TYPE flying droite OK
+
+[2026/11/29 17:21:55.758] [SE]:[TERA VISUEL 081] TYPE flying bas-droite OK
+
+[2026/11/29 17:21:55.758] [SE]:[TERA VISUEL 081] TYPE flying FIN OK
+
+[2026/11/29 17:21:55.761] [SE]:[TERA VISUEL 081] TYPE psychic BANQUE TeraGen_Psy DEBUT
+
+[2026/11/29 17:21:56.008] [SE]:[TERA VISUEL 081] TYPE psychic bas OK
+
+[2026/11/29 17:21:56.258] [SE]:[TERA VISUEL 081] TYPE psychic bas-gauche OK
+
+[2026/11/29 17:21:56.508] [SE]:[TERA VISUEL 081] TYPE psychic gauche OK
+
+[2026/11/29 17:21:56.758] [SE]:[TERA VISUEL 081] TYPE psychic haut-gauche OK
+
+[2026/11/29 17:21:57.008] [SE]:[TERA VISUEL 081] TYPE psychic haut OK
+
+[2026/11/29 17:21:57.258] [SE]:[TERA VISUEL 081] TYPE psychic haut-droite OK
+
+[2026/11/29 17:21:57.508] [SE]:[TERA VISUEL 081] TYPE psychic droite OK
+
+[2026/11/29 17:21:57.758] [SE]:[TERA VISUEL 081] TYPE psychic bas-droite OK
+
+[2026/11/29 17:21:57.758] [SE]:[TERA VISUEL 081] TYPE psychic FIN OK
+
+[2026/11/29 17:21:57.761] [SE]:[TERA VISUEL 081] TYPE bug BANQUE TeraGen_Insecte DEBUT
+
+[2026/11/29 17:21:58.008] [SE]:[TERA VISUEL 081] TYPE bug bas OK
+
+[2026/11/29 17:21:58.258] [SE]:[TERA VISUEL 081] TYPE bug bas-gauche OK
+
+[2026/11/29 17:21:58.508] [SE]:[TERA VISUEL 081] TYPE bug gauche OK
+
+[2026/11/29 17:21:58.758] [SE]:[TERA VISUEL 081] TYPE bug haut-gauche OK
+
+[2026/11/29 17:21:59.008] [SE]:[TERA VISUEL 081] TYPE bug haut OK
+
+[2026/11/29 17:21:59.258] [SE]:[TERA VISUEL 081] TYPE bug haut-droite OK
+
+[2026/11/29 17:21:59.508] [SE]:[TERA VISUEL 081] TYPE bug droite OK
+
+[2026/11/29 17:21:59.758] [SE]:[TERA VISUEL 081] TYPE bug bas-droite OK
+
+[2026/11/29 17:21:59.758] [SE]:[TERA VISUEL 081] TYPE bug FIN OK
+
+[2026/11/29 17:21:59.761] [SE]:[TERA VISUEL 081] TYPE rock BANQUE TeraGen_Roche DEBUT
+
+[2026/11/29 17:22:00.008] [SE]:[TERA VISUEL 081] TYPE rock bas OK
+
+[2026/11/29 17:22:00.258] [SE]:[TERA VISUEL 081] TYPE rock bas-gauche OK
+
+[2026/11/29 17:22:00.508] [SE]:[TERA VISUEL 081] TYPE rock gauche OK
+
+[2026/11/29 17:22:00.758] [SE]:[TERA VISUEL 081] TYPE rock haut-gauche OK
+
+[2026/11/29 17:22:01.008] [SE]:[TERA VISUEL 081] TYPE rock haut OK
+
+[2026/11/29 17:22:01.258] [SE]:[TERA VISUEL 081] TYPE rock haut-droite OK
+
+[2026/11/29 17:22:01.508] [SE]:[TERA VISUEL 081] TYPE rock droite OK
+
+[2026/11/29 17:22:01.758] [SE]:[TERA VISUEL 081] TYPE rock bas-droite OK
+
+[2026/11/29 17:22:01.758] [SE]:[TERA VISUEL 081] TYPE rock FIN OK
+
+[2026/11/29 17:22:01.761] [SE]:[TERA VISUEL 081] TYPE ghost BANQUE TeraGen_Spectre DEBUT
+
+[2026/11/29 17:22:02.008] [SE]:[TERA VISUEL 081] TYPE ghost bas OK
+
+[2026/11/29 17:22:02.258] [SE]:[TERA VISUEL 081] TYPE ghost bas-gauche OK
+
+[2026/11/29 17:22:02.508] [SE]:[TERA VISUEL 081] TYPE ghost gauche OK
+
+[2026/11/29 17:22:02.758] [SE]:[TERA VISUEL 081] TYPE ghost haut-gauche OK
+
+[2026/11/29 17:22:03.008] [SE]:[TERA VISUEL 081] TYPE ghost haut OK
+
+[2026/11/29 17:22:03.258] [SE]:[TERA VISUEL 081] TYPE ghost haut-droite OK
+
+[2026/11/29 17:22:03.508] [SE]:[TERA VISUEL 081] TYPE ghost droite OK
+
+[2026/11/29 17:22:03.758] [SE]:[TERA VISUEL 081] TYPE ghost bas-droite OK
+
+[2026/11/29 17:22:03.759] [SE]:[TERA VISUEL 081] TYPE ghost FIN OK
+
+[2026/11/29 17:22:03.762] [SE]:[TERA VISUEL 081] TYPE dragon BANQUE TeraGen_Dragon DEBUT
+
+[2026/11/29 17:22:04.008] [SE]:[TERA VISUEL 081] TYPE dragon bas OK
+
+[2026/11/29 17:22:04.258] [SE]:[TERA VISUEL 081] TYPE dragon bas-gauche OK
+
+[2026/11/29 17:22:04.508] [SE]:[TERA VISUEL 081] TYPE dragon gauche OK
+
+[2026/11/29 17:22:04.758] [SE]:[TERA VISUEL 081] TYPE dragon haut-gauche OK
+
+[2026/11/29 17:22:05.008] [SE]:[TERA VISUEL 081] TYPE dragon haut OK
+
+[2026/11/29 17:22:05.258] [SE]:[TERA VISUEL 081] TYPE dragon haut-droite OK
+
+[2026/11/29 17:22:05.508] [SE]:[TERA VISUEL 081] TYPE dragon droite OK
+
+[2026/11/29 17:22:05.758] [SE]:[TERA VISUEL 081] TYPE dragon bas-droite OK
+
+[2026/11/29 17:22:05.759] [SE]:[TERA VISUEL 081] TYPE dragon FIN OK
+
+[2026/11/29 17:22:05.761] [SE]:[TERA VISUEL 081] TYPE dark BANQUE TeraGen_Tenebres DEBUT
+
+[2026/11/29 17:22:06.008] [SE]:[TERA VISUEL 081] TYPE dark bas OK
+
+[2026/11/29 17:22:06.258] [SE]:[TERA VISUEL 081] TYPE dark bas-gauche OK
+
+[2026/11/29 17:22:06.508] [SE]:[TERA VISUEL 081] TYPE dark gauche OK
+
+[2026/11/29 17:22:06.758] [SE]:[TERA VISUEL 081] TYPE dark haut-gauche OK
+
+[2026/11/29 17:22:07.008] [SE]:[TERA VISUEL 081] TYPE dark haut OK
+
+[2026/11/29 17:22:07.258] [SE]:[TERA VISUEL 081] TYPE dark haut-droite OK
+
+[2026/11/29 17:22:07.508] [SE]:[TERA VISUEL 081] TYPE dark droite OK
+
+[2026/11/29 17:22:07.758] [SE]:[TERA VISUEL 081] TYPE dark bas-droite OK
+
+[2026/11/29 17:22:07.758] [SE]:[TERA VISUEL 081] TYPE dark FIN OK
+
+[2026/11/29 17:22:07.761] [SE]:[TERA VISUEL 081] TYPE steel BANQUE TeraGen_Acier DEBUT
+
+[2026/11/29 17:22:08.008] [SE]:[TERA VISUEL 081] TYPE steel bas OK
+
+[2026/11/29 17:22:08.258] [SE]:[TERA VISUEL 081] TYPE steel bas-gauche OK
+
+[2026/11/29 17:22:08.508] [SE]:[TERA VISUEL 081] TYPE steel gauche OK
+
+[2026/11/29 17:22:08.758] [SE]:[TERA VISUEL 081] TYPE steel haut-gauche OK
+
+[2026/11/29 17:22:09.008] [SE]:[TERA VISUEL 081] TYPE steel haut OK
+
+[2026/11/29 17:22:09.258] [SE]:[TERA VISUEL 081] TYPE steel haut-droite OK
+
+[2026/11/29 17:22:09.508] [SE]:[TERA VISUEL 081] TYPE steel droite OK
+
+[2026/11/29 17:22:09.758] [SE]:[TERA VISUEL 081] TYPE steel bas-droite OK
+
+[2026/11/29 17:22:09.758] [SE]:[TERA VISUEL 081] TYPE steel FIN OK
+
+[2026/11/29 17:22:09.761] [SE]:[TERA VISUEL 081] TYPE fairy BANQUE TeraGen_Fee DEBUT
+
+[2026/11/29 17:22:10.008] [SE]:[TERA VISUEL 081] TYPE fairy bas OK
+
+[2026/11/29 17:22:10.258] [SE]:[TERA VISUEL 081] TYPE fairy bas-gauche OK
+
+[2026/11/29 17:22:10.508] [SE]:[TERA VISUEL 081] TYPE fairy gauche OK
+
+[2026/11/29 17:22:10.775] [SE]:[TERA VISUEL 081] TYPE fairy haut-gauche OK
+
+[2026/11/29 17:22:11.025] [SE]:[TERA VISUEL 081] TYPE fairy haut OK
+
+[2026/11/29 17:22:11.275] [SE]:[TERA VISUEL 081] TYPE fairy haut-droite OK
+
+[2026/11/29 17:22:11.525] [SE]:[TERA VISUEL 081] TYPE fairy droite OK
+
+[2026/11/29 17:22:11.775] [SE]:[TERA VISUEL 081] TYPE fairy bas-droite OK
+
+[2026/11/29 17:22:11.775] [SE]:[TERA VISUEL 081] TYPE fairy FIN OK
+
+[2026/11/29 17:22:11.775] [SE]:[TERA VISUEL 081] FIN OK 18 types x 8 directions, recoloration individuelle
+

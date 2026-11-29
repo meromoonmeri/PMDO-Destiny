@@ -25,6 +25,10 @@ namespace RogueEssence.Dungeon
 
         public string ProxyName;
 
+        // Saved together with the floor state; old saves default to null.
+        // Only a fixed allowlist is mapped to a local asset when drawing.
+        public string DestinyTeraVisual;
+
         public string Name
         {
             get
@@ -527,6 +531,7 @@ namespace RogueEssence.Dungeon
         /// </summary>
         public void OnRemove()
         {
+            DestinyTeraVisual = null;
             clearStatus(false);
 
             //Do not refresh types and intrinsics from the character to avoid triggering effects on death that have been wiped
@@ -2728,6 +2733,32 @@ namespace RogueEssence.Dungeon
             drawCross(spriteBatch, center - offset, centerColor);
         }
 
+        private static string DestinyTeraCrown(string type)
+        {
+            switch (type)
+            {
+                case "normal": return "TeraGen_Normal";
+                case "fire": return "TeraGen_Feu";
+                case "water": return "TeraGen_Eau";
+                case "grass": return "TeraGen_Plante";
+                case "electric": return "TeraV7_CouronneElectrik";
+                case "ice": return "TeraGen_Glace";
+                case "fighting": return "TeraGen_Combat";
+                case "poison": return "TeraGen_Poison";
+                case "ground": return "TeraGen_Sol";
+                case "flying": return "TeraGen_Vol";
+                case "psychic": return "TeraGen_Psy";
+                case "bug": return "TeraGen_Insecte";
+                case "rock": return "TeraGen_Roche";
+                case "ghost": return "TeraGen_Spectre";
+                case "dragon": return "TeraGen_Dragon";
+                case "dark": return "TeraGen_Tenebres";
+                case "steel": return "TeraGen_Acier";
+                case "fairy": return "TeraGen_Fee";
+                default: return null;
+            }
+        }
+
         public void Draw(SpriteBatch spriteBatch, Loc offset)
         {
             CharSheet sheet = GraphicsManager.GetChara(Appearance.ToCharID());
@@ -2737,6 +2768,24 @@ namespace RogueEssence.Dungeon
                 currentCharAction.Draw(spriteBatch, offset, sheet);
             else
                 currentCharAction.Draw(spriteBatch, offset, sheet, ribbon);
+
+            // Draw the current pose per character (not into the shared sheet), then
+            // place the crown at the current pose's Head point. Do not reveal a
+            // disguised, hidden or defeated character.
+            string crown = DestinyTeraCrown(DestinyTeraVisual);
+            int visualOpacity = currentCharAction.DestinyVisualOpacity;
+            if (crown != null && !Dead && !Unidentifiable && Appearance == CurrentForm && visualOpacity > 0)
+            {
+                currentCharAction.DrawDestinyCrystal(spriteBatch, offset, sheet);
+                DirSheet crownSheet = GraphicsManager.GetAttackSheet(crown);
+                if (crownSheet.TotalFrames > 0)
+                {
+                    Loc head = currentCharAction.GetActionPoint(sheet, ActionPointType.Head);
+                    Loc pos = head - offset + new Loc(2 - crownSheet.TileWidth / 2, -LocHeight - 7 - crownSheet.TileHeight / 2);
+                    int frame = (int)(GraphicsManager.TotalFrameTick / (ulong)FrameTick.FrameToTick(3) % (ulong)crownSheet.TotalFrames);
+                    crownSheet.DrawDir(spriteBatch, pos.ToVector2(), frame, CharDir, Color.White * (visualOpacity / 255f));
+                }
+            }
 
             if (currentEmote != null)
             {

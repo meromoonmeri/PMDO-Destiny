@@ -25,6 +25,7 @@ function M.activer(ch)
  tbl.Tera080Original1,tbl.Tera080Original2=original1,original2
  tbl.Tera080Type=elem
  tbl.Tera080Actif=true
+ ch.DestinyTeraVisual=elem
  return true,elem
 end
 
@@ -37,6 +38,7 @@ function M.desactiver(ch)
  local a,b=tbl.Tera080Original1,tbl.Tera080Original2
  local restore=a and b and ch.Element1==tbl.Tera080Type and ch.Element2==_DATA.DefaultElement
  if restore then TASK:WaitTask(ch:ChangeElement(a,b,false,false)) end
+ ch.DestinyTeraVisual=nil
  tbl.Tera080Actif=nil;tbl.Tera080Type=nil
  tbl.Tera080Original1=nil;tbl.Tera080Original2=nil
  return true,restore and 'type restauré' or 'type ultérieur conservé'
@@ -89,6 +91,7 @@ function M.nettoyer_equipe(team)
  if not team then return end
  for _,group in ipairs({team.Players,team.Guests}) do
   for i=0,group.Count-1 do
+   group[i].DestinyTeraVisual=nil
    local t=LTBL(group[i]);if t then
     t.Tera080Actif=nil;t.Tera080Type=nil;t.Tera080Original1=nil;t.Tera080Original2=nil
    end

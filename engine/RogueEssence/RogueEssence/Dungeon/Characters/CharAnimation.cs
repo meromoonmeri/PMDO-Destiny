@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RogueElements;
 using RogueEssence.Content;
@@ -182,6 +182,17 @@ namespace RogueEssence.Dungeon
             
             //draw sprite at current frame
             sheet.DrawChar(spriteBatch, charFrameType, InPlace, DirExt.AddAngles(CharDir, dirOffset), drawLoc.ToVector2(), determineFrame, Microsoft.Xna.Framework.Color.White * ((float)opacity / 255), ribbon);
+        }
+        // Visual overlay only: never mutate a globally cached sprite texture.
+        public int DestinyVisualOpacity => opacity;
+        public void DrawDestinyCrystal(SpriteBatch spriteBatch, Loc offset, CharSheet sheet)
+        {
+            if (opacity <= 0) return;
+            Loc drawLoc = GetDrawLoc(sheet, offset);
+            drawLoc.Y -= LocHeight;
+            double phase = (GraphicsManager.TotalFrameTick / (double)FrameTick.FrameToTick(1)) * Math.PI / 30.0;
+            float strength = (float)(0.15 + 0.08 * (1.0 + Math.Sin(phase)) / 2.0) * opacity / 255f;
+            sheet.DrawChar(spriteBatch, charFrameType, InPlace, DirExt.AddAngles(CharDir, dirOffset), drawLoc.ToVector2(), determineFrame, new Microsoft.Xna.Framework.Color(160, 220, 255) * strength);
         }
         public virtual Loc GetActionPoint(CharSheet sheet, ActionPointType pointType)
         {

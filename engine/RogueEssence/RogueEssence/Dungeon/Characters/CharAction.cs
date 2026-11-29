@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RogueElements;
 using RogueEssence.Content;
@@ -84,6 +84,8 @@ namespace RogueEssence.Dungeon
         public virtual void UpdateFrame() { currentAnim.UpdateFrame(); }
         public void UpdateDrawEffects(HashSet<DrawEffect> drawEffects) { currentAnim.UpdateDrawEffects(drawEffects); }
         public virtual Loc GetActionPoint(CharSheet sheet, ActionPointType pointType) { return currentAnim.GetActionPoint(sheet, pointType); }
+        public int DestinyVisualOpacity => currentAnim.DestinyVisualOpacity;
+        public void DrawDestinyCrystal(SpriteBatch spriteBatch, Loc offset, CharSheet sheet) { currentAnim.DrawDestinyCrystal(spriteBatch, offset, sheet); }
         public virtual void Draw(SpriteBatch spriteBatch, Loc offset, CharSheet sheet) { Draw(spriteBatch, offset, sheet, default); }
         internal virtual void Draw(SpriteBatch spriteBatch, Loc offset, CharSheet sheet, DestinyRibbon.Wear ribbon) { currentAnim.Draw(spriteBatch, offset, sheet, ribbon); }
         public Loc GetDrawLoc(Loc offset, CharSheet sheet) { return currentAnim.GetDrawLoc(sheet, offset); }
