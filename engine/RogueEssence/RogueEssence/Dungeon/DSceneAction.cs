@@ -16,7 +16,13 @@ namespace RogueEssence.Dungeon
 
         public IEnumerator<YieldInstruction> ProcessUseSkill(Character character, int skillSlot, ActionResult result)
         {
+            return ProcessUseSkill(character, skillSlot, result, false);
+        }
+
+        public IEnumerator<YieldInstruction> ProcessUseSkill(Character character, int skillSlot, ActionResult result, bool destinyZ)
+        {
             BattleContext context = new BattleContext(BattleActionType.Skill);
+            context.DestinyZRequest = destinyZ;
             context.User = character;
             context.UsageSlot = skillSlot;
 

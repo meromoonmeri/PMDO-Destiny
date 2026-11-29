@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using RogueEssence.Content;
 using RogueElements;
@@ -407,7 +407,7 @@ namespace RogueEssence.Dungeon
                     }
                 case GameAction.ActionType.UseSkill:
                     {
-                        yield return CoroutineManager.Instance.StartCoroutine(ProcessUseSkill(character, action[0], result));
+                        yield return CoroutineManager.Instance.StartCoroutine(ProcessUseSkill(character, action[0], result, action.ArgCount > 1 && action[1] == 8080));
                         break;
                     }
                 case GameAction.ActionType.UseItem:

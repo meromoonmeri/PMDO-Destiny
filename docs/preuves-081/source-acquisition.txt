@@ -1,0 +1,5 @@
+Dialogue Source appelé en carte de test et utilisé au clavier. Ce test ne vérifie pas le déplacement naturel jusqu’à la Source.
+[2026/11/29 15:13:42.691] [SE]:[SOURCE 081] menu démarré
+[2026/11/29 15:15:35.129] [SE]:[SOURCE 081] inventaire held_z_fire
+[2026/11/29 15:15:35.129] [SE]:[SOURCE 081] inventaire held_tera_normal
+[2026/11/29 15:15:35.129] [SE]:[SOURCE 081] Téra Explosion=true

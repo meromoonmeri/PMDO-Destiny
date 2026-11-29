@@ -1,0 +1,7 @@
+Banc contrôlé Linux, deux capacités en combat ; le compteur est réinitialisé manuellement, pas de transition naturelle.
+[2026/11/29 15:19:14.821] [SE]:[Z 081] action et dégâts OK inferno_overdrive
+[2026/11/29 15:19:15.148] [SE]:[Z 081] seconde action refusée
+[2026/11/29 15:19:15.148] [SE]:[Z 081] réinitialisation manuelle du compteur
+[2026/11/29 15:19:16.131] [SE]:[GIGA Z] charge terminée
+[2026/11/29 15:19:17.918] [SE]:[Z 081] action et dégâts OK ten_million_volt_thunderbolt
+[2026/11/29 15:19:17.919] [SE]:[Z 081] FIN OK

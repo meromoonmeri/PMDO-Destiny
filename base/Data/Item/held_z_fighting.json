@@ -14,8 +14,8 @@
         "fr": "Un Cristal Z à tenir. Sa capacité compatible nécessite la commande Z."
       }
     },
-    "Released": false,
-    "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+    "Released": true,
+    "Comment": "",
     "Sprite": "Ore_Red",
     "Icon": -1,
     "SortCategory": 1,

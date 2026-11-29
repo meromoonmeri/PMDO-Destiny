@@ -56,13 +56,28 @@ local function tera_source()
  end
 end
 
+local function cristaux_z_source()
+ local regles=require('destiny.z_regles_080').regles
+ local pages={};for i=1,math.ceil(#regles/6) do pages[i]='Cristaux Z '..i end;pages[#pages+1]='Annuler'
+ UI:BeginChoiceMenu('Quelle série de cristaux ?',pages,1,#pages);UI:WaitForChoice();local page=UI:ChoiceResult()
+ if not page or page<1 or page>math.ceil(#regles/6) then return end
+ local choices={};local start=(page-1)*6+1;local last=math.min(start+5,#regles)
+ for i=start,last do choices[#choices+1]=_DATA:GetItem(regles[i].cristal).Name:ToLocal() end;choices[#choices+1]='Annuler'
+ UI:BeginChoiceMenu('Quel Cristal Z ?',choices,1,#choices);UI:WaitForChoice();local pick=UI:ChoiceResult()
+ if not pick or pick<1 or pick>last-start+1 then return end
+ local entry=regles[start+pick-1];local team=_DATA.Save.ActiveTeam
+ if team:GetInvCount()>=team.MaxInv then UI:WaitShowDialogue('Ton sac est plein.');return end
+ team:AddToInv(RogueEssence.Dungeon.InvItem(entry.cristal))
+ UI:WaitShowDialogue('Cristal Z reçu ! Équipe-le, puis choisis une capacité compatible en donjon.')
+end
+
 function M.action(visite)
   GAME:CutsceneMode(true)
   UI:ResetSpeaker()
   local continuer = true
   local visiter = false
   while continuer do
-    local menus = { 'Mégaévoluer', 'Retrouver sa forme', 'Consulter le QI', 'Téracristallisation' }
+    local menus = { 'Mégaévoluer', 'Retrouver sa forme', 'Consulter le QI', 'Téracristallisation', 'Cristaux Z' }
     if visite then table.insert(menus, 'Rejoindre la Source irisée') end
     table.insert(menus, 'Partir')
     UI:BeginChoiceMenu('La Source lumineuse scintille...', menus, 1, #menus)
@@ -108,7 +123,9 @@ function M.action(visite)
       end
     elseif choix == 4 then
       tera_source()
-    elseif choix == 5 and visite then
+    elseif choix == 5 then
+      cristaux_z_source()
+    elseif choix == 6 and visite then
       visiter = true
       continuer = false
     else

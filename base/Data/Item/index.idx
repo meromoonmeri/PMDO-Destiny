@@ -84674,8 +84674,8 @@
           "fr": "Métallozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_fighting": {
@@ -84701,8 +84701,8 @@
           "fr": "Combazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_dragon": {
@@ -84728,8 +84728,8 @@
           "fr": "Dracozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_water": {
@@ -84755,8 +84755,8 @@
           "fr": "Aquazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_electric": {
@@ -84782,8 +84782,8 @@
           "fr": "Voltazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_fairy": {
@@ -84809,8 +84809,8 @@
           "fr": "Nymphézélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_fire": {
@@ -84836,8 +84836,8 @@
           "fr": "Pyrozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_ice": {
@@ -84863,8 +84863,8 @@
           "fr": "Cryozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_bug": {
@@ -84890,8 +84890,8 @@
           "fr": "Insectozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_normal": {
@@ -84917,8 +84917,8 @@
           "fr": "Normazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_grass": {
@@ -84944,8 +84944,8 @@
           "fr": "Florazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_poison": {
@@ -84971,8 +84971,8 @@
           "fr": "Toxizélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_psychic": {
@@ -84998,8 +84998,8 @@
           "fr": "Psychézélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_rock": {
@@ -85025,8 +85025,8 @@
           "fr": "Rocazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_ground": {
@@ -85052,8 +85052,8 @@
           "fr": "Terrazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_ghost": {
@@ -85079,8 +85079,8 @@
           "fr": "Spectrozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_dark": {
@@ -85106,8 +85106,8 @@
           "fr": "Ténébrozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_flying": {
@@ -85133,8 +85133,8 @@
           "fr": "Aérozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_catastropika": {
@@ -85160,8 +85160,8 @@
           "fr": "Pikazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_ten_million_volt_thunderbolt": {
@@ -85187,8 +85187,8 @@
           "fr": "Pikachazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_stoked_sparksurfer": {
@@ -85214,8 +85214,8 @@
           "fr": "Aloraïzélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_extreme_evoboost": {
@@ -85241,8 +85241,8 @@
           "fr": "Évolizélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_pulverizing_pancake": {
@@ -85268,8 +85268,8 @@
           "fr": "Ronflézélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_genesis_supernova": {
@@ -85295,8 +85295,8 @@
           "fr": "Mewzélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_sinister_arrow_raid": {
@@ -85322,8 +85322,8 @@
           "fr": "Archézélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_malicious_moonsault": {
@@ -85349,8 +85349,8 @@
           "fr": "Félinozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_oceanic_operetta": {
@@ -85376,8 +85376,8 @@
           "fr": "Oratozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_splintered_stormshards": {
@@ -85403,8 +85403,8 @@
           "fr": "Lougarozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_lets_snuggle_forever": {
@@ -85430,8 +85430,8 @@
           "fr": "Mimiquizélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_clangorous_soulblaze": {
@@ -85457,8 +85457,8 @@
           "fr": "Ékaïzélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_guardian_of_alola": {
@@ -85484,8 +85484,8 @@
           "fr": "Tokozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_searing_sunraze_smash": {
@@ -85511,8 +85511,8 @@
           "fr": "Solgazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_menacing_moonraze_maelstrom": {
@@ -85538,8 +85538,8 @@
           "fr": "Lunazélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_light_that_burns_the_sky": {
@@ -85565,8 +85565,8 @@
           "fr": "Ultranécrozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_z_soul_stealing_7_star_strike": {
@@ -85592,8 +85592,8 @@
           "fr": "Marshadozélite"
         }
       },
-      "Released": false,
-      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     }
   }

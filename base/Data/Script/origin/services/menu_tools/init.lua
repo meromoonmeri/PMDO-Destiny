@@ -64,6 +64,22 @@ function MenuTools:OnAddMenu(menu)
         if index <0 then index = math.min(1, menu.Choices.Count) end
         choices:Insert(index, RogueEssence.Menu.MenuTextChoice("OTH_RECRUIT", RogueEssence.StringKey("MENU_RECRUITMENT"):ToLocal(), function () _MENU:AddMenu(RecruitmentListMenu:new().menu, false) end))
         menu:ImportChoices(choices)
+    elseif RogueEssence.GameManager.Instance.CurrentScene == RogueEssence.Dungeon.DungeonScene.Instance and
+           menu:HasLabel() and menu.Label == labels.SKILL_CHOSEN_MENU then
+        local chosen=_DATA.Save.ActiveTeam.Players[menu.teamIndex]
+        if luanet.import_type('System.Object').ReferenceEquals(chosen, _DUNGEON.CurrentCharacter) and not require('destiny.z_joueur_081').utilisee() then
+            local options=require('destiny.z_regles_080').options(chosen,menu.skillSlot)
+            if #options==1 then
+                local choices=menu:ExportChoices();local slot=menu.skillSlot
+                choices:Insert(0,RogueEssence.Menu.MenuTextChoice('DESTINY_Z', 'Utiliser capacité Z',function()
+                    local action=RogueEssence.Dungeon.GameAction()
+                    action.Type=RogueEssence.Dungeon.GameAction.ActionType.UseSkill
+                    action.Dir=Direction.None;action:AddArg(slot);action:AddArg(8080)
+                    _MENU:ClearMenus();_MENU.EndAction=_DUNGEON:ProcessPlayerInput(action)
+                end))
+                menu:ImportChoices(choices)
+            end
+        end
     end
 end
 
@@ -71,6 +87,7 @@ end
 -- Subscribe to all channels this service wants callbacks from
 function MenuTools:Subscribe(med)
   med:Subscribe("MenuTools", EngineServiceEvents.MenuButtonPressed,        function() self.OnMenuButtonPressed() end )
+  med:Subscribe("MenuTools", EngineServiceEvents.DungeonSegmentEnd, function() require('destiny.z_joueur_081').reinitialiser() end )
   med:Subscribe("MenuTools", EngineServiceEvents.DungeonFloorExit, function() require("destiny.tera_080").nettoyer_equipe(_DATA.Save.ActiveTeam) end )
   med:Subscribe("MenuTools", EngineServiceEvents.AddMenu,                  function(_, args) self:OnAddMenu(args[0]) end )
 end

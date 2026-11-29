@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using RogueElements;
 using RogueEssence.Data;
 using System;
@@ -66,6 +66,8 @@ namespace RogueEssence.Dungeon
         /// For items, the item slot
         /// </summary>
         public int UsageSlot;
+        // Serialized in the GameAction arguments, never in character data.
+        public bool DestinyZRequest;
         /// <summary>
         /// Strikes that have currently been made in the BattleContext.
         /// </summary>
@@ -150,6 +152,7 @@ namespace RogueEssence.Dungeon
                 StrikeLandTiles = other.StrikeLandTiles;
             ActionType = other.ActionType;
             UsageSlot = other.UsageSlot;
+            DestinyZRequest = other.DestinyZRequest;
             StrikesMade = other.StrikesMade;
             Strikes = other.Strikes;
             HitboxAction = other.HitboxAction.Clone();

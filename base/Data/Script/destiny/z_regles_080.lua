@@ -1,5 +1,5 @@
 -- Règles d'admissibilité Z : aucune action ne lance ou ne consomme une capacité.
--- Les cristaux existent en fiches désactivées ; commande et acquisition restent à raccorder.
+-- Les cristaux sont distribués par la Source ; la conversion est par action.
 local M={}
 M.regles={}
 M.regles[#M.regles+1]={id="corkscrew_crash",genre="generic",cristal="held_z_steel",element="steel"}
@@ -21,7 +21,7 @@ M.regles[#M.regles+1]={id="never_ending_nightmare",genre="generic",cristal="held
 M.regles[#M.regles+1]={id="black_hole_eclipse",genre="generic",cristal="held_z_dark",element="dark"}
 M.regles[#M.regles+1]={id="supersonic_skystrike",genre="generic",cristal="held_z_flying",element="flying"}
 M.regles[#M.regles+1]={id="catastropika",genre="signature",cristal="held_z_catastropika",element="electric",base="volt_tackle",formes={["pikachu"]={0}}}
-M.regles[#M.regles+1]={id="ten_million_volt_thunderbolt",genre="signature",cristal="held_z_ten_million_volt_thunderbolt",element="electric",base="thunderbolt",formes={},blocage="Pikachu à Casquette non présent dans les données Pokémon du jeu."}
+M.regles[#M.regles+1]={id="ten_million_volt_thunderbolt",genre="signature",cristal="held_z_ten_million_volt_thunderbolt",element="electric",base="thunderbolt",formes={["pikachu"]={0}}}
 M.regles[#M.regles+1]={id="stoked_sparksurfer",genre="signature",cristal="held_z_stoked_sparksurfer",element="electric",base="thunderbolt",formes={["raichu"]={1}}}
 M.regles[#M.regles+1]={id="extreme_evoboost",genre="signature",cristal="held_z_extreme_evoboost",element="normal",base="last_resort",formes={["eevee"]={0}}}
 M.regles[#M.regles+1]={id="pulverizing_pancake",genre="signature",cristal="held_z_pulverizing_pancake",element="normal",base="giga_impact",formes={["snorlax"]={0}}}

@@ -145,8 +145,12 @@
     "crystal_name_fr": "Pikachazélite",
     "element": "electric",
     "base": "thunderbolt",
-    "species_forms": {},
-    "blocked_reason": "Pikachu à Casquette non présent dans les données Pokémon du jeu."
+    "species_forms": {
+      "pikachu": [
+        0
+      ]
+    },
+    "adaptation": "Pikachu ordinaire accepté, forme à Casquette absente du moteur."
   },
   {
     "id": "stoked_sparksurfer",
