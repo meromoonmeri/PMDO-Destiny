@@ -25,13 +25,44 @@ local function afficher_resultat(pokemon, ok, raison, texte_succes)
   end
 end
 
+local types_tera = {
+ {'Normal','normal'},{'Feu','fire'},{'Eau','water'},{'Plante','grass'},{'Électrik','electric'},
+ {'Glace','ice'},{'Combat','fighting'},{'Poison','poison'},{'Sol','ground'},{'Vol','flying'},
+ {'Psy','psychic'},{'Insecte','bug'},{'Roche','rock'},{'Spectre','ghost'},{'Dragon','dragon'},
+ {'Ténèbres','dark'},{'Acier','steel'},{'Fée','fairy'}
+}
+local function tera_source()
+ UI:BeginChoiceMenu('La Source Téra scintille...', {'Recevoir un talisman','Apprendre Téra Explosion','Retour'},1,3)
+ UI:WaitForChoice();local choix=UI:ChoiceResult()
+ if choix==1 then
+  UI:BeginChoiceMenu('Quel groupe de types ?',{'Normal à Fée 1','Normal à Fée 2','Normal à Fée 3','Annuler'},1,4)
+  UI:WaitForChoice();local page=UI:ChoiceResult();local t=nil
+  if page and page>=1 and page<=3 then
+   local options={};for i=(page-1)*6+1,page*6 do options[#options+1]=types_tera[i][1] end;options[#options+1]='Annuler'
+   UI:BeginChoiceMenu('Quel type Téra ?',options,1,#options);UI:WaitForChoice();local i=UI:ChoiceResult()
+   if i and i>=1 and i<=6 then t=types_tera[(page-1)*6+i] end
+  end
+  if t then
+   local team=_DATA.Save.ActiveTeam
+   if team:GetInvCount()>=team.MaxInv then UI:WaitShowDialogue('Ton sac est plein.')
+   else team:AddToInv(RogueEssence.Dungeon.InvItem('held_tera_'..t[2]));UI:WaitShowDialogue('Talisman Téra '..t[1]..' reçu ! Équipe-le, puis utilise-le en donjon.') end
+  end
+ elseif choix==2 then
+  local pokemon=selectionner()
+  if pokemon then
+   if pokemon:HasBaseSkill('tera_blast') then UI:WaitShowDialogue('Ce Pokémon connaît déjà Téra Explosion.')
+   elseif COMMON.LearnMoveFlow(pokemon,'tera_blast','Quelle capacité oublier pour apprendre Téra Explosion ?') then UI:WaitShowDialogue(pokemon:GetDisplayName(true)..' a appris Téra Explosion !') end
+  end
+ end
+end
+
 function M.action(visite)
   GAME:CutsceneMode(true)
   UI:ResetSpeaker()
   local continuer = true
   local visiter = false
   while continuer do
-    local menus = { 'Mégaévoluer', 'Retrouver sa forme', 'Consulter le QI' }
+    local menus = { 'Mégaévoluer', 'Retrouver sa forme', 'Consulter le QI', 'Téracristallisation' }
     if visite then table.insert(menus, 'Rejoindre la Source irisée') end
     table.insert(menus, 'Partir')
     UI:BeginChoiceMenu('La Source lumineuse scintille...', menus, 1, #menus)
@@ -75,7 +106,9 @@ function M.action(visite)
       if pokemon then
         UI:WaitShowDialogue(pokemon:GetDisplayName(true) .. ' possède ' .. qi.lire(pokemon) .. ' points de QI. La Source demande 410 points pour Mégaévoluer.')
       end
-    elseif choix == 4 and visite then
+    elseif choix == 4 then
+      tera_source()
+    elseif choix == 5 and visite then
       visiter = true
       continuer = false
     else

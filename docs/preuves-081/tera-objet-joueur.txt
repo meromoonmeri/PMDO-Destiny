@@ -1,0 +1,5 @@
+Banc moteur Linux 0.8.12 : utilisation objet tenue par ProcessUseItem, callback OnExit, sans navigation du menu.
+[2026/11/29 12:49:57.911] [SE]:[TERA JOUEUR] objet tenu utilisé, Téra Feu actif, talisman conservé
+[2026/11/29 12:49:58.290] [SE]:[TERA JOUEUR] seconde utilisation refusée
+[2026/11/29 12:49:58.296] [SE]:[TERA JOUEUR] nettoyage et OnRemove fin étage OK
+[2026/11/29 12:49:58.297] [SE]:[TERA JOUEUR] FIN OK

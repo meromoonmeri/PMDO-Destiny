@@ -11,7 +11,7 @@ index=obj('base/Data/Item/index.idx')
 for row in rows:
     ident=row['id']; kind=row['type']; item=obj('base/Data/Item/'+ident+'.json'); summary=index[ident]
     assert ident=='held_tera_'+kind and item['Sprite']=='Tera_Embleme_'+kind
-    assert not item['Released'] and not summary['Released'] and item['Name']==summary['Name']
+    assert item['Released']==summary['Released']==(kind!='stellar') and item['Name']==summary['Name']
     assert item['Icon']==summary['Icon'] and item['UsageType']==summary['UsageType']
     assert item['SortCategory']==summary['SortOrder'] and item['MaxStack']==summary['MaxStack']
     assert item['CannotDrop']==summary['CannotDrop'] and item['BagEffect']==summary['BagEffect']

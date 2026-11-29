@@ -16,7 +16,7 @@ for row in rows:
         image=Image.open(io.BytesIO(raw[8:8+size])); w,h,d,c=struct.unpack_from('<iiii',raw,size+8)
         assert d==0 and c==count and image.size==(w*c,h) and image.getbbox(),path
 skill=read('base/Data/Skill/tera_blast.json'); index=read('base/Data/Skill/index.idx')['tera_blast']
-assert not skill['Released'] and not index['Released']
+assert skill['Released'] and index['Released']
 assert skill['Name']==index['Name'] and skill['Desc']==index['Description']
 assert skill['Data']['Element']==index['Element']=='normal'
 assert skill['Data']['HitRate']==index['HitRate']==-1

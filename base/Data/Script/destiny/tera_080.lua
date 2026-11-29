@@ -1,5 +1,5 @@
 -- 0.8.0 : état Téra et sélection par action, sans modifier la fiche mise en cache.
--- L'activation de Tera080Actif n'est pas encore raccordée à une commande joueur.
+-- Les talismans tenus activent cet état pour l'étage via l'action d'objet native.
 local M = {}
 local noms = {
  normal='Normal', fire='Feu', water='Eau', grass='Plante', electric='Electrik',
@@ -69,6 +69,31 @@ function M.categorie(ch)
  local special=niveaux:AtkLevelMult(ch.MAtk,palier('mod_special_attack'))
  if atk>special then return kind.Physical end
  return kind.Magical
+end
+-- Utilisation rejouable via l'action native de l'objet tenu.
+function BATTLE_SCRIPT.Tera080_ValiderObjet(owner,ownerChar,context,args)
+ local ch=context.User
+ if not ch or context.UsageSlot~=-1 or not ch.EquippedItem or context.Item.ID~=ch.EquippedItem.ID or LTBL(ch).Tera080Actif==true then
+  context.CancelState.Cancel=true
+  _DUNGEON:LogMsg("Il faut tenir un talisman Téra et ne pas être déjà téracristallisé.")
+ end
+end
+function BATTLE_SCRIPT.Tera080_ActiverObjet(owner,ownerChar,context,args)
+ local ok,why=M.activer(context.User)
+ if ok then _DUNGEON:LogMsg(context.User:GetDisplayName(false).." s'est téracristallisé !")
+ else _DUNGEON:LogMsg("Téracristallisation impossible : "..why) end
+end
+-- La sortie d'étage appelle ensuite Character.OnRemove et restaure les types
+-- de forme. On retire aussi les données Lua persistantes, avant la sauvegarde.
+function M.nettoyer_equipe(team)
+ if not team then return end
+ for _,group in ipairs({team.Players,team.Guests}) do
+  for i=0,group.Count-1 do
+   local t=LTBL(group[i]);if t then
+    t.Tera080Actif=nil;t.Tera080Type=nil;t.Tera080Original1=nil;t.Tera080Original2=nil
+   end
+  end
+ end
 end
 function BATTLE_SCRIPT.Tera080_Preparer(owner,ownerChar,context,args)
  local elem,nom=M.selection(context.User)

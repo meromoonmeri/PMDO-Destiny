@@ -71,6 +71,7 @@ end
 -- Subscribe to all channels this service wants callbacks from
 function MenuTools:Subscribe(med)
   med:Subscribe("MenuTools", EngineServiceEvents.MenuButtonPressed,        function() self.OnMenuButtonPressed() end )
+  med:Subscribe("MenuTools", EngineServiceEvents.DungeonFloorExit, function() require("destiny.tera_080").nettoyer_equipe(_DATA.Save.ActiveTeam) end )
   med:Subscribe("MenuTools", EngineServiceEvents.AddMenu,                  function(_, args) self:OnAddMenu(args[0]) end )
 end
 

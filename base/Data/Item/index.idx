@@ -84141,7 +84141,7 @@
     "held_tera_normal": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84152,7 +84152,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84161,14 +84161,14 @@
           "fr": "Talisman Téra Normal"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_fire": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84179,7 +84179,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84188,14 +84188,14 @@
           "fr": "Talisman Téra Feu"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_water": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84206,7 +84206,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84215,14 +84215,14 @@
           "fr": "Talisman Téra Eau"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_grass": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84233,7 +84233,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84242,14 +84242,14 @@
           "fr": "Talisman Téra Plante"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_electric": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84260,7 +84260,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84269,14 +84269,14 @@
           "fr": "Talisman Téra Électrik"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_ice": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84287,7 +84287,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84296,14 +84296,14 @@
           "fr": "Talisman Téra Glace"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_fighting": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84314,7 +84314,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84323,14 +84323,14 @@
           "fr": "Talisman Téra Combat"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_poison": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84341,7 +84341,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84350,14 +84350,14 @@
           "fr": "Talisman Téra Poison"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_ground": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84368,7 +84368,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84377,14 +84377,14 @@
           "fr": "Talisman Téra Sol"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_flying": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84395,7 +84395,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84404,14 +84404,14 @@
           "fr": "Talisman Téra Vol"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_psychic": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84422,7 +84422,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84431,14 +84431,14 @@
           "fr": "Talisman Téra Psy"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_bug": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84449,7 +84449,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84458,14 +84458,14 @@
           "fr": "Talisman Téra Insecte"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_rock": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84476,7 +84476,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84485,14 +84485,14 @@
           "fr": "Talisman Téra Roche"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_ghost": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84503,7 +84503,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84512,14 +84512,14 @@
           "fr": "Talisman Téra Spectre"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_dragon": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84530,7 +84530,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84539,14 +84539,14 @@
           "fr": "Talisman Téra Dragon"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_dark": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84557,7 +84557,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84566,14 +84566,14 @@
           "fr": "Talisman Téra Ténèbres"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_steel": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84584,7 +84584,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84593,14 +84593,14 @@
           "fr": "Talisman Téra Acier"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_fairy": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
       "Icon": -1,
-      "UsageType": 0,
+      "UsageType": 1,
       "States": [
         {
           "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
@@ -84611,7 +84611,7 @@
           "type": "PMDC.Dungeon.HeldState"
         }
       ],
-      "MaxStack": 0,
+      "MaxStack": -1,
       "CannotDrop": false,
       "BagEffect": false,
       "Name": {
@@ -84620,8 +84620,8 @@
           "fr": "Talisman Téra Fée"
         }
       },
-      "Released": false,
-      "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
+      "Released": true,
+      "Comment": "",
       "SortOrder": 1
     },
     "held_tera_stellar": {

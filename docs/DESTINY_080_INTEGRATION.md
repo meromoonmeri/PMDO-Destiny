@@ -86,3 +86,7 @@ Cristaux Z : 35 fiches et index, noms français et anglais ; sprites de minerais
 Branche de travail choisie : `wip/reverie-integration-kingambit-cafe`. Les travaux 0.8.0 ont été apportés par avance rapide depuis `wip/destiny-0.8.0` : l'historique de Kingambit et la 0.7.8 sont conservés. Tous les travaux ultérieurs et la vérification de publication ciblent cette branche.
 
 État Téra : les fonctions `activer` et `desactiver` contrôlent le talisman, appliquent le type et restaurent les deux types précédents ; si un autre effet a changé le type entre-temps, il est conservé. Banc réel : les 18 types, refus des doubles activations, Stellaire refusé et Téra Explosion Feu infligeant des dégâts ; `preuves-080/tera-etat-activation-restauration.txt`. Activation par script seulement : menu, durée, animation couronne, fin d'étage/donjon, KO, retrait de l'équipement et sauvegarde/reprise ne sont pas raccordés ou validés.
+
+## Travail postérieur à la 0.8.0 : accès Téra
+
+À la Source, choix d'un talisman et apprentissage de Téra Explosion ; en donjon, équiper et utiliser le talisman active la Téra pour l'étage. Les 18 types standards sont activés ; Stellaire reste indisponible. Banc moteur : utilisation réelle du talisman Feu, réutilisation refusée, objet conservé, callback de sortie et restauration par OnRemove (`preuves-081/tera-objet-joueur.txt`). La navigation complète du menu Source, la progression naturelle, les KO, changements d'équipe et sauvegardes en cours d'étage restent à tester. Les capacités Z et la vidéo ne sont pas couvertes par ce changement.
