@@ -1,0 +1,97 @@
+[
+  {
+    "id": "held_tera_normal",
+    "type": "normal",
+    "sha256": "cc5459efe484974a94ab85b38a9c3f297d159f7e2b6e6c104e7a6795eb00ccd4"
+  },
+  {
+    "id": "held_tera_fire",
+    "type": "fire",
+    "sha256": "37b486dbef167d2b0d53795b3210020f3f6084f829e6d9f59772c610a6145792"
+  },
+  {
+    "id": "held_tera_water",
+    "type": "water",
+    "sha256": "21022c489808266fb23b1172722ee927405afe8105bc0d000e8f637889d5154a"
+  },
+  {
+    "id": "held_tera_grass",
+    "type": "grass",
+    "sha256": "cd98e6425d32310b163241a739571b14db2232d491b83904ed416144b0c7c35f"
+  },
+  {
+    "id": "held_tera_electric",
+    "type": "electric",
+    "sha256": "75f476a5ef884a165a7431c61548925200e1719003a7e82ab947b8c1f09153b1"
+  },
+  {
+    "id": "held_tera_ice",
+    "type": "ice",
+    "sha256": "9bbec51eeb3d18fe391405f9ffee1de7662b496d9abb4d9d924172a6af2e2daf"
+  },
+  {
+    "id": "held_tera_fighting",
+    "type": "fighting",
+    "sha256": "09c0b1e46e074f4f29b09dcedb6f8597f4cf12b694553eb81c02e69efb91c536"
+  },
+  {
+    "id": "held_tera_poison",
+    "type": "poison",
+    "sha256": "447f340dd7ccc52440466d3253fed5406e4099017aed777cb402d82d3330d222"
+  },
+  {
+    "id": "held_tera_ground",
+    "type": "ground",
+    "sha256": "cde87e88d253f907fda26d32a6791500ffc80af76e0d67f525625577e8e098f2"
+  },
+  {
+    "id": "held_tera_flying",
+    "type": "flying",
+    "sha256": "a941372eee4d3a42d92946e83100551916c56c34fb6c6cc7ed8817902718be0c"
+  },
+  {
+    "id": "held_tera_psychic",
+    "type": "psychic",
+    "sha256": "703238dd84fdc4296dafba7c3bc680318fc69c4fbd38af2272cc97face1e309d"
+  },
+  {
+    "id": "held_tera_bug",
+    "type": "bug",
+    "sha256": "6eb0acaffa0003703144b935ba7c85269bb85a0ba91588c7d5de85875adafe43"
+  },
+  {
+    "id": "held_tera_rock",
+    "type": "rock",
+    "sha256": "3ff40755c2eb1773aaaf653d3687f2427dd0d81d48f06ca459948d6af4c0aa05"
+  },
+  {
+    "id": "held_tera_ghost",
+    "type": "ghost",
+    "sha256": "1a903eb63851343aafe786f7d88b405ca25a5ab7d5f592b820d241081088e4ee"
+  },
+  {
+    "id": "held_tera_dragon",
+    "type": "dragon",
+    "sha256": "905bf0a297dd7865cdaeca8bd3e6a188f249478ce246a7e6a851bb526ef5e252"
+  },
+  {
+    "id": "held_tera_dark",
+    "type": "dark",
+    "sha256": "7d1c5977a538a0785017093027697d406413dbad43973e637d5377fd2bf9c2cc"
+  },
+  {
+    "id": "held_tera_steel",
+    "type": "steel",
+    "sha256": "5fc521bb80a6b570b22690e9b3b3359ae8e186fb614ae0d5f7acbf0eb0ab8736"
+  },
+  {
+    "id": "held_tera_fairy",
+    "type": "fairy",
+    "sha256": "ba2442ccaa96d0be9153af1135f438a8613c02452d07445c1d02a88f00a9dc6b"
+  },
+  {
+    "id": "held_tera_stellar",
+    "type": "stellar",
+    "sha256": "94ad4ae8ad25d147b00d03f6e956d71ec8b19c3d5220b74b0b6ac6e869779d06"
+  }
+]

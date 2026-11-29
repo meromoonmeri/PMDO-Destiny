@@ -1,0 +1,20 @@
+[2026/11/29 00:03:35.942] [SE]:[TERA OBJETS] normal equipe; activation manuelle -> normal
+[2026/11/29 00:03:35.946] [SE]:[TERA OBJETS] fire equipe; activation manuelle -> fire
+[2026/11/29 00:03:35.949] [SE]:[TERA OBJETS] water equipe; activation manuelle -> water
+[2026/11/29 00:03:35.951] [SE]:[TERA OBJETS] grass equipe; activation manuelle -> grass
+[2026/11/29 00:03:35.952] [SE]:[TERA OBJETS] electric equipe; activation manuelle -> electric
+[2026/11/29 00:03:35.954] [SE]:[TERA OBJETS] ice equipe; activation manuelle -> ice
+[2026/11/29 00:03:35.956] [SE]:[TERA OBJETS] fighting equipe; activation manuelle -> fighting
+[2026/11/29 00:03:35.958] [SE]:[TERA OBJETS] poison equipe; activation manuelle -> poison
+[2026/11/29 00:03:35.959] [SE]:[TERA OBJETS] ground equipe; activation manuelle -> ground
+[2026/11/29 00:03:35.960] [SE]:[TERA OBJETS] flying equipe; activation manuelle -> flying
+[2026/11/29 00:03:35.963] [SE]:[TERA OBJETS] psychic equipe; activation manuelle -> psychic
+[2026/11/29 00:03:35.966] [SE]:[TERA OBJETS] bug equipe; activation manuelle -> bug
+[2026/11/29 00:03:35.969] [SE]:[TERA OBJETS] rock equipe; activation manuelle -> rock
+[2026/11/29 00:03:35.971] [SE]:[TERA OBJETS] ghost equipe; activation manuelle -> ghost
+[2026/11/29 00:03:35.973] [SE]:[TERA OBJETS] dragon equipe; activation manuelle -> dragon
+[2026/11/29 00:03:35.976] [SE]:[TERA OBJETS] dark equipe; activation manuelle -> dark
+[2026/11/29 00:03:35.978] [SE]:[TERA OBJETS] steel equipe; activation manuelle -> steel
+[2026/11/29 00:03:35.981] [SE]:[TERA OBJETS] fairy equipe; activation manuelle -> fairy
+[2026/11/29 00:03:35.983] [SE]:[TERA OBJETS] stellaire equipe; activation non prise en charge
+[2026/11/29 00:03:35.985] [SE]:[TERA OBJETS V2] FIN OK 19 equipes; 18 types changes en banc, stellaire indisponible
