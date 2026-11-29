@@ -22,4 +22,4 @@ for r in regles:
  else:assert r['crystal']=='held_z_'+r['element']
 assert 'skill.Charges<=0' in source and 'skill.Sealed' in source and 'ch.Dead' in source
 assert 'category==1 or category==2' in source and 'regle.blocage' in source
-print('OK : 18 règles Z génériques, 17 signatures et références ; cristaux et activation non fournis.')
+print('OK : 18 règles Z génériques, 17 signatures et références ; activation et acquisition non fournies.')

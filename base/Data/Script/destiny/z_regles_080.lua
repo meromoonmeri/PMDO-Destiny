@@ -1,5 +1,5 @@
 -- Règles d'admissibilité Z : aucune action ne lance ou ne consomme une capacité.
--- Les identifiants de cristaux sont réservés mais ne sont pas encore des objets.
+-- Les cristaux existent en fiches désactivées ; commande et acquisition restent à raccorder.
 local M={}
 M.regles={}
 M.regles[#M.regles+1]={id="corkscrew_crash",genre="generic",cristal="held_z_steel",element="steel"}

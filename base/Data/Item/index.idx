@@ -84650,6 +84650,951 @@
       "Released": false,
       "Comment": "PROTOTYPE V2: symbol inside, no transformation or manual command installed",
       "SortOrder": 1
+    },
+    "held_z_steel": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Steelium Z",
+        "LocalTexts": {
+          "fr": "Métallozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_fighting": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Fightinium Z",
+        "LocalTexts": {
+          "fr": "Combazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_dragon": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Dragonium Z",
+        "LocalTexts": {
+          "fr": "Dracozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_water": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Waterium Z",
+        "LocalTexts": {
+          "fr": "Aquazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_electric": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Electrium Z",
+        "LocalTexts": {
+          "fr": "Voltazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_fairy": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Fairium Z",
+        "LocalTexts": {
+          "fr": "Nymphézélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_fire": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Firium Z",
+        "LocalTexts": {
+          "fr": "Pyrozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_ice": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Icium Z",
+        "LocalTexts": {
+          "fr": "Cryozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_bug": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Buginium Z",
+        "LocalTexts": {
+          "fr": "Insectozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_normal": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Normalium Z",
+        "LocalTexts": {
+          "fr": "Normazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_grass": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Grassium Z",
+        "LocalTexts": {
+          "fr": "Florazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_poison": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Poisonium Z",
+        "LocalTexts": {
+          "fr": "Toxizélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_psychic": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Psychium Z",
+        "LocalTexts": {
+          "fr": "Psychézélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_rock": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Rockium Z",
+        "LocalTexts": {
+          "fr": "Rocazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_ground": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Groundium Z",
+        "LocalTexts": {
+          "fr": "Terrazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_ghost": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Ghostium Z",
+        "LocalTexts": {
+          "fr": "Spectrozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_dark": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Darkinium Z",
+        "LocalTexts": {
+          "fr": "Ténébrozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_flying": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Flyinium Z",
+        "LocalTexts": {
+          "fr": "Aérozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_catastropika": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Pikanium Z",
+        "LocalTexts": {
+          "fr": "Pikazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_ten_million_volt_thunderbolt": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Pikashunium Z",
+        "LocalTexts": {
+          "fr": "Pikachazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_stoked_sparksurfer": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Aloraichium Z",
+        "LocalTexts": {
+          "fr": "Aloraïzélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_extreme_evoboost": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Eevium Z",
+        "LocalTexts": {
+          "fr": "Évolizélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_pulverizing_pancake": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Snorlium Z",
+        "LocalTexts": {
+          "fr": "Ronflézélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_genesis_supernova": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mewnium Z",
+        "LocalTexts": {
+          "fr": "Mewzélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_sinister_arrow_raid": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Decidium Z",
+        "LocalTexts": {
+          "fr": "Archézélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_malicious_moonsault": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Incinium Z",
+        "LocalTexts": {
+          "fr": "Félinozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_oceanic_operetta": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Primarium Z",
+        "LocalTexts": {
+          "fr": "Oratozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_splintered_stormshards": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Lycanium Z",
+        "LocalTexts": {
+          "fr": "Lougarozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_lets_snuggle_forever": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mimikium Z",
+        "LocalTexts": {
+          "fr": "Mimiquizélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_clangorous_soulblaze": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Kommonium Z",
+        "LocalTexts": {
+          "fr": "Ékaïzélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_guardian_of_alola": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Tapunium Z",
+        "LocalTexts": {
+          "fr": "Tokozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_searing_sunraze_smash": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Solganium Z",
+        "LocalTexts": {
+          "fr": "Solgazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_menacing_moonraze_maelstrom": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Lunalium Z",
+        "LocalTexts": {
+          "fr": "Lunazélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_light_that_burns_the_sky": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Ultranecrozium Z",
+        "LocalTexts": {
+          "fr": "Ultranécrozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
+    },
+    "held_z_soul_stealing_7_star_strike": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Marshadium Z",
+        "LocalTexts": {
+          "fr": "Marshadozélite"
+        }
+      },
+      "Released": false,
+      "Comment": "0.8.0 : ressource préparée ; acquisition et commande Z non raccordées.",
+      "SortOrder": 1
     }
   }
 }
