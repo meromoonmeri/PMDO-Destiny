@@ -1,0 +1,364 @@
+[
+  {
+    "id": "corkscrew_crash",
+    "kind": "generic",
+    "crystal": "held_z_steel",
+    "crystal_name_fr": "Métallozélite",
+    "element": "steel"
+  },
+  {
+    "id": "all_out_pummeling",
+    "kind": "generic",
+    "crystal": "held_z_fighting",
+    "crystal_name_fr": "Combazélite",
+    "element": "fighting"
+  },
+  {
+    "id": "devastating_drake",
+    "kind": "generic",
+    "crystal": "held_z_dragon",
+    "crystal_name_fr": "Dracozélite",
+    "element": "dragon"
+  },
+  {
+    "id": "hydro_vortex",
+    "kind": "generic",
+    "crystal": "held_z_water",
+    "crystal_name_fr": "Aquazélite",
+    "element": "water"
+  },
+  {
+    "id": "gigavolt_havoc",
+    "kind": "generic",
+    "crystal": "held_z_electric",
+    "crystal_name_fr": "Voltazélite",
+    "element": "electric"
+  },
+  {
+    "id": "twinkle_tackle",
+    "kind": "generic",
+    "crystal": "held_z_fairy",
+    "crystal_name_fr": "Nymphézélite",
+    "element": "fairy"
+  },
+  {
+    "id": "inferno_overdrive",
+    "kind": "generic",
+    "crystal": "held_z_fire",
+    "crystal_name_fr": "Pyrozélite",
+    "element": "fire"
+  },
+  {
+    "id": "subzero_slammer",
+    "kind": "generic",
+    "crystal": "held_z_ice",
+    "crystal_name_fr": "Cryozélite",
+    "element": "ice"
+  },
+  {
+    "id": "savage_spin_out",
+    "kind": "generic",
+    "crystal": "held_z_bug",
+    "crystal_name_fr": "Insectozélite",
+    "element": "bug"
+  },
+  {
+    "id": "breakneck_blitz",
+    "kind": "generic",
+    "crystal": "held_z_normal",
+    "crystal_name_fr": "Normazélite",
+    "element": "normal"
+  },
+  {
+    "id": "bloom_doom",
+    "kind": "generic",
+    "crystal": "held_z_grass",
+    "crystal_name_fr": "Florazélite",
+    "element": "grass"
+  },
+  {
+    "id": "acid_downpour",
+    "kind": "generic",
+    "crystal": "held_z_poison",
+    "crystal_name_fr": "Toxizélite",
+    "element": "poison"
+  },
+  {
+    "id": "shattered_psyche",
+    "kind": "generic",
+    "crystal": "held_z_psychic",
+    "crystal_name_fr": "Psychézélite",
+    "element": "psychic"
+  },
+  {
+    "id": "continental_crush",
+    "kind": "generic",
+    "crystal": "held_z_rock",
+    "crystal_name_fr": "Rocazélite",
+    "element": "rock"
+  },
+  {
+    "id": "tectonic_rage",
+    "kind": "generic",
+    "crystal": "held_z_ground",
+    "crystal_name_fr": "Terrazélite",
+    "element": "ground"
+  },
+  {
+    "id": "never_ending_nightmare",
+    "kind": "generic",
+    "crystal": "held_z_ghost",
+    "crystal_name_fr": "Spectrozélite",
+    "element": "ghost"
+  },
+  {
+    "id": "black_hole_eclipse",
+    "kind": "generic",
+    "crystal": "held_z_dark",
+    "crystal_name_fr": "Ténébrozélite",
+    "element": "dark"
+  },
+  {
+    "id": "supersonic_skystrike",
+    "kind": "generic",
+    "crystal": "held_z_flying",
+    "crystal_name_fr": "Aérozélite",
+    "element": "flying"
+  },
+  {
+    "id": "catastropika",
+    "kind": "signature",
+    "crystal": "held_z_catastropika",
+    "crystal_name_fr": "Pikazélite",
+    "element": "electric",
+    "base": "volt_tackle",
+    "species_forms": {
+      "pikachu": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "ten_million_volt_thunderbolt",
+    "kind": "signature",
+    "crystal": "held_z_ten_million_volt_thunderbolt",
+    "crystal_name_fr": "Pikachazélite",
+    "element": "electric",
+    "base": "thunderbolt",
+    "species_forms": {},
+    "blocked_reason": "Pikachu à Casquette non présent dans les données Pokémon du jeu."
+  },
+  {
+    "id": "stoked_sparksurfer",
+    "kind": "signature",
+    "crystal": "held_z_stoked_sparksurfer",
+    "crystal_name_fr": "Aloraïzélite",
+    "element": "electric",
+    "base": "thunderbolt",
+    "species_forms": {
+      "raichu": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "extreme_evoboost",
+    "kind": "signature",
+    "crystal": "held_z_extreme_evoboost",
+    "crystal_name_fr": "Évolizélite",
+    "element": "normal",
+    "base": "last_resort",
+    "species_forms": {
+      "eevee": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "pulverizing_pancake",
+    "kind": "signature",
+    "crystal": "held_z_pulverizing_pancake",
+    "crystal_name_fr": "Ronflézélite",
+    "element": "normal",
+    "base": "giga_impact",
+    "species_forms": {
+      "snorlax": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "genesis_supernova",
+    "kind": "signature",
+    "crystal": "held_z_genesis_supernova",
+    "crystal_name_fr": "Mewzélite",
+    "element": "psychic",
+    "base": "psychic",
+    "species_forms": {
+      "mew": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "sinister_arrow_raid",
+    "kind": "signature",
+    "crystal": "held_z_sinister_arrow_raid",
+    "crystal_name_fr": "Archézélite",
+    "element": "ghost",
+    "base": "spirit_shackle",
+    "species_forms": {
+      "decidueye": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "malicious_moonsault",
+    "kind": "signature",
+    "crystal": "held_z_malicious_moonsault",
+    "crystal_name_fr": "Félinozélite",
+    "element": "dark",
+    "base": "darkest_lariat",
+    "species_forms": {
+      "incineroar": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "oceanic_operetta",
+    "kind": "signature",
+    "crystal": "held_z_oceanic_operetta",
+    "crystal_name_fr": "Oratozélite",
+    "element": "water",
+    "base": "sparkling_aria",
+    "species_forms": {
+      "primarina": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "splintered_stormshards",
+    "kind": "signature",
+    "crystal": "held_z_splintered_stormshards",
+    "crystal_name_fr": "Lougarozélite",
+    "element": "rock",
+    "base": "stone_edge",
+    "species_forms": {
+      "lycanroc": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "lets_snuggle_forever",
+    "kind": "signature",
+    "crystal": "held_z_lets_snuggle_forever",
+    "crystal_name_fr": "Mimiquizélite",
+    "element": "fairy",
+    "base": "play_rough",
+    "species_forms": {
+      "mimikyu": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "clangorous_soulblaze",
+    "kind": "signature",
+    "crystal": "held_z_clangorous_soulblaze",
+    "crystal_name_fr": "Ékaïzélite",
+    "element": "dragon",
+    "base": "clanging_scales",
+    "species_forms": {
+      "kommo_o": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "guardian_of_alola",
+    "kind": "signature",
+    "crystal": "held_z_guardian_of_alola",
+    "crystal_name_fr": "Tokozélite",
+    "element": "fairy",
+    "base": "natures_madness",
+    "species_forms": {
+      "tapu_koko": [
+        0
+      ],
+      "tapu_lele": [
+        0
+      ],
+      "tapu_bulu": [
+        0
+      ],
+      "tapu_fini": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "searing_sunraze_smash",
+    "kind": "signature",
+    "crystal": "held_z_searing_sunraze_smash",
+    "crystal_name_fr": "Solgazélite",
+    "element": "steel",
+    "base": "sunsteel_strike",
+    "species_forms": {
+      "solgaleo": [
+        0
+      ],
+      "necrozma": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "menacing_moonraze_maelstrom",
+    "kind": "signature",
+    "crystal": "held_z_menacing_moonraze_maelstrom",
+    "crystal_name_fr": "Lunazélite",
+    "element": "ghost",
+    "base": "moongeist_beam",
+    "species_forms": {
+      "lunala": [
+        0
+      ],
+      "necrozma": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "light_that_burns_the_sky",
+    "kind": "signature",
+    "crystal": "held_z_light_that_burns_the_sky",
+    "crystal_name_fr": "Ultranécrozélite",
+    "element": "psychic",
+    "base": "photon_geyser",
+    "species_forms": {
+      "necrozma": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "soul_stealing_7_star_strike",
+    "kind": "signature",
+    "crystal": "held_z_soul_stealing_7_star_strike",
+    "crystal_name_fr": "Marshadozélite",
+    "element": "ghost",
+    "base": "spectral_thief",
+    "species_forms": {
+      "marshadow": [
+        0
+      ]
+    }
+  }
+]

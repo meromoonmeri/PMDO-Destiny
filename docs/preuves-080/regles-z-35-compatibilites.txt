@@ -1,0 +1,4 @@
+Banc moteur Linux 0.8.12 ; cristaux simulés par identifiants, objets non créés.
+[2026/11/29 11:13:06.618] [SE]:[REGLES Z] 35 règles et refus vérifiés
+[2026/11/29 11:13:06.632] [SE]:[REGLES Z] slots réels, PP, scellement, cristal, signature OK
+[2026/11/29 11:13:06.632] [SE]:[REGLES Z] FIN OK
