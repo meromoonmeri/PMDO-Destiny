@@ -529,9 +529,21 @@ namespace RogueEssence.Dungeon
         /// <summary>
         /// When the character is removed from the map, we need to revert form changes and remove statuses
         /// </summary>
-        public void OnRemove()
+        // A genuine KO or removal resets both the visual and the Lua state.
+        // Reviver effects that cancel a KO do not reach the Dead branch.
+        private void DestinyClearTeraState()
         {
             DestinyTeraVisual = null;
+            if (LuaData == null) return;
+            LuaData["Tera080Actif"] = null;
+            LuaData["Tera080Type"] = null;
+            LuaData["Tera080Original1"] = null;
+            LuaData["Tera080Original2"] = null;
+        }
+
+        public void OnRemove()
+        {
+            DestinyClearTeraState();
             clearStatus(false);
 
             //Do not refresh types and intrinsics from the character to avoid triggering effects on death that have been wiped
@@ -858,6 +870,7 @@ namespace RogueEssence.Dungeon
         {
             HP = 0;
             Dead = true;
+            DestinyClearTeraState();
 
 
             //yield return CoroutineManager.Instance.StartCoroutine(OnDeath());
@@ -897,6 +910,7 @@ namespace RogueEssence.Dungeon
             //TODO: refactor this code into OnDeath now that it can cancel properly   
             if (Dead)
             {
+                DestinyClearTeraState();
                 if (MemberTeam is ExplorerTeam)
                 {
 

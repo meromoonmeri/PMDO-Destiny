@@ -1,0 +1,180 @@
+[2026/11/29 17:28:42.542] =========================================
+
+[2026/11/29 17:28:42.551] SESSION STARTED: 2026/11/29 17:28:42
+
+[2026/11/29 17:28:42.551] Version: 0.8.12.0
+
+[2026/11/29 17:28:42.551] .NET 8.0.34
+
+[2026/11/29 17:28:42.551] =========================================
+
+[2026/11/29 17:28:42.579] -----------------------------------------
+
+[2026/11/29 17:28:42.579] -----------------------------------------
+
+[2026/11/29 17:28:43.177] FNA3D Driver: OpenGL
+
+[2026/11/29 17:28:43.177] OpenGL Renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+
+[2026/11/29 17:28:43.177] OpenGL Driver: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+
+[2026/11/29 17:28:43.177] OpenGL Vendor: Mesa
+
+[2026/11/29 17:28:43.179] MojoShader Profile: glsl120
+
+[2026/11/29 17:28:43.212] [SE]:Initialized Lua 5.4
+
+[2026/11/29 17:28:43.212] [SE]:Importing .NET packages..
+
+[2026/11/29 17:28:43.220] [SE]: **- Lua engine started! -**
+
+[2026/11/29 17:29:08.003] [SE]:Exposing game engine components instances..
+
+[2026/11/29 17:29:08.044] [SE]:Exposing script interface..
+
+[2026/11/29 17:29:08.096] [SE]:Setting up lua globals..
+
+[2026/11/29 17:29:08.097] [SE]:Setting up lua paths..
+
+[2026/11/29 17:29:08.108] [SE]:Setting up lua functions...
+
+[2026/11/29 17:29:08.108] [SE]:Setting up debug functions...
+
+[2026/11/29 17:29:08.111] [SE]:Setting up default script vars...
+
+[2026/11/29 17:29:08.117] [SE]:Caching common lib...
+
+[2026/11/29 17:29:08.139] [SE]:Loading events...
+
+[2026/11/29 17:29:08.158] [SE]:Installing game interface functions..
+
+[2026/11/29 17:29:08.165] [SE]:DebugTools:initialize()
+
+[2026/11/29 17:29:08.169] [SE]:Registered service DebugTools!
+
+[2026/11/29 17:29:08.171] [SE]:UpgradeTools:initialize()
+
+[2026/11/29 17:29:08.171] [SE]:Registered service UpgradeTools!
+
+[2026/11/29 17:29:08.173] [SE]:MenuTools:initialize()
+
+[2026/11/29 17:29:08.173] [SE]:Registered service MenuTools!
+
+[2026/11/29 17:29:08.174] [SE]:[PMD:Destiny] Service destiny_title_anim (Jour & Nuit separes + Opening) initialise.
+
+[2026/11/29 17:29:08.175] [SE]:Registered service DestinyTitleAnim!
+
+[2026/11/29 17:29:08.176] [SE]:Registered service StatueKangourex!
+
+[2026/11/29 17:29:08.180] [SE]:Registered service NiloTemoin!
+
+[2026/11/29 17:29:08.185] [SE]: **- Lua engine ready! -**
+
+[2026/11/29 17:29:08.185] [SE]:
+<!> ExampleSvc: Init..
+
+[2026/11/29 17:29:20.761] LuaEngine.OnMusicChange()..
+
+[2026/11/29 17:29:25.618] LuaEngine.LoadSavedData()..
+
+[2026/11/29 17:29:25.620] LuaEngine.LoadSavedData()..
+
+[2026/11/29 17:29:29.337] LuaEngine.LoadSavedData()..
+
+[2026/11/29 17:29:29.394] Zone Seed: 16146186480044938032
+
+[2026/11/29 17:29:29.395] Zone.OnInit(): Initializing the zone..
+
+[2026/11/29 17:29:29.398] Loading rsground file: intro_halo
+
+[2026/11/29 17:29:29.478] Completed file load.
+
+[2026/11/29 17:29:29.486] GroundMap.OnInit(): Initializing the map..
+
+[2026/11/29 17:29:29.489] GroundMap.LoadScriptEvents(): Added event Init to map intro_halo!
+
+[2026/11/29 17:29:29.490] GroundMap.LoadScriptEvents(): Added event Enter to map intro_halo!
+
+[2026/11/29 17:29:29.490] GroundMap.LoadScriptEvents(): Added event Exit to map intro_halo!
+
+[2026/11/29 17:29:29.490] GroundMap.LoadScriptEvents(): Added event Update to map intro_halo!
+
+[2026/11/29 17:29:29.490] GroundMap.LoadScriptEvents(): Added event GameSave to map intro_halo!
+
+[2026/11/29 17:29:29.490] GroundMap.LoadScriptEvents(): Added event GameLoad to map intro_halo!
+
+[2026/11/29 17:29:29.495] LuaEngine.OnGroundMapInit()..
+
+[2026/11/29 17:29:29.535] LuaEngine.SaveData()..
+
+[2026/11/29 17:29:29.652] LuaEngine.SaveData()..
+
+[2026/11/29 17:29:29.667] LuaEngine.OnGroundMapEnter()..
+
+[2026/11/29 17:29:29.668] LuaEngine.OnGroundMapExit()..
+
+[2026/11/29 17:29:29.669] GroundMap.~GroundMap(): Finalizing intro_halo..
+
+[2026/11/29 17:29:29.669] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Init!
+
+[2026/11/29 17:29:29.669] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Enter!
+
+[2026/11/29 17:29:29.669] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Exit!
+
+[2026/11/29 17:29:29.669] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.Update!
+
+[2026/11/29 17:29:29.669] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.GameSave!
+
+[2026/11/29 17:29:29.669] ScriptEvent.DoCleanup(): Doing cleanup on CURMAPSCR.GameLoad!
+
+[2026/11/29 17:29:29.673] Zone.~Zone(): Finalizing personality_test..
+
+[2026/11/29 17:29:30.123] Zone Seed: 495054906764368416
+
+[2026/11/29 17:29:30.123] Zone.OnInit(): Initializing the zone..
+
+[2026/11/29 17:29:30.124] Zone.LoadScriptEvents(): Added event Init to zone ambush_forest!
+
+[2026/11/29 17:29:30.125] Zone.LoadScriptEvents(): Added event EnterSegment to zone ambush_forest!
+
+[2026/11/29 17:29:30.125] Zone.LoadScriptEvents(): Added event ExitSegment to zone ambush_forest!
+
+[2026/11/29 17:29:30.125] Zone.LoadScriptEvents(): Added event Rescued to zone ambush_forest!
+
+[2026/11/29 17:29:30.126] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.Init!
+
+[2026/11/29 17:29:30.126] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.EnterSegment!
+
+[2026/11/29 17:29:30.126] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.ExitSegment!
+
+[2026/11/29 17:29:30.126] ScriptEvent.ReloadEvent(): Reloading event CURZONESCR.Rescued!
+
+[2026/11/29 17:29:30.126] [SE]:=>> Init_ambush_forest
+
+[2026/11/29 17:29:30.128] Zone Seed: 495054906764368416
+
+[2026/11/29 17:29:30.132] Map Count: 0
+
+[2026/11/29 17:29:30.132] Map Seed: 0
+
+[2026/11/29 17:29:30.397] Steps:
+
+
+[2026/11/29 17:29:30.437] Map.OnInit(): Initializing the map..
+
+[2026/11/29 17:29:30.439] LuaEngine.OnDungeonMapInit()..
+
+[2026/11/29 17:29:31.188] LuaEngine.OnMusicChange()..
+
+[2026/11/29 17:29:32.558] LuaEngine.OnDungeonMapEnter()..
+
+[2026/11/29 17:29:33.878] [SE]:[TERA KO] AVANT dead=false type=water actif=true visuel=water
+
+[2026/11/29 17:29:33.881] [SE]:[TERA KO] KO dead=true type=water actif=nil visuel=nil
+
+[2026/11/29 17:29:33.882] [SE]:[TERA KO] REANIME dead=false type=fire actif=nil visuel=nil
+
+[2026/11/29 17:29:33.883] [SE]:[TERA KO] REACTIVATION OK
+
+[2026/11/29 17:29:33.883] [SE]:[TERA KO] FIN OK
+
