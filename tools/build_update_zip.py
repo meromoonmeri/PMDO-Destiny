@@ -26,6 +26,12 @@ def is_ignored_runtime_entry(name: str, include_engine: bool) -> bool:
     """Ignore per-run logs, and ignore Destiny.exe/.pdb when engine C# sources did not change."""
     if name.endswith('/'):
         return True
+    # Never replace or schedule deletion of player saves, irrespective of case.
+    parts = name.replace('\\', '/').split('/')
+    if parts and parts[0].lower() == 'pmdo-destiny':
+        parts = parts[1:]
+    if parts and parts[0].lower() == 'save':
+        return True
     if name.startswith('PMDO-Destiny/LOG/') or name == 'LOG' or name.startswith('LOG/'):
         return True
     if not include_engine:
@@ -188,7 +194,7 @@ def build_update_zip(
             f'Moteur inclus     : {"oui" if include_engine else "non (aucun changement C#)"}',
             '',
             'INSTALLATION :',
-            '1. Fermez le jeu s’il est ouvert et sauvegardez votre dossier SAVE si souhaité.',
+            '1. Fermez le jeu s’il est ouvert et sauvegardez votre dossier SAVE.',
             '2. Extrayez ce ZIP dans le même dossier parent qui contient déjà « PMDO-Destiny »',
             '   (les dossiers PMDO-Destiny/Data, Content, etc. fusionnent), puis acceptez de',
             '   REMPLACER les fichiers existants.',

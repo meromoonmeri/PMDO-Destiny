@@ -89,6 +89,17 @@ jobs:
           full=release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip
           update=release-artifact/PMDO-Destiny-Update-0.7.8-to-0.8.0.zip
           unzip -tq "$full" >/dev/null
+          # Do not distribute or overwrite personal saves in the complete archive.
+          python3 - "$full" <<'PYZIP'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              for name in archive.namelist():
+                  parts = name.replace('\\', '/').lower().split('/')
+                  if parts and parts[0] == 'pmdo-destiny':
+                      parts = parts[1:]
+                  if len(parts) > 1 and parts[0] == 'save' and not name.endswith('/'):
+                      raise SystemExit('Unexpected save file in full package: ' + name)
+          PYZIP
           python3 tools/build_update_zip.py --new-zip "$full" --prev-zip previous/PMDO-Destiny-Windows-x64-0.7.8.zip --prev-version 0.7.8 --new-version 0.8.0 --output "$update" --summary-file release-artifact/update-summary.json --include-engine
           unzip -tq "$update" >/dev/null
           ( cd release-artifact; sha256sum PMDO-Destiny-Windows-x64-0.8.0.zip > PMDO-Destiny-Windows-x64-0.8.0.zip.sha256; sha256sum PMDO-Destiny-Update-0.7.8-to-0.8.0.zip > PMDO-Destiny-Update-0.7.8-to-0.8.0.zip.sha256 )
@@ -100,7 +111,7 @@ jobs:
           [ "$ref" = "$TARGET" ]
           cp docs/DESTINY_080_RELEASE.md release-notes.md
           printf '\n\nBuild vérifié : https://github.com/%s/actions/runs/%s\n' "$GITHUB_REPOSITORY" "$RUN_ID" >> release-notes.md
-          gh release create v0.8.0 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title 'Pokémon Mystery Dungeon: Destiny 0.8.0' --notes-file release-notes.md \
+          gh release create v0.8.0 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title 'Pokémon Mystery Dungeon: Destiny 0.8.0' --prerelease --notes-file release-notes.md \
             release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip \
             release-artifact/PMDO-Destiny-Windows-x64-0.8.0.zip.sha256 \
             release-artifact/PMDO-Destiny-Update-0.7.8-to-0.8.0.zip \

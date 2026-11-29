@@ -70,6 +70,24 @@ class TestBuildUpdateZip(unittest.TestCase):
                 bat = zf.read('PMDO-Destiny/NETTOYER_ANCIENS_FICHIERS_0.6.0.bat').decode('utf-8')
                 self.assertIn(r'Data\Ground\old.rsground', bat)
 
+    def test_delta_never_overwrites_or_deletes_saves(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            old, new, output = td/'old.zip', td/'new.zip', td/'update.zip'
+            _make_zip(old, {'PMDO-Destiny/SAVE/removed.rssv': b'original',
+                            'PMDO-Destiny/save/changed.rssv': b'original',
+                            'PMDO-Destiny/Data/obsolete.txt': b'old'})
+            _make_zip(new, {'PMDO-Destiny/save/changed.rssv': b'changed',
+                            'PMDO-Destiny/SAVE/new.rssv': b'new'})
+            summary = build_update_zip.build_update_zip(
+                new, build_update_zip.local_zip_index(old), output, '0.7.8', '0.8.0', True)
+            self.assertEqual((summary['added_count'], summary['changed_count'], summary['removed_count']), (0, 0, 1))
+            with zipfile.ZipFile(output) as zf:
+                self.assertFalse(any('/save/' in name.lower() for name in zf.namelist()))
+                cleanup = zf.read('PMDO-Destiny/NETTOYER_ANCIENS_FICHIERS_0.8.0.bat').decode('utf-8')
+                self.assertNotIn('save', cleanup.lower())
+                self.assertIn('obsolete.txt', cleanup)
+
     def test_delta_with_engine_includes_exe_and_pdb(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             td = Path(tmp)
