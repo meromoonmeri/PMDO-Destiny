@@ -15,9 +15,9 @@
       }
     },
     "Desc": {
-      "DefaultText": "Blasts nearby foes with crystalline energy. Its type follows the active Tera type.",
+      "DefaultText": "Blasts nearby foes with crystalline energy. When Terastallized, its type and attack category adapt to the user.",
       "LocalTexts": {
-        "fr": "Libère une pluie de cristaux sur les ennemis proches. Son type suit le type Téra actif."
+        "fr": "Libère des cristaux sur les ennemis proches. En Téra, son type et sa catégorie physique ou spéciale s’adaptent au lanceur."
       }
     },
     "Released": false,

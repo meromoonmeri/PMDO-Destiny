@@ -1,0 +1,7 @@
+[2026/11/29 00:01:02.171] [SE]:[TERA CATEGORIE] hors Téra, égalité, physique, spéciale, palier attaque OK
+[2026/11/29 00:01:02.176] [SE]:[TERA CATEGORIE] palier attaque spéciale OK
+[2026/11/29 00:01:02.331] [SE]:[TERA 080] PREPARER actif=false element=normal variante=Normal categorie=Magical: 2
+[2026/11/29 00:01:06.039] [SE]:[TERA CATEGORIE] action réelle active=false dégâts et cache OK
+[2026/11/29 00:01:06.043] [SE]:[TERA 080] PREPARER actif=true element=fire variante=Feu categorie=Physical: 1
+[2026/11/29 00:01:09.639] [SE]:[TERA CATEGORIE] action réelle active=true dégâts et cache OK
+[2026/11/29 00:01:09.640] [SE]:[TERA CATEGORIE] FIN OK

@@ -51,7 +51,7 @@ Le moteur inclut désormais le rendu de pli local réalisé pour Psycho-Pulvéri
 
 ## Téra Explosion
 
-La fiche, son index, le module et les 57 banques de charge, pluie et impact sont raccordés aux données du jeu. La capacité et l'index restent désactivés : la commande de téracristallisation, la distribution des objets et l'accès du joueur à la capacité ne sont pas encore en place. Sans état Téra actif, l'attaque reste de type Normal ; les 18 types existants sont pris en charge en sélection dynamique. Stellaire reste visuel uniquement car il n'existe pas dans les éléments du moteur. La catégorie reste spéciale : la sélection physique/spéciale n'est pas encore implémentée.
+La fiche, son index, le module et les 57 banques de charge, pluie et impact sont raccordés aux données du jeu. La capacité et l'index restent désactivés : la commande de téracristallisation, la distribution des objets et l'accès du joueur à la capacité ne sont pas encore en place. Sans état Téra actif, l'attaque reste de type Normal ; les 18 types existants sont pris en charge en sélection dynamique. Stellaire reste visuel uniquement car il n'existe pas dans les éléments du moteur. Hors Téra, elle reste spéciale ; en Téra, sa catégorie suit la plus forte des deux attaques en tenant compte des paliers standards. Les modificateurs indirects des talents et objets ne sont pas encore pris en compte dans ce choix.
 
 Banc réalisé avec les fichiers exacts du jeu assemblé : 21 actions (18 types, deux essais inactifs et repli Stellaire), six ennemis, un ennemi hors zone et un allié témoins ; le cache partagé de la fiche et de l'animation est resté intact. FIN OK, voir `preuves-080/tera-explosion-integree-21-actions.txt`. L'état actif était fourni par le banc : cet essai ne valide pas une commande de joueur ni les immunités et tous les terrains.
 
@@ -74,3 +74,5 @@ Le menu de la Source appelle la séquence Éclipse-Prisme V2 avant de promouvoir
 ## Patati-Patattrape
 
 Le banc `patati-masquage-et-combat.txt` a vérifié l'expiration automatique du masquage, la réapparition des deux personnages sans ajouter le statut `none` et une attaque complète avec dégâts et tirage de l'effet secondaire. Il emploie un moteur Linux recompilé à partir d'une variante locale de RogueEssence 0.8.12 avec le même raccord de masquage ; le build de la branche entière reste à vérifier. Le tirage rare KO ne s'est pas déclenché dans cet essai et l'interruption réelle de la coroutine n'a pas été reproduite. La fiche Z reste désactivée en attendant l'accès joueur.
+
+Banc catégorie Téra : égalité et état inactif spéciaux, attaque supérieure physique, attaque spéciale supérieure spéciale, inversion par les deux paliers, puis deux actions réelles avec dégâts et fiche en cache inchangée (`preuves-080/tera-categorie-physique-speciale.txt`). L'état Téra a été forcé par le banc, pas activé par une commande joueur.

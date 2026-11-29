@@ -24,4 +24,7 @@ assert any(e['Value'].get('Script')=='Tera080_Preparer' for e in skill['Data']['
 events=(R/'base/Data/Script/origin/event_battle.lua').read_text(encoding='utf-8-sig')
 module=(R/'base/Data/Script/destiny/tera_080.lua').read_text(encoding='utf-8-sig')
 assert "require 'destiny.tera_080'" in events and 'function BATTLE_SCRIPT.Tera080_Preparer(' in module
+assert 'context.Data.Category=M.categorie(context.User)' in module
+assert "palier('mod_attack')" in module and "palier('mod_special_attack')" in module
+assert 'AtkLevelMult' in module and 'if atk>special' in module
 print('OK : Téra Explosion et 57 banques raccordées. Accès joueur non inclus dans ce contrôle.')
