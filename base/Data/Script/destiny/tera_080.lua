@@ -1,5 +1,5 @@
--- 0.8.0, brique expérimentale : sélection par action, sans modifier la fiche mise en cache.
--- L'activation de l'état Tera080Actif n'est PAS encore une commande joueur.
+-- 0.8.0 : état Téra et sélection par action, sans modifier la fiche mise en cache.
+-- L'activation de Tera080Actif n'est pas encore raccordée à une commande joueur.
 local M = {}
 local noms = {
  normal='Normal', fire='Feu', water='Eau', grass='Plante', electric='Electrik',
@@ -7,6 +7,41 @@ local noms = {
  psychic='Psy', bug='Insecte', rock='Roche', ghost='Spectre', dragon='Dragon',
  dark='Tenebres', steel='Acier', fairy='Fee'
 }
+-- Transforme le porteur d'un talisman reconnu. Les règles de fréquence et le
+-- déclenchement par le joueur seront gérés par le système de commandes.
+-- L'état ne change qu'après la transformation de type réussie.
+function M.activer(ch)
+ if not ch or ch.Dead then return false,'Pokémon indisponible' end
+ local tbl=LTBL(ch)
+ if not tbl then return false,'Données personnelles indisponibles' end
+ if tbl.Tera080Actif == true then return false,'Déjà téracristallisé' end
+ local item=ch.EquippedItem
+ local id=item and item.ID or ''
+ local elem=string.match(id,'^held_tera_(%a+)$')
+ if not elem or not noms[elem] then return false,'Talisman Téra non pris en charge' end
+ local original1,original2=ch.Element1,ch.Element2
+ TASK:WaitTask(ch:ChangeElement(elem,_DATA.DefaultElement,false,false))
+ if ch.Element1~=elem or ch.Element2~=_DATA.DefaultElement then return false,'Changement de type refusé' end
+ tbl.Tera080Original1,tbl.Tera080Original2=original1,original2
+ tbl.Tera080Type=elem
+ tbl.Tera080Actif=true
+ return true,elem
+end
+
+-- Rend le type antérieur uniquement s'il n'a pas été modifié depuis Téra.
+-- Cela évite d'écraser un changement de type effectué par un autre effet.
+function M.desactiver(ch)
+ if not ch then return false,'Pokémon indisponible' end
+ local tbl=LTBL(ch)
+ if not tbl or tbl.Tera080Actif~=true then return false,'Téra inactive' end
+ local a,b=tbl.Tera080Original1,tbl.Tera080Original2
+ local restore=a and b and ch.Element1==tbl.Tera080Type and ch.Element2==_DATA.DefaultElement
+ if restore then TASK:WaitTask(ch:ChangeElement(a,b,false,false)) end
+ tbl.Tera080Actif=nil;tbl.Tera080Type=nil
+ tbl.Tera080Original1=nil;tbl.Tera080Original2=nil
+ return true,restore and 'type restauré' or 'type ultérieur conservé'
+end
+
 function M.selection(ch)
  local tbl=LTBL(ch)
  -- Sans état actif, Téra Explosion reste du type Normal, quelle que soit

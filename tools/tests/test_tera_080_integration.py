@@ -24,6 +24,9 @@ assert any(e['Value'].get('Script')=='Tera080_Preparer' for e in skill['Data']['
 events=(R/'base/Data/Script/origin/event_battle.lua').read_text(encoding='utf-8-sig')
 module=(R/'base/Data/Script/destiny/tera_080.lua').read_text(encoding='utf-8-sig')
 assert "require 'destiny.tera_080'" in events and 'function BATTLE_SCRIPT.Tera080_Preparer(' in module
+assert 'function M.activer(ch)' in module and 'function M.desactiver(ch)' in module
+assert 'tbl.Tera080Original1,tbl.Tera080Original2=original1,original2' in module
+assert 'tbl.Tera080Actif=true' in module and 'tbl.Tera080Actif=nil' in module
 assert 'context.Data.Category=M.categorie(context.User)' in module
 assert "palier('mod_attack')" in module and "palier('mod_special_attack')" in module
 assert 'AtkLevelMult' in module and 'if atk>special' in module
