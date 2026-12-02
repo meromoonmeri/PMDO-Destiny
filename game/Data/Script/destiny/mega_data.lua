@@ -13,6 +13,7 @@ return {
   ["chandelure"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Lugulabre" } } },
   ["charizard"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Dracaufeu X" } } },
   ["chesnaught"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Blindépique" } } },
+  ["clefable"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Mélodelfe" } } },
   ["darkrai"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Darkrai" } } },
   ["delphox"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Goupelin" } } },
   ["dragonite"] = { bases = { 0 }, megas = { { forme = 1, nom = "Méga-Dracolosse" } } },

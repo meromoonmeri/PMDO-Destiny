@@ -2485,6 +2485,7 @@ namespace RogueEssence.Dungeon
         //DRAWING LOGIC
 
         const int STATUS_FRAME_LENGTH = 5;
+        public const string DESTINY_STONE_STATUS = "statue_mortelle";
 
         [NonSerialized]
         private CharAction currentCharAction;
@@ -2776,6 +2777,9 @@ namespace RogueEssence.Dungeon
         public void Draw(SpriteBatch spriteBatch, Loc offset)
         {
             CharSheet sheet = GraphicsManager.GetChara(Appearance.ToCharID());
+            // Statue de pierre (Rayon de la Mort d'Yveltal) : copie « pierre » de la planche, comme la copie de nuit.
+            if (StatusEffects.ContainsKey(DESTINY_STONE_STATUS))
+                sheet = sheet.GetDestinyStoneCopy();
             // Preserve the disguise: its cosmetic cannot reveal the real wearer.
             DestinyRibbon.Wear ribbon = Appearance == CurrentForm ? DestinyRibbon.From(this, Appearance) : default;
             if (ribbon.Ink == 0)

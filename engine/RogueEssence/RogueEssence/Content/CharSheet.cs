@@ -159,6 +159,7 @@ namespace RogueEssence.Content
         }
 
         private CharSheet destinyNightCopy;
+        private CharSheet destinyStoneCopy;
         private bool destinyNightGraded;
         private byte[] destinyRibbonAlpha;
         private Dictionary<(int, Dir8, bool, DestinyRibbon.Fit, DestinyRibbon.Kind, Loc), DestinyRibbon.Pose> destinyRibbonPoses;
@@ -207,6 +208,11 @@ namespace RogueEssence.Content
                 destinyNightCopy.Dispose();
                 destinyNightCopy = null;
             }
+            if (destinyStoneCopy != null)
+            {
+                destinyStoneCopy.Dispose();
+                destinyStoneCopy = null;
+            }
             destinyRibbonAlpha = null;
             destinyRibbonPoses = null;
             base.Dispose();
@@ -225,6 +231,109 @@ namespace RogueEssence.Content
             Texture2D texture = new Texture2D(device, Width, Height);
             texture.SetData(pixels);
             return new CharSheet(texture, TileWidth, TileHeight, ShadowSize, AnimData, OffsetData) { destinyNightGraded = true };
+        }
+
+        /// <summary>
+        /// Copie « statue de pierre » (statut statue_mortelle du Rayon de la Mort d'Yveltal) : gris pierre
+        /// postérisé, contour sombre et fissures rouge sombre déterministes. Même cycle de vie que la copie de nuit.
+        /// </summary>
+        public CharSheet GetDestinyStoneCopy()
+        {
+            if (destinyStoneCopy == null)
+                destinyStoneCopy = CreateDestinyStoneCopy();
+            return destinyStoneCopy;
+        }
+
+        private static readonly Color[] destinyStonePalette = {
+            new Color(44, 40, 44), new Color(76, 71, 72), new Color(108, 102, 99),
+            new Color(140, 133, 126), new Color(172, 165, 155), new Color(204, 198, 186) };
+        private static readonly Color destinyStoneCrack = new Color(70, 16, 24);
+
+        private static uint DestinyStoneHash(int x, int y)
+        {
+            unchecked
+            {
+                uint h = (uint)x * 374761393u + (uint)y * 668265263u;
+                h = (h ^ (h >> 13)) * 1274126177u;
+                return h ^ (h >> 16);
+            }
+        }
+
+        private CharSheet CreateDestinyStoneCopy()
+        {
+            Color[] pixels = new Color[Width * Height];
+            baseTexture.GetData(pixels);
+            Color[] stone = new Color[pixels.Length];
+            const int cell = 7;
+            for (int yy = 0; yy < Height; yy++)
+            {
+                for (int xx = 0; xx < Width; xx++)
+                {
+                    int ii = yy * Width + xx;
+                    Color pixel = pixels[ii];
+                    int alpha = pixel.A;
+                    if (alpha == 0)
+                    {
+                        stone[ii] = pixel;
+                        continue;
+                    }
+                    // PNG prémultipliés : on retrouve la couleur source, comme DestinyNightGrade.
+                    int r = Math.Min(255, pixel.R * 255 / alpha);
+                    int g = Math.Min(255, pixel.G * 255 / alpha);
+                    int b = Math.Min(255, pixel.B * 255 / alpha);
+                    double lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
+                    double t = Math.Clamp((lum - 0.05) / 0.82, 0.0, 0.999);
+                    uint grain = DestinyStoneHash(xx * 3 + 1, yy * 5 + 2);
+                    double dither = ((xx ^ yy) & 1) == 0 ? 0.035 : -0.035;
+                    if ((grain & 31) == 0) dither -= 0.17;
+                    int level = Math.Clamp((int)((t + dither) * destinyStonePalette.Length), 0, destinyStonePalette.Length - 1);
+                    Color c = destinyStonePalette[level];
+
+                    // Contour : un voisin transparent (ou hors planche) donne la pierre la plus sombre.
+                    bool edge = xx == 0 || yy == 0 || xx == Width - 1 || yy == Height - 1
+                        || pixels[ii - 1].A < 96 || pixels[ii + 1].A < 96 || pixels[ii - Width].A < 96 || pixels[ii + Width].A < 96;
+                    if (edge)
+                        c = destinyStonePalette[0];
+                    else
+                    {
+                        // Fissures : frontières d'un Voronoï sur grille décalée, une frontière sur trois environ.
+                        int cx = xx / cell, cy = yy / cell;
+                        double best = double.MaxValue, second = double.MaxValue;
+                        int bestX = 0, bestY = 0, secondX = 0, secondY = 0;
+                        for (int oy = -1; oy <= 1; oy++)
+                        {
+                            for (int ox = -1; ox <= 1; ox++)
+                            {
+                                int gx = cx + ox, gy = cy + oy;
+                                uint h = DestinyStoneHash(gx, gy);
+                                double px = gx * cell + (h & 255) / 255.0 * cell;
+                                double py = gy * cell + ((h >> 8) & 255) / 255.0 * cell;
+                                double dist = Math.Sqrt((xx - px) * (xx - px) + (yy - py) * (yy - py));
+                                if (dist < best)
+                                {
+                                    second = best; secondX = bestX; secondY = bestY;
+                                    best = dist; bestX = gx; bestY = gy;
+                                }
+                                else if (dist < second)
+                                {
+                                    second = dist; secondX = gx; secondY = gy;
+                                }
+                            }
+                        }
+                        int ax = Math.Min(bestX * 7919 + bestY, secondX * 7919 + secondY);
+                        int bx = Math.Max(bestX * 7919 + bestY, secondX * 7919 + secondY);
+                        bool crack = (DestinyStoneHash(ax, bx) % 3) == 0;
+                        if (crack && second - best < 0.55)
+                            c = destinyStoneCrack;
+                        else if (crack && second - best < 1.25)
+                            c = destinyStonePalette[Math.Max(0, level - 2)];
+                    }
+                    stone[ii] = new Color(c.R * alpha / 255, c.G * alpha / 255, c.B * alpha / 255, alpha);
+                }
+            }
+            Texture2D texture = new Texture2D(device, Width, Height);
+            texture.SetData(stone);
+            return new CharSheet(texture, TileWidth, TileHeight, ShadowSize, AnimData, OffsetData);
         }
 
         internal static Color DestinyNightGrade(Color pixel)
