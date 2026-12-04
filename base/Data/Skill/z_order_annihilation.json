@@ -1,0 +1,179 @@
+{
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Z-Order Annihilation",
+      "LocalTexts": {
+        "fr": "Annihilation Ordre-Z"
+      }
+    },
+    "Desc": {
+      "DefaultText": "After obtaining Z-Power, the user, Zygarde, soars into the air and fires a devastating beam that tears a giant Z-shaped fissure across the room, blasting foes as it is carved. In its Complete Forme, it fires a colossal cannon beam from its core.",
+      "LocalTexts": {
+        "fr": "Baigné dans la Force Z, Zygarde s'envole et tire un rayon dévastateur qui ouvre une fissure en Z géante dans la salle et pulvérise les ennemis à mesure qu'elle se grave. En Forme Parfaite, il tire un colossal rayon-canon depuis son noyau."
+      }
+    },
+    "Released": false,
+    "Comment": "Z signature Destiny (Zygarde)",
+    "IndexNum": 902,
+    "BaseCharges": 1,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 31
+      },
+      "TargetAlignments": 4,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [],
+      "ActionFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "ground",
+      "Category": 1,
+      "HitRate": -1,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 200
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='z_order_annihilation',Defaut='F0',Formes={F0={{Anims={{'ZygardeV1_Ordre_Arriere_50','Back',2,8},{'ZygardeV1_Ordre_Avant_50','Front',2,8}},Cacher=300,GarderOmbre=true,Son='DUN_Fly',Attente=30},{Son='DUN_Charge_Beam',Attente=52},{Son='DUN_Hyper_Beam',Secousse={2,6,130},Attente=10}},F1={{Anims={{'ZygardeV1_Ordre_Arriere_10','Back',2,8},{'ZygardeV1_Ordre_Avant_10','Front',2,8}},Cacher=300,GarderOmbre=true,Son='DUN_Fly',Attente=30},{Son='DUN_Charge_Beam',Attente=52},{Son='DUN_Hyper_Beam',Secousse={2,6,130},Attente=10}},F2={{Anims={{'ZygardeV1_Ordre_Arriere_Parfait','Back',2,8},{'ZygardeV1_Ordre_Avant_Parfait','Front',2,8}},Cacher=368,GarderOmbre=true,Son='DUN_Fly',Attente=30},{Son='EVT_EP_Palkia_Charge',Attente=100},{Son='DUN_Roar_of_Time',Attente=0},{Son='DUN_Hyper_Beam',Secousse={4,9,150},Attente=10}}}}"
+          }
+        }
+      ],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='zygarde',Especes={zygarde={Anims={{'ZygardeV1_Impact','Front',2,40}},Son='DUN_Earth_Power',Secousse={2,4,10},Attente=6}}}"
+          }
+        }
+      ],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_SalleFin",
+            "ArgTable": "{Nom='z_order_annihilation',Defaut='F0',Formes={F0={{Jusqua=300,Son='EVT_EP_Pitfall_Land',Secousse={1,3,10},Montrer=true,Attente=12}},F1={{Jusqua=300,Son='EVT_EP_Pitfall_Land',Secousse={1,3,10},Montrer=true,Attente=12}},F2={{Jusqua=368,Son='EVT_EP_Pitfall_Land',Secousse={2,4,12},Montrer=true,Attente=12}}}}"
+          }
+        }
+      ],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Explosion",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 3,
+          "MaxShake": 6,
+          "MaxShakeTime": 14
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
+        "Process": 0,
+        "AnimOverride": 0
+      }
+    }
+  }
+}

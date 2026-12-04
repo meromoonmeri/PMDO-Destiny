@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -44,7 +44,7 @@
       "HitTiles": false,
       "BurstTiles": 0,
       "HitArea": 0,
-      "Range": 2,
+      "Range": 4,
       "Speed": 10,
       "CharAnimData": {
         "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
@@ -66,12 +66,12 @@
           "finished": false,
           "Offset": 0,
           "Anim": {
-            "AnimIndex": "ChoupinovaV2_VentFeerique",
-            "FrameTime": 1,
+            "AnimIndex": "ChoupinovaV3_VentFeerique",
+            "FrameTime": 4,
             "StartFrame": -1,
             "EndFrame": -1,
             "AnimDir": -1,
-            "Alpha": 200,
+            "Alpha": 255,
             "AnimFlip": 0
           },
           "Movement": {
@@ -82,7 +82,7 @@
           "RepeatY": true,
           "FadeIn": 12,
           "FadeOut": 25,
-          "TotalTime": 190,
+          "TotalTime": 120,
           "Layer": 4,
           "Color": "255, 255, 255, 255"
         },
@@ -146,6 +146,18 @@
             "Script": "ChoupinovaV2_Rotation",
             "ArgTable": "{}"
           }
+        },
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='twinkle_tackle',Etapes={{Anims={{'ChoupinovaV3_Salle_Arriere','Back',2},{'ChoupinovaV3_Salle_Avant','Front',2}},Son='DUN_Lovely_Kiss',Attente=70},{Anims={{'ChoupinovaV3_Persistance','Front',3}},Attente=0}}}"
+          }
         }
       ],
       "OnActions": [],
@@ -168,8 +180,8 @@
       "ElementEffects": [],
       "IntroFX": [],
       "HitFX": {
-        "Delay": 42,
-        "AbsoluteDelay": true,
+        "Delay": 0,
+        "AbsoluteDelay": false,
         "Sound": "DUN_Sweet_Kiss",
         "Emitter": {
           "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
@@ -179,8 +191,8 @@
           "Anim": {
             "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
             "Anim": {
-              "AnimIndex": "ChoupinovaV2_Coeurs_Impact",
-              "FrameTime": 2,
+              "AnimIndex": "ChoupinovaV3_Coeurs_Impact",
+              "FrameTime": 1,
               "StartFrame": -1,
               "EndFrame": -1,
               "AnimDir": -1,

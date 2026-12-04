@@ -1,0 +1,179 @@
+{
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Distortion World Rupture",
+      "LocalTexts": {
+        "fr": "Fracture du Monde Distorsion"
+      }
+    },
+    "Desc": {
+      "DefaultText": "After obtaining Z-Power, the user, Giratina, drags every foe in the room into the Distortion World and shatters the inverted reality around them. Surrounding walls are destroyed.",
+      "LocalTexts": {
+        "fr": "Baigné dans la Force Z, Giratina entraîne tous les ennemis de la salle dans le Monde Distorsion et brise la réalité inversée autour d'eux. Les murs alentour sont détruits."
+      }
+    },
+    "Released": false,
+    "Comment": "Z signature Destiny (Giratina)",
+    "IndexNum": 901,
+    "BaseCharges": 1,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 31
+      },
+      "TargetAlignments": 4,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [],
+      "ActionFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "ghost",
+      "Category": 1,
+      "HitRate": -1,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 200
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='distortion_world_rupture',Etapes={{Anims={{'GiratinaV2_Plongee_Arriere','Back',1,0},{'GiratinaV2_Plongee_Avant','Front',1,0}},Son='DUN_Shadow_Sneak',Attente=18},{Cacher=290,Son='EVT_EP_Darkrai_Portal',Attente=30},{Anims={{'GiratinaV2_Eveil','Front',1,0}},Son='DUN_Night_Shade_2',Attente=20},{Voile={Banque='GiratinaV1_Monde',FT=3,Entree=30,Sortie=40,Duree=1200,Mouvement={0,-12},Couche='Bottom'},Son='DUN_Ominous_Wind',Attente=28},{Son='EVT_Roar',Secousse={3,6,28},Attente=64},{Son='DUN_Shadow_Sneak',Attente=12},{Anims={{'GiratinaV1_Fracture','Back',1,6},{'GiratinaV2_Voyage','Back',1,6}},Son='EVT_CH20_Tower_Cracks',Attente=32},{Son='_UNK_DUN_Shatter',Secousse={3,7,50},Murs={Rayon=4,Debut=0,Duree=50,Sens=1,N=9,Son='_UNK_DUN_Break'}},{Son='DUN_Night_Shade_3',Attente=22},{Anims={{'GiratinaV2_Emergence','Front',1,0}},Son='EVT_EP_Darkrai_Portal_Break',Attente=36},{Montrer=true,Son='DUN_Dark_Pulse',Secousse={2,5,20},Anims={{'GiratinaV1_Persistance','Back',3}},Attente=8}}}"
+          }
+        }
+      ],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='giratina',Especes={giratina={Anims={{'GiratinaV1_Impact','Front',1,46}},Son='DUN_Night_Shade_3',Attente=13}}}"
+          }
+        }
+      ],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_VoileFin",
+            "ArgTable": "{Sortie=40}"
+          }
+        }
+      ],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Shadow_Force",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 3,
+          "MaxShake": 6,
+          "MaxShakeTime": 16
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
+        "Process": 0,
+        "AnimOverride": 0
+      }
+    }
+  }
+}

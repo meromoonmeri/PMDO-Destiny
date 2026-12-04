@@ -85595,6 +85595,222 @@
       "Released": true,
       "Comment": "",
       "SortOrder": 1
+    },
+    "held_z_distortion_world_rupture": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Giratinium Z",
+        "LocalTexts": {
+          "fr": "Giratinazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_z_order_annihilation": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Zygardium Z",
+        "LocalTexts": {
+          "fr": "Zygardazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_absolute_truth_blaze": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Reshiramium Z",
+        "LocalTexts": {
+          "fr": "Reshiramazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_supreme_ideal_thunderstrike": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Zekromium Z",
+        "LocalTexts": {
+          "fr": "Zekromazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_primal_continent_cataclysm": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Groudonium Z",
+        "LocalTexts": {
+          "fr": "Groudonazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_primal_ocean_deluge": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Kyogrium Z",
+        "LocalTexts": {
+          "fr": "Kyograzélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_ultimate_sky_ascension": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Rayquazium Z",
+        "LocalTexts": {
+          "fr": "Rayquazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_oblivion_death_ray": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": -1,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Yveltalium Z",
+        "LocalTexts": {
+          "fr": "Yveltazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
     }
   }
 }

@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -36,61 +36,30 @@
     "BaseCharges": 1,
     "Strikes": 1,
     "HitboxAction": {
-      "$type": "RogueEssence.Dungeon.DashAction, RogueEssence",
-      "Anim": {
-        "AnimIndex": "",
-        "FrameTime": 1,
-        "StartFrame": -1,
-        "EndFrame": -1,
-        "AnimDir": -1,
-        "Alpha": 255,
-        "AnimFlip": 0
-      },
-      "AnimOffset": 0,
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
       "Emitter": {
-        "$type": "RogueEssence.Content.AfterImageEmitter, RogueEssence",
-        "AnimTime": 8,
-        "BurstTime": 1,
-        "Alpha": 128,
-        "AlphaSpeed": 0
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
       },
-      "WideAngle": 0,
-      "SnapBack": false,
-      "CharAnim": 5,
-      "AppearanceMod": 0,
       "HitTiles": false,
-      "Range": 2,
-      "StopAtHit": true,
-      "StopAtWall": true,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 5
+      },
       "TargetAlignments": 4,
       "TileEmitter": {
-        "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
-        "LocHeight": 0,
-        "finished": false,
-        "Offset": 0,
-        "Anim": {
-          "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
-          "Anim": {
-            "AnimIndex": "Night_Slash",
-            "FrameTime": 1,
-            "StartFrame": -1,
-            "EndFrame": -1,
-            "AnimDir": -1,
-            "Alpha": 255,
-            "AnimFlip": 0
-          },
-          "TotalTime": 0,
-          "Cycles": 1,
-          "FrameOffset": 0
-        },
-        "Layer": 2,
-        "UseDest": false
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
       },
       "PreActions": [],
       "ActionFX": {
         "Delay": 0,
         "AbsoluteDelay": false,
-        "Sound": "DUN_Shadow_Sneak",
+        "Sound": "",
         "Emitter": {
           "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
           "LocHeight": 0
@@ -158,6 +127,18 @@
             "Script": "FaucheV1_Charge",
             "ArgTable": "{}"
           }
+        },
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='soul_stealing_7_star_strike',Etapes={{Anims={{'FaucheV2_Ombres_Arriere','Back',2},{'FaucheV2_Ombres_Avant','Front',2}},Son='DUN_Shadow_Sneak',Secousse={1,2,40},Attente=50},{Anims={{'FaucheV2_Persistance','Back',3}},Attente=0}}}"
+          }
         }
       ],
       "OnActions": [],
@@ -178,38 +159,68 @@
       "OnHitTiles": [],
       "AfterActions": [],
       "ElementEffects": [],
-      "IntroFX": [],
-      "HitFX": {
-        "Delay": 64,
-        "AbsoluteDelay": true,
-        "Sound": "DUN_Sucker_Punch",
-        "Emitter": {
-          "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
-          "LocHeight": 0,
-          "finished": false,
-          "Offset": 0,
-          "Anim": {
-            "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
-            "Anim": {
-              "AnimIndex": "FaucheV1_Impact",
-              "FrameTime": 1,
-              "StartFrame": -1,
-              "EndFrame": -1,
-              "AnimDir": -1,
-              "Alpha": 255,
-              "AnimFlip": 0
+      "IntroFX": [
+        {
+          "Delay": 26,
+          "AbsoluteDelay": false,
+          "Sound": "DUN_Snadow_Sneak_2",
+          "Emitter": {
+            "$type": "RogueEssence.Content.BetweenEmitter, RogueEssence",
+            "LocHeight": 0,
+            "finished": false,
+            "AnimBack": {
+              "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "FaucheV2_Engloutir_Arriere",
+                "FrameTime": 1,
+                "StartFrame": -1,
+                "EndFrame": -1,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
             },
-            "TotalTime": 0,
-            "Cycles": 1,
-            "FrameOffset": 0
+            "AnimFront": {
+              "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "FaucheV2_Engloutir_Avant",
+                "FrameTime": 1,
+                "StartFrame": -1,
+                "EndFrame": -1,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            },
+            "HeightBack": 0,
+            "HeightFront": 0,
+            "Offset": 0
           },
-          "Layer": 2,
-          "UseDest": false
+          "ScreenMovement": {
+            "MinShake": 0,
+            "MaxShake": 0,
+            "MaxShakeTime": 0
+          }
+        }
+      ],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Shadow_Force",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
         },
         "ScreenMovement": {
-          "MinShake": 0,
-          "MaxShake": 2,
-          "MaxShakeTime": 12
+          "MinShake": 3,
+          "MaxShake": 6,
+          "MaxShakeTime": 18
         }
       },
       "HitCharAction": {

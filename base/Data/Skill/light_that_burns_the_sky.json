@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -36,7 +36,7 @@
     "BaseCharges": 1,
     "Strikes": 1,
     "HitboxAction": {
-      "$type": "RogueEssence.Dungeon.OffsetAction, RogueEssence",
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
       "Emitter": {
         "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
         "LocHeight": 0
@@ -44,7 +44,7 @@
       "HitTiles": false,
       "BurstTiles": 0,
       "HitArea": 0,
-      "Range": 2,
+      "Range": 4,
       "Speed": 10,
       "CharAnimData": {
         "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
@@ -137,6 +137,18 @@
             "Script": "ApocalypseV1_Charge",
             "ArgTable": "{}"
           }
+        },
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='light_that_burns_the_sky',Etapes={{Anims={{'ApocalypseV2_Ciel','Front',1,98}},Son='DUN_Charge_Beam_2',Attente=30},{Son='DUN_Hyper_Beam',Secousse={1,3,50},Attente=48},{Anims={{'ApocalypseV2_Pluie','Front',1,98}},Son='_UNK_DUN_Spreading_Light',Secousse={2,4,90},Attente=72},{Anims={{'ApocalypseV2_Persistance','Front',3}},Attente=0}}}"
+          }
         }
       ],
       "OnActions": [],
@@ -185,8 +197,8 @@
       "ElementEffects": [],
       "IntroFX": [],
       "HitFX": {
-        "Delay": 64,
-        "AbsoluteDelay": true,
+        "Delay": 0,
+        "AbsoluteDelay": false,
         "Sound": "DUN_Hyper_Beam",
         "Emitter": {
           "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
@@ -196,7 +208,7 @@
           "Anim": {
             "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
             "Anim": {
-              "AnimIndex": "ApocalypseV1_Impact",
+              "AnimIndex": "ApocalypseV2_Colonne",
               "FrameTime": 1,
               "StartFrame": -1,
               "EndFrame": -1,
@@ -208,13 +220,13 @@
             "Cycles": 1,
             "FrameOffset": 0
           },
-          "Layer": 2,
+          "Layer": 3,
           "UseDest": false
         },
         "ScreenMovement": {
-          "MinShake": 0,
-          "MaxShake": 2,
-          "MaxShakeTime": 12
+          "MinShake": 3,
+          "MaxShake": 6,
+          "MaxShakeTime": 18
         }
       },
       "HitCharAction": {

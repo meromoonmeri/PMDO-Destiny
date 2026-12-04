@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -36,14 +36,16 @@
     "BaseCharges": 1,
     "Strikes": 1,
     "HitboxAction": {
-      "$type": "RogueEssence.Dungeon.AttackAction, RogueEssence",
-      "HitTiles": false,
-      "BurstTiles": 0,
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
       "Emitter": {
-        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
         "LocHeight": 0
       },
-      "WideAngle": 0,
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
       "CharAnimData": {
         "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
         "ActionType": 5
@@ -114,14 +116,27 @@
           },
           "Value": {
             "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
-            "Script": "ColereV1_Charge",
-            "ArgTable": "{}"
+            "Script": "DestinyZV3_SalleEspece",
+            "ArgTable": "{Nom='guardian_of_alola',Defaut='tapu_koko',Especes={tapu_koko={{Anims={{'GardienV1_Koko_Salle_Arriere','Back',1},{'GardienV1_Koko_Salle_Avant','Front',1}},Son='DUN_Charge',Attente=30},{Son='DUN_Discharge',Secousse={2,4,74},Murs={Rayon=4,Debut=8,Duree=58,Sens=1,N=4}},{Son='DUN_Flash_Cannon',Attente=6},{Anims={{'GardienV1_Koko_Persistance','Back',3}},Attente=0}},tapu_lele={{Anims={{'GardienV1_Lele_Salle_Arriere','Back',1},{'GardienV1_Lele_Salle_Avant','Front',1}},Son='DUN_Psych_Up',Attente=30},{Son='DUN_Psybeam',Secousse={2,4,74},Murs={Rayon=4,Debut=8,Duree=58,Sens=-1,N=6}},{Son='DUN_Flash_Cannon',Attente=6},{Anims={{'GardienV1_Lele_Persistance','Back',3}},Attente=0}},tapu_bulu={{Anims={{'GardienV1_Bulu_Salle_Arriere','Back',1},{'GardienV1_Bulu_Salle_Avant','Front',1}},Son='DUN_Magical_Leaf',Attente=30},{Son='DUN_Seed_Flare',Secousse={2,4,74},Murs={Rayon=4,Debut=8,Duree=58,Sens=1,N=3}},{Son='DUN_Flash_Cannon',Attente=6},{Anims={{'GardienV1_Bulu_Persistance','Back',3}},Attente=0}},tapu_fini={{Anims={{'GardienV1_Fini_Salle_Arriere','Back',1},{'GardienV1_Fini_Salle_Avant','Front',1}},Son='_UNK_DUN_Water_Charge',Attente=30},{Son='DUN_Aurora_Beam',Secousse={2,4,74},Murs={Rayon=4,Debut=8,Duree=58,Sens=-1,N=5}},{Son='DUN_Flash_Cannon',Attente=6},{Anims={{'GardienV1_Fini_Persistance','Back',3}},Attente=0}}}}"
           }
         }
       ],
       "OnActions": [],
       "BeforeExplosions": [],
-      "BeforeHits": [],
+      "BeforeHits": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='tapu_koko',Especes={tapu_koko={Anims={{'GardienV1_Koko_Impact','Front',1,46}},Son='DUN_Thunder_Fang',Secousse={2,4,14},Attente=14},tapu_lele={Anims={{'GardienV1_Lele_Impact','Front',1,46}},Son='DUN_Psycho_Boost',Secousse={2,4,14},Attente=14},tapu_bulu={Anims={{'GardienV1_Bulu_Impact','Front',1,46}},Son='DUN_Wood_Hammer',Secousse={2,4,14},Attente=14},tapu_fini={Anims={{'GardienV1_Fini_Impact','Front',1,46}},Son='DUN_Surf',Secousse={2,4,14},Attente=14}}}"
+          }
+        }
+      ],
       "OnHits": [
         {
           "Key": {

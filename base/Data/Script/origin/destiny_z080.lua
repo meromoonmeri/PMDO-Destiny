@@ -854,3 +854,374 @@ function BATTLE_SCRIPT.TrouNoirV2_BriserMurs(owner, ownerChar, context, args)
 end
 
 end
+
+-- z-v3-salle.lua
+do
+-- Mise en scène de salle V3 des capacités Z : banques centrées sur le lanceur, jouées par étapes.
+-- ArgTable = { Nom='...', Etapes={ { Anims={ {'Banque','Back'|'Front', FrameTime, Hauteur} }, Son='DUN_...', Secousse={min,max,durée}, Attente=n } } }
+-- Hauteur (facultative) = LocHeight : remonte une cellule haute pour que son sol dessiné tombe sur la case.
+-- Options : Cacher / Montrer (sprite du lanceur masqué puis rendu, ex. Giratina qui plonge dans son portail), Voile,
+-- Pose (pose PMDO tenue par le sprite moteur, ex. Yveltal Charge puis Shoot) ; Anims[5] = émise N cases devant.
+-- Purement visuel, sauf l'option Murs (destruction réelle des murs standards) et l'option Meteores (murs + dégâts
+-- des météores de Rayquaza) ; les autres dégâts restent portés par le HitboxAction.
+-- Destruction RÉELLE des murs standards pendant le balayage des lasers (Colère du Gardien d'Alola).
+-- Même règle que RemoveTerrainStateEvent(WallTerrainState) / TrouNoirV2_BriserMurs : seuls les murs 'wall' sans effet
+-- de case, hors bord de carte, deviennent du sol ; les murs indestructibles ne sont jamais touchés.
+-- m = { Rayon=4, Debut=6, Duree=58, Sens=1|-1, N=nombre de lasers, Anim='Wall_Break', Son='DUN_Rock_Smash' }
+-- ou m = { Ligne={Portee=8, Largeur=1}, Debut, Duree, ... } : couloir devant le lanceur (ultra-laser de Rayquaza).
+-- Caméra (Rayon de la Mort : le cratère à 7 cases reste cadré). Décalage Map.ViewOffset, ajouté par DungeonScene au
+-- centre de vue du personnage suivi, interpolé image par image pendant les attentes de la mise en scène ; remis à
+-- zéro au début et à la fin de chaque mise en scène.
+local cam = { x = 0, y = 0, x0 = 0, y0 = 0, tx = 0, ty = 0, n = 0, i = 0 }
+local function cam_viser(tx, ty, n)
+ cam.x0, cam.y0, cam.tx, cam.ty, cam.n, cam.i = cam.x, cam.y, tx, ty, math.max(1, n or 1), 0
+end
+local function cam_pas()
+ if cam.i >= cam.n then return end
+ cam.i = cam.i + 1; local q = cam.i / cam.n; q = q * q * (3 - 2 * q)
+ cam.x = math.floor(cam.x0 + (cam.tx - cam.x0) * q + 0.5); cam.y = math.floor(cam.y0 + (cam.ty - cam.y0) * q + 0.5)
+ _ZONE.CurrentMap.ViewOffset = RogueElements.Loc(cam.x, cam.y)
+end
+local function cam_reinit()
+ cam = { x = 0, y = 0, x0 = 0, y0 = 0, tx = 0, ty = 0, n = 0, i = 0 }
+ _ZONE.CurrentMap.ViewOffset = RogueElements.Loc(0, 0)
+end
+local function attendre(n)
+ for _ = 1, math.floor(n) do cam_pas(); GAME:WaitFrames(1) end
+end
+
+local function briser_murs(c, m)
+ local map = _ZONE.CurrentMap; local o = c.CharLoc; local liste = {}
+ local secteur = 2 * math.pi / (m.N or 1)
+ if m.Ligne then
+  -- Ligne = { Portee=8, Largeur=1 } : couloir de l'ultra-laser devant le lanceur (direction c.CharDir, diagonales
+  -- comprises) ; les murs cassent dans l'ordre où le front du rayon les atteint (q = distance / portée).
+  local v = RogueElements.DirExt.GetLoc(c.CharDir); local n2 = v.X * v.X + v.Y * v.Y; local P = m.Ligne.Portee or 8
+  local L = (m.Ligne.Largeur or 1) + 0.5
+  for dy = -P, P do for dx = -P, P do
+   local x, y = o.X + dx, o.Y + dy
+   local proj = (dx * v.X + dy * v.Y) / n2; local perp = math.abs(dx * v.Y - dy * v.X) / math.sqrt(n2)
+   if proj > 0 and proj <= P and perp <= L and x > 0 and y > 0 and x < map.Width - 1 and y < map.Height - 1 then
+    local tile = map:GetTile(RogueElements.Loc(x, y))
+    if tile.Data.ID == _DATA.GenWall and tile.Effect.ID == '' then liste[#liste + 1] = { loc = RogueElements.Loc(x, y), q = proj / P } end
+   end
+  end end
+ end
+ for dy = -(m.Rayon or 0), (m.Rayon or 0) do for dx = -(m.Rayon or 0), (m.Rayon or 0) do
+  local x, y = o.X + dx, o.Y + dy
+  if (dx ~= 0 or dy ~= 0) and x > 0 and y > 0 and x < map.Width - 1 and y < map.Height - 1 then
+   local tile = map:GetTile(RogueElements.Loc(x, y))
+   if tile.Data.ID == _DATA.GenWall and tile.Effect.ID == '' then
+    local a = math.atan(dy, dx) * (m.Sens or 1)                      -- balayé quand le laser le plus proche y passe
+    liste[#liste + 1] = { loc = RogueElements.Loc(x, y), q = (a % secteur) / secteur }
+   end
+  end
+ end end
+ table.sort(liste, function(u, v) return u.q < v.q end)
+ attendre(m.Debut or 0)
+ local duree = m.Duree or 48; local i = 1; local casses = 0
+ for f = 1, duree do
+  while i <= #liste and liste[i].q <= f / duree do
+   local l = liste[i]; local tile = map:GetTile(l.loc)
+   if tile.Data.ID == _DATA.GenWall then
+    tile.Data = RogueEssence.Dungeon.TerrainTile(_DATA.GenFloor)
+    map:MapModified(RogueElements.Loc(l.loc.X - 2, l.loc.Y - 2), RogueElements.Loc(5, 5))
+    local anim = RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData(m.Anim or 'Wall_Break', 2), 1)
+    anim:SetupEmitted(RogueElements.Loc(l.loc.X * 24 + 12, l.loc.Y * 24 + 12), 0, c.CharDir)
+    DUNGEON:PlayVFXAnim(anim, RogueEssence.Content.DrawLayer.Front)
+    if casses % 3 == 0 then SOUND:PlayBattleSE(m.Son or 'DUN_Rock_Smash') end
+    casses = casses + 1
+   end
+   i = i + 1
+  end
+  cam_pas(); GAME:WaitFrames(1)
+ end
+ PrintInfo('[Z V3] murs détruits : ' .. casses)
+end
+
+-- Pluie de météores (Ascension Céleste Ultime, demande utilisateur : « les météores détruisent le donjon et blessent
+-- les Pokémon alentour »). Chaque impact (case relative au lanceur, frame depuis le début de l'étape, synchronisé avec
+-- la banque de météores) brise RÉELLEMENT les murs standards dans un carré de Rayon cases (même règle que briser_murs)
+-- et blesse les ennemis du lanceur qui s'y trouvent. Dégâts : formule PMDC DamageFormulaEvent (niveau, Attaque/Défense,
+-- puissance, efficacité du type, aléa 90-100 %), sans STAB ni critique. Bloquant pendant Duree frames.
+-- m = { Liste={ {dx,dy,frame}, ... }, Rayon=1, Puissance=40, Element='flying', Categorie=1|2, Duree=n, Anim, Son, SonImpact }
+local function degats_meteore(c, t, m)
+ local PT = PMDC.Dungeon.PreTypeEvent
+ local mult = PT.GetEffectivenessMult(PT.GetDualEffectiveness(c, t, m.Element or 'flying'))
+ local neutre = PT.GetEffectivenessMult(PT.NRM_2)
+ if mult <= 0 then return 0 end
+ local atk, def = c.Atk, t.Def
+ if m.Categorie == 2 then atk, def = c.MAtk, t.MDef end
+ local dmg = math.floor((math.floor(c.Level / 3) + 6) * atk * (m.Puissance or 40) / math.max(1, def) / 50)
+ dmg = math.floor(dmg * mult / neutre * _DATA.Save.Rand:Next(90, 101) / 100)
+ return math.max(1, dmg)
+end
+
+local function pluie_meteores(c, m)
+ local map = _ZONE.CurrentMap; local o = c.CharLoc; local R = m.Rayon or 1
+ local liste = {}
+ if m.Devant then                           -- Devant : {avant, côté, frame} relatifs à la direction du lanceur (cratère d'Yveltal)
+  local v = RogueElements.DirExt.GetLoc(c.CharDir)
+  for _, p in ipairs(m.Liste or {}) do liste[#liste + 1] = { dx = v.X * p[1] - v.Y * p[2], dy = v.Y * p[1] + v.X * p[2], f = p[3] } end
+ else
+  for _, p in ipairs(m.Liste or {}) do liste[#liste + 1] = { dx = p[1], dy = p[2], f = p[3] } end
+ end
+ table.sort(liste, function(u, v) return u.f < v.f end)
+ local i, casses, coups = 1, 0, 0
+ for f = 0, (m.Duree or 120) do
+  while i <= #liste and liste[i].f <= f do
+   local p = liste[i]; local cx, cy = o.X + p.dx, o.Y + p.dy
+   for dy = -R, R do for dx = -R, R do                      -- murs du cratère
+    local x, y = cx + dx, cy + dy
+    if x > 0 and y > 0 and x < map.Width - 1 and y < map.Height - 1 then
+     local tile = map:GetTile(RogueElements.Loc(x, y))
+     if tile.Data.ID == _DATA.GenWall and tile.Effect.ID == '' then
+      tile.Data = RogueEssence.Dungeon.TerrainTile(_DATA.GenFloor)
+      map:MapModified(RogueElements.Loc(x - 2, y - 2), RogueElements.Loc(5, 5))
+      local anim = RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData(m.Anim or 'Wall_Break', 2), 1)
+      anim:SetupEmitted(RogueElements.Loc(x * 24 + 12, y * 24 + 12), 0, c.CharDir)
+      DUNGEON:PlayVFXAnim(anim, RogueEssence.Content.DrawLayer.Front)
+      casses = casses + 1
+     end
+    end
+   end end
+   SOUND:PlayBattleSE(m.SonImpact or 'DUN_Explosion')
+   DUNGEON:MoveScreen(RogueEssence.Content.ScreenMover(2, 5, 8))
+   local touches = {}                                       -- ennemis dans le cratère
+   for t in luanet.each(LUA_ENGINE:MakeList(map:IterateCharacters(true, true))) do
+    if t ~= c and not t.Dead and math.abs(t.CharLoc.X - cx) <= R and math.abs(t.CharLoc.Y - cy) <= R
+       and _DUNGEON:GetMatchup(c, t) == RogueEssence.Dungeon.Alignment.Foe then touches[#touches + 1] = t end
+   end
+   for _, t in ipairs(touches) do
+    local dmg = degats_meteore(c, t, m)
+    if dmg > 0 then
+     local h = RogueEssence.Dungeon.CharAnimHurt(); h.CharLoc = t.CharLoc; h.CharDir = t.CharDir
+     DUNGEON:CharSetAction(t, h)
+     TASK:WaitTask(t:InflictDamage(dmg, false, false)); coups = coups + 1
+     if m.Petrifier and not t.Dead then DESTINY_STATUE_ATTENTE[#DESTINY_STATUE_ATTENTE + 1] = { t, m.Petrifier } end   -- cratère d'Yveltal : jet différé
+    end
+   end
+   i = i + 1
+  end
+  cam_pas(); GAME:WaitFrames(1)
+ end
+ PrintInfo('[Z V3] météores : murs détruits ' .. casses .. ', coups ' .. coups)
+end
+
+-- Voile plein écran (BG en mosaïque, OverlayAnim) : « monde obscur » de Giratina. Couche Bottom = sous les Pokémon,
+-- au-dessus du sol et des murs. Il reste jusqu'à DestinyZV3_VoileFin (AfterActions) ; Duree = filet de sécurité.
+-- v = { Banque='...', FT=3, Entree=30, Sortie=40, Duree=900, Mouvement={x,y} (px/s), Couche='Bottom' }
+local voile_actif = nil
+local function lancer_voile(c, v)
+ local data = RogueEssence.Content.BGAnimData(v.Banque, v.FT or 3)
+ local couche = RogueEssence.Content.DrawLayer[v.Couche or 'Bottom']
+ local mv = RogueElements.Loc((v.Mouvement or {0, 0})[1], (v.Mouvement or {0, 0})[2])
+ local ok, Couleur = pcall(luanet.import_type, 'Microsoft.Xna.Framework.Color')
+ if ok and Couleur then
+  local a = RogueEssence.Content.OverlayAnim(RogueElements.Loc(0, 0), data, Couleur.White, true, mv, v.Duree or 900, v.Entree or 30, v.Sortie or 40, true, true)
+  DUNGEON:PlayVFXAnim(a, couche); voile_actif = a
+  PrintInfo('[Z V3] voile : ' .. v.Banque .. ' (OverlayAnim)')
+ else                                        -- secours : émetteur à durée fixe (pas de fin pilotée)
+  local e = RogueEssence.Content.FiniteOverlayEmitter()
+  e.Anim = data; e.TotalTime = v.Secours or 360; e.FadeIn = v.Entree or 30; e.FadeOut = v.Sortie or 40
+  e.RepeatX = true; e.RepeatY = true; e.Layer = couche; e.Movement = mv
+  DUNGEON:PlayVFX(e, c.CharLoc.X * 24 + 12, c.CharLoc.Y * 24 + 12)
+  PrintInfo('[Z V3] voile : ' .. v.Banque .. ' (émetteur de secours)')
+ end
+end
+
+function BATTLE_SCRIPT.DestinyZV3_VoileFin(owner, ownerChar, context, args)
+ if voile_actif ~= nil then voile_actif.FadeOut = (args and args.Sortie) or 40; voile_actif:EndAnim(); voile_actif = nil; PrintInfo('[Z V3] voile terminé') end
+end
+
+-- Chrono de la mise en scène : TotalFrameTick (120 ticks par frame) relevé au début de DestinyZV3_Salle. Une étape
+-- { Jusqua=n } attend que n frames se soient écoulées depuis ce début (sert en AfterActions, quand les dégâts sont
+-- tombés pendant que la banque continuait : on attend la fin de la banque, quelle que soit la durée des coups).
+local chrono_salle = nil
+local function frames_ecoulees()
+ if chrono_salle == nil then return 1e9 end
+ return (RogueEssence.Content.GraphicsManager.TotalFrameTick - chrono_salle) / 120
+end
+
+local function jouer_etapes(c, etapes)
+ local pos = RogueElements.Loc(c.CharLoc.X * 24 + 12, c.CharLoc.Y * 24 + 12)
+ for _, e in ipairs(etapes or {}) do
+  if e.Jusqua then
+   local reste = math.floor(e.Jusqua - frames_ecoulees())
+   if reste > 0 and reste < 900 then attendre(reste) end
+  end
+  for _, a in ipairs(e.Anims or {}) do
+   local anim = RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData(a[1], a[3] or 2), 1)
+   local ici = pos
+   if a[5] then                              -- 5e valeur : émise a[5] cases devant le lanceur (cratère d'Yveltal)
+    local v = RogueElements.DirExt.GetLoc(c.CharDir)
+    ici = RogueElements.Loc(pos.X + v.X * a[5] * 24, pos.Y + v.Y * a[5] * 24)
+   end
+   anim:SetupEmitted(ici, a[4] or 0, c.CharDir)
+   local couche = RogueEssence.Content.DrawLayer.Back
+   if a[2] == 'Front' then couche = RogueEssence.Content.DrawLayer.Front end
+   DUNGEON:PlayVFXAnim(anim, couche)
+  end
+  if e.Son then SOUND:PlayBattleSE(e.Son) end
+  if e.Secousse then DUNGEON:MoveScreen(RogueEssence.Content.ScreenMover(e.Secousse[1], e.Secousse[2], e.Secousse[3])) end
+  if e.Cacher then                            -- sprite masqué (plongée) : DestinyHideSprite (moteur Destiny, borné à 600 frames,
+   c:DestinyHideSprite(e.Cacher)             -- non sérialisé) + pose absente qui retire aussi l'ombre du sprite
+   -- GarderOmbre : pas de pose absente -> l'ombre réelle reste au sol et le sprite réapparaît seul à l'expiration
+   -- (atterrissage dessiné dans la banque), même si les coups durent plus longtemps que la banque.
+   if not e.GarderOmbre then DUNGEON:CharSetAction(c, RogueEssence.Dungeon.CharAbsentAnim(c.CharLoc, c.CharDir)) end
+  end
+  if e.Pose then                              -- pose PMDO tenue par le sprite moteur : Pose={'Charge'|'Shoot', durée (0 = jusqu'à la suite)}
+   local idx = RogueEssence.Content.GraphicsManager.GetAnimIndex(e.Pose[1])
+   if idx >= 0 then DUNGEON:CharSetAction(c, RogueEssence.Dungeon.CharAnimPose(c.CharLoc, c.CharDir, idx, e.Pose[2] or 0)) end
+  end
+  if e.Montrer then DUNGEON:CharSetAction(c, RogueEssence.Dungeon.CharAnimIdle(c.CharLoc, c.CharDir)) end     -- sprite de retour
+  if e.Camera then                            -- Camera={cases, durée} : la vue glisse vers un point N cases devant le lanceur
+   local v = RogueElements.DirExt.GetLoc(c.CharDir); cam_viser(v.X * e.Camera[1] * 24, v.Y * e.Camera[1] * 24, e.Camera[2])
+  end
+  if e.CameraRetour then cam_viser(0, 0, e.CameraRetour); attendre(e.CameraRetour) end   -- retour bloquant sur le lanceur
+  if e.Voile then lancer_voile(c, e.Voile) end
+  if e.Murs then briser_murs(c, e.Murs) end
+  if e.Meteores then pluie_meteores(c, e.Meteores) end
+  if e.Attente and e.Attente > 0 then attendre(e.Attente) end
+ end
+end
+
+-- Formes (facultatif) : une mise en scène par forme du lanceur, clés 'F0', 'F1'... (Annihilation Ordre-Z : 50 %, 10 %, Parfaite).
+-- ArgTable = { Nom='...', Defaut='F0', Formes={ F0={ étapes... }, F2={ étapes... } } }
+function BATTLE_SCRIPT.DestinyZV3_Salle(owner, ownerChar, context, args)
+ chrono_salle = RogueEssence.Content.GraphicsManager.TotalFrameTick
+ cam_reinit()
+ local etapes, forme = args.Etapes, ''
+ if args.Formes then
+  forme = 'F' .. tostring(context.User.CurrentForm.Form)
+  etapes = args.Formes[forme] or args.Formes[args.Defaut]
+ end
+ jouer_etapes(context.User, etapes)
+ PrintInfo('[Z V3] mise en scène de salle : ' .. tostring(args.Nom) .. (forme ~= '' and (' / ' .. forme) or ''))
+end
+
+-- Fin de mise en scène (AfterActions) : mêmes clés de forme ; les étapes peuvent utiliser Jusqua (chrono de la salle).
+-- Pétrification du cratère : différée à la fin de l'attaque, sinon le vrai coup du rayon briserait aussitôt la statue
+-- posée pendant la mise en scène. Une cible déjà jugée par le rayon (OnHits) n'a pas de second jet.
+DESTINY_STATUE_ATTENTE, DESTINY_STATUE_JUGEES = {}, {}
+local function cle_statue(t) return t.CharLoc.X .. ',' .. t.CharLoc.Y end
+function BATTLE_SCRIPT.DestinyZV3_SalleFin(owner, ownerChar, context, args)
+ local attente = DESTINY_STATUE_ATTENTE; DESTINY_STATUE_ATTENTE = {}
+ for _, e in ipairs(attente) do
+  local t = e[1]
+  if not t.Dead and not DESTINY_STATUE_JUGEES[cle_statue(t)] then BATTLE_SCRIPT.DestinyZV3_Petrifier(nil, nil, { User = context.User, Target = t }, e[2]) end
+ end
+ DESTINY_STATUE_JUGEES = {}
+ local etapes, forme = args.Etapes, ''
+ if args.Formes then
+  forme = 'F' .. tostring(context.User.CurrentForm.Form)
+  etapes = args.Formes[forme] or args.Formes[args.Defaut]
+ end
+ local avant = frames_ecoulees()
+ jouer_etapes(context.User, etapes)
+ cam_reinit()
+ PrintInfo('[Z V3] fin de mise en scène : ' .. tostring(args.Nom) .. ' / ' .. forme .. string.format(' (coups finis a %d frames)', math.floor(avant)))
+ chrono_salle = nil
+end
+
+-- Variante par espèce du lanceur (Colère du Gardien d'Alola : une mise en scène par Tapu).
+-- ArgTable = { Nom='...', Defaut='espece', Especes={ espece={ étapes... } } }
+function BATTLE_SCRIPT.DestinyZV3_SalleEspece(owner, ownerChar, context, args)
+ local esp = context.User.CurrentForm.Species
+ local etapes = args.Especes[esp] or args.Especes[args.Defaut]
+ jouer_etapes(context.User, etapes)
+ PrintInfo('[Z V3] mise en scène de salle : ' .. tostring(args.Nom) .. ' / ' .. tostring(esp))
+end
+
+-- Impact propre à l'espèce du lanceur, joué sur chaque cible juste avant ses dégâts (BeforeHits).
+-- ArgTable = { Defaut='espece', Especes={ espece={ Anims={...}, Son='...', Secousse={...}, Attente=n } } }
+function BATTLE_SCRIPT.DestinyZV3_ImpactEspece(owner, ownerChar, context, args)
+ local t = context.Target
+ if t == nil then return end
+ local e = args.Especes[context.User.CurrentForm.Species] or args.Especes[args.Defaut]
+ jouer_etapes(t, { e })
+end
+
+-- ===== Statue « mort imminente » (Rayon de la Mort d'Yveltal, demande utilisateur V21) =====
+-- Chaque ennemi touché qui survit a Chance % (30) de devenir une statue de pierre : PV à 1, immobile 3 tours ; le
+-- moindre coup la brise (KO) ; sinon elle se libère avec 1 PV. Boss et légendaires/fabuleux sont immunisés.
+-- Statut 'statue_mortelle' (Data/Status) : DrawEffect Stopped + copie « pierre » de la planche (moteur Destiny,
+-- Character.DESTINY_STONE_STATUS), soins bloqués (HealMultEvent 0), actions annulées (DestinyStatueBloque).
+local LEGENDAIRES = {}
+for nom in string.gmatch('articuno zapdos moltres mewtwo mew raikou entei suicune lugia ho_oh celebi regirock regice registeel latias latios kyogre groudon rayquaza jirachi deoxys uxie mesprit azelf dialga palkia heatran regigigas giratina cresselia phione manaphy darkrai shaymin arceus victini cobalion terrakion virizion tornadus thundurus reshiram zekrom landorus kyurem keldeo meloetta genesect xerneas yveltal zygarde diancie hoopa volcanion type_null silvally tapu_koko tapu_lele tapu_bulu tapu_fini cosmog cosmoem solgaleo lunala nihilego buzzwole pheromosa xurkitree celesteela kartana guzzlord necrozma magearna marshadow poipole naganadel stakataka blacephalon zeraora meltan melmetal zacian zamazenta eternatus kubfu urshifu zarude regieleki regidrago glastrier spectrier calyrex enamorus wo_chien chien_pao ting_lu chi_yu koraidon miraidon walking_wake iron_leaves okidogi munkidori fezandipiti ogerpon terapagos pecharunt', '%S+') do LEGENDAIRES[nom] = true end
+local TACTIQUES_BOSS = { boss = true, lead_boss = true, staged_boss = true }
+
+local function statue_immunise(t)
+ if LEGENDAIRES[t.CurrentForm.Species] then return 'légendaire' end
+ if t.Tactic ~= nil and TACTIQUES_BOSS[t.Tactic.ID] then return 'boss' end
+ if _ZONE.CurrentMap.Status:ContainsKey('map_clear_check') then return 'combat de boss' end
+ return nil
+end
+
+local function vfx_sur(t, banque, ft, hauteur)
+ local anim = RogueEssence.Content.StaticAnim(RogueEssence.Content.AnimData(banque, ft or 2), 1)
+ anim:SetupEmitted(RogueElements.Loc(t.CharLoc.X * 24 + 12, t.CharLoc.Y * 24 + 12), hauteur or 0, t.CharDir)
+ DUNGEON:PlayVFXAnim(anim, RogueEssence.Content.DrawLayer.Front)
+end
+
+-- OnHits de la capacité, après DamageFormulaEvent : ArgTable = { Chance=30, Statut='statue_mortelle' }.
+-- DESTINY_STATUE_CHANCE_BANC (global, banc uniquement) force la chance pour filmer l'effet.
+function BATTLE_SCRIPT.DestinyZV3_Petrifier(owner, ownerChar, context, args)
+ local t = context.Target
+ if t == nil or t.Dead or t.HP <= 0 then return end
+ if _DUNGEON:GetMatchup(context.User, t) ~= RogueEssence.Dungeon.Alignment.Foe then return end
+ local statut = args.Statut or 'statue_mortelle'
+ if t:GetStatusEffect(statut) ~= nil then return end
+ DESTINY_STATUE_JUGEES[cle_statue(t)] = true
+ local raison = statue_immunise(t)
+ if raison then PrintInfo('[Z V3] statue : ' .. t.CurrentForm.Species .. ' immunisé (' .. raison .. ')') return end
+ local chance = DESTINY_STATUE_CHANCE_BANC or args.Chance or 30
+ if _DATA.Save.Rand:Next(100) >= chance then return end
+ vfx_sur(t, 'YveltalZ_Petrif', 2, 36)
+ SOUND:PlayBattleSE('DUN_Petrify_Orb')
+ GAME:WaitFrames(14)                                         -- la gangue se referme : le sprite passe en pierre au flash
+ local st = RogueEssence.Dungeon.StatusEffect(statut); st:LoadFromData()
+ TASK:WaitTask(t:AddStatusEffect(context.User, st, false))
+ if t:GetStatusEffect(statut) == nil then return end
+ t.HP = 1
+ SOUND:PlayBattleSE('DUN_Rock_Tomb')
+ DUNGEON:MoveScreen(RogueEssence.Content.ScreenMover(1, 3, 10))
+ _DUNGEON:LogMsg(t:GetDisplayName(false) .. ' est changé en statue de pierre ! Mort imminente...')
+ PrintInfo('[Z V3] statue : ' .. t.CurrentForm.Species .. ' pétrifié (PV ' .. t.HP .. ')')
+ GAME:WaitFrames(10)
+end
+
+-- Statut : toute action est annulée (sauf actions forcées), comme FreezeEvent.
+function BATTLE_SCRIPT.DestinyStatueBloque(owner, ownerChar, context, args)
+ if context.UsageSlot == RogueEssence.Dungeon.BattleContext.FORCED_SLOT then return end
+ _DUNGEON:LogMsg(context.User:GetDisplayName(false) .. ' est pétrifié et ne peut pas bouger !')
+ context.CancelState.Cancel = true
+end
+
+-- Statut, OnDeaths : la statue frappée vole en éclats (le sprite disparaît au lieu de s'évanouir en couleur).
+function SINGLE_CHAR_SCRIPT.DestinyStatueBrisee(owner, ownerChar, context, args)
+ local t = context.User
+ if t == nil then return end
+ vfx_sur(t, 'YveltalZ_Bris', 2, 36)
+ SOUND:PlayBattleSE('DUN_Rock_Smash')
+ DUNGEON:MoveScreen(RogueEssence.Content.ScreenMover(2, 4, 12))
+ t:DestinyHideSprite(240)
+ _DUNGEON:LogMsg('La statue de ' .. t:GetDisplayName(false) .. ' vole en éclats !')
+ PrintInfo('[Z V3] statue brisée : ' .. t.CurrentForm.Species)
+ GAME:WaitFrames(18)
+end
+
+-- Statut, OnStatusRemoves : fin du compte à rebours, la gangue tombe et le Pokémon reste à 1 PV.
+function STATUS_SCRIPT.DestinyStatueFin(owner, ownerChar, context, args)
+ local t = context.Target
+ if t == nil or t.Dead then return end
+ -- OnStatusRemoves voit le retrait de n'importe quel statut du porteur : seul celui de la statue compte
+ if context.Status == nil or context.Status.ID ~= owner.ID then return end
+ vfx_sur(t, 'YveltalZ_Bris', 2, 36)
+ SOUND:PlayBattleSE('DUN_Rock_Smash')
+ _DUNGEON:LogMsg(t:GetDisplayName(false) .. ' se libère de sa gangue de pierre.')
+ PrintInfo('[Z V3] statue libérée : ' .. t.CurrentForm.Species .. ' (PV ' .. t.HP .. ')')
+ GAME:WaitFrames(12)
+end
+
+end

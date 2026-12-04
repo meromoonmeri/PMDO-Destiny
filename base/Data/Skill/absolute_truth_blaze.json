@@ -1,0 +1,179 @@
+{
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Absolute Truth Blaze",
+      "LocalTexts": {
+        "fr": "Brasier Vérité Absolue"
+      }
+    },
+    "Desc": {
+      "DefaultText": "After obtaining Z-Power, the user, Reshiram, ignites its tail turbine and gathers every flame into a blue sun, then hurls it down: a nova of beautiful blue fire sweeps the room and engulfs every foe.",
+      "LocalTexts": {
+        "fr": "Baigné dans la Force Z, Reshiram embrase sa queue-turbine et rassemble toutes les flammes en un soleil bleu qu'il projette au sol : une nova de flammes bleues balaie la salle et enveloppe chaque ennemi."
+      }
+    },
+    "Released": false,
+    "Comment": "Z signature Destiny (Reshiram)",
+    "IndexNum": 903,
+    "BaseCharges": 1,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 31
+      },
+      "TargetAlignments": 4,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [],
+      "ActionFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "fire",
+      "Category": 2,
+      "HitRate": -1,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 200
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='absolute_truth_blaze',Etapes={{Anims={{'ReshiramV1_Brasier_Arriere','Back',2,8},{'ReshiramV1_Brasier_Avant','Front',2,8}},Cacher=276,GarderOmbre=true,Son='DUN_Fly',Attente=16},{Son='DUN_Overheat',Attente=28},{Son='DUN_Heat_Wave',Attente=100},{Son='DUN_Fire_Blast',Attente=16},{Son='DUN_Blast_Burn',Secousse={4,8,90},Attente=4}}}"
+          }
+        }
+      ],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='reshiram',Especes={reshiram={Anims={{'ReshiramV1_Embrasement','Front',2,40}},Son='DUN_Flamethrower',Secousse={2,4,10},Attente=6}}}"
+          }
+        }
+      ],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_SalleFin",
+            "ArgTable": "{Nom='absolute_truth_blaze',Etapes={{Jusqua=276,Son='DUN_Fly',Secousse={1,3,10},Montrer=true,Attente=12}}}"
+          }
+        }
+      ],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 2,
+          "MaxShake": 4,
+          "MaxShakeTime": 10
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
+        "Process": 0,
+        "AnimOverride": 0
+      }
+    }
+  }
+}

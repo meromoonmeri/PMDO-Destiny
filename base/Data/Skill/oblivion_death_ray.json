@@ -1,0 +1,225 @@
+{
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Oblivion Death Ray",
+      "LocalTexts": {
+        "fr": "Rayon de la Mort"
+      }
+    },
+    "Desc": {
+      "DefaultText": "After obtaining Z-Power, the user, Yveltal, wraps itself in a red and black aura of lightning and dark flames, then fires an enormous death ray that drains the life from everything it passes over, blasts a huge crater and absorbs the foes' HP. Foes it hits may be turned to stone: left at 1 HP, they shatter at the slightest blow.",
+      "LocalTexts": {
+        "fr": "Baigné dans la Force Z, Yveltal s'enveloppe d'une aura rouge et noire d'éclairs et de flammes noires, puis tire un énorme rayon de mort qui vide de sa vie tout ce qu'il traverse, creuse un gros cratère et absorbe les PV des ennemis. Les ennemis touchés peuvent être changés en statue : réduits à 1 PV, ils volent en éclats au moindre coup."
+      }
+    },
+    "Released": false,
+    "Comment": "Z signature Destiny (Yveltal)",
+    "IndexNum": 908,
+    "BaseCharges": 1,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.WaveMotionAction, RogueEssence",
+      "Anim": {
+        "AnimIndex": "",
+        "FrameTime": 2,
+        "StartFrame": -1,
+        "EndFrame": -1,
+        "AnimDir": -1,
+        "Alpha": 255,
+        "AnimFlip": 0
+      },
+      "Wide": true,
+      "Speed": 10,
+      "Linger": 6,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 7
+      },
+      "HitTiles": true,
+      "Range": 8,
+      "StopAtHit": false,
+      "StopAtWall": false,
+      "TargetAlignments": 4,
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [],
+      "ActionFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "dark",
+      "Category": 2,
+      "HitRate": -1,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 200
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='oblivion_death_ray',Etapes={{Anims={{'YveltalZ_Aura_Arriere','Back',2,62},{'YveltalZ_Aura_Avant','Front',2,62}},Pose={'Charge',0},Voile={Banque='YveltalZ_Mort',FT=3,Entree=40,Sortie=50,Duree=900,Mouvement={0,6},Couche='Bottom'},Son='EVT_EP_Darkrai_Portal',Secousse={1,2,60},Attente=24},{Son='EVT_Roar',Attente=20},{Son='EVT_CH01_Thunder',Secousse={2,4,10},Attente=26},{Anims={{'YveltalZ_Rayon','Front',2,26}},Son='DUN_Charge_Beam_2',Attente=22},{Camera={3,36},Attente=18},{Pose={'Shoot',0},Son='DUN_Night_Shade',Attente=10},{Anims={{'YveltalZ_Cendre','Back',3,26}},Son='DUN_Hyper_Beam',Secousse={2,5,70},Murs={Ligne={Portee=8,Largeur=1},Debut=0,Duree=8,Son='DUN_Rock_Smash'}},{Anims={{'YveltalZ_Cratere_Arriere','Back',2,62,7},{'YveltalZ_Cratere_Avant','Front',2,62,7}},Son='DUN_Explosion',Secousse={3,6,36},Meteores={Devant=true,Liste={{7,0,0}},Rayon=3,Puissance=80,Element='dark',Categorie=2,Duree=2,SonImpact='DUN_Shadow_Force',Petrifier={Chance=30,Statut='statue_mortelle'}},Attente=8}}}"
+          }
+        }
+      ],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='yveltal',Especes={yveltal={Anims={{'YveltalZ_Impact','Front',2,32}},Son='DUN_Night_Slash',Secousse={2,4,8},Attente=4}}}"
+          }
+        }
+      ],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        },
+        {
+          "Key": {
+            "str": [
+              5
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Petrifier",
+            "ArgTable": "{Chance=30,Statut='statue_mortelle'}"
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.HPDrainEvent, PMDC",
+            "DrainFraction": 2
+          }
+        },
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_SalleFin",
+            "ArgTable": "{Nom='oblivion_death_ray',Etapes={{CameraRetour=45},{Jusqua=300,Montrer=true,Attente=2}}}"
+          }
+        },
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_VoileFin",
+            "ArgTable": "{Sortie=50}"
+          }
+        }
+      ],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
+        "Process": 0,
+        "AnimOverride": 0
+      }
+    }
+  }
+}

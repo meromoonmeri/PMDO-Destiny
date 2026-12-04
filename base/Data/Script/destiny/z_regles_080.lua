@@ -37,6 +37,14 @@ M.regles[#M.regles+1]={id="searing_sunraze_smash",genre="signature",cristal="hel
 M.regles[#M.regles+1]={id="menacing_moonraze_maelstrom",genre="signature",cristal="held_z_menacing_moonraze_maelstrom",element="ghost",base="moongeist_beam",formes={["lunala"]={0},["necrozma"]={2}}}
 M.regles[#M.regles+1]={id="light_that_burns_the_sky",genre="signature",cristal="held_z_light_that_burns_the_sky",element="psychic",base="photon_geyser",formes={["necrozma"]={3}}}
 M.regles[#M.regles+1]={id="soul_stealing_7_star_strike",genre="signature",cristal="held_z_soul_stealing_7_star_strike",element="ghost",base="spectral_thief",formes={["marshadow"]={0}}}
+M.regles[#M.regles+1]={id="distortion_world_rupture",genre="signature",cristal="held_z_distortion_world_rupture",element="ghost",base="shadow_force",formes={["giratina"]={0,1}}}
+M.regles[#M.regles+1]={id="z_order_annihilation",genre="signature",cristal="held_z_z_order_annihilation",element="ground",base="lands_wrath",formes={["zygarde"]={0,1,2}}}
+M.regles[#M.regles+1]={id="absolute_truth_blaze",genre="signature",cristal="held_z_absolute_truth_blaze",element="fire",base="blue_flare",formes={["reshiram"]={0}}}
+M.regles[#M.regles+1]={id="supreme_ideal_thunderstrike",genre="signature",cristal="held_z_supreme_ideal_thunderstrike",element="electric",base="bolt_strike",formes={["zekrom"]={0}}}
+M.regles[#M.regles+1]={id="primal_continent_cataclysm",genre="signature",cristal="held_z_primal_continent_cataclysm",element="ground",base="precipice_blades",formes={["groudon"]={0,1}}}
+M.regles[#M.regles+1]={id="primal_ocean_deluge",genre="signature",cristal="held_z_primal_ocean_deluge",element="water",base="origin_pulse",formes={["kyogre"]={0,1}}}
+M.regles[#M.regles+1]={id="ultimate_sky_ascension",genre="signature",cristal="held_z_ultimate_sky_ascension",element="flying",base="dragon_ascent",formes={["rayquaza"]={0,1}}}
+M.regles[#M.regles+1]={id="oblivion_death_ray",genre="signature",cristal="held_z_oblivion_death_ray",element="dark",base="oblivion_wing",formes={["yveltal"]={0}}}
 
 -- category : 1 physique, 2 spécial, 3 statut (enum BattleData.SkillCategory).
 -- Si une propriété est inconnue, on refuse plutôt que d'autoriser une attaque.

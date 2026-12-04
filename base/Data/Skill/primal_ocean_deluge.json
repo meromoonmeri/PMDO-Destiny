@@ -1,0 +1,179 @@
+{
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.SkillData, RogueEssence",
+    "Name": {
+      "DefaultText": "Primal Ocean Deluge",
+      "LocalTexts": {
+        "fr": "Déluge Océan Originel"
+      }
+    },
+    "Desc": {
+      "DefaultText": "After obtaining Z-Power, the user, Kyogre, summons spheres of primordial water that fire sweeping water beams across the whole room, destroying the walls, then crash down onto every foe.",
+      "LocalTexts": {
+        "fr": "Baigné dans la Force Z, Kyogre invoque des sphères d'eau originelle qui balaient toute la salle de rayons d'eau en détruisant les murs, puis s'abattent sur chaque ennemi."
+      }
+    },
+    "Released": false,
+    "Comment": "Z signature Destiny (Kyogre)",
+    "IndexNum": 906,
+    "BaseCharges": 1,
+    "Strikes": 1,
+    "HitboxAction": {
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
+      "Speed": 10,
+      "CharAnimData": {
+        "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
+        "ActionType": 31
+      },
+      "TargetAlignments": 4,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "PreActions": [],
+      "ActionFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      },
+      "LagBehindTime": 0
+    },
+    "Explosion": {
+      "TargetAlignments": 4,
+      "HitTiles": false,
+      "Range": 0,
+      "Speed": 0,
+      "TileEmitter": {
+        "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "Emitter": {
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
+        "LocHeight": 0
+      },
+      "IntroFX": [],
+      "ExplodeFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 0,
+          "MaxShake": 0,
+          "MaxShakeTime": 0
+        }
+      }
+    },
+    "Data": {
+      "Element": "water",
+      "Category": 2,
+      "HitRate": -1,
+      "SkillStates": [
+        {
+          "$type": "RogueEssence.Dungeon.BasePowerState, RogueEssence",
+          "Power": 200
+        }
+      ],
+      "BeforeTryActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='primal_ocean_deluge',Defaut='F0',Formes={F0={{Anims={{'KyogreV2_Arriere','Back',2,40},{'KyogreV2_Corps_F0','Front',2,40},{'KyogreV2_Avant','Front',2,40}},Cacher=264,GarderOmbre=true,Son='DUN_Aqua_Ring',Attente=24},{Son='EVT_Roar',Secousse={1,3,40},Attente=40},{Son='DUN_Charge_Beam_2',Attente=16},{Son='DUN_Hydro_Pump',Secousse={2,4,116},Murs={Rayon=4,Debut=4,Duree=112,Sens=1,N=8,Son='DUN_Rock_Smash'}},{Son='DUN_Water_Spout',Attente=8}},F1={{Anims={{'KyogreV2_Arriere','Back',2,40},{'KyogreV2_Corps_F1','Front',2,40},{'KyogreV2_Avant','Front',2,40}},Cacher=264,GarderOmbre=true,Son='DUN_Aqua_Ring',Attente=24},{Son='EVT_Roar',Secousse={1,3,40},Attente=40},{Son='DUN_Charge_Beam_2',Attente=16},{Son='DUN_Hydro_Pump',Secousse={2,4,116},Murs={Rayon=4,Debut=4,Duree=112,Sens=1,N=8,Son='DUN_Rock_Smash'}},{Son='DUN_Water_Spout',Attente=8}}}}"
+          }
+        }
+      ],
+      "OnActions": [],
+      "BeforeExplosions": [],
+      "BeforeHits": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='kyogre',Especes={kyogre={Anims={{'KyogreV2_Impact','Front',2,78}},Son='DUN_Waterfall',Secousse={2,4,10},Attente=8}}}"
+          }
+        }
+      ],
+      "OnHits": [
+        {
+          "Key": {
+            "str": [
+              -1
+            ]
+          },
+          "Value": {
+            "$type": "PMDC.Dungeon.DamageFormulaEvent, PMDC"
+          }
+        }
+      ],
+      "OnHitTiles": [],
+      "AfterActions": [
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_SalleFin",
+            "ArgTable": "{Nom='primal_ocean_deluge',Etapes={{Jusqua=264,Montrer=true,Attente=2}}}"
+          }
+        }
+      ],
+      "ElementEffects": [],
+      "IntroFX": [],
+      "HitFX": {
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
+        "Emitter": {
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
+        },
+        "ScreenMovement": {
+          "MinShake": 2,
+          "MaxShake": 4,
+          "MaxShakeTime": 10
+        }
+      },
+      "HitCharAction": {
+        "$type": "RogueEssence.Dungeon.CharAnimProcess, RogueEssence",
+        "Process": 0,
+        "AnimOverride": 0
+      }
+    }
+  }
+}

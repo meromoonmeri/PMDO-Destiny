@@ -1,0 +1,228 @@
+{
+  "Version": "0.8.12.0",
+  "Object": {
+    "$type": "RogueEssence.Data.StatusData, RogueEssence",
+    "Name": {
+      "DefaultText": "Petrified",
+      "LocalTexts": {
+        "fr": "Statue"
+      }
+    },
+    "Desc": {
+      "DefaultText": "The Pokémon was turned to stone by the Oblivion Death Ray. It cannot act or recover HP, and the slightest blow will shatter it. It breaks free after a few turns.",
+      "LocalTexts": {
+        "fr": "Le Pokémon a été changé en pierre par le Rayon de la Mort. Il ne peut ni agir ni récupérer de PV, et le moindre coup le brise. Il se libère au bout de quelques tours."
+      }
+    },
+    "Released": true,
+    "Comment": "Destiny : Rayon de la Mort (Yveltal)",
+    "MenuName": true,
+    "CarryOver": false,
+    "Emoticon": "",
+    "DropEmoticon": "",
+    "FreeEmote": "YveltalZ_Statue",
+    "DrawEffect": 1,
+    "Targeted": false,
+    "StatusStates": [
+      {
+        "$type": "PMDC.Dungeon.BadStatusState, PMDC"
+      },
+      {
+        "$type": "RogueEssence.Dungeon.CountDownState, RogueEssence",
+        "Counter": 3
+      }
+    ],
+    "OnSkillChanges": [],
+    "TargetPassive": {
+      "OnEquips": [],
+      "OnPickups": [],
+      "BeforeStatusAdds": [],
+      "BeforeStatusAddings": [],
+      "OnStatusAdds": [],
+      "OnStatusRemoves": [],
+      "OnMapStatusAdds": [],
+      "OnMapStatusRemoves": [],
+      "OnMapStarts": [],
+      "OnTurnStarts": [],
+      "OnTurnEnds": [],
+      "OnMapTurnEnds": [],
+      "OnWalks": [],
+      "OnDeaths": [],
+      "OnRefresh": [],
+      "BeforeTryActions": [],
+      "BeforeActions": [],
+      "OnActions": [],
+      "BeforeHittings": [],
+      "BeforeBeingHits": [],
+      "AfterHittings": [],
+      "AfterBeingHits": [],
+      "OnHitTiles": [],
+      "AfterActions": [],
+      "UserElementEffects": [],
+      "TargetElementEffects": [],
+      "ModifyHPs": [],
+      "RestoreHPs": []
+    },
+    "ProximityEvent": {
+      "Radius": -1,
+      "TargetAlignments": 0,
+      "BeforeExplosions": [],
+      "OnEquips": [],
+      "OnPickups": [],
+      "BeforeStatusAdds": [],
+      "BeforeStatusAddings": [],
+      "OnStatusAdds": [],
+      "OnStatusRemoves": [],
+      "OnMapStatusAdds": [],
+      "OnMapStatusRemoves": [],
+      "OnMapStarts": [],
+      "OnTurnStarts": [],
+      "OnTurnEnds": [],
+      "OnMapTurnEnds": [],
+      "OnWalks": [],
+      "OnDeaths": [],
+      "OnRefresh": [],
+      "BeforeTryActions": [],
+      "BeforeActions": [],
+      "OnActions": [],
+      "BeforeHittings": [],
+      "BeforeBeingHits": [],
+      "AfterHittings": [],
+      "AfterBeingHits": [],
+      "OnHitTiles": [],
+      "AfterActions": [],
+      "UserElementEffects": [],
+      "TargetElementEffects": [],
+      "ModifyHPs": [],
+      "RestoreHPs": []
+    },
+    "OnEquips": [],
+    "OnPickups": [],
+    "BeforeStatusAdds": [],
+    "BeforeStatusAddings": [],
+    "OnStatusAdds": [
+      {
+        "Key": {
+          "str": [
+            -5
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.ReplaceMajorStatusEvent, PMDC"
+        }
+      }
+    ],
+    "OnStatusRemoves": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "RogueEssence.Dungeon.StatusScriptEvent, RogueEssence",
+          "Script": "DestinyStatueFin",
+          "ArgTable": "{}"
+        }
+      }
+    ],
+    "OnMapStatusAdds": [],
+    "OnMapStatusRemoves": [],
+    "OnMapStarts": [],
+    "OnTurnStarts": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.CountDownRemoveEvent, PMDC",
+          "ShowMessage": false
+        }
+      }
+    ],
+    "OnTurnEnds": [],
+    "OnMapTurnEnds": [],
+    "OnWalks": [],
+    "OnDeaths": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+          "Script": "DestinyStatueBrisee",
+          "ArgTable": "{}"
+        }
+      }
+    ],
+    "OnRefresh": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.ImmobilizationEvent, PMDC",
+          "States": []
+        }
+      }
+    ],
+    "BeforeTryActions": [],
+    "BeforeActions": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+          "Script": "DestinyStatueBloque",
+          "ArgTable": "{}"
+        }
+      }
+    ],
+    "OnActions": [],
+    "BeforeHittings": [],
+    "BeforeBeingHits": [],
+    "AfterHittings": [],
+    "AfterBeingHits": [],
+    "OnHitTiles": [],
+    "AfterActions": [],
+    "UserElementEffects": [],
+    "TargetElementEffects": [],
+    "ModifyHPs": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.HealMultEvent, PMDC",
+          "Numerator": 0,
+          "Denominator": 1
+        }
+      }
+    ],
+    "RestoreHPs": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.HealMultEvent, PMDC",
+          "Numerator": 0,
+          "Denominator": 1
+        }
+      }
+    ]
+  }
+}

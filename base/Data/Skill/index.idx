@@ -33402,6 +33402,198 @@
       "Released": false,
       "Comment": "",
       "SortOrder": 729
+    },
+    "distortion_world_rupture": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "ghost",
+      "Category": 1,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Giratina, drags every foe in the room into the Distortion World and shatters the inverted reality around them. Surrounding walls are destroyed.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Giratina entraîne tous les ennemis de la salle dans le Monde Distorsion et brise la réalité inversée autour d'eux. Les murs alentour sont détruits."
+        }
+      },
+      "Name": {
+        "DefaultText": "Distortion World Rupture",
+        "LocalTexts": {
+          "fr": "Fracture du Monde Distorsion"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 901
+    },
+    "z_order_annihilation": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "ground",
+      "Category": 1,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Zygarde, soars into the air and fires a devastating beam that tears a giant Z-shaped fissure across the room, blasting foes as it is carved. In its Complete Forme, it fires a colossal cannon beam from its core.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Zygarde s'envole et tire un rayon dévastateur qui ouvre une fissure en Z géante dans la salle et pulvérise les ennemis à mesure qu'elle se grave. En Forme Parfaite, il tire un colossal rayon-canon depuis son noyau."
+        }
+      },
+      "Name": {
+        "DefaultText": "Z-Order Annihilation",
+        "LocalTexts": {
+          "fr": "Annihilation Ordre-Z"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 902
+    },
+    "absolute_truth_blaze": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "fire",
+      "Category": 2,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Reshiram, ignites its tail turbine and gathers every flame into a blue sun, then hurls it down: a nova of beautiful blue fire sweeps the room and engulfs every foe.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Reshiram embrase sa queue-turbine et rassemble toutes les flammes en un soleil bleu qu'il projette au sol : une nova de flammes bleues balaie la salle et enveloppe chaque ennemi."
+        }
+      },
+      "Name": {
+        "DefaultText": "Absolute Truth Blaze",
+        "LocalTexts": {
+          "fr": "Brasier Vérité Absolue"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 903
+    },
+    "supreme_ideal_thunderstrike": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "electric",
+      "Category": 1,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Zekrom, is struck by black lightning and ignites in golden flame, then dives into the ground: a starburst crater splits the whole room and lightning rains down on every foe.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Zekrom est frappé par la foudre noire et s'embrase d'une flamme dorée, puis pique au sol : un cratère étoilé fend toute la salle et la foudre s'abat sur chaque ennemi."
+        }
+      },
+      "Name": {
+        "DefaultText": "Supreme Ideal Thunderstrike",
+        "LocalTexts": {
+          "fr": "Fulgurance Idéal Suprême"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 904
+    },
+    "primal_continent_cataclysm": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "ground",
+      "Category": 1,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Groudon, stomps the earth with primordial might: the ground of the whole room splits open into rivers of magma and blades of rock erupt beneath every foe.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Groudon frappe le sol d'une force primordiale : le sol de toute la salle se fend en fleuves de magma et des lames de roche jaillissent sous chaque ennemi."
+        }
+      },
+      "Name": {
+        "DefaultText": "Primal Continent Cataclysm",
+        "LocalTexts": {
+          "fr": "Cataclysme Continent Originel"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 905
+    },
+    "primal_ocean_deluge": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "water",
+      "Category": 2,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Kyogre, summons spheres of primordial water that fire sweeping water beams across the whole room, destroying the walls, then crash down onto every foe.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Kyogre invoque des sphères d'eau originelle qui balaient toute la salle de rayons d'eau en détruisant les murs, puis s'abattent sur chaque ennemi."
+        }
+      },
+      "Name": {
+        "DefaultText": "Primal Ocean Deluge",
+        "LocalTexts": {
+          "fr": "Déluge Océan Originel"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 906
+    },
+    "ultimate_sky_ascension": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "flying",
+      "Category": 1,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Rayquaza, shoots up into the sky as meteors rain down, dives back at blinding speed and fires a golden ultra laser of celestial energy that destroys everything in front of it, walls included.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Rayquaza jaillit dans le ciel tandis qu'une pluie de météores s'abat, redescend en piqué fulgurant et tire un ultra-laser doré d'énergie céleste qui détruit tout devant lui, murs compris."
+        }
+      },
+      "Name": {
+        "DefaultText": "Ultimate Sky Ascension",
+        "LocalTexts": {
+          "fr": "Ascension Céleste Ultime"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 907
+    },
+    "oblivion_death_ray": {
+      "$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+      "Element": "dark",
+      "Category": 2,
+      "BasePower": 200,
+      "BaseCharges": 1,
+      "HitRate": -1,
+      "RangeDescription": "Foes in 4-Tile Area",
+      "Description": {
+        "DefaultText": "After obtaining Z-Power, the user, Yveltal, wraps itself in a red and black aura of lightning and dark flames, then fires an enormous death ray that drains the life from everything it passes over, blasts a huge crater and absorbs the foes' HP. Foes it hits may be turned to stone: left at 1 HP, they shatter at the slightest blow.",
+        "LocalTexts": {
+          "fr": "Baigné dans la Force Z, Yveltal s'enveloppe d'une aura rouge et noire d'éclairs et de flammes noires, puis tire un énorme rayon de mort qui vide de sa vie tout ce qu'il traverse, creuse un gros cratère et absorbe les PV des ennemis. Les ennemis touchés peuvent être changés en statue : réduits à 1 PV, ils volent en éclats au moindre coup."
+        }
+      },
+      "Name": {
+        "DefaultText": "Oblivion Death Ray",
+        "LocalTexts": {
+          "fr": "Rayon de la Mort"
+        }
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 908
     }
   }
 }

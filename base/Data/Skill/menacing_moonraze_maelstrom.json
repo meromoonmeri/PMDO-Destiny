@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -121,8 +121,8 @@
           },
           "Value": {
             "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
-            "Script": "SeleneV1_Charge",
-            "ArgTable": "{}"
+            "Script": "DestinyZV3_SalleEspece",
+            "ArgTable": "{Nom='menacing_moonraze_maelstrom',Defaut='lunala',Especes={lunala={{Anims={{'LunalaV2_Lune','Back',2,80},{'LunalaV2_Vol','Front',2,80}},Voile={Banque='LunalaV2_Nuit',FT=3,Entree=40,Sortie=40,Duree=900,Mouvement={4,-2},Couche='Bottom'},Cacher=228,GarderOmbre=true,Son='DUN_Fly',Attente=28},{Son='DUN_Moonlight',Attente=60},{Son='DUN_Lunar_Dance',Attente=8},{Son='DUN_Charge_Beam',Attente=28},{Anims={{'LunalaV2_Rayons','Front',2,40}},Son='DUN_Hyper_Beam',Secousse={2,5,50},Attente=22}},necrozma={{Anims={{'LunalaV2_Lune','Back',2,80}},Voile={Banque='LunalaV2_Nuit',FT=3,Entree=40,Sortie=40,Duree=900,Mouvement={4,-2},Couche='Bottom'},Son='DUN_Charge_Beam_2',Attente=28},{Son='DUN_Moonlight',Attente=60},{Son='DUN_Lunar_Dance',Attente=8},{Son='DUN_Charge_Beam',Attente=28},{Anims={{'LunalaV2_Rayons','Front',2,40}},Son='DUN_Hyper_Beam',Secousse={2,5,50},Attente=22}}}}"
           }
         }
       ],
@@ -132,13 +132,13 @@
         {
           "Key": {
             "str": [
-              -100
+              0
             ]
           },
           "Value": {
             "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
-            "Script": "SeleneV1_Ignore",
-            "ArgTable": "{}"
+            "Script": "DestinyZV3_ImpactEspece",
+            "ArgTable": "{Defaut='lunala',Especes={lunala={Anims={{'LunalaV2_Impact','Front',2,48}},Son='DUN_Shadow_Ball',Secousse={3,6,16},Attente=10},necrozma={Anims={{'LunalaV2_Impact','Front',2,48}},Son='DUN_Shadow_Ball',Secousse={3,6,16},Attente=10}}}"
           }
         }
       ],
@@ -164,44 +164,37 @@
           },
           "Value": {
             "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
-            "Script": "SeleneV1_Restaure",
-            "ArgTable": "{}"
+            "Script": "DestinyZV3_SalleFin",
+            "ArgTable": "{Nom='menacing_moonraze_maelstrom',Etapes={{Jusqua=228,Montrer=true,Attente=2}}}"
+          }
+        },
+        {
+          "Key": {
+            "str": [
+              100
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_VoileFin",
+            "ArgTable": "{Sortie=40}"
           }
         }
       ],
       "ElementEffects": [],
       "IntroFX": [],
       "HitFX": {
-        "Delay": 64,
-        "AbsoluteDelay": true,
-        "Sound": "DUN_Shadow_Ball",
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "",
         "Emitter": {
-          "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
-          "LocHeight": 0,
-          "finished": false,
-          "Offset": 0,
-          "Anim": {
-            "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
-            "Anim": {
-              "AnimIndex": "SeleneV1_Impact",
-              "FrameTime": 1,
-              "StartFrame": -1,
-              "EndFrame": -1,
-              "AnimDir": -1,
-              "Alpha": 255,
-              "AnimFlip": 0
-            },
-            "TotalTime": 0,
-            "Cycles": 1,
-            "FrameOffset": 0
-          },
-          "Layer": 2,
-          "UseDest": false
+          "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
+          "LocHeight": 0
         },
         "ScreenMovement": {
           "MinShake": 0,
-          "MaxShake": 2,
-          "MaxShakeTime": 12
+          "MaxShake": 0,
+          "MaxShakeTime": 0
         }
       },
       "HitCharAction": {

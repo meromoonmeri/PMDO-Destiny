@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -36,64 +36,20 @@
     "BaseCharges": 1,
     "Strikes": 1,
     "HitboxAction": {
-      "$type": "RogueEssence.Dungeon.ProjectileAction, RogueEssence",
-      "Anim": {
-        "AnimIndex": "",
-        "FrameTime": 1,
-        "StartFrame": -1,
-        "EndFrame": -1,
-        "AnimDir": -1,
-        "Alpha": 255,
-        "AnimFlip": 0
-      },
+      "$type": "RogueEssence.Dungeon.AreaAction, RogueEssence",
       "Emitter": {
-        "$type": "RogueEssence.Content.AttachAreaEmitter, RogueEssence",
-        "Anims": [
-          {
-            "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
-            "LocHeight": 0,
-            "finished": false,
-            "Offset": 0,
-            "Anim": {
-              "$type": "RogueEssence.Content.ColumnAnim, RogueEssence",
-              "Anim": {
-                "AnimIndex": "Lightning",
-                "FrameTime": 3,
-                "StartFrame": -1,
-                "EndFrame": -1,
-                "AnimDir": -1,
-                "Alpha": 255,
-                "AnimFlip": 0
-              },
-              "TotalTime": 0,
-              "Cycles": 1
-            },
-            "Layer": 2,
-            "UseDest": false
-          }
-        ],
-        "Range": 4,
-        "ParticlesPerBurst": 1,
-        "AddHeight": 8,
-        "BurstTime": 10,
-        "Layer": 2
-      },
-      "StreamEmitter": {
-        "$type": "RogueEssence.Content.EmptyShootingEmitter, RogueEssence",
+        "$type": "RogueEssence.Content.EmptyCircleSquareEmitter, RogueEssence",
         "LocHeight": 0
       },
-      "Rays": 0,
+      "HitTiles": false,
+      "BurstTiles": 0,
+      "HitArea": 0,
+      "Range": 4,
       "Speed": 10,
-      "Boomerang": false,
-      "ItemSprite": "",
       "CharAnimData": {
         "$type": "RogueEssence.Dungeon.CharAnimFrameType, RogueEssence",
         "ActionType": 34
       },
-      "HitTiles": false,
-      "Range": 4,
-      "StopAtHit": true,
-      "StopAtWall": true,
       "TargetAlignments": 4,
       "TileEmitter": {
         "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
@@ -118,7 +74,7 @@
       "ActionFX": {
         "Delay": 0,
         "AbsoluteDelay": false,
-        "Sound": "DUN_Shock_Wave",
+        "Sound": "",
         "Emitter": {
           "$type": "RogueEssence.Content.EmptyFiniteEmitter, RogueEssence",
           "LocHeight": 0
@@ -171,7 +127,20 @@
         }
       ],
       "BeforeTryActions": [],
-      "BeforeActions": [],
+      "BeforeActions": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='gigavolt_havoc',Etapes={{Anims={{'GigavoltV4_Charge','Front',2}},Son='DUN_Thunder_Shock',Attente=60},{Anims={{'GigavoltV4_Eclairs','Front',2}},Son='DUN_Discharge',Secousse={3,6,70},Attente=50},{Anims={{'GigavoltV4_Persistance','Back',3}},Attente=0}}}"
+          }
+        }
+      ],
       "OnActions": [],
       "BeforeExplosions": [],
       "BeforeHits": [],
@@ -194,17 +163,17 @@
       "HitFX": {
         "Delay": 0,
         "AbsoluteDelay": false,
-        "Sound": "DUN_Discharge_2",
+        "Sound": "DUN_Zap_Cannon",
         "Emitter": {
           "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
-          "LocHeight": 8,
+          "LocHeight": 0,
           "finished": false,
           "Offset": 0,
           "Anim": {
             "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
             "Anim": {
-              "AnimIndex": "Fulguro_IA_Impact",
-              "FrameTime": 4,
+              "AnimIndex": "GigavoltV4_Frappe",
+              "FrameTime": 2,
               "StartFrame": -1,
               "EndFrame": -1,
               "AnimDir": -1,
@@ -215,13 +184,13 @@
             "Cycles": 1,
             "FrameOffset": 0
           },
-          "Layer": 2,
+          "Layer": 3,
           "UseDest": false
         },
         "ScreenMovement": {
-          "MinShake": 0,
-          "MaxShake": 0,
-          "MaxShakeTime": 0
+          "MinShake": 3,
+          "MaxShake": 5,
+          "MaxShakeTime": 16
         }
       },
       "HitCharAction": {

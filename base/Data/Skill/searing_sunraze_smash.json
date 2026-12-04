@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.12.0",
   "Object": {
     "$type": "RogueEssence.Data.SkillData, RogueEssence",
@@ -158,6 +158,18 @@
             "Script": "HelioV1_Charge",
             "ArgTable": "{}"
           }
+        },
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "DestinyZV3_Salle",
+            "ArgTable": "{Nom='searing_sunraze_smash',Etapes={{Anims={{'HelioV2_Invocation','Front',1,108}},Son='DUN_Sunny_Day',Attente=52},{Son='DUN_Overheat',Secousse={1,3,40},Attente=40}}}"
+          }
         }
       ],
       "OnActions": [],
@@ -204,20 +216,54 @@
         }
       ],
       "ElementEffects": [],
-      "IntroFX": [],
+      "IntroFX": [
+        {
+          "Delay": 20,
+          "AbsoluteDelay": false,
+          "Sound": "DUN_Fire_Blast",
+          "Emitter": {
+            "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
+            "LocHeight": 184,
+            "finished": false,
+            "Offset": 0,
+            "Anim": {
+              "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
+              "Anim": {
+                "AnimIndex": "HelioV2_Chute",
+                "FrameTime": 1,
+                "StartFrame": -1,
+                "EndFrame": -1,
+                "AnimDir": -1,
+                "Alpha": 255,
+                "AnimFlip": 0
+              },
+              "TotalTime": 0,
+              "Cycles": 1,
+              "FrameOffset": 0
+            },
+            "Layer": 3,
+            "UseDest": false
+          },
+          "ScreenMovement": {
+            "MinShake": 0,
+            "MaxShake": 0,
+            "MaxShakeTime": 0
+          }
+        }
+      ],
       "HitFX": {
-        "Delay": 56,
-        "AbsoluteDelay": true,
-        "Sound": "DUN_Giga_Impact",
+        "Delay": 0,
+        "AbsoluteDelay": false,
+        "Sound": "DUN_Explosion",
         "Emitter": {
           "$type": "RogueEssence.Content.SingleEmitter, RogueEssence",
-          "LocHeight": 0,
+          "LocHeight": 42,
           "finished": false,
           "Offset": 0,
           "Anim": {
             "$type": "RogueEssence.Content.StaticAnim, RogueEssence",
             "Anim": {
-              "AnimIndex": "HelioV1_Impact",
+              "AnimIndex": "HelioV2_Explosion",
               "FrameTime": 1,
               "StartFrame": -1,
               "EndFrame": -1,
@@ -229,13 +275,13 @@
             "Cycles": 1,
             "FrameOffset": 0
           },
-          "Layer": 2,
+          "Layer": 3,
           "UseDest": false
         },
         "ScreenMovement": {
-          "MinShake": 0,
-          "MaxShake": 3,
-          "MaxShakeTime": 16
+          "MinShake": 4,
+          "MaxShake": 8,
+          "MaxShakeTime": 30
         }
       },
       "HitCharAction": {
