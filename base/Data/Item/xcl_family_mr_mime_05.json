@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -24,6 +24,8 @@
 "pt": "Um item exclusivo para a familia Mr. Mime. ",
 "it": "Uno strumento esclusivo per la famiglia di Mr. Mime. ",
 "ko": "마임맨 라인에게 한정된 아이템. ",
+"ja": "『バリヤード』いちぞくのせんようどうぐ。",
+"ja-jp": "『バリヤード』一族の専用どうぐ。",
 "zh-hans": "魔墙人偶一家的专属道具。"
 }
 },

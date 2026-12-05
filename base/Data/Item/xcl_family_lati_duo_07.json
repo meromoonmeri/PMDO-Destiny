@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -19,6 +19,8 @@
 "pt": "Um item exclusivo para Latias, and Latios. ",
 "it": "Uno strumento esclusivo per Latias, e Latios. ",
 "ko": "라티아스, 그리고라티오스에게 한정된 아이템. ",
+"ja": "『ラティアスそして、ラティオス』のせんようどうぐ。",
+"ja-jp": "『ラティアスそして、ラティオス』の専用どうぐ。",
 "zh-hans": "拉帝亚斯和拉帝欧斯的专属道具。"
 }
 },

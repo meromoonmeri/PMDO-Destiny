@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.TileData, RogueEssence",
 "Name": {
@@ -172,7 +172,7 @@
 },
 "Value": {
 "$type": "PMDC.Dungeon.CutHPDamageEvent, PMDC",
-"HPFraction": 2
+"HPFraction": 0
 }
 }
 ],
@@ -208,11 +208,11 @@
 "$type": "PMDC.Dungeon.RemoveTerrainStateEvent, PMDC",
 "States": [
 {
-"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
 "type": "PMDC.Dungeon.WallTerrainState"
 },
 {
-"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
 "type": "PMDC.Dungeon.FoliageTerrainState"
 }
 ],

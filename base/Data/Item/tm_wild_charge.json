@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Wild Charge",
 "it": "MT Sprizzalampo",
 "ko": "와일드볼트 기술머신 ",
-"ja": "わざマシンワイルドボルト",
+"ja": "わざマシン ワイルドボルト",
+"ja-jp": "わざマシン ワイルドボルト",
 "zh-hans": "TM 疯狂伏特",
 "zh-hant": "TM 瘋狂伏特"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Wild Charge para um Pokémon.",
 "it": "Insegna la mossa Sprizzalampo a un Pokémon.",
 "ko": "포켓몬에게 와일드볼트[을/를] 가르친다.",
+"ja": "つかうとワイルドボルトのわざをおぼえられる。",
+"ja-jp": "使うとワイルドボルトのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 疯狂伏特。"
 }
 },

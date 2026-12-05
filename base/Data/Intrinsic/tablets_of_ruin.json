@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.IntrinsicData, RogueEssence",
 "Name": {
@@ -17,8 +17,9 @@
 "Desc": {
 "DefaultText": "The power of the Pokémon's ruinous wooden tablets lowers the Attack stats of all Pokémon except itself.",
 "LocalTexts": {
+"fr": "Le pouvoir des Bois du Fléau du Pokémon diminue l'Attaque de tous les autres Pokémon.",
 "es": "El catastrófico poder de la tablilla del Pokémon reduce el Ataque de todos los Pokémon menos el usuario.",
-"zh-hans": "以能呼唤灾厄的简的力量降低除自己以外的宝可梦的攻击。"
+"zh-hans": "以灾厄的简的力量降低除自己以外的宝可梦的攻击。"
 }
 },
 "Released": true,

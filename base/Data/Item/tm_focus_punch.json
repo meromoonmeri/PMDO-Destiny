@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Focus Punch",
 "it": "MT Centripugno",
 "ko": "힘껏펀치 기술머신 ",
-"ja": "わざマシンきあいパンチ",
+"ja": "わざマシン きあいパンチ",
+"ja-jp": "わざマシン きあいパンチ",
 "zh-hans": "TM 真气拳",
 "zh-hant": "TM 真氣拳"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Focus Punch para um Pokémon.",
 "it": "Insegna la mossa Centripugno a un Pokémon.",
 "ko": "포켓몬에게 힘껏펀치[을/를] 가르친다.",
+"ja": "つかうときあいパンチのわざをおぼえられる。",
+"ja-jp": "使うときあいパンチのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 真气拳。"
 }
 },

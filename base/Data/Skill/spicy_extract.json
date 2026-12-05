@@ -1,10 +1,11 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.SkillData, RogueEssence",
 "Name": {
 "DefaultText": "Spicy Extract",
 "LocalTexts": {
+"fr": "Habanerage",
 "es": "Extracto Picante",
 "it": "Essenza Piccante",
 "ja": "ハバネロエキス",

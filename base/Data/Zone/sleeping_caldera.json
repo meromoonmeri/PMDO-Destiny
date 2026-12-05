@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ZoneData, RogueEssence",
 "Name": {
@@ -25,6 +25,7 @@
 "BagRestrict": 0,
 "KeepTreasure": true,
 "BagSize": -1,
+"CustomRestrictions": [],
 "Persistent": true,
 "Rescues": 2,
 "Rogue": 3,
@@ -47,6 +48,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -1538,6 +1541,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -2981,6 +2986,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -4424,6 +4431,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -5958,6 +5967,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -7401,6 +7412,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -8844,6 +8857,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -10248,11 +10263,6 @@
 "IncludeHalls": true,
 "Spawn": {
 "$type": "RogueEssence.LevelGen.LoopedTeamSpawner`1[[RogueEssence.LevelGen.ListMapGenContext, RogueEssence]], RogueEssence",
-"AmountSpawner": {
-"$type": "RogueElements.RandRange, RogueElements",
-"Min": 0,
-"Max": 2
-},
 "Picker": {
 "$type": "RogueEssence.LevelGen.SpecificTeamSpawner, RogueEssence",
 "Explorer": false,
@@ -10431,6 +10441,11 @@
 ]
 }
 ]
+},
+"AmountSpawner": {
+"$type": "RogueElements.RandRange, RogueElements",
+"Min": 0,
+"Max": 2
 }
 },
 "Ally": false,
@@ -10492,6 +10507,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -11987,11 +12004,6 @@
 "IncludeHalls": true,
 "Spawn": {
 "$type": "RogueEssence.LevelGen.LoopedTeamSpawner`1[[RogueEssence.LevelGen.ListMapGenContext, RogueEssence]], RogueEssence",
-"AmountSpawner": {
-"$type": "RogueElements.RandRange, RogueElements",
-"Min": 0,
-"Max": 2
-},
 "Picker": {
 "$type": "RogueEssence.LevelGen.SpecificTeamSpawner, RogueEssence",
 "Explorer": false,
@@ -12170,6 +12182,11 @@
 ]
 }
 ]
+},
+"AmountSpawner": {
+"$type": "RogueElements.RandRange, RogueElements",
+"Min": 0,
+"Max": 2
 }
 },
 "Ally": false,
@@ -12231,6 +12248,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -13651,11 +13670,6 @@
 "IncludeHalls": true,
 "Spawn": {
 "$type": "RogueEssence.LevelGen.LoopedTeamSpawner`1[[RogueEssence.LevelGen.ListMapGenContext, RogueEssence]], RogueEssence",
-"AmountSpawner": {
-"$type": "RogueElements.RandRange, RogueElements",
-"Min": 0,
-"Max": 2
-},
 "Picker": {
 "$type": "RogueEssence.LevelGen.SpecificTeamSpawner, RogueEssence",
 "Explorer": false,
@@ -13834,6 +13848,11 @@
 ]
 }
 ]
+},
+"AmountSpawner": {
+"$type": "RogueElements.RandRange, RogueElements",
+"Min": 0,
+"Max": 2
 }
 },
 "Ally": false,
@@ -13895,6 +13914,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -15315,11 +15336,6 @@
 "IncludeHalls": true,
 "Spawn": {
 "$type": "RogueEssence.LevelGen.LoopedTeamSpawner`1[[RogueEssence.LevelGen.ListMapGenContext, RogueEssence]], RogueEssence",
-"AmountSpawner": {
-"$type": "RogueElements.RandRange, RogueElements",
-"Min": 0,
-"Max": 2
-},
 "Picker": {
 "$type": "RogueEssence.LevelGen.SpecificTeamSpawner, RogueEssence",
 "Explorer": false,
@@ -15498,6 +15514,11 @@
 ]
 }
 ]
+},
+"AmountSpawner": {
+"$type": "RogueElements.RandRange, RogueElements",
+"Min": 0,
+"Max": 2
 }
 },
 "Ally": false,
@@ -15559,6 +15580,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -17016,6 +17039,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -18564,6 +18589,8 @@
 "TimeLimit": 1500,
 "TileSight": 0,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -20021,6 +20048,8 @@
 "TimeLimit": 1500,
 "TileSight": 1,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -21923,6 +21952,8 @@
 "TimeLimit": 1500,
 "TileSight": 1,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -23932,6 +23963,8 @@
 "TimeLimit": 1500,
 "TileSight": 1,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -25941,6 +25974,8 @@
 "TimeLimit": 1500,
 "TileSight": 1,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -27950,6 +27985,8 @@
 "TimeLimit": 1500,
 "TileSight": 1,
 "CharSight": 1,
+"TileSightRadius": -1,
+"CharSightRadius": -1,
 "ClampCamera": false
 }
 },
@@ -29740,7 +29777,7 @@
 },
 "ModStates": [
 {
-"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
 "type": "PMDC.Dungeon.CoinModGenState"
 }
 ]
@@ -33578,11 +33615,6 @@
 "IncludeHalls": false,
 "Spawn": {
 "$type": "RogueEssence.LevelGen.LoopedTeamSpawner`1[[RogueEssence.LevelGen.ListMapGenContext, RogueEssence]], RogueEssence",
-"AmountSpawner": {
-"$type": "RogueElements.RandRange, RogueElements",
-"Min": 1,
-"Max": 1
-},
 "Picker": {
 "$type": "RogueEssence.LevelGen.SpecificTeamSpawner, RogueEssence",
 "Explorer": false,
@@ -33650,6 +33682,11 @@
 ]
 }
 ]
+},
+"AmountSpawner": {
+"$type": "RogueElements.RandRange, RogueElements",
+"Min": 1,
+"Max": 1
 }
 },
 "Ally": false,

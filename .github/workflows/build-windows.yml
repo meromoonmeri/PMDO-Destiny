@@ -8,6 +8,10 @@ on:
         type: choice
         options: [build, release]
         default: build
+      publication_confirmed:
+        description: 'Release only: documented redistribution permissions and gameplay validation confirmed'
+        type: boolean
+        default: false
       run_id:
         description: Build run ID for a release
         required: false
@@ -47,6 +51,8 @@ jobs:
           python-version: '3.12'
       - name: Install validation dependency
         run: python -m pip install Pillow ijson lupa
+      - name: Run complete sequential validation suite
+        run: python tools/run_full_validation.py
       - name: Validate source tree
         run: python tools/run_ci_check.py tools/validate.py
       - name: Check Destiny 0.8.0 integrated abilities
@@ -168,6 +174,15 @@ jobs:
         run: python tools/run_ci_check.py tools/tests/test_build_update_zip.py
       - name: Build and package Destiny
         run: python tools/build_windows.py
+      - name: Smoke test the actual Windows standalone
+        run: python tools/smoke_standalone.py --package build/windows
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Destiny-validation-integrale
+          path: build/validation-integrale/
+          if-no-files-found: error
       - name: Upload Windows ZIP
         uses: actions/upload-artifact@v4
         with:
@@ -176,7 +191,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: ${{ inputs.mode == 'release' && inputs.tag != 'v0.8.0' }}
+    if: ${{ inputs.mode == 'release' && inputs.tag != 'v0.8.0' && inputs.publication_confirmed }}
     permissions:
       contents: write
       actions: read
@@ -198,7 +213,9 @@ jobs:
             data=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
             [ "$(jq -r '.head_sha' <<<"$data")" = "$TARGET" ]
             [ "$(jq -r '.name' <<<"$data")" = 'Build Windows' ]
-            [ "$(jq -r '.head_branch' <<<"$data")" = 'wip/reverie-integration-kingambit-cafe' ]
+            [ "$(jq -r '.head_branch' <<<"$data")" = 'main' ]
+            [ "$(jq -r '.head_repository.full_name' <<<"$data")" = "$GITHUB_REPOSITORY" ]
+            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')" = "$TARGET" ]
             if [ "$(jq -r '.status' <<<"$data")" = completed ]; then break; fi
             echo "Build Windows en cours : attente ${attempt}/90"
             sleep 20
@@ -272,7 +289,7 @@ jobs:
           test -f "${asset}.sha256"
           tag_ver="${TAG#v}"
           notes="docs/REVERIE_$(printf '%s' "$tag_ver" | tr -d '.').md"
-          if [ ! -f "$notes" ]; then notes="docs/REVERIE_051.md"; fi
+          if [ ! -f "$notes" ]; then echo "Notes manquantes pour ${TAG} : publication refusée" >&2; exit 1; fi
           echo "Notes de version : $notes"
           title=$(head -n 1 "$notes" | sed 's/^# //')
           { cat "$notes"; printf '\n\nCI : https://github.com/%s/actions/runs/%s\n\nSHA-256 (complète) : ' "$GITHUB_REPOSITORY" "$RUN_ID"; cut -d' ' -f1 "${asset}.sha256"; } > release-notes.md
@@ -287,7 +304,7 @@ jobs:
           gh release create "$TAG" "${files[@]}" --target "$TARGET" --title "$title" --notes-file release-notes.md --prerelease
 
   release_080:
-    if: ${{ inputs.mode == 'release' && inputs.tag == 'v0.8.0' }}
+    if: ${{ inputs.mode == 'release' && inputs.tag == 'v0.8.0' && inputs.publication_confirmed }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MERGED_DIRS = ('Base', 'Content', 'Controls', 'Data', 'Editor', 'Licenses', 'Strings')
 
 
-def run(command: list[str], cwd: Path) -> None:
+def run(command: list[str], cwd: Path, *, env: dict[str, str] | None = None, timeout: int | None = None) -> None:
     print('+', ' '.join(str(part) for part in command), flush=True)
-    subprocess.run([str(part) for part in command], cwd=cwd, check=True)
+    subprocess.run([str(part) for part in command], cwd=cwd, check=True, env=env, timeout=timeout)
 
 
 def unpack_payload() -> None:
@@ -57,7 +57,12 @@ def merge_quest(publish_dir: Path, helper_dir: Path | None, skip_helper_publish:
     install_quest(helper)
     if not executable.exists():
         raise SystemExit(f'Merge executable not found: {executable}')
-    run([executable, '-quest', 'Destiny', '-build'], helper)
+    # Limit only the build helper, never the distributed game process.
+    # A bounded GC completed the real 0.8.13 merge on a 2 GiB validation host.
+    merge_env = os.environ.copy()
+    merge_env.setdefault('DOTNET_GCHeapHardLimit', '30000000')  # hexadecimal: 768 MiB
+    merge_env.setdefault('DOTNET_GCConserveMemory', '9')
+    run([executable, '-quest', 'Destiny', '-build'], helper, env=merge_env, timeout=1800)
     merged = helper / 'BUILD' / 'Destiny'
     if not (merged / 'Data' / 'StartParams.xml').is_file():
         raise SystemExit('PMDO did not produce the standalone Destiny build.')
@@ -125,6 +130,11 @@ def main() -> None:
     # Le dev.bat de la base vise PMDO.exe, mais l'exécutable s'appelle Destiny.exe ici.
     create_launcher('dev.bat', ' -dev')
     shutil.copy2(ROOT / 'docs' / 'LISEZ_MOI_WINDOWS.txt', publish_dir / 'LISEZ_MOI.txt')
+    # Distribuer les attributions et leurs limites avec le jeu, pas seulement sur GitHub.
+    shutil.copy2(ROOT / 'CREDITS.md', publish_dir / 'CREDITS.md')
+    for notice in ('AUTEUR_ET_LECTURE_TECHNIQUE.md', 'PREUVES_ORIGINE_HUMAINE.md',
+                   'VALIDATION_PMDO_0813.md', 'SOURCE_LOCK.json', 'SOURCES.md'):
+        shutil.copy2(ROOT / 'docs' / notice, publish_dir / notice)
     shutil.copy2(ROOT / 'docs' / 'reverie-cartes-edition.md', publish_dir / 'CALQUES_REVERIE.md')
     shutil.copy2(ROOT / 'docs' / 'reverie-planches-propres.md', publish_dir / 'PLANCHES_REVERIE.md')
     shutil.copy2(ROOT / 'docs' / 'BANQUES_PMU.md', publish_dir / 'BANQUES_PMU.md')
@@ -148,6 +158,8 @@ def main() -> None:
     # Structural checks on the actual package.
     required = [
         'Destiny.exe', 'Base/PathParams.xml', 'Content/UI/Title.png',
+        'CREDITS.md', 'AUTEUR_ET_LECTURE_TECHNIQUE.md', 'PREUVES_ORIGINE_HUMAINE.md',
+        'VALIDATION_PMDO_0813.md', 'SOURCE_LOCK.json', 'SOURCES.md',
         'Content/Particle/Destiny080_Mega_Eclipse.dir',
         'Content/Sound/Battle/Destiny080_Mega_Evolution.ogg',
         'Data/Script/destiny/mega_animation_080.lua', 'LICENCE_MEGA_STONES.txt',

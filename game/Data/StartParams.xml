@@ -170,5 +170,7 @@
   </StartMap>
   <GenFloor>floor</GenFloor>
   <GenWall>wall</GenWall>
+  <SightShape>Circle</SightShape>
   <GenUnbreakable>unbreakable</GenUnbreakable>
+  <SightShape>Circle</SightShape>
 </root>

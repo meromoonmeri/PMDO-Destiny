@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Venoshock",
 "it": "MT Velenoshock",
 "ko": "베놈쇼크 기술머신 ",
-"ja": "わざマシンベノムショック",
+"ja": "わざマシン ベノムショック",
+"ja-jp": "わざマシン ベノムショック",
 "zh-hans": "TM 毒液冲击",
 "zh-hant": "TM 毒液衝擊"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Venoshock para um Pokémon.",
 "it": "Insegna la mossa Velenoshock a un Pokémon.",
 "ko": "포켓몬에게 베놈쇼크[을/를] 가르친다.",
+"ja": "つかうとベノムショックのわざをおぼえられる。",
+"ja-jp": "使うとベノムショックのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 毒液冲击。"
 }
 },

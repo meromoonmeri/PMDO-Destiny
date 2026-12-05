@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Giga Drain",
 "it": "MT Gigassorbimento",
 "ko": "기가드레인 기술머신 ",
-"ja": "わざマシンギガドレイン",
+"ja": "わざマシン ギガドレイン",
+"ja-jp": "わざマシン ギガドレイン",
 "zh-hans": "TM 终极吸取",
 "zh-hant": "TM 終極吸取"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Giga Drain para um Pokémon.",
 "it": "Insegna la mossa Gigassorbimento a un Pokémon.",
 "ko": "포켓몬에게 기가드레인[을/를] 가르친다.",
+"ja": "つかうとギガドレインのわざをおぼえられる。",
+"ja-jp": "使うとギガドレインのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 终极吸取。"
 }
 },

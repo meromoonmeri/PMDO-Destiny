@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Flame Charge",
 "it": "MT Nitrocarica",
 "ko": "니트로차지 기술머신 ",
-"ja": "わざマシンニトロチャージ",
+"ja": "わざマシン ニトロチャージ",
+"ja-jp": "わざマシン ニトロチャージ",
 "zh-hans": "TM 蓄能焰袭",
 "zh-hant": "TM 蓄能焰襲"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Flame Charge para um Pokémon.",
 "it": "Insegna la mossa Nitrocarica a un Pokémon.",
 "ko": "포켓몬에게 니트로차지[을/를] 가르친다.",
+"ja": "つかうとニトロチャージのわざをおぼえられる。",
+"ja-jp": "使うとニトロチャージのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 蓄能焰袭。"
 }
 },

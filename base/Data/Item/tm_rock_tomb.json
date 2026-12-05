@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Rock Tomb",
 "it": "MT Rocciotomba",
 "ko": "암석봉인 기술머신 ",
-"ja": "わざマシンがんせきふうじ",
+"ja": "わざマシン がんせきふうじ",
+"ja-jp": "わざマシン がんせきふうじ",
 "zh-hans": "TM 岩石封锁",
 "zh-hant": "TM 岩石封鎖"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Rock Tomb para um Pokémon.",
 "it": "Insegna la mossa Rocciotomba a un Pokémon.",
 "ko": "포켓몬에게 암석봉인[을/를] 가르친다.",
+"ja": "つかうとがんせきふうじのわざをおぼえられる。",
+"ja-jp": "使うとがんせきふうじのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 岩石封锁。"
 }
 },

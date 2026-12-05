@@ -1,11 +1,12 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.MapStatusData, RogueEssence",
 "Name": {
 "DefaultText": "Mercy Revive",
 "LocalTexts": {
-"de": "Gnädige Wiederbelebung"
+"de": "Gnädige Wiederbelebung",
+"zh-hans": "饶命续关"
 }
 },
 "Desc": {

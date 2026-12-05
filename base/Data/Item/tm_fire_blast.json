@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Rajada de Fogo",
 "it": "MT Fuocobomba",
 "ko": "불대문자 기술머신 ",
-"ja": "わざマシンだいもんじ",
+"ja": "わざマシン だいもんじ",
+"ja-jp": "わざマシン だいもんじ",
 "zh-hans": "TM 大字爆炎",
 "zh-hant": "TM 大字爆炎"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Rajada de Fogo para um Pokémon.",
 "it": "Insegna la mossa Fuocobomba a un Pokémon.",
 "ko": "포켓몬에게 불대문자[을/를] 가르친다.",
+"ja": "つかうとだいもんじのわざをおぼえられる。",
+"ja-jp": "使うとだいもんじのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 大字爆炎。"
 }
 },

@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Acrobatics",
 "it": "MT Acrobazia",
 "ko": "애크러뱃 기술머신 ",
-"ja": "わざマシンアクロバット",
+"ja": "わざマシン アクロバット",
+"ja-jp": "わざマシン アクロバット",
 "zh-hans": "TM 杂技",
 "zh-hant": "TM 雜技"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Acrobatics para um Pokémon.",
 "it": "Insegna la mossa Acrobazia a un Pokémon.",
 "ko": "포켓몬에게 애크러뱃[을/를] 가르친다.",
+"ja": "つかうとアクロバットのわざをおぼえられる。",
+"ja-jp": "使うとアクロバットのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 杂技。"
 }
 },

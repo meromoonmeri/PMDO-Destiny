@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -22,6 +22,8 @@
 "pt": "Um item exclusivo para a familia Snubbull. ",
 "it": "Uno strumento esclusivo per la famiglia di Snubbull. ",
 "ko": "블루 라인에게 한정된 아이템. ",
+"ja": "『ブルー』いちぞくのせんようどうぐ。",
+"ja-jp": "『ブルー』一族の専用どうぐ。",
 "zh-hans": "布鲁一家的专属道具。"
 }
 },

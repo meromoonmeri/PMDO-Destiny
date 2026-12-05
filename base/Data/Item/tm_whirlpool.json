@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Whirlpool",
 "it": "MT Mulinello",
 "ko": "바다회오리 기술머신 ",
-"ja": "わざマシンうずしお",
+"ja": "わざマシン うずしお",
+"ja-jp": "わざマシン うずしお",
 "zh-hans": "TM 潮旋",
 "zh-hant": "TM 潮旋"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Whirlpool para um Pokémon.",
 "it": "Insegna la mossa Mulinello a un Pokémon.",
 "ko": "포켓몬에게 바다회오리[을/를] 가르친다.",
+"ja": "つかうとうずしおのわざをおぼえられる。",
+"ja-jp": "使うとうずしおのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 潮旋。"
 }
 },

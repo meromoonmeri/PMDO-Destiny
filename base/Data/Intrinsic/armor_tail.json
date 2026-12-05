@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.IntrinsicData, RogueEssence",
 "Name": {
@@ -16,7 +16,10 @@
 },
 "Desc": {
 "DefaultText": "The mysterious tail covering the Pokémon's head protects it from distant attacks.",
-"LocalTexts": {}
+"LocalTexts": {
+"fr": "L'étrange queue qui recouvre la tête du Pokémon le protège des attaques distantes.",
+"zh-hans": "包裹头部的神秘尾巴保护这只宝可梦不受从远处发动的攻击的影响。"
+}
 },
 "Released": true,
 "Comment": "",

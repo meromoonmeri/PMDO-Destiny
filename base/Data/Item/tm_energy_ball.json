@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Energy Ball",
 "it": "MT Energipalla",
 "ko": "에너지볼 기술머신 ",
-"ja": "わざマシンエナジーボール",
+"ja": "わざマシン エナジーボール",
+"ja-jp": "わざマシン エナジーボール",
 "zh-hans": "TM 能量球",
 "zh-hant": "TM 能量球"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Energy Ball para um Pokémon.",
 "it": "Insegna la mossa Energipalla a un Pokémon.",
 "ko": "포켓몬에게 에너지볼[을/를] 가르친다.",
+"ja": "つかうとエナジーボールのわざをおぼえられる。",
+"ja-jp": "使うとエナジーボールのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 能量球。"
 }
 },

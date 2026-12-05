@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Protect",
 "it": "MT Protezione",
 "ko": "방어 기술머신 ",
-"ja": "わざマシンまもる",
+"ja": "わざマシン まもる",
+"ja-jp": "わざマシン まもる",
 "zh-hans": "TM 守住",
 "zh-hant": "TM 守住"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Protect para um Pokémon.",
 "it": "Insegna la mossa Protezione a un Pokémon.",
 "ko": "포켓몬에게 방어[을/를] 가르친다.",
+"ja": "つかうとまもるのわざをおぼえられる。",
+"ja-jp": "使うとまもるのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 守住。"
 }
 },

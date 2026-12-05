@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Time Duplo",
 "it": "MT Doppioteam",
 "ko": "그림자분신 기술머신 ",
-"ja": "わざマシンかげぶんしん",
+"ja": "わざマシン かげぶんしん",
+"ja-jp": "わざマシン かげぶんしん",
 "zh-hans": "TM 影子分身",
 "zh-hant": "TM 影子分身"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Time Duplo para um Pokémon.",
 "it": "Insegna la mossa Doppioteam a un Pokémon.",
 "ko": "포켓몬에게 그림자분신[을/를] 가르친다.",
+"ja": "つかうとかげぶんしんのわざをおぼえられる。",
+"ja-jp": "使うとかげぶんしんのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 影子分身。"
 }
 },

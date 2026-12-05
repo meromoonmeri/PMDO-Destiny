@@ -1,27 +1,25 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Zygarde Collar",
+"DefaultText": "Crown of Balance",
 "LocalTexts": {
-"fr": "Collier de Zygarde",
-"de": "Zygarde Halskette",
-"es": "Collar Zygarde",
-"it": "Collare Zygarde",
-"zh-hans": "基格尔德卷巾"
+"zh-hans": "平衡王冠"
 }
 },
 "Desc": {
 "DefaultText": "An exclusive item for Zygarde. When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
 "LocalTexts": {
-"fr": "Un object exclusif à Zygarde. When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
+"fr": "Un object exclusif à Zygarde. Gardé dans le sac, il permet aux capacités de type Dragon de toucher les Pokémon de type Fée.",
 "fr-ca": "Un object exclusif pour Zygarde When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
 "de": "Ein exklusives Item für Zygarde. Wenn es innerhalb des Beutels getragen wird, kann das Pokémon mit Attacken vom Typ Drache Schaden bei Fee-Typ Pokémon anrichten.",
 "es": "Un objeto exclusivo para Zygarde. When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
 "pt": "Um item exclusivo para Zygarde. When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
 "it": "Uno strumento esclusivo per Zygarde. When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
 "ko": "지가르데에게 한정된 아이템. When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
+"ja": "『ジガルデ』のせんようどうぐ。When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
+"ja-jp": "『ジガルデ』の専用どうぐ。When kept in the bag, it allows Dragon-type moves to hit Fairy-type Pokémon.",
 "zh-hans": "基格尔德的专属道具。放在包里时，龙属性招式可以击中妖精属性宝可梦。"
 }
 },
@@ -38,7 +36,7 @@
 "ItemStates": [
 {
 "$type": "PMDC.Dungeon.ExclusiveState, PMDC",
-"ItemType": 56
+"ItemType": 0
 },
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",

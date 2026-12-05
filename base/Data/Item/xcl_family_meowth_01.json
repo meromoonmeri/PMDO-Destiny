@@ -1,28 +1,32 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Persian Ruff",
+"DefaultText": "Noble Scarf",
 "LocalTexts": {
-"fr": "Foulard de Persian",
-"de": "Snobilikat Halskrause",
-"es": "Chal Persian",
-"it": "Fazzoletto Persian",
-"zh-hans": "猫老大领巾"
+"fr": "Echarpenoble",
+"de": "Nobelschal",
+"es": "Pañ. Noble",
+"it": "Nobilvelo",
+"ko": "고귀스카프",
+"ja": "こうきなスカーフ",
+"zh-hans": "高贵围巾"
 }
 },
 "Desc": {
-"DefaultText": "An exclusive item for the Persian family. When kept in the bag, the Pokémon is more likely to evade attacks from close up.",
+"DefaultText": "An exclusive item for Meowth, and Persian. When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
 "LocalTexts": {
-"fr": "Un objet exclusif à la famille de Persian. When kept in the bag, the Pokémon is more likely to evade attacks from close up.",
-"fr-ca": "Un objet exclusif pour la famille de Persian. When kept in the bag, the Pokémon is more likely to evade attacks from close up.",
-"de": "Ein exklusives Item für die Snobilikat Familie. Wenn es innerhalb des Beutels getragen wird, wird das Pokémon Attacken aus kurzer Reichweite leichter ausweichen können.",
-"es": "Un objeto exclusivo para la familia Persian. Al llevarlo en la bolsa es más probable para el Pokémon esquivar ataques cercanos.",
-"pt": "Um item exclusivo para a familia Persian. When kept in the bag, the Pokémon is more likely to evade attacks from close up.",
-"it": "Uno strumento esclusivo per la famiglia di Persian. When kept in the bag, the Pokémon is more likely to evade attacks from close up.",
-"ko": "페르시온 라인에게 한정된 아이템. When kept in the bag, the Pokémon is more likely to evade attacks from close up.",
-"zh-hans": "猫老大一家的专属道具。放在包里时，可以更容易躲避近距离攻击。"
+"fr": "Un object exclusif à Miaouss et Persian. Gardé dans le sac, le Pokémon obtient le statut Puissance après avoir utilisé une capacité Statut.",
+"fr-ca": "Un object exclusif pour Meowth, and Persian When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"de": "Ein exklusives Item für Mauzi und Snobilikat. Wenn es innerhalb des Beutels getragen wird, erhält das Pokémon den Status Energiefokus nachdem es eine Status-Attacke verwendet.",
+"es": "Un objeto exclusivo para Meowth y Persian. When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"pt": "Um item exclusivo para Meowth, and Persian. When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"it": "Uno strumento esclusivo per Meowth, e Persian. When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"ko": "나옹, 그리고페르시온에게 한정된 아이템. When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"ja": "『ニャースそして、ペルシアン』のせんようどうぐ。When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"ja-jp": "『ニャースそして、ペルシアン』の専用どうぐ。When kept in the bag, the Pokémon gains the Focus Energy status after using a Status move.",
+"zh-hans": "喵喵和猫老大的专属道具。放在包里时，使用变化招式后会获得聚气状态。"
 }
 },
 "Released": true,
@@ -30,15 +34,15 @@
 "Sprite": "Box_Yellow",
 "Icon": 10,
 "SortCategory": 17,
-"Price": 1600,
-"Rarity": 2,
+"Price": 2400,
+"Rarity": 3,
 "MaxStack": 0,
 "CannotDrop": true,
 "BagEffect": true,
 "ItemStates": [
 {
 "$type": "PMDC.Dungeon.ExclusiveState, PMDC",
-"ItemType": 53
+"ItemType": 0
 },
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",
@@ -216,7 +220,11 @@
 "BeforeActions": [],
 "OnActions": [],
 "BeforeHittings": [],
-"BeforeBeingHits": [
+"BeforeBeingHits": [],
+"AfterHittings": [],
+"AfterBeingHits": [],
+"OnHitTiles": [],
+"AfterActions": [
 {
 "Key": {
 "str": [
@@ -226,15 +234,26 @@
 "Value": {
 "$type": "PMDC.Dungeon.FamilyBattleEvent, PMDC",
 "BaseEvent": {
-"$type": "PMDC.Dungeon.EvasiveCloseUpEvent, PMDC"
+"$type": "PMDC.Dungeon.CategoryNeededEvent, PMDC",
+"BaseEvents": [
+{
+"$type": "PMDC.Dungeon.StatusBattleEvent, PMDC",
+"StatusID": "focus_energy",
+"AffectTarget": false,
+"SelfInflicted": true,
+"SilentCheck": true,
+"Anonymous": false,
+"TriggerMsg": {
+"Key": "MSG_EXCL_ITEM_TYPE"
+},
+"Anims": []
+}
+],
+"NeededCategory": 3
 }
 }
 }
 ],
-"AfterHittings": [],
-"AfterBeingHits": [],
-"OnHitTiles": [],
-"AfterActions": [],
 "UserElementEffects": [],
 "TargetElementEffects": [],
 "ModifyHPs": [],

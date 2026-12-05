@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Aerial Ace",
 "it": "MT Aeroassalto",
 "ko": "제비반환 기술머신 ",
-"ja": "わざマシンつばめがえし",
+"ja": "わざマシン つばめがえし",
+"ja-jp": "わざマシン つばめがえし",
 "zh-hans": "TM 燕返",
 "zh-hant": "TM 燕返"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Aerial Ace para um Pokémon.",
 "it": "Insegna la mossa Aeroassalto a un Pokémon.",
 "ko": "포켓몬에게 제비반환[을/를] 가르친다.",
+"ja": "つかうとつばめがえしのわざをおぼえられる。",
+"ja-jp": "使うとつばめがえしのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 燕返。"
 }
 },

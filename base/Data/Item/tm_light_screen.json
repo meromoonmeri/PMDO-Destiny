@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Tela de Luz",
 "it": "MT Schermoluce",
 "ko": "빛의장막 기술머신 ",
-"ja": "わざマシンひかりのかべ",
+"ja": "わざマシン ひかりのかべ",
+"ja-jp": "わざマシン ひかりのかべ",
 "zh-hans": "TM 光墙",
 "zh-hant": "TM 光牆"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Tela de Luz para um Pokémon.",
 "it": "Insegna la mossa Schermoluce a un Pokémon.",
 "ko": "포켓몬에게 빛의장막[을/를] 가르친다.",
+"ja": "つかうとひかりのかべのわざをおぼえられる。",
+"ja-jp": "使うとひかりのかべのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 光墙。"
 }
 },

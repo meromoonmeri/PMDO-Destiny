@@ -1,28 +1,30 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Sirfetch'd Crest",
+"DefaultText": "Farfetch'd Crest",
 "LocalTexts": {
-"fr": "Blason de Palarticho",
-"de": "Lauchzelot Wappen",
-"es": "Blasón Sirfetch’d",
-"it": "Stemma Sirfetch’d",
-"zh-hans": "葱游兵徽章"
+"fr": "Blason de Canarticho",
+"de": "Porenta Wappen",
+"es": "Blasón Farfetch’d",
+"it": "Stemma Farfetch’d",
+"zh-hans": "大葱鸭徽章"
 }
 },
 "Desc": {
-"DefaultText": "An exclusive item for the Sirfetch'd family. ",
+"DefaultText": "An exclusive item for the Farfetch'd family. ",
 "LocalTexts": {
-"fr": "Un objet exclusif à la famille de Palarticho. ",
-"fr-ca": "Un objet exclusif pour la famille de Sirfetch'd. ",
-"de": "Ein exklusives Item für die Lauchzelot Familie. ",
-"es": "Un objeto exclusivo para la familia Sirfetch’d. ",
-"pt": "Um item exclusivo para a familia Sirfetch'd. ",
-"it": "Uno strumento esclusivo per la famiglia di Sirfetch’d. ",
-"ko": "창파나이트 라인에게 한정된 아이템. ",
-"zh-hans": "葱游兵一家的专属道具。"
+"fr": "Un objet exclusif à la famille de Canarticho. ",
+"fr-ca": "Un objet exclusif pour la famille de Farfetch'd. ",
+"de": "Ein exklusives Item für die Porenta Familie. ",
+"es": "Un objeto exclusivo para la familia Farfetch’d. ",
+"pt": "Um item exclusivo para a familia Farfetch'd. ",
+"it": "Uno strumento esclusivo per la famiglia di Farfetch’d. ",
+"ko": "파오리 라인에게 한정된 아이템. ",
+"ja": "『カモネギ』いちぞくのせんようどうぐ。",
+"ja-jp": "『カモネギ』一族の専用どうぐ。",
+"zh-hans": "大葱鸭一家的专属道具。"
 }
 },
 "Released": false,
@@ -43,8 +45,7 @@
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",
 "Members": [
-"farfetchd",
-"sirfetchd"
+"farfetchd"
 ]
 },
 {

@@ -1,9 +1,12 @@
 # Crédits et provenance des ressources
 
-Ce fichier trace l'origine de tout contenu importé dans **Pokémon Mystery
-Dungeon: Destiny**, conformément au filtre de provenance du projet
-(licence lue, origine vérifiée, aucun contenu extrait d'un jeu commercial
-utilisé comme carte, crédit systématique).
+Ce fichier recense les attributions et références documentées de **Pokémon Mystery
+Dungeon: Destiny**. **Kaori (compte de publication : meromoonmeri)** est l’auteur
+déclaré du projet. Les apports du moteur, des artistes et des banques tierces
+restent distincts. Les réserves et autorisations non établies signalées ci-dessous
+restent ouvertes : ce fichier n’est pas une attestation globale de licence, de
+fabrication manuelle ou d’absence d’assistance. Voir aussi
+[la notice d’auteur et de lecture technique](docs/AUTEUR_ET_LECTURE_TECHNIQUE.md).
 
 Le détail fichier par fichier de l'import d'octobre 2026 est dans
 [`docs/IMPORT_GUILDE_TREEHOUSE.md`](docs/IMPORT_GUILDE_TREEHOUSE.md).

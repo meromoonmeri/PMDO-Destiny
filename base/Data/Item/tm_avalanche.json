@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Avalanche",
 "it": "MT Slavina",
 "ko": "눈사태 기술머신 ",
-"ja": "わざマシンゆきなだれ",
+"ja": "わざマシン ゆきなだれ",
+"ja-jp": "わざマシン ゆきなだれ",
 "zh-hans": "TM 雪崩",
 "zh-hant": "TM 雪崩"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Avalanche para um Pokémon.",
 "it": "Insegna la mossa Slavina a un Pokémon.",
 "ko": "포켓몬에게 눈사태[을/를] 가르친다.",
+"ja": "つかうとゆきなだれのわざをおぼえられる。",
+"ja-jp": "使うとゆきなだれのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 雪崩。"
 }
 },

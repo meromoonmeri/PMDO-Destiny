@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Sky Drop",
 "it": "MT Cadutalibera",
 "ko": "프리폴 기술머신 ",
-"ja": "わざマシンフリーフォール",
+"ja": "わざマシン フリーフォール",
+"ja-jp": "わざマシン フリーフォール",
 "zh-hans": "TM 自由落体",
 "zh-hant": "TM 自由落體"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Sky Drop para um Pokémon.",
 "it": "Insegna la mossa Cadutalibera a un Pokémon.",
 "ko": "포켓몬에게 프리폴[을/를] 가르친다.",
+"ja": "つかうとフリーフォールのわざをおぼえられる。",
+"ja-jp": "使うとフリーフォールのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 自由落体。"
 }
 },

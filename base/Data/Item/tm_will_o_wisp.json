@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Will-O-Wisp",
 "it": "MT Fuocofatuo",
 "ko": "도깨비불 기술머신 ",
-"ja": "わざマシンおにび",
+"ja": "わざマシン おにび",
+"ja-jp": "わざマシン おにび",
 "zh-hans": "TM 鬼火",
 "zh-hant": "TM 鬼火"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Will-O-Wisp para um Pokémon.",
 "it": "Insegna la mossa Fuocofatuo a un Pokémon.",
 "ko": "포켓몬에게 도깨비불[을/를] 가르친다.",
+"ja": "つかうとおにびのわざをおぼえられる。",
+"ja-jp": "使うとおにびのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 鬼火。"
 }
 },

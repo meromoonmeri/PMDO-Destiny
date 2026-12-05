@@ -1,27 +1,25 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Fennekin Tail",
+"DefaultText": "Magical Robe",
 "LocalTexts": {
-"fr": "Queue de Feunnec",
-"de": "Fynx Schweif",
-"es": "Cola Fennekin",
-"it": "Coda Fennekin",
-"zh-hans": "火狐狸之尾"
+"zh-hans": "戏法之袍"
 }
 },
 "Desc": {
 "DefaultText": "An exclusive item for the Fennekin family. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
 "LocalTexts": {
-"fr": "Un objet exclusif à la famille de Feunnec. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
+"fr": "Un objet exclusif à la famille de Feunnec. Gardé dans le sac, la catégorie de l'attaque normale du Pokémon passe de physique à spéciale.",
 "fr-ca": "Un objet exclusif pour la famille de Fennekin. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
 "de": "Ein exklusives Item für die Fynx Familie. Wenn es innerhalb des Beutels getragen wird, ändert sich die Kategorie der regulären Angriffe des Pokémon von Physisch zu Spezial.",
 "es": "Un objeto exclusivo para la familia Fennekin. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
 "pt": "Um item exclusivo para a familia Fennekin. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
 "it": "Uno strumento esclusivo per la famiglia di Fennekin. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
 "ko": "푸호꼬 라인에게 한정된 아이템. When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
+"ja": "『フォッコ』いちぞくのせんようどうぐ。When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
+"ja-jp": "『フォッコ』一族の専用どうぐ。When kept in the bag, the category of the Pokémon's regular attack is changed from physical to special.",
 "zh-hans": "火狐狸一家的专属道具。放在包里时，普通攻击会从物理变为特殊。"
 }
 },
@@ -38,7 +36,7 @@
 "ItemStates": [
 {
 "$type": "PMDC.Dungeon.ExclusiveState, PMDC",
-"ItemType": 6
+"ItemType": 0
 },
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",

@@ -7,7 +7,7 @@
 Les mentions « généré », les scripts de conversion et les comptes d’exécution ne suffisent pas à attribuer les idées ou les contenus à une IA. La [notice auteur et lecture technique](docs/AUTEUR_ET_LECTURE_TECHNIQUE.md) explique les points d’entrée des cinématiques, les données sources et les sorties produites par programme, sans effacer l’assistance ou les apports tiers effectivement documentés.
 
 
-Base autonome du fangame **Pokémon Mystery Dungeon: Destiny**, construite avec le moteur open source PMDO 0.8.12.
+Base autonome du fangame **Pokémon Mystery Dungeon: Destiny**, construite avec le moteur open source **PMDO 0.8.13**, fusionné avec les adaptations Destiny. Le numéro du moteur est distinct de celui du jeu.
 
 Ce dépôt est volontairement **sans Git LFS, sans sous-module et sans lien symbolique**. Le moteur, les ressources de base et le mod Destiny sont de vrais fichiers présents dans le dépôt.
 
@@ -127,3 +127,10 @@ provenance et crédits : [`CREDITS.md`](CREDITS.md) ; état du projet :
 - Notices du moteur : `licenses/` et `base/Licenses/`.
 
 Destiny est un fangame non officiel et non commercial. Pokémon et Pokémon Mystery Dungeon appartiennent à leurs ayants droit respectifs.
+
+## Validation et provenance — candidat de mise à jour
+
+- [Résultats et limites de la migration PMDO 0.8.13](docs/VALIDATION_PMDO_0813.md).
+- [Origine humaine, assistance, ressources tierces et niveau de preuve](docs/PREUVES_ORIGINE_HUMAINE.md).
+- Suite automatisée complète : `python -m pip install Pillow ijson lupa`, puis `python tools/run_full_validation.py`. Les résultats ne remplacent pas une partie complète ni la vérification des autorisations de redistribution.
+- Aucun fichier, crédit ou fonction n’a été retiré pour fabriquer une apparence de création intégralement humaine.

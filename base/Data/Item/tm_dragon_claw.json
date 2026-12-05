@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Dragon Claw",
 "it": "MT Dragartigli",
 "ko": "드래곤크루 기술머신 ",
-"ja": "わざマシンドラゴンクロー",
+"ja": "わざマシン ドラゴンクロー",
+"ja-jp": "わざマシン ドラゴンクロー",
 "zh-hans": "TM 龙爪",
 "zh-hant": "TM 龍爪"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Dragon Claw para um Pokémon.",
 "it": "Insegna la mossa Dragartigli a un Pokémon.",
 "ko": "포켓몬에게 드래곤크루[을/를] 가르친다.",
+"ja": "つかうとドラゴンクローのわざをおぼえられる。",
+"ja-jp": "使うとドラゴンクローのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 龙爪。"
 }
 },

@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Pluck",
 "it": "MT Spennata",
 "ko": "쪼아대기 기술머신 ",
-"ja": "わざマシンついばむ",
+"ja": "わざマシン ついばむ",
+"ja-jp": "わざマシン ついばむ",
 "zh-hans": "TM 啄食",
 "zh-hant": "TM 啄食"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Pluck para um Pokémon.",
 "it": "Insegna la mossa Spennata a un Pokémon.",
 "ko": "포켓몬에게 쪼아대기[을/를] 가르친다.",
+"ja": "つかうとついばむのわざをおぼえられる。",
+"ja-jp": "使うとついばむのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 啄食。"
 }
 },

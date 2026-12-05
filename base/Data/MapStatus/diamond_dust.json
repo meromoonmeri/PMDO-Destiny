@@ -1,12 +1,13 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.MapStatusData, RogueEssence",
 "Name": {
 "DefaultText": "Diamond Dust",
 "LocalTexts": {
 "ja": "ダイアモンド・ダスト",
-"ja-jp": "ダイアモンド・ダスト"
+"ja-jp": "ダイアモンド・ダスト",
+"zh-hans": "冰晶"
 }
 },
 "Desc": {

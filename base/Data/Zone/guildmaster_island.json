@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ZoneData, RogueEssence",
 "Name": {
@@ -25,6 +25,7 @@
 "BagRestrict": -1,
 "KeepTreasure": false,
 "BagSize": -1,
+"CustomRestrictions": [],
 "Persistent": false,
 "Rescues": 0,
 "Rogue": 0,

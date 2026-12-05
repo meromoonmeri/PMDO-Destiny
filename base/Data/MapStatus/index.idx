@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
 "blizzard": {
@@ -106,7 +106,8 @@
 "DefaultText": "Diamond Dust",
 "LocalTexts": {
 "ja": "ダイアモンド・ダスト",
-"ja-jp": "ダイアモンド・ダスト"
+"ja-jp": "ダイアモンド・ダスト",
+"zh-hans": "冰晶"
 }
 },
 "Released": true,
@@ -316,7 +317,8 @@
 "LocalTexts": {
 "de": "Karte überschaut",
 "es": "Mapa Inspeccionado",
-"it": "Mappa ispezionata"
+"it": "Mappa ispezionata",
+"zh-hans": "全图探完"
 }
 },
 "Released": true,
@@ -327,7 +329,8 @@
 "Name": {
 "DefaultText": "Mercy Revive",
 "LocalTexts": {
-"de": "Gnädige Wiederbelebung"
+"de": "Gnädige Wiederbelebung",
+"zh-hans": "饶命续关"
 }
 },
 "Released": true,

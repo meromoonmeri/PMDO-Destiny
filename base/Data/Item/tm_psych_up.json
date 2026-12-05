@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Psych Up",
 "it": "MT Psicamisù",
 "ko": "자기암시 기술머신 ",
-"ja": "わざマシンじこあんじ",
+"ja": "わざマシン じこあんじ",
+"ja-jp": "わざマシン じこあんじ",
 "zh-hans": "TM 自我暗示",
 "zh-hant": "TM 自我暗示"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Psych Up para um Pokémon.",
 "it": "Insegna la mossa Psicamisù a un Pokémon.",
 "ko": "포켓몬에게 자기암시[을/를] 가르친다.",
+"ja": "つかうとじこあんじのわざをおぼえられる。",
+"ja-jp": "使うとじこあんじのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 自我暗示。"
 }
 },

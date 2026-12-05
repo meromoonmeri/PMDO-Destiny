@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Safeguard",
 "it": "MT Salvaguardia",
 "ko": "신비의부적 기술머신 ",
-"ja": "わざマシンしんぴのまもり",
+"ja": "わざマシン しんぴのまもり",
+"ja-jp": "わざマシン しんぴのまもり",
 "zh-hans": "TM 神秘守护",
 "zh-hant": "TM 神秘守護"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Safeguard para um Pokémon.",
 "it": "Insegna la mossa Salvaguardia a un Pokémon.",
 "ko": "포켓몬에게 신비의부적[을/를] 가르친다.",
+"ja": "つかうとしんぴのまもりのわざをおぼえられる。",
+"ja-jp": "使うとしんぴのまもりのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 神秘守护。"
 }
 },

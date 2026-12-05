@@ -3,6 +3,10 @@ name: Publish verified Windows release
 on:
   workflow_dispatch:
     inputs:
+      publication_confirmed:
+        description: 'Documented redistribution permissions and gameplay validation confirmed'
+        type: boolean
+        default: false
       run_id:
         description: Successful Build Windows workflow run ID
         required: true
@@ -22,6 +26,7 @@ permissions:
 
 jobs:
   release:
+    if: ${{ inputs.publication_confirmed }}
     runs-on: ubuntu-latest
     steps:
       - name: Validate run and tag
@@ -40,7 +45,9 @@ jobs:
             data=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
             [ "$(jq -r '.head_sha' <<<"$data")" = "$TARGET" ]
             [ "$(jq -r '.name' <<<"$data")" = 'Build Windows' ]
-            [ "$(jq -r '.head_branch' <<<"$data")" = 'wip/reverie-integration-kingambit-cafe' ]
+            [ "$(jq -r '.head_branch' <<<"$data")" = 'main' ]
+            [ "$(jq -r '.head_repository.full_name' <<<"$data")" = "$GITHUB_REPOSITORY" ]
+            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')" = "$TARGET" ]
             if [ "$(jq -r '.status' <<<"$data")" = completed ]; then break; fi
             echo "Build Windows en cours : attente ${attempt}/90"
             sleep 20
@@ -114,7 +121,7 @@ jobs:
           test -f "${asset}.sha256"
           tag_ver="${TAG#v}"
           notes="docs/REVERIE_$(printf '%s' "$tag_ver" | tr -d '.').md"
-          if [ ! -f "$notes" ]; then notes="docs/REVERIE_051.md"; fi
+          if [ ! -f "$notes" ]; then echo "Notes manquantes pour ${TAG} : publication refusée" >&2; exit 1; fi
           echo "Notes de version : $notes"
           title=$(head -n 1 "$notes" | sed 's/^# //')
           { cat "$notes"; printf '\n\nCI : https://github.com/%s/actions/runs/%s\n\nSHA-256 (complète) : ' "$GITHUB_REPOSITORY" "$RUN_ID"; cut -d' ' -f1 "${asset}.sha256"; } > release-notes.md

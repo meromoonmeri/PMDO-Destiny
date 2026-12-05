@@ -1,27 +1,25 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Zygarde Robe",
+"DefaultText": "Robe of Balance",
 "LocalTexts": {
-"fr": "Robe de Zygarde",
-"de": "Zygarde Robe",
-"es": "Túnica Zygarde",
-"it": "Tunica Zygarde",
-"zh-hans": "基格尔德之袍"
+"zh-hans": "平衡之袍"
 }
 },
 "Desc": {
 "DefaultText": "An exclusive item for Zygarde. When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
 "LocalTexts": {
-"fr": "Un object exclusif à Zygarde. When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
+"fr": "Un object exclusif à Zygarde. Gardé dans le sac, il permet aux capacités de type Sol de toucher les Pokémon de type Vol.",
 "fr-ca": "Un object exclusif pour Zygarde When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
 "de": "Ein exklusives Item für Zygarde. Wenn es innerhalb des Beutels getragen wird, kann das Pokémon mit Attacken vom Typ Boden Schaden bei Flug-Typ Pokémon anrichten.",
 "es": "Un objeto exclusivo para Zygarde. When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
 "pt": "Um item exclusivo para Zygarde. When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
 "it": "Uno strumento esclusivo per Zygarde. When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
 "ko": "지가르데에게 한정된 아이템. When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
+"ja": "『ジガルデ』のせんようどうぐ。When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
+"ja-jp": "『ジガルデ』の専用どうぐ。When kept in the bag, it allows Ground-type moves to hit Flying-type Pokémon.",
 "zh-hans": "基格尔德的专属道具。放在包里时，地面属性招式可以击中飞行属性宝可梦。"
 }
 },
@@ -38,7 +36,7 @@
 "ItemStates": [
 {
 "$type": "PMDC.Dungeon.ExclusiveState, PMDC",
-"ItemType": 71
+"ItemType": 0
 },
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",

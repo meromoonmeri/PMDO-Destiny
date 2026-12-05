@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -9,16 +9,18 @@
 }
 },
 "Desc": {
-"DefaultText": "An exclusive item for Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"DefaultText": "An exclusive item for the Cosmog family. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
 "LocalTexts": {
-"fr": "Un object exclusif à Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
-"fr-ca": "Un object exclusif pour Cosmog When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
-"de": "Ein exklusives Item für Cosmog. Wenn es innerhalb des Beutels getragen wird, bekommt das Pokémon 3 extra AP für allen Attacken dazu.",
-"es": "Un objeto exclusivo para Cosmog. Al llevarlo en la bolsa, el Pokémon recibe 3 PP extra a todos sus movimientos.",
-"pt": "Um item exclusivo para Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
-"it": "Uno strumento esclusivo per Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
-"ko": "코스모그에게 한정된 아이템. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
-"zh-hans": "科斯莫古的专属道具。放在包里时，所有招式会获得额外的3 PP。"
+"fr": "Un objet exclusif à la famille de Cosmog. Gardé dans le sac, le Pokémon obtient 3 PP supplémentaires pour toutes ses capacités.",
+"fr-ca": "Un objet exclusif pour la famille de Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"de": "Ein exklusives Item für die Cosmog Familie. Wenn es innerhalb des Beutels getragen wird, bekommt das Pokémon 3 extra AP für allen Attacken dazu.",
+"es": "Un objeto exclusivo para la familia Cosmog. Al llevarlo en la bolsa, el Pokémon recibe 3 PP extra a todos sus movimientos.",
+"pt": "Um item exclusivo para a familia Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"it": "Uno strumento esclusivo per la famiglia di Cosmog. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"ko": "코스모그 라인에게 한정된 아이템. When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"ja": "『コスモッグ』いちぞくのせんようどうぐ。When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"ja-jp": "『コスモッグ』一族の専用どうぐ。When kept in the bag, the Pokémon gets an extra 3PP to all of its moves.",
+"zh-hans": "科斯莫古一家的专属道具。放在包里时，所有招式会获得额外的3 PP。"
 }
 },
 "Released": true,
@@ -39,7 +41,10 @@
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",
 "Members": [
-"cosmog"
+"cosmog",
+"cosmoem",
+"solgaleo",
+"lunala"
 ]
 },
 {

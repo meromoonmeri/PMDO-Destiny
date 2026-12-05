@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Shadow Claw",
 "it": "MT Ombrartigli",
 "ko": "섀도크루 기술머신 ",
-"ja": "わざマシンシャドークロー",
+"ja": "わざマシン シャドークロー",
+"ja-jp": "わざマシン シャドークロー",
 "zh-hans": "TM 暗影爪",
 "zh-hant": "TM 暗影爪"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Shadow Claw para um Pokémon.",
 "it": "Insegna la mossa Ombrartigli a un Pokémon.",
 "ko": "포켓몬에게 섀도크루[을/를] 가르친다.",
+"ja": "つかうとシャドークローのわざをおぼえられる。",
+"ja-jp": "使うとシャドークローのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 暗影爪。"
 }
 },

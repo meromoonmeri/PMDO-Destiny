@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.IntrinsicData, RogueEssence",
 "Name": {
@@ -17,8 +17,9 @@
 "Desc": {
 "DefaultText": "The power of the Pokémon's ruinous vessel lowers the Sp. Atk stats of all Pokémon except itself.",
 "LocalTexts": {
+"fr": "Le pouvoir de l'Urne du Fléau du Pokémon diminue l'Attaque Spéciale de tous les autres Pokémon.",
 "es": "El catastrófico poder del caldero del Pokémon reduce el Ataque Especial de todos los Pokémon menos el usuario.",
-"zh-hans": "以能呼唤灾厄的鼎的力量降低除自己以外的宝可梦的特攻。 "
+"zh-hans": "以灾厄的鼎的力量降低除自己以外的宝可梦的特攻。 "
 }
 },
 "Released": true,

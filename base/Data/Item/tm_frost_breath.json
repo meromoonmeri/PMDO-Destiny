@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Frost Breath",
 "it": "MT Alitogelido",
 "ko": "얼음숨결 기술머신 ",
-"ja": "わざマシンこおりのいぶき",
+"ja": "わざマシン こおりのいぶき",
+"ja-jp": "わざマシン こおりのいぶき",
 "zh-hans": "TM 冰息",
 "zh-hant": "TM 冰息"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Frost Breath para um Pokémon.",
 "it": "Insegna la mossa Alitogelido a un Pokémon.",
 "ko": "포켓몬에게 얼음숨결[을/를] 가르친다.",
+"ja": "つかうとこおりのいぶきのわざをおぼえられる。",
+"ja-jp": "使うとこおりのいぶきのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 冰息。"
 }
 },

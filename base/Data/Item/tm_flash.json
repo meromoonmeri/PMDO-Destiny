@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Flash",
 "it": "MT Flash",
 "ko": "플래시 기술머신 ",
-"ja": "わざマシンフラッシュ",
+"ja": "わざマシン フラッシュ",
+"ja-jp": "わざマシン フラッシュ",
 "zh-hans": "TM 闪光",
 "zh-hant": "TM 閃光"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Flash para um Pokémon.",
 "it": "Insegna la mossa Flash a un Pokémon.",
 "ko": "포켓몬에게 플래시[을/를] 가르친다.",
+"ja": "つかうとフラッシュのわざをおぼえられる。",
+"ja-jp": "使うとフラッシュのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 闪光。"
 }
 },

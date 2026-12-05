@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.IntrinsicData, RogueEssence",
 "Name": {
@@ -26,8 +26,7 @@
 "ko": "사용한 기술과 같은 타입으로 변화한다.",
 "ja": "だした　わざと　おなじ タイプに　へんかする。",
 "ja-jp": "だした　技と　同じ タイプに　変化する。",
-"zh-hans": "变为与自己使出的招式相同的属性。",
-"zh-hant": "變為與自己使出的招式相同的屬性。"
+"zh-hans": "变为与自己最近使出的招式相同的属性。"
 }
 },
 "Released": true,

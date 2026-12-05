@@ -1,30 +1,26 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Ruin Armlet",
+"DefaultText": "Dire Armlet",
 "LocalTexts": {
-"fr": "Bracelet Ruine",
-"de": "Ruinarmreif",
-"es": "Brazal Ruina",
-"it": "Brac. Rovina",
-"ko": "파멸팔찌",
-"ja": "はめつのうでわ",
-"zh-hans": "毁灭镯子"
+"zh-hans": "极端臂章"
 }
 },
 "Desc": {
-"DefaultText": "An exclusive item for the Weavile family. When kept in the bag, it prevents the Pokémon from fainting to Fighting-type moves, leaving it with 1 HP.",
+"DefaultText": "An exclusive item for Sneasel, and Sneasler. When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
 "LocalTexts": {
-"fr": "Un objet exclusif à la famille de Dimoret. When kept in the bag, it prevents the Pokémon from fainting to Fighting-type moves, leaving it with 1 HP.",
-"fr-ca": "Un objet exclusif pour la famille de Weavile. When kept in the bag, it prevents the Pokémon from fainting to Fighting-type moves, leaving it with 1 HP.",
-"de": "Ein exklusives Item für die Snibunna Familie. Wenn es innerhalb des Beutels getragen wird, verhindert es dem Pokémon KO zu gehen durch Attacken vom Typ Kampf. Es landet somit auf 1 KP.",
-"es": "Un objeto exclusivo para la familia Weavile. Al llevarlo en la bolsa impide que el Pokémon se debilite por movimientos de tipo Lucha, dejándolo a 1 PS.",
-"pt": "Um item exclusivo para a familia Weavile. When kept in the bag, it prevents the Pokémon from fainting to Fighting-type moves, leaving it with 1 HP.",
-"it": "Uno strumento esclusivo per la famiglia di Weavile. When kept in the bag, it prevents the Pokémon from fainting to Fighting-type moves, leaving it with 1 HP.",
-"ko": "포푸니라 라인에게 한정된 아이템. When kept in the bag, it prevents the Pokémon from fainting to Fighting-type moves, leaving it with 1 HP.",
-"zh-hans": "玛狃拉一家的专属道具。放在包里时，可以防止宝可梦在格斗属性招式下倒下，剩下1 HP。"
+"fr": "Un object exclusif à Farfuret et Farfurex. Gardé dans le sac, il empêche le Pokémon de s'évanouir face aux capacités de type Psy, le laissant avec 1 PV.",
+"fr-ca": "Un object exclusif pour Sneasel, and Sneasler When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
+"de": "Ein exklusives Item für Sniebel und Snieboss. Wenn es innerhalb des Beutels getragen wird, verhindert es dem Pokémon KO zu gehen durch Attacken vom Typ Psycho. Es landet somit auf 1 KP.",
+"es": "Un objeto exclusivo para Sneasel. Al llevarlo en la bolsa impide que el Pokémon se debilite por movimientos de tipo Psíquico, dejándolo a 1 PS.",
+"pt": "Um item exclusivo para Sneasel, and Sneasler. When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
+"it": "Uno strumento esclusivo per Sneasel, e Sneasler. When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
+"ko": "포푸니, 그리고포푸니크에게 한정된 아이템. When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
+"ja": "『ニューラそして、オオニューラ』のせんようどうぐ。When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
+"ja-jp": "『ニューラそして、オオニューラ』の専用どうぐ。When kept in the bag, it prevents the Pokémon from fainting to Psychic-type moves, leaving it with 1 HP.",
+"zh-hans": "狃拉和大狃拉的专属道具。放在包里时，可以防止宝可梦在超能力属性招式下倒下，剩下1 HP。"
 }
 },
 "Released": true,
@@ -46,7 +42,6 @@
 "$type": "PMDC.Dungeon.FamilyState, PMDC",
 "Members": [
 "sneasel",
-"weavile",
 "sneasler"
 ]
 },
@@ -233,7 +228,7 @@
 "BaseEvents": [
 {
 "$type": "PMDC.Dungeon.EndureElementEvent, PMDC",
-"Element": "fighting"
+"Element": "psychic"
 }
 ]
 }

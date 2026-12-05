@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Swagger",
 "it": "MT Bullo",
 "ko": "뽐내기 기술머신 ",
-"ja": "わざマシンいばる",
+"ja": "わざマシン いばる",
+"ja-jp": "わざマシン いばる",
 "zh-hans": "TM 虚张声势",
 "zh-hant": "TM 虛張聲勢"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Swagger para um Pokémon.",
 "it": "Insegna la mossa Bullo a un Pokémon.",
 "ko": "포켓몬에게 뽐내기[을/를] 가르친다.",
+"ja": "つかうといばるのわざをおぼえられる。",
+"ja-jp": "使うといばるのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 虚张声势。"
 }
 },

@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Scald",
 "it": "MT Idrovampata",
 "ko": "열탕 기술머신 ",
-"ja": "わざマシンねっとう",
+"ja": "わざマシン ねっとう",
+"ja-jp": "わざマシン ねっとう",
 "zh-hans": "TM 热水",
 "zh-hant": "TM 熱水"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Scald para um Pokémon.",
 "it": "Insegna la mossa Idrovampata a un Pokémon.",
 "ko": "포켓몬에게 열탕[을/를] 가르친다.",
+"ja": "つかうとねっとうのわざをおぼえられる。",
+"ja-jp": "使うとねっとうのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 热水。"
 }
 },

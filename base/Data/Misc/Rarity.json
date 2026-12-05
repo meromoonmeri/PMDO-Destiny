@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "PMDC.Data.RarityData, PMDC",
 "RarityMap": {
@@ -231,6 +231,45 @@
 "1": [
 "xcl_family_audino_02",
 "xcl_family_audino_03"
+]
+},
+"axew": {
+"3": [
+"xcl_family_axew_00"
+],
+"2": [
+"xcl_family_axew_01"
+],
+"1": [
+"xcl_family_axew_02",
+"xcl_family_axew_03",
+"xcl_family_axew_04"
+]
+},
+"fraxure": {
+"3": [
+"xcl_family_axew_00"
+],
+"2": [
+"xcl_family_axew_01"
+],
+"1": [
+"xcl_family_axew_02",
+"xcl_family_axew_03",
+"xcl_family_axew_04"
+]
+},
+"haxorus": {
+"3": [
+"xcl_family_axew_00"
+],
+"2": [
+"xcl_family_axew_01"
+],
+"1": [
+"xcl_family_axew_02",
+"xcl_family_axew_03",
+"xcl_family_axew_04"
 ]
 },
 "bagon": {
@@ -701,6 +740,32 @@
 "xcl_family_cacnea_03"
 ]
 },
+"capsakid": {
+"3": [
+"xcl_family_capsakid_00"
+],
+"2": [
+"xcl_family_capsakid_01",
+"xcl_family_capsakid_04"
+],
+"1": [
+"xcl_family_capsakid_02",
+"xcl_family_capsakid_03"
+]
+},
+"scovillain": {
+"3": [
+"xcl_family_capsakid_00"
+],
+"2": [
+"xcl_family_capsakid_01",
+"xcl_family_capsakid_04"
+],
+"1": [
+"xcl_family_capsakid_02",
+"xcl_family_capsakid_03"
+]
+},
 "carbink": {
 "3": [
 "xcl_family_carbink_00"
@@ -915,6 +980,45 @@
 "1": [
 "xcl_family_cherubi_02",
 "xcl_family_cherubi_03"
+]
+},
+"chespin": {
+"3": [
+"xcl_family_chespin_00"
+],
+"2": [
+"xcl_family_chespin_01",
+"xcl_family_chespin_04"
+],
+"1": [
+"xcl_family_chespin_02",
+"xcl_family_chespin_03"
+]
+},
+"quilladin": {
+"3": [
+"xcl_family_chespin_00"
+],
+"2": [
+"xcl_family_chespin_01",
+"xcl_family_chespin_04"
+],
+"1": [
+"xcl_family_chespin_02",
+"xcl_family_chespin_03"
+]
+},
+"chesnaught": {
+"3": [
+"xcl_family_chespin_00"
+],
+"2": [
+"xcl_family_chespin_01",
+"xcl_family_chespin_04"
+],
+"1": [
+"xcl_family_chespin_02",
+"xcl_family_chespin_03"
 ]
 },
 "chikorita": {
@@ -1202,20 +1306,41 @@
 "solgaleo": {
 "3": [
 "xcl_family_cosmog_00"
+],
+"1": [
+"xcl_family_cosmog_02",
+"xcl_family_cosmog_03"
+],
+"2": [
+"xcl_family_cosmog_04"
 ]
 },
 "lunala": {
 "3": [
 "xcl_family_cosmog_01"
+],
+"1": [
+"xcl_family_cosmog_02",
+"xcl_family_cosmog_03"
+],
+"2": [
+"xcl_family_cosmog_04"
 ]
 },
 "cosmog": {
 "1": [
 "xcl_family_cosmog_02",
 "xcl_family_cosmog_03"
+],
+"2": [
+"xcl_family_cosmog_04"
 ]
 },
 "cosmoem": {
+"1": [
+"xcl_family_cosmog_02",
+"xcl_family_cosmog_03"
+],
 "2": [
 "xcl_family_cosmog_04"
 ]
@@ -1663,6 +1788,32 @@
 "xcl_family_drifloon_03"
 ]
 },
+"drilbur": {
+"3": [
+"xcl_family_drilbur_00"
+],
+"2": [
+"xcl_family_drilbur_01",
+"xcl_family_drilbur_04"
+],
+"1": [
+"xcl_family_drilbur_02",
+"xcl_family_drilbur_03"
+]
+},
+"excadrill": {
+"3": [
+"xcl_family_drilbur_00"
+],
+"2": [
+"xcl_family_drilbur_01",
+"xcl_family_drilbur_04"
+],
+"1": [
+"xcl_family_drilbur_02",
+"xcl_family_drilbur_03"
+]
+},
 "drowzee": {
 "3": [
 "xcl_family_drowzee_00"
@@ -2054,17 +2205,30 @@
 "xcl_family_farfetchd_03"
 ]
 },
-"sirfetchd": {
+"feebas": {
 "3": [
-"xcl_family_farfetchd_00"
+"xcl_family_feebas_00"
 ],
 "2": [
-"xcl_family_farfetchd_01",
-"xcl_family_farfetchd_04"
+"xcl_family_feebas_01",
+"xcl_family_feebas_04"
 ],
 "1": [
-"xcl_family_farfetchd_02",
-"xcl_family_farfetchd_03"
+"xcl_family_feebas_02",
+"xcl_family_feebas_03"
+]
+},
+"milotic": {
+"3": [
+"xcl_family_feebas_00"
+],
+"2": [
+"xcl_family_feebas_01",
+"xcl_family_feebas_04"
+],
+"1": [
+"xcl_family_feebas_02",
+"xcl_family_feebas_03"
 ]
 },
 "fennekin": {
@@ -2259,6 +2423,45 @@
 "1": [
 "xcl_family_fomantis_02",
 "xcl_family_fomantis_03"
+]
+},
+"froakie": {
+"3": [
+"xcl_family_froakie_00"
+],
+"2": [
+"xcl_family_froakie_01"
+],
+"1": [
+"xcl_family_froakie_02",
+"xcl_family_froakie_03",
+"xcl_family_froakie_04"
+]
+},
+"frogadier": {
+"3": [
+"xcl_family_froakie_00"
+],
+"2": [
+"xcl_family_froakie_01"
+],
+"1": [
+"xcl_family_froakie_02",
+"xcl_family_froakie_03",
+"xcl_family_froakie_04"
+]
+},
+"greninja": {
+"3": [
+"xcl_family_froakie_00"
+],
+"2": [
+"xcl_family_froakie_01"
+],
+"1": [
+"xcl_family_froakie_02",
+"xcl_family_froakie_03",
+"xcl_family_froakie_04"
 ]
 },
 "gastly": {
@@ -2535,6 +2738,32 @@
 "1": [
 "xcl_family_goldeen_02",
 "xcl_family_goldeen_03"
+]
+},
+"golett": {
+"3": [
+"xcl_family_golett_00"
+],
+"2": [
+"xcl_family_golett_01",
+"xcl_family_golett_04"
+],
+"1": [
+"xcl_family_golett_02",
+"xcl_family_golett_03"
+]
+},
+"golurk": {
+"3": [
+"xcl_family_golett_00"
+],
+"2": [
+"xcl_family_golett_01",
+"xcl_family_golett_04"
+],
+"1": [
+"xcl_family_golett_02",
+"xcl_family_golett_03"
 ]
 },
 "goomy": {
@@ -3050,45 +3279,6 @@
 "1": [
 "xcl_family_iron_bundle_02",
 "xcl_family_iron_bundle_03"
-]
-},
-"jangmo_o": {
-"3": [
-"xcl_family_jangmo_o_00"
-],
-"2": [
-"xcl_family_jangmo_o_01",
-"xcl_family_jangmo_o_04"
-],
-"1": [
-"xcl_family_jangmo_o_02",
-"xcl_family_jangmo_o_03"
-]
-},
-"hakamo_o": {
-"3": [
-"xcl_family_jangmo_o_00"
-],
-"2": [
-"xcl_family_jangmo_o_01",
-"xcl_family_jangmo_o_04"
-],
-"1": [
-"xcl_family_jangmo_o_02",
-"xcl_family_jangmo_o_03"
-]
-},
-"kommo_o": {
-"3": [
-"xcl_family_jangmo_o_00"
-],
-"2": [
-"xcl_family_jangmo_o_01",
-"xcl_family_jangmo_o_04"
-],
-"1": [
-"xcl_family_jangmo_o_02",
-"xcl_family_jangmo_o_03"
 ]
 },
 "igglybuff": {
@@ -3979,30 +4169,67 @@
 "xcl_family_meloetta_03"
 ]
 },
-"meowth": {
+"meltan": {
 "3": [
-"xcl_family_meowth_00"
+"xcl_family_meltan_00"
 ],
 "2": [
-"xcl_family_meowth_01",
-"xcl_family_meowth_04"
+"xcl_family_meltan_01",
+"xcl_family_meltan_04"
+],
+"1": [
+"xcl_family_meltan_02",
+"xcl_family_meltan_03"
+]
+},
+"melmetal": {
+"3": [
+"xcl_family_meltan_00"
+],
+"2": [
+"xcl_family_meltan_01",
+"xcl_family_meltan_04"
+],
+"1": [
+"xcl_family_meltan_02",
+"xcl_family_meltan_03"
+]
+},
+"meowth": {
+"3": [
+"xcl_family_meowth_00",
+"xcl_family_meowth_01"
 ],
 "1": [
 "xcl_family_meowth_02",
 "xcl_family_meowth_03"
+],
+"2": [
+"xcl_family_meowth_04"
+]
+},
+"perrserker": {
+"3": [
+"xcl_family_meowth_00"
+],
+"1": [
+"xcl_family_meowth_02",
+"xcl_family_meowth_03"
+],
+"2": [
+"xcl_family_meowth_04"
 ]
 },
 "persian": {
 "3": [
-"xcl_family_meowth_00"
-],
-"2": [
-"xcl_family_meowth_01",
-"xcl_family_meowth_04"
+"xcl_family_meowth_01"
 ],
 "1": [
 "xcl_family_meowth_02",
 "xcl_family_meowth_03"
+],
+"2": [
+"xcl_family_meowth_04"
 ]
 },
 "mewtwo": {
@@ -4043,6 +4270,32 @@
 "xcl_family_mimikyu_03"
 ]
 },
+"minccino": {
+"3": [
+"xcl_family_minccino_00"
+],
+"2": [
+"xcl_family_minccino_01",
+"xcl_family_minccino_04"
+],
+"1": [
+"xcl_family_minccino_02",
+"xcl_family_minccino_03"
+]
+},
+"cinccino": {
+"3": [
+"xcl_family_minccino_00"
+],
+"2": [
+"xcl_family_minccino_01",
+"xcl_family_minccino_04"
+],
+"1": [
+"xcl_family_minccino_02",
+"xcl_family_minccino_03"
+]
+},
 "minior": {
 "3": [
 "xcl_family_minior_00"
@@ -4079,6 +4332,18 @@
 "xcl_family_misdreavus_03"
 ]
 },
+"morpeko": {
+"3": [
+"xcl_family_morpeko_00"
+],
+"2": [
+"xcl_family_morpeko_01"
+],
+"1": [
+"xcl_family_morpeko_02",
+"xcl_family_morpeko_03"
+]
+},
 "mime_jr": {
 "3": [
 "xcl_family_mr_mime_00"
@@ -4103,6 +4368,45 @@
 "1": [
 "xcl_family_mr_mime_02",
 "xcl_family_mr_mime_03"
+]
+},
+"mudkip": {
+"3": [
+"xcl_family_mudkip_00"
+],
+"2": [
+"xcl_family_mudkip_01",
+"xcl_family_mudkip_04"
+],
+"1": [
+"xcl_family_mudkip_02",
+"xcl_family_mudkip_03"
+]
+},
+"marshtomp": {
+"3": [
+"xcl_family_mudkip_00"
+],
+"2": [
+"xcl_family_mudkip_01",
+"xcl_family_mudkip_04"
+],
+"1": [
+"xcl_family_mudkip_02",
+"xcl_family_mudkip_03"
+]
+},
+"swampert": {
+"3": [
+"xcl_family_mudkip_00"
+],
+"2": [
+"xcl_family_mudkip_01",
+"xcl_family_mudkip_04"
+],
+"1": [
+"xcl_family_mudkip_02",
+"xcl_family_mudkip_03"
 ]
 },
 "murkrow": {
@@ -5035,45 +5339,6 @@
 "xcl_family_poochyena_03"
 ]
 },
-"popplio": {
-"3": [
-"xcl_family_popplio_00"
-],
-"2": [
-"xcl_family_popplio_01"
-],
-"1": [
-"xcl_family_popplio_02",
-"xcl_family_popplio_03",
-"xcl_family_popplio_04"
-]
-},
-"brionne": {
-"3": [
-"xcl_family_popplio_00"
-],
-"2": [
-"xcl_family_popplio_01"
-],
-"1": [
-"xcl_family_popplio_02",
-"xcl_family_popplio_03",
-"xcl_family_popplio_04"
-]
-},
-"primarina": {
-"3": [
-"xcl_family_popplio_00"
-],
-"2": [
-"xcl_family_popplio_01"
-],
-"1": [
-"xcl_family_popplio_02",
-"xcl_family_popplio_03",
-"xcl_family_popplio_04"
-]
-},
 "porygon": {
 "3": [
 "xcl_family_porygon_00"
@@ -5137,6 +5402,32 @@
 "xcl_family_psyduck_03"
 ]
 },
+"pumpkaboo": {
+"3": [
+"xcl_family_pumpkaboo_00"
+],
+"2": [
+"xcl_family_pumpkaboo_01",
+"xcl_family_pumpkaboo_04"
+],
+"1": [
+"xcl_family_pumpkaboo_02",
+"xcl_family_pumpkaboo_03"
+]
+},
+"gourgeist": {
+"3": [
+"xcl_family_pumpkaboo_00"
+],
+"2": [
+"xcl_family_pumpkaboo_01",
+"xcl_family_pumpkaboo_04"
+],
+"1": [
+"xcl_family_pumpkaboo_02",
+"xcl_family_pumpkaboo_03"
+]
+},
 "purrloin": {
 "3": [
 "xcl_family_purrloin_00"
@@ -5161,6 +5452,18 @@
 "1": [
 "xcl_family_purrloin_02",
 "xcl_family_purrloin_03"
+]
+},
+"pyukumuku": {
+"3": [
+"xcl_family_pyukumuku_00"
+],
+"2": [
+"xcl_family_pyukumuku_01"
+],
+"1": [
+"xcl_family_pyukumuku_02",
+"xcl_family_pyukumuku_03"
 ]
 },
 "qwilfish": {
@@ -5753,7 +6056,8 @@
 "xcl_family_seel_00"
 ],
 "2": [
-"xcl_family_seel_01"
+"xcl_family_seel_01",
+"xcl_family_seel_04"
 ],
 "1": [
 "xcl_family_seel_02",
@@ -5765,7 +6069,8 @@
 "xcl_family_seel_00"
 ],
 "2": [
-"xcl_family_seel_01"
+"xcl_family_seel_01",
+"xcl_family_seel_04"
 ],
 "1": [
 "xcl_family_seel_02",
@@ -6216,19 +6521,8 @@
 "xcl_family_sneasel_00"
 ],
 "2": [
-"xcl_family_sneasel_01"
-],
-"1": [
-"xcl_family_sneasel_02",
-"xcl_family_sneasel_03"
-]
-},
-"weavile": {
-"3": [
-"xcl_family_sneasel_00"
-],
-"2": [
-"xcl_family_sneasel_01"
+"xcl_family_sneasel_01",
+"xcl_family_sneasel_04"
 ],
 "1": [
 "xcl_family_sneasel_02",
@@ -6239,8 +6533,18 @@
 "3": [
 "xcl_family_sneasel_00"
 ],
+"1": [
+"xcl_family_sneasel_02",
+"xcl_family_sneasel_03"
+],
 "2": [
-"xcl_family_sneasel_01"
+"xcl_family_sneasel_04"
+]
+},
+"weavile": {
+"2": [
+"xcl_family_sneasel_01",
+"xcl_family_sneasel_04"
 ],
 "1": [
 "xcl_family_sneasel_02",
@@ -6674,17 +6978,21 @@
 "xcl_family_squirtle_03"
 ]
 },
-"stantler": {
+"wyrdeer": {
 "3": [
 "xcl_family_stantler_00"
 ],
 "2": [
-"xcl_family_stantler_01",
-"xcl_family_stantler_04"
-],
+"xcl_family_stantler_01"
+]
+},
+"stantler": {
 "1": [
 "xcl_family_stantler_02",
 "xcl_family_stantler_03"
+],
+"2": [
+"xcl_family_stantler_04"
 ]
 },
 "starly": {
@@ -7203,6 +7511,45 @@
 "xcl_family_togepi_03"
 ]
 },
+"torchic": {
+"3": [
+"xcl_family_torchic_00"
+],
+"2": [
+"xcl_family_torchic_01",
+"xcl_family_torchic_04"
+],
+"1": [
+"xcl_family_torchic_02",
+"xcl_family_torchic_03"
+]
+},
+"combusken": {
+"3": [
+"xcl_family_torchic_00"
+],
+"2": [
+"xcl_family_torchic_01",
+"xcl_family_torchic_04"
+],
+"1": [
+"xcl_family_torchic_02",
+"xcl_family_torchic_03"
+]
+},
+"blaziken": {
+"3": [
+"xcl_family_torchic_00"
+],
+"2": [
+"xcl_family_torchic_01",
+"xcl_family_torchic_04"
+],
+"1": [
+"xcl_family_torchic_02",
+"xcl_family_torchic_03"
+]
+},
 "torkoal": {
 "3": [
 "xcl_family_torkoal_00"
@@ -7575,6 +7922,45 @@
 "1": [
 "xcl_family_veluza_02",
 "xcl_family_veluza_03"
+]
+},
+"venipede": {
+"3": [
+"xcl_family_venipede_00"
+],
+"2": [
+"xcl_family_venipede_01",
+"xcl_family_venipede_04"
+],
+"1": [
+"xcl_family_venipede_02",
+"xcl_family_venipede_03"
+]
+},
+"whirlipede": {
+"3": [
+"xcl_family_venipede_00"
+],
+"2": [
+"xcl_family_venipede_01",
+"xcl_family_venipede_04"
+],
+"1": [
+"xcl_family_venipede_02",
+"xcl_family_venipede_03"
+]
+},
+"scolipede": {
+"3": [
+"xcl_family_venipede_00"
+],
+"2": [
+"xcl_family_venipede_01",
+"xcl_family_venipede_04"
+],
+"1": [
+"xcl_family_venipede_02",
+"xcl_family_venipede_03"
 ]
 },
 "venonat": {
@@ -8037,20 +8423,8 @@
 ],
 "2": [
 "xcl_family_yamask_01",
-"xcl_family_yamask_04"
-],
-"1": [
-"xcl_family_yamask_02",
-"xcl_family_yamask_03"
-]
-},
-"cofagrigus": {
-"3": [
-"xcl_family_yamask_00"
-],
-"2": [
-"xcl_family_yamask_01",
-"xcl_family_yamask_04"
+"xcl_family_yamask_04",
+"xcl_family_yamask_05"
 ],
 "1": [
 "xcl_family_yamask_02",
@@ -8061,9 +8435,20 @@
 "3": [
 "xcl_family_yamask_00"
 ],
+"1": [
+"xcl_family_yamask_02",
+"xcl_family_yamask_03"
+],
+"2": [
+"xcl_family_yamask_04",
+"xcl_family_yamask_05"
+]
+},
+"cofagrigus": {
 "2": [
 "xcl_family_yamask_01",
-"xcl_family_yamask_04"
+"xcl_family_yamask_04",
+"xcl_family_yamask_05"
 ],
 "1": [
 "xcl_family_yamask_02",

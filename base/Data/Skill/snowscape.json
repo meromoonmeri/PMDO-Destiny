@@ -1,10 +1,11 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.SkillData, RogueEssence",
 "Name": {
 "DefaultText": "Snowscape",
 "LocalTexts": {
+"fr": "Chute de Neige",
 "es": "Paisaje Nevado",
 "it": "Vista Innevata",
 "ja": "ゆきげしき",

@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -24,6 +24,8 @@
 "pt": "Um item exclusivo para a familia Togetic. ",
 "it": "Uno strumento esclusivo per la famiglia di Togetic. ",
 "ko": "토게틱 라인에게 한정된 아이템. ",
+"ja": "『トゲチック』いちぞくのせんようどうぐ。",
+"ja-jp": "『トゲチック』一族の専用どうぐ。",
 "zh-hans": "波克基古一家的专属道具。"
 }
 },

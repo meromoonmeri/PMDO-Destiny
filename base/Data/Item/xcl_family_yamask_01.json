@@ -1,28 +1,30 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
-"DefaultText": "Cofagrigus Seal",
+"DefaultText": "Cofagrigus Mask",
 "LocalTexts": {
-"fr": "Sceau de Tutankafer",
-"de": "Echnatoll Siegel",
-"es": "Cuño Cofagrigus",
-"it": "Sigillo Cofagrigus",
-"zh-hans": "迭失棺刻印"
+"fr": "Masque de Tutankafer",
+"de": "Echnatoll Maske",
+"es": "Máscara Cofagrigus",
+"it": "Maschera Cofagrigus",
+"zh-hans": "迭失棺兜帽"
 }
 },
 "Desc": {
-"DefaultText": "An exclusive item for the Cofagrigus family. When kept in the bag, the Pokémon can traverse water, lava, and pits.",
+"DefaultText": "An exclusive item for Yamask, and Cofagrigus. When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
 "LocalTexts": {
-"fr": "Un objet exclusif à la famille de Tutankafer. When kept in the bag, the Pokémon can traverse water, lava, and pits.",
-"fr-ca": "Un objet exclusif pour la famille de Cofagrigus. When kept in the bag, the Pokémon can traverse water, lava, and pits.",
-"de": "Ein exklusives Item für die Echnatoll Familie. Wenn es innerhalb des Beutels getragen wird, kann das Pokémon über Wasser, Lava und Schluchten laufen.",
-"es": "Un objeto exclusivo para la familia Cofagrigus. Al llevarlo en la bolsa, el Pokémon puede atravesar agua, lava y agujeros. ",
-"pt": "Um item exclusivo para a familia Cofagrigus. When kept in the bag, the Pokémon can traverse water, lava, and pits.",
-"it": "Uno strumento esclusivo per la famiglia di Cofagrigus. Quando tenuto in borsa, il Pokémon può attraversare acqua, lava, e buche.",
-"ko": "데스니칸 라인에게 한정된 아이템. When kept in the bag, the Pokémon can traverse water, lava, and pits.",
-"zh-hans": "迭失棺一家的专属道具。放在包里时，宝可梦可以穿越水、岩浆和坑。"
+"fr": "Un object exclusif à Tutafeh et Tutankafer. Gardé dans le sac, il permet aux capacités de type Spectre de toucher les Pokémon de type Normal.",
+"fr-ca": "Un object exclusif pour Yamask, and Cofagrigus When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"de": "Ein exklusives Item für Makabaja und Echnatoll. Wenn es innerhalb des Beutels getragen wird, kann das Pokémon mit Attacken vom Typ Geist Schaden bei Normal-Typ Pokémon anrichten.",
+"es": "Un objeto exclusivo para Yamask y Cofagrigus. When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"pt": "Um item exclusivo para Yamask, and Cofagrigus. When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"it": "Uno strumento esclusivo per Yamask, e Cofagrigus. When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"ko": "데스마스, 그리고데스니칸에게 한정된 아이템. When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"ja": "『デスマスそして、デスカーン』のせんようどうぐ。When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"ja-jp": "『デスマスそして、デスカーン』の専用どうぐ。When kept in the bag, it allows Ghost-type moves to hit Normal-type Pokémon.",
+"zh-hans": "哭哭面具和迭失棺的专属道具。放在包里时，幽灵属性招式可以击中一般属性宝可梦。"
 }
 },
 "Released": true,
@@ -38,14 +40,13 @@
 "ItemStates": [
 {
 "$type": "PMDC.Dungeon.ExclusiveState, PMDC",
-"ItemType": 29
+"ItemType": 63
 },
 {
 "$type": "PMDC.Dungeon.FamilyState, PMDC",
 "Members": [
 "yamask",
-"cofagrigus",
-"runerigus"
+"cofagrigus"
 ]
 },
 {
@@ -212,50 +213,7 @@
 "OnMapTurnEnds": [],
 "OnWalks": [],
 "OnDeaths": [],
-"OnRefresh": [
-{
-"Key": {
-"str": [
-0
-]
-},
-"Value": {
-"$type": "PMDC.Dungeon.FamilyRefreshEvent, PMDC",
-"BaseEvent": {
-"$type": "PMDC.Dungeon.AddMobilityEvent, PMDC",
-"Mobility": 1
-}
-}
-},
-{
-"Key": {
-"str": [
-0
-]
-},
-"Value": {
-"$type": "PMDC.Dungeon.FamilyRefreshEvent, PMDC",
-"BaseEvent": {
-"$type": "PMDC.Dungeon.AddMobilityEvent, PMDC",
-"Mobility": 4
-}
-}
-},
-{
-"Key": {
-"str": [
-0
-]
-},
-"Value": {
-"$type": "PMDC.Dungeon.FamilyRefreshEvent, PMDC",
-"BaseEvent": {
-"$type": "PMDC.Dungeon.AddMobilityEvent, PMDC",
-"Mobility": 2
-}
-}
-}
-],
+"OnRefresh": [],
 "BeforeTryActions": [],
 "BeforeActions": [],
 "OnActions": [],
@@ -265,7 +223,23 @@
 "AfterBeingHits": [],
 "OnHitTiles": [],
 "AfterActions": [],
-"UserElementEffects": [],
+"UserElementEffects": [
+{
+"Key": {
+"str": [
+0
+]
+},
+"Value": {
+"$type": "PMDC.Dungeon.FamilyMatchupEvent, PMDC",
+"BaseEvent": {
+"$type": "PMDC.Dungeon.LessImmunityEvent, PMDC",
+"AttackElement": "ghost",
+"TargetElement": "normal"
+}
+}
+}
+],
 "TargetElementEffects": [],
 "ModifyHPs": [],
 "RestoreHPs": []

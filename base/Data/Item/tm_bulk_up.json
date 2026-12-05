@@ -1,5 +1,5 @@
 ﻿{
-"Version": "0.8.12.0",
+"Version": "0.8.13.0",
 "Object": {
 "$type": "RogueEssence.Data.ItemData, RogueEssence",
 "Name": {
@@ -11,7 +11,8 @@
 "pt": "MT Bulk Up",
 "it": "MT Granfisico",
 "ko": "벌크업 기술머신 ",
-"ja": "わざマシンビルドアップ",
+"ja": "わざマシン ビルドアップ",
+"ja-jp": "わざマシン ビルドアップ",
 "zh-hans": "TM 健美",
 "zh-hant": "TM 健美"
 }
@@ -25,6 +26,8 @@
 "pt": "Ensina o golpe Bulk Up para um Pokémon.",
 "it": "Insegna la mossa Granfisico a un Pokémon.",
 "ko": "포켓몬에게 벌크업[을/를] 가르친다.",
+"ja": "つかうとビルドアップのわざをおぼえられる。",
+"ja-jp": "使うとビルドアップのわざを覚えられる。",
 "zh-hans": "使宝可梦学会招式 健美。"
 }
 },
