@@ -12,7 +12,7 @@ from PIL import Image,ImageDraw
 from scipy.ndimage import binary_dilation
 
 ROOT=Path(__file__).resolve().parents[1]; DEST=ROOT/'PNG-1x'; W=Path.home()/'.cache/comptoirs-et-falaise'
-SRC=ROOT/'Reference/Comptoir-etude-IA.png'; HAL=ROOT.parent/'Mobilier-Halcyon/Originaux-1x/comptoir-cloche.png'; PRI=(80,80); SIZE=(160,152); CY=.57
+SRC=ROOT/'Reference/Comptoir-etude.png'; MODELE=ROOT.parent/'Mobilier-Guilde/Originaux-1x/comptoir-cloche.png'; PRI=(80,80); SIZE=(160,152); CY=.57
 DIRS=[('Down','Face','↓'),('DownRight','Avant droit','↘'),('Right','Profil droit','→'),('UpRight','Arrière droit','↗'),('Up','Dos','↑'),('UpLeft','Arrière gauche','↖'),('Left','Profil gauche','←'),('DownLeft','Avant gauche','↙')]
 # Clockwise outer boundary. The service opening, with shelves, is at v < 0.
 U=np.array([(-37,-19),(-25,-19),(-25,0),(-20,5),(20,5),(25,0),(25,-19),(37,-19),(41,-15),(41,7),(38,13),(31,18),(24,20),(-24,20),(-31,18),(-38,13),(-41,7),(-41,-15)],dtype=float)
@@ -122,7 +122,7 @@ def main():
         im,p,fp,aisle=draw(i);images.append(im);file=DEST/(label+'.png');im.save(file,optimize=True)
         assert len(fp)>=160 and im.getpixel((0,0))[3]==0,(len(fp),im.getpixel((0,0)))
         rows.append({'id':'comptoir-'+label.lower(),'direction':label,'nom':fr,'flèche':sign,'w':im.width,'h':im.height,'pivot':p,'empreinte':fp,'allée':aisle,'png':str(file.relative_to(ROOT)),'sha256':sha256(file.read_bytes()).hexdigest()})
-    (ROOT/'Index-Comptoirs.json').write_text(json.dumps({'source_modele_halcyon':{'fichier':HAL.name,'sha256':sha256(HAL.read_bytes()).hexdigest()},'source_etude_ia':{'fichier':str(SRC.relative_to(ROOT)),'sha256':sha256(SRC.read_bytes()).hexdigest()},'projection':'orthographique et dessinee par faces ; 1 PNG par axe, sans rotation d’image','orientations':rows},ensure_ascii=False,separators=(',',':'))+'\n')
+    (ROOT/'Index-Comptoirs.json').write_text(json.dumps({'source_modele':{'fichier':MODELE.name,'sha256':sha256(MODELE.read_bytes()).hexdigest()},'source_etude':{'fichier':str(SRC.relative_to(ROOT)),'sha256':sha256(SRC.read_bytes()).hexdigest()},'projection':'orthographique et dessinee par faces ; 1 PNG par axe, sans rotation d’image','orientations':rows},ensure_ascii=False,separators=(',',':'))+'\n')
     pre=Image.new('RGB',(950,605),'#27232c');d=ImageDraw.Draw(pre)
     for i,im in enumerate(images):
         x=i%4*234+8;y=i//4*294+8;d.rounded_rectangle((x,y,x+222,y+279),radius=10,fill='#38323c',outline='#5b4e44');d.text((x+9,y+15),DIRS[i][0]+' / '+DIRS[i][1],fill='#efd7ad');n=im.resize((im.width*2,im.height*2),Image.Resampling.NEAREST); pre.paste(n,(x+(222-n.width)//2,y+151-n.height//2),n)

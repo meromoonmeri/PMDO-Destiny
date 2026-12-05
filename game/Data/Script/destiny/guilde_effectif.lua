@@ -1,36 +1,19 @@
 --[[
-  guilde_effectif.lua — Effectif de la Guilde de Réverie Town (10 membres),
-  animations de corps Eat au réfectoire et pose de service de Mélofée.
+  Effectif de la Guilde de Réverie Town : dix membres, repas et pose de service.
 
-  Les noms d'acteurs (`id`) sont les identifiants sans accent à donner aux
-  personnages dans les cartes de la Guilde : `CH('Gardevoir')`, `CH('Melofee')`…
-  `nom` garde l'orthographe affichée (Mélofée, Pandespiègle).
+  Les identifiants d'acteurs sans accent servent aux cartes ; `nom` garde
+  l'orthographe affichée. L'émote eating utilise six images 32x32, FrameTime 3,
+  LocHeight 10 et AnimDir 0. Un cycle dure dix-huit images ; 0 signifie une
+  répétition continue, arrêtée par GROUND:CharSetEmote(chara, "", 0).
 
-  Emote de repas — calquée sur Halcyon
-  -------------------------------------
-  `game/Data/Emote/eating.json`  -> AnimIndex `Emote_Eating`, FrameTime 3,
-  LocHeight 10, AnimDir 0 (vers le bas).
-  `game/Content/Particle/Emote_Eating.dir` -> 6 images de 32x32 (miettes qui
-  montent vers la bouche). Halcyon s'en sert en boucle dans sa salle à manger :
-  `GROUND:CharSetEmote(chara, "eating", 0)` — 0 = cycle infini — et coupe avec
-  un identifiant vide : `GROUND:CharSetEmote(chara, "", 0)`.
-  L'émote dure 6 x 3 = 18 images par bouchée.
-
-  Pose spéciale de Mélofée — calquée sur Audino dans Halcyon
-  ----------------------------------------------------------
-  Halcyon fige ses PNJ de guilde en pose avec
-  `GROUND:CharSetAction(chara, RogueEssence.Ground.PoseGroundAction(
-      chara.Position, chara.Direction,
-      RogueEssence.Content.GraphicsManager.GetAnimIndex("Pose")))`
-  (cf. guild_third_floor_lobby, guild_dining_room). `guilde_effectif.Poser`
-  reprend exactement ce mécanisme pour l'infirmière de garde.
+  La pose de service utilise PoseGroundAction et l'animation de corps Pose.
+  Les sources d'inspiration sont indiquées dans docs/PROVENANCE_RESSOURCES.md.
 ]]
 
 local guilde_effectif = {}
 
 guilde_effectif.EMOTE_REPAS = 'eating'
--- Pose de service de Mélofée : calot posé sur la tête (LocHeight 6), créé pour
--- imiter la pose spéciale d'Audino dans Halcyon.
+-- Pose de service de Mélofée : calot posé sur la tête, LocHeight 6.
 guilde_effectif.EMOTE_POSE = 'pose_infirmiere'
 -- Cloche de réveil, jouée par l'infirmière à la tournée du matin.
 guilde_effectif.EMOTE_REVEIL = 'reveil'
@@ -39,7 +22,7 @@ guilde_effectif.EMOTE_REVEIL = 'reveil'
 guilde_effectif.IMAGES_PAR_BOUCHEE = 18
 
 --[[
-  cycles : nombre de bouchées (0 = repas continu, comme Halcyon)
+  cycles : nombre de bouchées (0 = repas continu)
   delai  : désynchronisation au démarrage, en images (0 = premier servi)
   apres  : émote facultative une fois la dernière bouchée terminée
   pose   : le membre garde une pose figée de service hors repas
@@ -262,7 +245,7 @@ function guilde_effectif.InstallerConvive(membre, x, y, dir)
   return acteur
 end
 
--- Pose figée de service : mécanisme exact de la pose d'Audino dans Halcyon.
+-- Pose figée de service : animation de corps Pose maintenue par PoseGroundAction.
 function guilde_effectif.Poser(acteur, avec_calot)
   if acteur == nil then return false end
   if avec_calot == nil then avec_calot = true end

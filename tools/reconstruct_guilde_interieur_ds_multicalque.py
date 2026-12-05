@@ -1,23 +1,5 @@
 #!/usr/bin/env python3
-"""
-Reconstruction pixel par pixel style Nintendo DS (Explorers of Sky) + Décomposition Multicalque Halcyon
-pour l'intégralité des 15 cartes intérieures `guilde_destiny_*`, la double porte `Guilde_Destiny_Porte_Salon_{Fermee,Ouverte}`
-et les 60 fenêtres `Guilde_Fenetre_*` (4 ambiances) :
-
-- ZÉRO régénération IA (`generate_image`), ZÉRO texture reprise de la Guilde de Halcyon.
-- Préservation à 100 % de l'architecture, des proportions, des ouvertures, des marqueurs, des capteurs et des collisions BFS.
-- Palettes Nintendo DS harmonieuses (~24-28 couleurs chaudes par salle : chêne miel, cèdre sculpté, cordages sisal,
-  profondeurs d'arches étagées, sel-out acajou chaud sans noir `#000000`, clusters cohérents sans flou ni mixels).
-- Organisation Multicalque canonique style Halcyon sur les 15 `.rsground` :
-    [0] "Floor"         (Layer = 0, plancher chêne miel, seuils & escaliers avec jupe sous-paroi)
-    [1] "Walls"         (Layer = 0, parois verticales cèdre, plinthes, piliers cordés, encadrements & fond #68482F)
-    [2] "Shadows"       (Layer = 0, ombres portées DS 2 paliers alpha au pied des parois & piliers)
-    [3] "Objects Under" (Layer = 0, vierge — 0 tuile, prêt pour tapis/nattes en jeu)
-    [4] "Objects"       (Layer = 0, vierge — 0 tuile, prêt pour mobilier/tableaux en jeu)
-    [5] "Objects Over"  (Layer = 0, vierge — 0 tuile, prêt pour objets sur tables en jeu)
-    [6] "Fringe"        (Layer = 4, guirlandes de verdure DS sur `Destiny_Guilde_Verdure`, hors sol praticable)
-    [7] "Supports"      (Layer = 4, couronne haute & racines avant-plan Sud sculptées alpha, hors sol praticable)
-"""
+'\nReconstruction pixel par pixel style Nintendo DS (Explorers of Sky) + Décomposition Multicalque Halcyon\npour l\'intégralité des 15 cartes intérieures `guilde_destiny_*`, la double porte `Guilde_Destiny_Porte_Salon_{Fermee,Ouverte}`\net les 60 fenêtres `Guilde_Fenetre_*` (4 ambiances) :\n\n- ZÉRO régénération IA (`generate_image`), ZÉRO texture reprise de la Guilde.\n- Préservation à 100 % de l\'architecture, des proportions, des ouvertures, des marqueurs, des capteurs et des collisions BFS.\n- Palettes Nintendo DS harmonieuses (~24-28 couleurs chaudes par salle : chêne miel, cèdre sculpté, cordages sisal,\n  profondeurs d\'arches étagées, sel-out acajou chaud sans noir `#000000`, clusters cohérents sans flou ni mixels).\n- Organisation Multicalque canonique style Halcyon sur les 15 `.rsground` :\n    [0] "Floor"         (Layer = 0, plancher chêne miel, seuils & escaliers avec jupe sous-paroi)\n    [1] "Walls"         (Layer = 0, parois verticales cèdre, plinthes, piliers cordés, encadrements & fond #68482F)\n    [2] "Shadows"       (Layer = 0, ombres portées DS 2 paliers alpha au pied des parois & piliers)\n    [3] "Objects Under" (Layer = 0, vierge — 0 tuile, prêt pour tapis/nattes en jeu)\n    [4] "Objects"       (Layer = 0, vierge — 0 tuile, prêt pour mobilier/tableaux en jeu)\n    [5] "Objects Over"  (Layer = 0, vierge — 0 tuile, prêt pour objets sur tables en jeu)\n    [6] "Fringe"        (Layer = 4, guirlandes de verdure DS sur `Destiny_Guilde_Verdure`, hors sol praticable)\n    [7] "Supports"      (Layer = 4, couronne haute & racines avant-plan Sud sculptées alpha, hors sol praticable)\n'
 from __future__ import annotations
 
 import io
@@ -354,7 +336,7 @@ def reconstruct_ds_pixels(
     return ds_rgb, is_recess
 
 
-def decompose_halcyon_layers(
+def decompose_room_layers(
     ds_rgb: np.ndarray,
     is_ext: np.ndarray,
     is_floor_px: np.ndarray,
@@ -709,7 +691,7 @@ def reconstruct_window_ds(
     return Image.fromarray(sanitize_patch_anti_magenta(out), "RGBA")
 
 
-def build_halcyon_layers_json(
+def build_room_layers_json(
     arch_bank: DedupTileBankBuilder,
     verd_bank: DedupTileBankBuilder,
     floor_rgba: np.ndarray,
@@ -812,7 +794,7 @@ def main() -> None:
                 door_im.save(ART_RESEAU / "porte_grand_salon" / f"{dst_stem}.png")
                 print(f"[OK] Door {dst_stem}: {len(np.unique(door_crop_rgb.reshape(-1, 3), axis=0))} DS colors (0 seam)")
 
-        floor_rgba, walls_rgba, shadows_rgba, supports_rgba = decompose_halcyon_layers(
+        floor_rgba, walls_rgba, shadows_rgba, supports_rgba = decompose_room_layers(
             ds_rgb, is_ext, is_floor_px, is_recess, walk_tile, scale=1
         )
 
@@ -832,7 +814,7 @@ def main() -> None:
         )
 
         arch_bank = DedupTileBankBuilder(sheet_name, cols=32)
-        g["Layers"] = build_halcyon_layers_json(
+        g["Layers"] = build_room_layers_json(
             arch_bank, verd_bank, floor_rgba, walls_rgba, shadows_rgba, garland_rgba, supports_rgba
         )
         n_arch = arch_bank.write(TILE_DIR)
@@ -866,7 +848,7 @@ def main() -> None:
     acc_seeds = [(m["Collider"]["X"] + 8, m["Collider"]["Y"] + 8) for m in acc_g["Entities"][0]["Markers"]]
     acc_floor_px = extract_exact_floor_mask(acc_raw_rgb, acc_fg, acc_walk_px, acc_seeds, scale=3)
     acc_ds_rgb, acc_recess = reconstruct_ds_pixels(acc_raw_rgb, acc_ext, acc_floor_px, scale=3)
-    acc_fl, acc_wa, acc_sh, acc_su = decompose_halcyon_layers(
+    acc_fl, acc_wa, acc_sh, acc_su = decompose_room_layers(
         acc_ds_rgb, acc_ext, acc_floor_px, acc_recess, acc_walk_tile, scale=3
     )
 
@@ -881,7 +863,7 @@ def main() -> None:
                 acc_garland_3x[ty * 8 : (ty + 1) * 8, tx * 8 : (tx + 1) * 8] = 0
 
     acc_bank = DedupTileBankBuilder("Destiny_Guilde_Accueil", cols=64)
-    acc_g["Layers"] = build_halcyon_layers_json(
+    acc_g["Layers"] = build_room_layers_json(
         acc_bank, verd_bank, acc_fl, acc_wa, acc_sh, acc_garland_3x, acc_su
     )
     n_acc_tiles = acc_bank.write(TILE_DIR)

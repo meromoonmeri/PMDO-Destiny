@@ -255,7 +255,7 @@ def build():
         # Keep the handmade site silhouettes distinct. No overlapping atlas cutouts.
         assert all(bbox[2]<=l or r<=bbox[0] or bbox[3]<=t or b<=bbox[1] for l,t,r,b in bboxes),(key,bbox,bboxes)
         bboxes.append(bbox);symbols.alpha_composite(a,tuple(sl));layer(a,'Lieu-'+key)
-        ps[key]={'nom':title,'ancre':list(ifirst),'rectangle':bbox,'fichier':f'Calques/Lieu-{key}.png','distance_reverie':round(float(np.hypot(x-CENTRE[0],y-CENTRE[1])),2),'croquis_ia':key in ('reverie','fosse','passage')}
+        ps[key]={'nom':title,'ancre':list(ifirst),'rectangle':bbox,'fichier':f'Calques/Lieu-{key}.png','distance_reverie':round(float(np.hypot(x-CENTRE[0],y-CENTRE[1])),2),'croquis_etude':key in ('reverie','fosse','passage')}
         if key!='reverie':assert 21<ps[key]['distance_reverie']<61
     total=z0.copy();total.alpha_composite(symbols);assert total.getextrema()[3]==(255,255)
     layer(terrain,'Parchemin-relief');layer(detail,'Reliefs-et-forets');layer(routes,'Sentiers-et-ruisseau');layer(symbols,'Lieux-Destiny');layer(paper_fog(),'Carte-non-devoilee');layer(z0.convert('RGB'),'Monde-sans-lieux');layer(total.convert('RGB'),'Monde-1x');

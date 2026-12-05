@@ -7,7 +7,7 @@ from PIL import Image
 import numpy as np
 
 S=Path(__file__).resolve().parent;O=S.parent; G=O.parent; W=Path.home()/'.cache/guilde-objets'
-TARGET=O/'Kit-PMU-Halcyon-et-Lianes-Reverie.zip';ATLAS=G/'Guilde-Destiny-Lianes-et-PMU-100.html';SHEET=O/'Tilesheet-PMU-Halcyon-100.png'
+TARGET=O/'Kit-PMU-Destiny-et-Lianes-Reverie.zip';ATLAS=G/'Guilde-Destiny-Lianes-et-PMU-100.html';SHEET=O/'Tilesheet-PMU-Destiny-100.png'
 def sha(b):return hashlib.sha256(b).hexdigest()
 
 def main():

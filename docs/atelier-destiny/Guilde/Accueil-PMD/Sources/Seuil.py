@@ -78,7 +78,7 @@ def doormat(item, w, h):
     border[:h, (0, -1)] = (51, 27, 16, 132)
     border[h, 1:-1] = (49, 25, 13, 103)
     rug = Image.fromarray(border)
-    a = np.array(Image.open(OUT / 'Reference/Motif-aile-Halcyon.png').convert('RGB'))
+    a = np.array(Image.open(OUT / 'Reference/Motif-aile-reference.png').convert('RGB'))
     motif = (a != (142, 44, 34)).any(2)
     wing = Image.fromarray(np.dstack((a * motif[..., None], motif.astype(np.uint8) * 255)))
     emblem_w = (w // 2) - 2
@@ -181,7 +181,7 @@ def build(d):
                                     dernier_pixel_y=bottom-1),
                   reference=dict(carte='G01P02A', url=ORIGINAL, sha256=REF_HASH,
                                  cadrage_halo=REFERENCE_LIGHT, pixels_par_classe=counts),
-                  tapis=dict(atlas=item['sheet'], motif='œuf ailé de la variante Halcyon rubis',
+                  tapis=dict(atlas=item['sheet'], motif='œuf ailé de la variante de mobilier rubis',
                              rect=[rx, ry, *rug.size], lisiere_bas_y=ry + depth - 1),
                   halo=dict(rect=[left, ly, *light.size], gains=PHASE_LIGHT, animation=False,
                             ancrage_bord_clair_y=sill,

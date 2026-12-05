@@ -1,4 +1,4 @@
--- Présentation inspirée du BoardMenu/JobMenu d'Halcyon ; données Destiny.
+-- Présentation des missions de Réverie ; données et état propres à Destiny.
 -- Propose les donjons effectivement débloqués à Réverie (Bois Perdus, puis Fosse Cascade).
 local interface = {}
 

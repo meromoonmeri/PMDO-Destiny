@@ -20,7 +20,7 @@ ROOT=Path(__file__).resolve().parents[1]
 W=Path(os.environ.get('PMU_TRAVAIL',Path.home()/'.cache/pmu-orientations'));W.mkdir(parents=True,exist_ok=True)
 R=Path(os.environ.get('PMU_077_OBJETS',Path.home()/'.cache/fenetres-jeu-destiny/runtime-077/Content/Object'))
 CHOIX={'Pupitre-aux-cartes':(35,26),'Chariot-a-the':(41,None),'Grainotheque':(25,None),'Horloge-lunaire':(15,None)}
-FAMILIES=['Mob','Cpt','DecA','DecB','Guilde','Accessoires isolés','IA','Créations inédites']
+FAMILIES=['Mob','Cpt','DecA','DecB','Guilde','Accessoires isolés','Variante','Créations inédites']
 FR=['Face','Avant droit','Profil droit','Arrière droit','Dos','Arrière gauche','Profil gauche','Avant gauche']
 NAV=['↓','↘','→','↗','↑','↖','←','↙']
 
@@ -130,7 +130,7 @@ def run(out,fil=None,check=False):
             # Footprint immediately relative to the pivot; can act as placement guide, not collisions.
             f=fo[i];xa=min(p[0] for p in f);xb=max(p[0] for p in f);ya=min(p[1] for p in f);yb=max(p[1] for p in f)
             frames.append({'direction':direction,'fichier':f'{folder}/{p.name}','taille':[w,h],'pivot':pv,'ligne_de_sol':[xa,ya,xb,yb],'sha256':digest(bb)})
-        indices.append({'rang':k,'id':r['id'],'repere':file_id(r),'nom':title,'famille':r['famille'],'collection':CATEGORY[mode],'gabarit':mode,'fixation':'mur' if mode in WALL else 'sol','nouvelle_generation':r['famille']=='Créations inédites','ia_existante':r['famille']=='IA','source':orig,'reconstruction':diag,'vues':frames})
+        indices.append({'rang':k,'id':r['id'],'repere':file_id(r),'nom':title,'famille':r['famille'],'collection':CATEGORY[mode],'gabarit':mode,'fixation':'mur' if mode in WALL else 'sol','nouvelle_generation':r['famille']=='Créations inédites','variante_existante':r['famille']=='Variante','source':orig,'reconstruction':diag,'vues':frames})
         if fil or k%20==0:print(f'{k:>3} · {file_id(r):<40} {mode:<16} {diag["score_couverture"]:.2f} / {diag["iou_gabarit"]:.2f} — {monotonic()-begin:.1f}s',flush=True)
     ct=Counter(r['famille'] for r in indices);rea=Counter(r['reconstruction']['methode'] for r in indices)
     data={'titre':'Destiny · Objets PMU dans les huit sens','portee':'Banque des sprites .dir PMU de Destiny Windows 0.7.7. Le client PMUniverse et ses autres tuiles ne sont pas inclus.','unite':'PNG 1× ; tuile de 8 px ; pivot [x,y] depuis le coin haut gauche (peut être hors image près du sol).','echelle':'Les objets sont conservés à la taille du sprite source ; les volumes sont interprétés.','projection':{'ordre':list(DIRS),'libelles':FR,'fleches':NAV,'coefficient_y':K,'down':'sprite source, transparence recadrée et RGB non prémultiplié','autres':'volumes reconstitués et vues orthographiques texturées; rotation strictement au sol pour les éléments plats'},'nombre':len(indices),'nombre_de_png':8*len(indices),'familles':dict(ct),'methodes':dict(rea),'objets':indices}

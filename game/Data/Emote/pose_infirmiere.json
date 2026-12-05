@@ -8,7 +8,7 @@
         "fr": "Calot d'infirmière"
       }
     },
-    "Comment": "Pose de service de Mélofée : calot posé sur la tête (LocHeight 6), à la manière de la pose d'Audino dans Halcyon.",
+    "Comment": "Pose de service de Mélofée : calot posé sur la tête, LocHeight 6. Sources : docs/PROVENANCE_RESSOURCES.md.",
     "LocHeight": 6,
     "Anim": {
       "AnimIndex": "Emote_Pose_Infirmiere",

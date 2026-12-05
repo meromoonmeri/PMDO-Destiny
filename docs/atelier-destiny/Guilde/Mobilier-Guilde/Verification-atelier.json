@@ -1,0 +1,21 @@
+{
+  "statut": "PASS",
+  "sha256_apercu": "415ecb852624dfe25e0b4833ca952bac53b543f60d3df849c5877d0dd87fc5cd",
+  "sha256_reference": "ed187565fec4cfe2a98ec2c342e5112296222ee6a4ab82b8f67a173dc2d2dc13",
+  "variantes_png_controlees": 490,
+  "salles_preservees": 15,
+  "passages_preserves": 29,
+  "cadres_sud_preserves": 7,
+  "rendus_nus_pixel_identiques": 60,
+  "grille_verrouillee_avant_levage": true,
+  "franchissements_de_nuit": 30,
+  "filtres_et_palette": true,
+  "pose_ecran": true,
+  "retouche_palette_sans_deplacement": true,
+  "export_png_identique": true,
+  "export_png_sprite_identique": true,
+  "import_export_json": true,
+  "sauvegarde_locale": true,
+  "iframe_mobile_hors_ligne": true,
+  "installation_du_jeu_modifiee": false
+}

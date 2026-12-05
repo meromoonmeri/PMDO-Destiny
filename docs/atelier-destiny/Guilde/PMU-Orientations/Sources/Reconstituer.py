@@ -10,7 +10,7 @@ from scipy import ndimage as ndi
 from Volumes import K, Model
 
 # Tilt/height values are native measured projected dimensions, not scales for individual views.
-IA={1:('Cheminée à portrait, bois grenat','foyer'),2:('Grande bibliothèque à corniche','biblio'),3:('Lit à baldaquin vert et or','lit'),4:('Trône royal bleu','siege'),5:('Orgue de guilde','buffet'),6:('Grande armoire à panneau doré','armoire'),7:('Comptoir de la Réserve','kiosque'),8:('Comptoir de l’Oracle','kiosque'),9:('Comptoir des Techniques','kiosque'),10:('Comptoir de la Banque','kiosque')}
+SOURCE_IMAGES={1:('Cheminée à portrait, bois grenat','foyer'),2:('Grande bibliothèque à corniche','biblio'),3:('Lit à baldaquin vert et or','lit'),4:('Trône royal bleu','siege'),5:('Orgue de guilde','buffet'),6:('Grande armoire à panneau doré','armoire'),7:('Comptoir de la Réserve','kiosque'),8:('Comptoir de l’Oracle','kiosque'),9:('Comptoir des Techniques','kiosque'),10:('Comptoir de la Banque','kiosque')}
 NEW={
  'Pupitre-aux-cartes':('Pupitre aux cartes','pupitre',(68,49)),
  'Chariot-a-the':('Chariot à thé','chariot',(62,54)),
@@ -36,8 +36,8 @@ CATEGORY={t:g for g,count in REGION.items() for t in count}
 
 def caption(row):
     name=row['id'];preferred=row.get('nom_atelier')
-    if row['famille']=='IA':
-        label,mode=IA[int(name.split('_')[3])];return label,mode,None,None
+    if row['famille']=='Variante':
+        label,mode=SOURCE_IMAGES[int(name.split('_')[3])];return label,mode,None,None
     if row['famille'] in {'Mob','Cpt','DecA','DecB'}:
         label,mode,d,top=CLASS[int(name.rsplit('_',1)[1])];return preferred or label,mode,d,top
     n=name.removeprefix('Guilde_Imm_pmu_')

@@ -74,7 +74,7 @@ def view(i,typ,title,big=False):
     seed=int(dig((str(i)+title).encode())[:8],16);r=random.Random(seed);n=title.lower();S=Image.new('RGBA',(48,44));d=ImageDraw.Draw(S)
     def mot(f,j,w,x,y,mirror=False):
         q=resize(cut((f,j%len(ASSETS[f]))),w);paste(S,ImageOps.mirror(q) if mirror else q,x,y)
-    def ai(k,w,x=24,y=34,m=False):
+    def poser_reference(k,w,x=24,y=34,m=False):
         q=resize(study(k),w);paste(S,ImageOps.mirror(q) if m else q,x,y)
     def bed(x,y,w,h,colors):
         lc,hi,lo=colors
@@ -115,7 +115,7 @@ def view(i,typ,title,big=False):
     elif typ=='bourg':
         bed(24,36,34,14,('#977449','#bd9856','#e0bb7a'))
         mot('arbres',b,8,12,27);mot('arbres',b+2,7,35,33)
-        if i in (164,120,33,92,52,77) or b%2==0:ai('bourg',r.randint(24,30),24+s,35,bool(b&1));hut(31+s,30,7,9,['#a56b48','#847347','#a88a4e','#87614a'][b]);
+        if i in (164,120,33,92,52,77) or b%2==0:poser_reference('bourg',r.randint(24,30),24+s,35,bool(b&1));hut(31+s,30,7,9,['#a56b48','#847347','#a88a4e','#87614a'][b]);
         else:
             hut(12,29,9,13,'#a1744c');hut(22+s,27,8,11,'#8d8b48');hut(28,32,12,15,'#a8804b');hut(16+s,37,8,11);d.line((15,35,28,33),fill='#ddaf6b')
         if 'serene' in n or i==164:
@@ -139,7 +139,7 @@ def view(i,typ,title,big=False):
         if i in (204,205,225) or re.search('crystal|star|lapis|gleam',n):
             mot('buttes',1,20,24,35);d.polygon([(10,30),(9,23),(11,18),(15,22),(16,28)],fill='#6794a5',outline='#536873');d.line((11,20,12,27),fill='#acc7ca');d.polygon([(29,31),(30,22),(35,18),(37,23),(35,32)],fill='#74978b',outline='#586f69');d.line((35,21,33,27),fill='#cee2c2')
         else:
-            if b==1 or b==3:ai('ruines',r.randint(19,26),24+s,34,bool(b&1))
+            if b==1 or b==3:poser_reference('ruines',r.randint(19,26),24+s,34,bool(b&1))
             else:mot('buttes',r.choice([0,1,2,3,4]),r.randint(21,26),24+s,34,bool(b&1))
             mx=24+s;d.polygon([(mx-5,34),(mx-5,29),(mx-3,26),(mx+2,26),(mx+5,30),(mx+5,34)],fill='#624a3c',outline='#815a37');d.polygon([(mx-3,34),(mx-3,29),(mx,27),(mx+3,29),(mx+3,34)],fill='#3e372d');path(mx,34,r.choice([3,4]));mot('arbres',r.randrange(8),6,34,35)
     elif typ=='sommet':
@@ -155,7 +155,7 @@ def view(i,typ,title,big=False):
         elif re.search('geoglyph|bridge',n):
             mot('site',2,17,23+s,33);d.line([(12,34),(19,29),(26,29),(34,35)],fill='#8e6b49',width=2);d.line([(12,35),(19,30),(26,30),(34,36)],fill='#e6ba72',width=1)
         else:
-            ai('ruines',r.randint(23,28),24+s,35,bool(b&1));mot('plaine',b%3,8,35,36);path(24,34,r.choice([3,4]))
+            poser_reference('ruines',r.randint(23,28),24+s,35,bool(b&1));mot('plaine',b%3,8,35,36);path(24,34,r.choice([3,4]))
     elif typ=='eau':
         bed(24,36,34,14,('#968355','#bc9e66','#dabd85'))
         if 'fall' in n or 'waterfall' in n:
@@ -179,7 +179,7 @@ def view(i,typ,title,big=False):
             water(24,36,31,10,'#6da8a8');mot('buttes',r.randrange(5),r.randint(12,17),24+s,32);mot('plaine',2,7,14,34);d.line((29,32,34,32),fill='#afd3bc')
     elif typ=='glace':
         bed(24,36,31,14,('#879e9c','#c4d0bb','#d9d7bc'))
-        if 'cave' in n or b%2==1 or i in (230,231,254):ai('glace',r.randint(22,30),24+s,35,bool(b&1))
+        if 'cave' in n or b%2==1 or i in (230,231,254):poser_reference('glace',r.randint(22,30),24+s,35,bool(b&1))
         else:mot('pic',b,21,25+s,34);mot('pic',2,13,16,36,True)
         d.point((16,35),fill='#e7e6c7');d.line((27,35,33,34),fill='#a2b8b4')
         if 'fall' in n:d.line((24,24,24,30,22,33,24,34),fill='#b0d9d3',width=2)
@@ -189,7 +189,7 @@ def view(i,typ,title,big=False):
             d.line((18,33,29,33),fill='#b7cbb9')
     elif typ=='volcan':
         bed(24,36,32,13,('#906448','#ab7748','#d09b58'))
-        if b in (0,1,3) or i in (185,191,110,163):ai('volcan',r.randint(22,28),24+s,35,bool(b&1))
+        if b in (0,1,3) or i in (185,191,110,163):poser_reference('volcan',r.randint(22,28),24+s,35,bool(b&1))
         else:mot('volcan',0,24,24+s,35,bool(b&1))
         d.line((22+s,28,23+s,30,23+s,32,20+s,34),fill='#d05431',width=1);d.point((24+s,29),fill='#faa94d');d.point((19+s,35),fill='#ef8c42')
     elif typ=='sable':

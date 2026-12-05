@@ -53,8 +53,8 @@ def test_raccords():
         ka='wall' if values[a] else 'floor';kb='wall' if values[b] else 'floor'
         for va in range(3):
           for vb in range(3):
-            ia=render(ka,ca,va);ib=render(kb,cb,vb)
-            edge_a=[ia.getpixel((23,i) if horizontal else (i,23)) for i in range(24)]
+            image_a=render(ka,ca,va);ib=render(kb,cb,vb)
+            edge_a=[image_a.getpixel((23,i) if horizontal else (i,23)) for i in range(24)]
             edge_b=[ib.getpixel((0,i) if horizontal else (i,0)) for i in range(24)]
             for left,right in zip(edge_a,edge_b):
                 delta=sum(abs(x-y) for x,y in zip(left,right))

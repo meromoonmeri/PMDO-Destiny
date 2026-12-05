@@ -17,7 +17,7 @@ for(let j=0;j<8;j++){
   n.addEventListener('click',()=>{setSpin(false);choose(j);});$('dirs').append(n);dirNodes.push([n,im]);
 }
 const mode={plan_sol:'À plat : la vue suit le plan du sol, sans incliner tout le sprite.',volume_et_textures:'Volume reconstitué : les faces non visibles dans Down sont interprétées.',ensemble_de_volumes:'Plusieurs éléments dans le sprite source : ils restent groupés, chacun avec son volume et sa position.'};
-const tag={pmu:'BANQUE 0.7.7',new:'CRÉATION',ai:'BONUS EXISTANT'};
+const tag={pmu:'BANQUE 0.7.7',new:'CRÉATION',etude:'BONUS EXISTANT'};
 function setSpin(on){if(spin)clearInterval(spin);spin=on?setInterval(()=>choose(i+1),690):null;$('spin').textContent=on?'Ⅱ Pause':'▷ Tourner';$('spin').setAttribute('aria-pressed',String(on));}
 function showSprite(){
   const v=cur.vues[i], q=cur.frame, canvas=$('sprite'), id=++ticket;

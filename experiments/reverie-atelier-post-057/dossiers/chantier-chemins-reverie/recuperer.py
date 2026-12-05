@@ -15,7 +15,7 @@ with zipfile.ZipFile(R/'sauvegarde-avant-chemins-0.5.0.zip','w',zipfile.ZIP_DEFL
 with zipfile.ZipFile(R/'sauvegarde-avant-chemins-0.5.0.zip') as z:assert z.testzip() is None
 print('Sauvegarde',len(paths),'fichiers, empreintes Git et CRC vérifiés',flush=True)
 # Référence Halcyon en lecture seule.
-j=json.loads(Path('/home/user/halcyon-reference-tree.json').read_text())['tree'];sel={'Data/Ground/metano_town.rsground','Content/Tile/Metano_Town_Base.tile','Content/Tile/Metano_Town_Cliffs.tile','Content/Tile/Metano_Town_Trimmed.tile','Content/Tile/Metano_Town_River.tile','Content/Tile/Metano_Town_Objects.tile'}
+j=json.loads(Path('/home/user/Destiny-reference-tree.json').read_text())['tree'];sel={'Data/Ground/metano_town.rsground','Content/Tile/Metano_Town_Base.tile','Content/Tile/Metano_Town_Cliffs.tile','Content/Tile/Metano_Town_Trimmed.tile','Content/Tile/Metano_Town_River.tile','Content/Tile/Metano_Town_Objects.tile'}
 for x in j:
  if x['path'] in sel:
   r=requests.get('https://raw.githubusercontent.com/Palikadude/Halcyon/1522c7a8b7a34d70078e11ed605b21d563b0dc51/'+x['path'],timeout=120);r.raise_for_status();b=r.content;assert len(b)==x['size'] and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==x['sha'];p=R/'metano-reference'/x['path'];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);print('Référence',x['path'],flush=True)

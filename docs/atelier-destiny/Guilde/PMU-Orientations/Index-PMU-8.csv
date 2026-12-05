@@ -2767,86 +2767,86 @@ Table_bois_01;Table de paille;Accessoires isolés;Séjours & chambres;Up;PNG/Tab
 Table_bois_01;Table de paille;Accessoires isolés;Séjours & chambres;UpLeft;PNG/Table_bois_01/UpLeft.png;114;88;57;53;Atlas-4x2/Table_bois_01-8.png;120;94;59;55
 Table_bois_01;Table de paille;Accessoires isolés;Séjours & chambres;Left;PNG/Table_bois_01/Left.png;75;70;37;44;Atlas-4x2/Table_bois_01-8.png;258;103;59;55
 Table_bois_01;Table de paille;Accessoires isolés;Séjours & chambres;DownLeft;PNG/Table_bois_01/DownLeft.png;114;88;57;53;Atlas-4x2/Table_bois_01-8.png;356;94;59;55
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;Down;PNG/IA_01_ia_cheminee_portrait/Down.png;58;67;28;56;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;2;15;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;DownRight;PNG/IA_01_ia_cheminee_portrait/DownRight.png;56;82;28;64;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;64;7;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;Right;PNG/IA_01_ia_cheminee_portrait/Right.png;24;87;12;69;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;142;2;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;UpRight;PNG/IA_01_ia_cheminee_portrait/UpRight.png;56;84;28;65;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;188;6;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;Up;PNG/IA_01_ia_cheminee_portrait/Up.png;56;63;28;55;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;2;108;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;UpLeft;PNG/IA_01_ia_cheminee_portrait/UpLeft.png;56;84;28;65;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;64;98;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;Left;PNG/IA_01_ia_cheminee_portrait/Left.png;24;87;12;69;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;142;94;30;71
-IA_01_ia_cheminee_portrait;Cheminée à portrait, bois grenat;IA;Autres objets;DownLeft;PNG/IA_01_ia_cheminee_portrait/DownLeft.png;56;82;28;64;Atlas-4x2/IA_01_ia_cheminee_portrait-8.png;188;99;30;71
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;Down;PNG/IA_02_ia_grande_bibliotheque/Down.png;57;93;28;82;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;2;14;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;DownRight;PNG/IA_02_ia_grande_bibliotheque/DownRight.png;55;109;27;91;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;64;5;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;Right;PNG/IA_02_ia_grande_bibliotheque/Right.png;23;112;12;94;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;140;2;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;UpRight;PNG/IA_02_ia_grande_bibliotheque/UpRight.png;55;112;27;94;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;186;2;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;Up;PNG/IA_02_ia_grande_bibliotheque/Up.png;55;91;27;83;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;3;129;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;UpLeft;PNG/IA_02_ia_grande_bibliotheque/UpLeft.png;55;112;28;94;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;63;118;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;Left;PNG/IA_02_ia_grande_bibliotheque/Left.png;23;112;11;94;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;141;118;30;96
-IA_02_ia_grande_bibliotheque;Grande bibliothèque à corniche;IA;Rangements & service;DownLeft;PNG/IA_02_ia_grande_bibliotheque/DownLeft.png;55;109;28;91;Atlas-4x2/IA_02_ia_grande_bibliotheque-8.png;185;121;30;96
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;Down;PNG/IA_03_ia_lit_baldaquin/Down.png;66;99;32;83;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;4;14;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;DownRight;PNG/IA_03_ia_lit_baldaquin/DownRight.png;68;117;34;95;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;74;2;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;Right;PNG/IA_03_ia_lit_baldaquin/Right.png;37;115;19;95;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;161;2;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;UpRight;PNG/IA_03_ia_lit_baldaquin/UpRight.png;68;116;34;94;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;218;3;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;Up;PNG/IA_03_ia_lit_baldaquin/Up.png;58;95;29;84;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;7;134;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;UpLeft;PNG/IA_03_ia_lit_baldaquin/UpLeft.png;68;116;34;94;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;74;124;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;Left;PNG/IA_03_ia_lit_baldaquin/Left.png;37;115;18;95;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;162;123;36;97
-IA_03_ia_lit_baldaquin;Lit à baldaquin vert et or;IA;Séjours & chambres;DownLeft;PNG/IA_03_ia_lit_baldaquin/DownLeft.png;68;117;34;95;Atlas-4x2/IA_03_ia_lit_baldaquin-8.png;218;123;36;97
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;Down;PNG/IA_04_ia_trone_royal/Down.png;79;66;38;47;Atlas-4x2/IA_04_ia_trone_royal-8.png;5;6;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;DownRight;PNG/IA_04_ia_trone_royal/DownRight.png;81;78;41;51;Atlas-4x2/IA_04_ia_trone_royal-8.png;88;2;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;Right;PNG/IA_04_ia_trone_royal/Right.png;46;70;24;47;Atlas-4x2/IA_04_ia_trone_royal-8.png;191;6;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;UpRight;PNG/IA_04_ia_trone_royal/UpRight.png;81;71;41;44;Atlas-4x2/IA_04_ia_trone_royal-8.png;260;9;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;Up;PNG/IA_04_ia_trone_royal/Up.png;69;50;34;35;Atlas-4x2/IA_04_ia_trone_royal-8.png;9;100;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;UpLeft;PNG/IA_04_ia_trone_royal/UpLeft.png;81;71;40;44;Atlas-4x2/IA_04_ia_trone_royal-8.png;89;91;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;Left;PNG/IA_04_ia_trone_royal/Left.png;46;70;22;47;Atlas-4x2/IA_04_ia_trone_royal-8.png;193;88;43;53
-IA_04_ia_trone_royal;Trône royal bleu;IA;Séjours & chambres;DownLeft;PNG/IA_04_ia_trone_royal/DownLeft.png;81;78;40;51;Atlas-4x2/IA_04_ia_trone_royal-8.png;261;84;43;53
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;Down;PNG/IA_05_ia_orgue_guilde/Down.png;65;61;32;49;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;2;16;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;DownRight;PNG/IA_05_ia_orgue_guilde/DownRight.png;62;78;31;62;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;72;3;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;Right;PNG/IA_05_ia_orgue_guilde/Right.png;27;78;14;63;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;158;2;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;UpRight;PNG/IA_05_ia_orgue_guilde/UpRight.png;62;80;31;63;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;210;2;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;Up;PNG/IA_05_ia_orgue_guilde/Up.png;63;60;31;51;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;3;102;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;UpLeft;PNG/IA_05_ia_orgue_guilde/UpLeft.png;62;84;31;63;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;72;90;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;Left;PNG/IA_05_ia_orgue_guilde/Left.png;27;84;13;63;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;159;90;34;65
-IA_05_ia_orgue_guilde;Orgue de guilde;IA;Rangements & service;DownLeft;PNG/IA_05_ia_orgue_guilde/DownLeft.png;62;77;31;56;Atlas-4x2/IA_05_ia_orgue_guilde-8.png;210;97;34;65
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;Down;PNG/IA_06_ia_grande_armoire/Down.png;50;99;24;89;Atlas-4x2/IA_06_ia_grande_armoire-8.png;2;13;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;DownRight;PNG/IA_06_ia_grande_armoire/DownRight.png;48;115;24;99;Atlas-4x2/IA_06_ia_grande_armoire-8.png;56;3;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;Right;PNG/IA_06_ia_grande_armoire/Right.png;21;116;11;100;Atlas-4x2/IA_06_ia_grande_armoire-8.png;123;2;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;UpRight;PNG/IA_06_ia_grande_armoire/UpRight.png;48;116;24;100;Atlas-4x2/IA_06_ia_grande_armoire-8.png;164;2;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;Up;PNG/IA_06_ia_grande_armoire/Up.png;48;98;24;91;Atlas-4x2/IA_06_ia_grande_armoire-8.png;2;131;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;UpLeft;PNG/IA_06_ia_grande_armoire/UpLeft.png;48;116;24;100;Atlas-4x2/IA_06_ia_grande_armoire-8.png;56;122;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;Left;PNG/IA_06_ia_grande_armoire/Left.png;21;116;10;100;Atlas-4x2/IA_06_ia_grande_armoire-8.png;124;122;26;102
-IA_06_ia_grande_armoire;Grande armoire à panneau doré;IA;Rangements & service;DownLeft;PNG/IA_06_ia_grande_armoire/DownLeft.png;48;115;24;99;Atlas-4x2/IA_06_ia_grande_armoire-8.png;164;123;26;102
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;Down;PNG/IA_07_ia_comptoir_reserve/Down.png;106;90;52;64;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;11;24;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;DownRight;PNG/IA_07_ia_comptoir_reserve/DownRight.png;116;101;55;68;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;134;20;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;Right;PNG/IA_07_ia_comptoir_reserve/Right.png;74;116;37;81;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;278;7;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;UpRight;PNG/IA_07_ia_comptoir_reserve/UpRight.png;116;123;55;86;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;386;2;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;Up;PNG/IA_07_ia_comptoir_reserve/Up.png;104;98;52;73;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;11;142;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;UpLeft;PNG/IA_07_ia_comptoir_reserve/UpLeft.png;116;123;61;86;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;128;129;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;Left;PNG/IA_07_ia_comptoir_reserve/Left.png;74;116;37;81;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;278;134;63;88
-IA_07_ia_comptoir_reserve;Comptoir de la Réserve;IA;Autres objets;DownLeft;PNG/IA_07_ia_comptoir_reserve/DownLeft.png;116;101;61;68;Atlas-4x2/IA_07_ia_comptoir_reserve-8.png;380;147;63;88
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;Down;PNG/IA_08_ia_comptoir_oracle/Down.png;96;80;47;56;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;12;28;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;DownRight;PNG/IA_08_ia_comptoir_oracle/DownRight.png;110;96;57;69;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;120;15;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;Right;PNG/IA_08_ia_comptoir_oracle/Right.png;67;112;34;80;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;261;4;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;UpRight;PNG/IA_08_ia_comptoir_oracle/UpRight.png;110;119;57;82;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;356;2;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;Up;PNG/IA_08_ia_comptoir_oracle/Up.png;94;88;47;65;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;12;142;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;UpLeft;PNG/IA_08_ia_comptoir_oracle/UpLeft.png;110;119;53;82;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;124;125;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;Left;PNG/IA_08_ia_comptoir_oracle/Left.png;67;112;33;80;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;262;127;59;84
-IA_08_ia_comptoir_oracle;Comptoir de l’Oracle;IA;Autres objets;DownLeft;PNG/IA_08_ia_comptoir_oracle/DownLeft.png;110;96;53;69;Atlas-4x2/IA_08_ia_comptoir_oracle-8.png;360;138;59;84
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;Down;PNG/IA_09_ia_comptoir_techniques/Down.png;96;80;47;56;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;8;18;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;DownRight;PNG/IA_09_ia_comptoir_techniques/DownRight.png;101;94;48;67;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;117;7;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;Right;PNG/IA_09_ia_comptoir_techniques/Right.png;67;101;34;69;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;241;5;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;UpRight;PNG/IA_09_ia_comptoir_techniques/UpRight.png;101;104;48;72;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;337;2;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;Up;PNG/IA_09_ia_comptoir_techniques/Up.png;94;88;47;65;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;8;117;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;UpLeft;PNG/IA_09_ia_comptoir_techniques/UpLeft.png;101;104;53;72;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;112;110;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;Left;PNG/IA_09_ia_comptoir_techniques/Left.png;67;101;33;69;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;242;113;55;74
-IA_09_ia_comptoir_techniques;Comptoir des Techniques;IA;Autres objets;DownLeft;PNG/IA_09_ia_comptoir_techniques/DownLeft.png;101;94;53;67;Atlas-4x2/IA_09_ia_comptoir_techniques-8.png;332;115;55;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;Down;PNG/IA_10_ia_comptoir_banque/Down.png;106;82;52;56;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;8;18;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;DownRight;PNG/IA_10_ia_comptoir_banque/DownRight.png;107;90;49;63;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;131;11;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;Right;PNG/IA_10_ia_comptoir_banque/Right.png;74;101;37;66;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;263;8;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;UpRight;PNG/IA_10_ia_comptoir_banque/UpRight.png;107;105;49;72;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;371;2;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;Up;PNG/IA_10_ia_comptoir_banque/Up.png;104;90;52;65;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;8;120;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;UpLeft;PNG/IA_10_ia_comptoir_banque/UpLeft.png;107;105;58;72;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;122;113;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;Left;PNG/IA_10_ia_comptoir_banque/Left.png;74;101;37;66;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;263;119;60;74
-IA_10_ia_comptoir_banque;Comptoir de la Banque;IA;Autres objets;DownLeft;PNG/IA_10_ia_comptoir_banque/DownLeft.png;107;84;58;57;Atlas-4x2/IA_10_ia_comptoir_banque-8.png;362;128;60;74
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;Down;PNG/Variante_01_cheminee_portrait/Down.png;58;67;28;56;Atlas-4x2/Variante_01_cheminee_portrait-8.png;2;15;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;DownRight;PNG/Variante_01_cheminee_portrait/DownRight.png;56;82;28;64;Atlas-4x2/Variante_01_cheminee_portrait-8.png;64;7;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;Right;PNG/Variante_01_cheminee_portrait/Right.png;24;87;12;69;Atlas-4x2/Variante_01_cheminee_portrait-8.png;142;2;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;UpRight;PNG/Variante_01_cheminee_portrait/UpRight.png;56;84;28;65;Atlas-4x2/Variante_01_cheminee_portrait-8.png;188;6;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;Up;PNG/Variante_01_cheminee_portrait/Up.png;56;63;28;55;Atlas-4x2/Variante_01_cheminee_portrait-8.png;2;108;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;UpLeft;PNG/Variante_01_cheminee_portrait/UpLeft.png;56;84;28;65;Atlas-4x2/Variante_01_cheminee_portrait-8.png;64;98;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;Left;PNG/Variante_01_cheminee_portrait/Left.png;24;87;12;69;Atlas-4x2/Variante_01_cheminee_portrait-8.png;142;94;30;71
+Variante_01_cheminee_portrait;Cheminée à portrait, bois grenat;Variante;Autres objets;DownLeft;PNG/Variante_01_cheminee_portrait/DownLeft.png;56;82;28;64;Atlas-4x2/Variante_01_cheminee_portrait-8.png;188;99;30;71
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;Down;PNG/Variante_02_grande_bibliotheque/Down.png;57;93;28;82;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;2;14;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;DownRight;PNG/Variante_02_grande_bibliotheque/DownRight.png;55;109;27;91;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;64;5;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;Right;PNG/Variante_02_grande_bibliotheque/Right.png;23;112;12;94;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;140;2;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;UpRight;PNG/Variante_02_grande_bibliotheque/UpRight.png;55;112;27;94;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;186;2;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;Up;PNG/Variante_02_grande_bibliotheque/Up.png;55;91;27;83;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;3;129;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;UpLeft;PNG/Variante_02_grande_bibliotheque/UpLeft.png;55;112;28;94;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;63;118;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;Left;PNG/Variante_02_grande_bibliotheque/Left.png;23;112;11;94;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;141;118;30;96
+Variante_02_grande_bibliotheque;Grande bibliothèque à corniche;Variante;Rangements & service;DownLeft;PNG/Variante_02_grande_bibliotheque/DownLeft.png;55;109;28;91;Atlas-4x2/Variante_02_grande_bibliotheque-8.png;185;121;30;96
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;Down;PNG/Variante_03_lit_baldaquin/Down.png;66;99;32;83;Atlas-4x2/Variante_03_lit_baldaquin-8.png;4;14;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;DownRight;PNG/Variante_03_lit_baldaquin/DownRight.png;68;117;34;95;Atlas-4x2/Variante_03_lit_baldaquin-8.png;74;2;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;Right;PNG/Variante_03_lit_baldaquin/Right.png;37;115;19;95;Atlas-4x2/Variante_03_lit_baldaquin-8.png;161;2;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;UpRight;PNG/Variante_03_lit_baldaquin/UpRight.png;68;116;34;94;Atlas-4x2/Variante_03_lit_baldaquin-8.png;218;3;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;Up;PNG/Variante_03_lit_baldaquin/Up.png;58;95;29;84;Atlas-4x2/Variante_03_lit_baldaquin-8.png;7;134;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;UpLeft;PNG/Variante_03_lit_baldaquin/UpLeft.png;68;116;34;94;Atlas-4x2/Variante_03_lit_baldaquin-8.png;74;124;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;Left;PNG/Variante_03_lit_baldaquin/Left.png;37;115;18;95;Atlas-4x2/Variante_03_lit_baldaquin-8.png;162;123;36;97
+Variante_03_lit_baldaquin;Lit à baldaquin vert et or;Variante;Séjours & chambres;DownLeft;PNG/Variante_03_lit_baldaquin/DownLeft.png;68;117;34;95;Atlas-4x2/Variante_03_lit_baldaquin-8.png;218;123;36;97
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;Down;PNG/Variante_04_trone_royal/Down.png;79;66;38;47;Atlas-4x2/Variante_04_trone_royal-8.png;5;6;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;DownRight;PNG/Variante_04_trone_royal/DownRight.png;81;78;41;51;Atlas-4x2/Variante_04_trone_royal-8.png;88;2;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;Right;PNG/Variante_04_trone_royal/Right.png;46;70;24;47;Atlas-4x2/Variante_04_trone_royal-8.png;191;6;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;UpRight;PNG/Variante_04_trone_royal/UpRight.png;81;71;41;44;Atlas-4x2/Variante_04_trone_royal-8.png;260;9;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;Up;PNG/Variante_04_trone_royal/Up.png;69;50;34;35;Atlas-4x2/Variante_04_trone_royal-8.png;9;100;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;UpLeft;PNG/Variante_04_trone_royal/UpLeft.png;81;71;40;44;Atlas-4x2/Variante_04_trone_royal-8.png;89;91;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;Left;PNG/Variante_04_trone_royal/Left.png;46;70;22;47;Atlas-4x2/Variante_04_trone_royal-8.png;193;88;43;53
+Variante_04_trone_royal;Trône royal bleu;Variante;Séjours & chambres;DownLeft;PNG/Variante_04_trone_royal/DownLeft.png;81;78;40;51;Atlas-4x2/Variante_04_trone_royal-8.png;261;84;43;53
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;Down;PNG/Variante_05_orgue_guilde/Down.png;65;61;32;49;Atlas-4x2/Variante_05_orgue_guilde-8.png;2;16;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;DownRight;PNG/Variante_05_orgue_guilde/DownRight.png;62;78;31;62;Atlas-4x2/Variante_05_orgue_guilde-8.png;72;3;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;Right;PNG/Variante_05_orgue_guilde/Right.png;27;78;14;63;Atlas-4x2/Variante_05_orgue_guilde-8.png;158;2;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;UpRight;PNG/Variante_05_orgue_guilde/UpRight.png;62;80;31;63;Atlas-4x2/Variante_05_orgue_guilde-8.png;210;2;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;Up;PNG/Variante_05_orgue_guilde/Up.png;63;60;31;51;Atlas-4x2/Variante_05_orgue_guilde-8.png;3;102;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;UpLeft;PNG/Variante_05_orgue_guilde/UpLeft.png;62;84;31;63;Atlas-4x2/Variante_05_orgue_guilde-8.png;72;90;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;Left;PNG/Variante_05_orgue_guilde/Left.png;27;84;13;63;Atlas-4x2/Variante_05_orgue_guilde-8.png;159;90;34;65
+Variante_05_orgue_guilde;Orgue de guilde;Variante;Rangements & service;DownLeft;PNG/Variante_05_orgue_guilde/DownLeft.png;62;77;31;56;Atlas-4x2/Variante_05_orgue_guilde-8.png;210;97;34;65
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;Down;PNG/Variante_06_grande_armoire/Down.png;50;99;24;89;Atlas-4x2/Variante_06_grande_armoire-8.png;2;13;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;DownRight;PNG/Variante_06_grande_armoire/DownRight.png;48;115;24;99;Atlas-4x2/Variante_06_grande_armoire-8.png;56;3;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;Right;PNG/Variante_06_grande_armoire/Right.png;21;116;11;100;Atlas-4x2/Variante_06_grande_armoire-8.png;123;2;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;UpRight;PNG/Variante_06_grande_armoire/UpRight.png;48;116;24;100;Atlas-4x2/Variante_06_grande_armoire-8.png;164;2;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;Up;PNG/Variante_06_grande_armoire/Up.png;48;98;24;91;Atlas-4x2/Variante_06_grande_armoire-8.png;2;131;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;UpLeft;PNG/Variante_06_grande_armoire/UpLeft.png;48;116;24;100;Atlas-4x2/Variante_06_grande_armoire-8.png;56;122;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;Left;PNG/Variante_06_grande_armoire/Left.png;21;116;10;100;Atlas-4x2/Variante_06_grande_armoire-8.png;124;122;26;102
+Variante_06_grande_armoire;Grande armoire à panneau doré;Variante;Rangements & service;DownLeft;PNG/Variante_06_grande_armoire/DownLeft.png;48;115;24;99;Atlas-4x2/Variante_06_grande_armoire-8.png;164;123;26;102
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;Down;PNG/Variante_07_comptoir_reserve/Down.png;106;90;52;64;Atlas-4x2/Variante_07_comptoir_reserve-8.png;11;24;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;DownRight;PNG/Variante_07_comptoir_reserve/DownRight.png;116;101;55;68;Atlas-4x2/Variante_07_comptoir_reserve-8.png;134;20;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;Right;PNG/Variante_07_comptoir_reserve/Right.png;74;116;37;81;Atlas-4x2/Variante_07_comptoir_reserve-8.png;278;7;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;UpRight;PNG/Variante_07_comptoir_reserve/UpRight.png;116;123;55;86;Atlas-4x2/Variante_07_comptoir_reserve-8.png;386;2;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;Up;PNG/Variante_07_comptoir_reserve/Up.png;104;98;52;73;Atlas-4x2/Variante_07_comptoir_reserve-8.png;11;142;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;UpLeft;PNG/Variante_07_comptoir_reserve/UpLeft.png;116;123;61;86;Atlas-4x2/Variante_07_comptoir_reserve-8.png;128;129;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;Left;PNG/Variante_07_comptoir_reserve/Left.png;74;116;37;81;Atlas-4x2/Variante_07_comptoir_reserve-8.png;278;134;63;88
+Variante_07_comptoir_reserve;Comptoir de la Réserve;Variante;Autres objets;DownLeft;PNG/Variante_07_comptoir_reserve/DownLeft.png;116;101;61;68;Atlas-4x2/Variante_07_comptoir_reserve-8.png;380;147;63;88
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;Down;PNG/Variante_08_comptoir_oracle/Down.png;96;80;47;56;Atlas-4x2/Variante_08_comptoir_oracle-8.png;12;28;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;DownRight;PNG/Variante_08_comptoir_oracle/DownRight.png;110;96;57;69;Atlas-4x2/Variante_08_comptoir_oracle-8.png;120;15;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;Right;PNG/Variante_08_comptoir_oracle/Right.png;67;112;34;80;Atlas-4x2/Variante_08_comptoir_oracle-8.png;261;4;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;UpRight;PNG/Variante_08_comptoir_oracle/UpRight.png;110;119;57;82;Atlas-4x2/Variante_08_comptoir_oracle-8.png;356;2;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;Up;PNG/Variante_08_comptoir_oracle/Up.png;94;88;47;65;Atlas-4x2/Variante_08_comptoir_oracle-8.png;12;142;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;UpLeft;PNG/Variante_08_comptoir_oracle/UpLeft.png;110;119;53;82;Atlas-4x2/Variante_08_comptoir_oracle-8.png;124;125;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;Left;PNG/Variante_08_comptoir_oracle/Left.png;67;112;33;80;Atlas-4x2/Variante_08_comptoir_oracle-8.png;262;127;59;84
+Variante_08_comptoir_oracle;Comptoir de l’Oracle;Variante;Autres objets;DownLeft;PNG/Variante_08_comptoir_oracle/DownLeft.png;110;96;53;69;Atlas-4x2/Variante_08_comptoir_oracle-8.png;360;138;59;84
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;Down;PNG/Variante_09_comptoir_techniques/Down.png;96;80;47;56;Atlas-4x2/Variante_09_comptoir_techniques-8.png;8;18;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;DownRight;PNG/Variante_09_comptoir_techniques/DownRight.png;101;94;48;67;Atlas-4x2/Variante_09_comptoir_techniques-8.png;117;7;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;Right;PNG/Variante_09_comptoir_techniques/Right.png;67;101;34;69;Atlas-4x2/Variante_09_comptoir_techniques-8.png;241;5;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;UpRight;PNG/Variante_09_comptoir_techniques/UpRight.png;101;104;48;72;Atlas-4x2/Variante_09_comptoir_techniques-8.png;337;2;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;Up;PNG/Variante_09_comptoir_techniques/Up.png;94;88;47;65;Atlas-4x2/Variante_09_comptoir_techniques-8.png;8;117;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;UpLeft;PNG/Variante_09_comptoir_techniques/UpLeft.png;101;104;53;72;Atlas-4x2/Variante_09_comptoir_techniques-8.png;112;110;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;Left;PNG/Variante_09_comptoir_techniques/Left.png;67;101;33;69;Atlas-4x2/Variante_09_comptoir_techniques-8.png;242;113;55;74
+Variante_09_comptoir_techniques;Comptoir des Techniques;Variante;Autres objets;DownLeft;PNG/Variante_09_comptoir_techniques/DownLeft.png;101;94;53;67;Atlas-4x2/Variante_09_comptoir_techniques-8.png;332;115;55;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;Down;PNG/Variante_10_comptoir_banque/Down.png;106;82;52;56;Atlas-4x2/Variante_10_comptoir_banque-8.png;8;18;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;DownRight;PNG/Variante_10_comptoir_banque/DownRight.png;107;90;49;63;Atlas-4x2/Variante_10_comptoir_banque-8.png;131;11;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;Right;PNG/Variante_10_comptoir_banque/Right.png;74;101;37;66;Atlas-4x2/Variante_10_comptoir_banque-8.png;263;8;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;UpRight;PNG/Variante_10_comptoir_banque/UpRight.png;107;105;49;72;Atlas-4x2/Variante_10_comptoir_banque-8.png;371;2;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;Up;PNG/Variante_10_comptoir_banque/Up.png;104;90;52;65;Atlas-4x2/Variante_10_comptoir_banque-8.png;8;120;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;UpLeft;PNG/Variante_10_comptoir_banque/UpLeft.png;107;105;58;72;Atlas-4x2/Variante_10_comptoir_banque-8.png;122;113;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;Left;PNG/Variante_10_comptoir_banque/Left.png;74;101;37;66;Atlas-4x2/Variante_10_comptoir_banque-8.png;263;119;60;74
+Variante_10_comptoir_banque;Comptoir de la Banque;Variante;Autres objets;DownLeft;PNG/Variante_10_comptoir_banque/DownLeft.png;107;84;58;57;Atlas-4x2/Variante_10_comptoir_banque-8.png;362;128;60;74
 Creation_Chariot-a-the;Chariot à thé;Créations inédites;Rangements & service;Down;PNG/Creation_Chariot-a-the/Down.png;61;54;30;40;Atlas-4x2/Creation_Chariot-a-the-8.png;7;7;37;47
 Creation_Chariot-a-the;Chariot à thé;Créations inédites;Rangements & service;DownRight;PNG/Creation_Chariot-a-the/DownRight.png;67;67;35;44;Atlas-4x2/Creation_Chariot-a-the-8.png;76;3;37;47
 Creation_Chariot-a-the;Chariot à thé;Créations inédites;Rangements & service;Right;PNG/Creation_Chariot-a-the/Right.png;41;63;21;44;Atlas-4x2/Creation_Chariot-a-the-8.png;164;3;37;47

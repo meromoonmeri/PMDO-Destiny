@@ -1,4 +1,4 @@
--- Règle Destiny inspirée de Halcyon : la perte d'un protagoniste met fin à
+-- La perte d'un protagoniste met fin à
 -- l'expédition, mais une réanimation réussie (priorité précédente) la sauve.
 -- Ne modifie ni la sortie des zones ni le comportement des recrues ordinaires.
 local function indispensable(membre)
@@ -28,7 +28,7 @@ function SINGLE_CHAR_SCRIPT.DestinyVerifierKO(owner, ownerChar, context, args)
   end
   if not concerne then return end
 
-  -- Comme Halcyon, évacuer les survivants puis laisser le moteur détecter la
+  -- Évacuer les survivants puis laisser le moteur détecter la
   -- défaite normale. Les scripts propres aux zones décident de la suite.
   local function evacuer(membre)
     if not membre.Dead then

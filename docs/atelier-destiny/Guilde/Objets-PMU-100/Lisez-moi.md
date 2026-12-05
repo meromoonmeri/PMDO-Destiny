@@ -2,7 +2,7 @@
 
 ## La planche transparente
 
-**`Tilesheet-PMU-Halcyon-100.png`** : 1 920 × 1 280 px, 10 × 10 cases de 192 × 128 px, à l’échelle 1× du jeu (la tuile logique fait 8 px). Les objets sont centrés dans leurs cases et n’empiètent pas les uns sur les autres. La transparence est conservée jusque dans les détails des silhouettes.
+**`Tilesheet-PMU-Destiny-100.png`** : 1 920 × 1 280 px, 10 × 10 cases de 192 × 128 px, à l’échelle 1× du jeu (la tuile logique fait 8 px). Les objets sont centrés dans leurs cases et n’empiètent pas les uns sur les autres. La transparence est conservée jusque dans les détails des silhouettes.
 
 - **20 modèles PMU** conservés à leur taille native : tables, banc, sièges, couchages, rangements, objets de cuisine et ornements.
 - **5 grands tapis inspirés de Halcyon**, réalisés avec le générateur d’image, détourés et ramenés à l’échelle pixel du jeu : salon, passage, médaillon, tresse et missions.

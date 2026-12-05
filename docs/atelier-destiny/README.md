@@ -5,7 +5,7 @@ Livrables, sources et vérifications de la Guilde, de Réverie et des cartes du 
 ## Points d’entrée
 
 - [Carte Miracle : Destiny 4 — Grand Large](Guilde/Carte-Miracle-Destiny-4-Grand-Large/Carte-Miracle-Destiny-4.html) · [Carnet des 50 lieux](Guilde/Carte-Miracle-Destiny-4-Grand-Large/Carnet-des-50-lieux.html) · [Animation des nuages](Guilde/Carte-Miracle-Destiny-4-Grand-Large/Destiny-4-Levee-des-nuages.mp4).
-- [Atelier de la Guilde](../guilde/Guilde-Destiny.html) · [Toutes les salles](Guilde/Guilde-Destiny-Toutes-les-Salles.html) · [Mobilier](Guilde/Guilde-Destiny-Mobilier-Halcyon-IA.html).
+- [Atelier de la Guilde](../guilde/Guilde-Destiny.html) · [Toutes les salles](Guilde/Guilde-Destiny-Toutes-les-Salles.html) · [Mobilier](Guilde/Guilde-Destiny-Mobilier-Etudes.html).
 - [Réverie, Kingambit et les quêtes](Reverie-Kingambit/) · [Fosse Cascade](Fosse-Cascade/) · [Bilan de Réverie](Bilan-Reverie/Bilan-Reverie-Town.html) · [Systèmes](Systemes/).
 
 Télécharger les HTML pour les ouvrir dans un navigateur : GitHub affiche leur code source. La Carte Miracle est autonome et jouable hors ligne.

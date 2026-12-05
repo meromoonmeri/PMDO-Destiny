@@ -1,0 +1,15 @@
+{
+  "statut": "PASS",
+  "images_selectionnees": 3,
+  "variants": 30,
+  "donnees_precedentes_intactes": true,
+  "export_png_identique": true,
+  "rayon_etudes_separe": true,
+  "pose": true,
+  "recoloration_sans_deplacement": true,
+  "balade_nuit": true,
+  "grille": true,
+  "iframe_hors_ligne": true,
+  "sha256_apercu": "4957f643db4923de6def4c59e9c8e72ce712062cb4471fd0910b6f2dc4ea8c72",
+  "sha256_atelier_precedent": "415ecb852624dfe25e0b4833ca952bac53b543f60d3df849c5877d0dd87fc5cd"
+}

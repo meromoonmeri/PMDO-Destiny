@@ -4,10 +4,10 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(homedir(),'.ca
 const exe=process.env.CHROMIUM||path.join(homedir(),'.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell');
 const O=path.resolve(__dirname,'..'),G=path.dirname(O),W=path.join(homedir(),'.cache/comptoirs-et-falaise');
 const read=n=>fs.readFileSync(n,'utf8'),parse=h=>JSON.parse(h.split('<script id="donnees" type="application/json">')[1].split('</script>')[0]);
-const text=read(path.join(G,'Guilde-Destiny-Comptoirs-et-Falaise.html')),base=read(path.join(G,'Guilde-Destiny-Mobilier-Halcyon-IA.html')),b=parse(base);
+const text=read(path.join(G,'Guilde-Destiny-Comptoirs-et-Falaise.html')),base=read(path.join(G,'Guilde-Destiny-Mobilier-Etudes.html')),b=parse(base);
 const {comptoirs,cliff,catalog,...d}=parse(text),k=JSON.parse(read(path.join(O,'Index-Comptoirs.json'))).orientations;
 const sha=x=>createHash('sha256').update(x).digest('hex');
-A.deepEqual({...d,catalog:catalog.slice(0,677)},b);A.equal(sha(base),'0f249392c60360f3c65e5db6b1ba7b691857445d7d4c9d50df0948889304204b');
+A.deepEqual({...d,catalog:catalog.slice(0,677)},b);A.equal(sha(base),'4957f643db4923de6def4c59e9c8e72ce712062cb4471fd0910b6f2dc4ea8c72');
 const added=catalog.slice(677);A.equal(added.length,8);A.equal(new Set(added.map(v=>v.m[0])).size,8);A.equal(d.rooms.length,15);
 for(const v of k){const a=added.find(a=>a.id===v.id),x=Buffer.from(a.m[0],'base64');A(a.previewOnly);A.deepEqual(x,fs.readFileSync(path.join(O,v.png)));A.equal(sha(x),v.sha256);}
 const rooms=Object.keys(comptoirs.exemples),[hall,refectoire,cuisine]=rooms,carrefour=d.balade_nuit.depart, store='pmd-destiny:guilde:comptoirs-cliff:077:v1';
@@ -81,8 +81,8 @@ async function activateAndWait(p,select,r,phase){await p.locator('#cf-room').sel
   await p.locator('#tab-south').click();A.equal(await p.locator('.atlas-pair').count(),7);
   await p.locator('#tab-all').click();A(await p.locator('#grille-passer').isDisabled());await p.locator('#grille-lever').click();A(await p.locator('#grille-passer').isEnabled());
   await p.locator('#visite-nuit').click();await scene(p,carrefour,3);await p.locator('#accesses [data-passage="SortieNord"]').click();await scene(p,cuisine,3);
-  await p.locator('#tab-halcyon').click();A.equal(await p.locator('.hal-card').count(),3);await p.close();
-  const r=reg(await browser.newPage({reducedMotion:'reduce',viewport:{width:1380,height:995}}));await r.goto('file://'+path.join(G,'Guilde-Destiny-Mobilier-Halcyon-IA.html'));await r.locator('#tab-all').click();
+  await p.locator('#tab-mobilier').click();A.equal(await p.locator('.mobilier-card').count(),3);await p.close();
+  const r=reg(await browser.newPage({reducedMotion:'reduce',viewport:{width:1380,height:995}}));await r.goto('file://'+path.join(G,'Guilde-Destiny-Mobilier-Etudes.html'));await r.locator('#tab-all').click();
   A.deepEqual(newHash,await collect(r));await r.close();
   // The sandbox preview has no network or same-origin storage; all artwork is embedded.
   const m=reg(await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,offline:true,reducedMotion:'reduce',isMobile:true,hasTouch:true}));m.setDefaultTimeout(9000);
@@ -93,7 +93,7 @@ async function activateAndWait(p,select,r,phase){await p.locator('#cf-room').sel
   await f.locator('#cliff-return').tap();await scene(f,hall,3);await f.locator('#tab-cf').tap();await f.locator('[data-dir="UpLeft"]').tap();await demo(f,hall,3);
   await f.locator('#cf-try').tap();await scene(f,hall,3);await button(f,'Poser comme dans l’exemple').tap();await scene(f,hall,3,1);
   A.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(O,'Verification-atelier.json'),JSON.stringify({statut:'PASS',orientations:8,plans_identiques:60,cadres_sud:7,accessibilite_cliff_et_retour:true,quatre_ambiances:true,phases_originales_animees:anim[0],mer_animee:true,gel_animation:true,respect_perimetre_lueur:true,garde_seuil_et_allee:true,rotation_ancree:true,png_identique:true,import_export_et_reprise_locaux:true,grille_et_balade_nuit:true,halcyon_preserve:true,sandbox_mobile_hors_ligne:true,longueur_px_cliff:520,sha256_atelier:sha(text),sha256_base:sha(base)},null,2)+'\n');
+  fs.writeFileSync(path.join(O,'Verification-atelier.json'),JSON.stringify({statut:'PASS',orientations:8,plans_identiques:60,cadres_sud:7,accessibilite_cliff_et_retour:true,quatre_ambiances:true,phases_originales_animees:anim[0],mer_animee:true,gel_animation:true,respect_perimetre_lueur:true,garde_seuil_et_allee:true,rotation_ancree:true,png_identique:true,import_export_et_reprise_locaux:true,grille_et_balade_nuit:true,mobilier_preserve:true,sandbox_mobile_hors_ligne:true,longueur_px_cliff:520,sha256_atelier:sha(text),sha256_base:sha(base)},null,2)+'\n');
   console.log('PASS · 8 vues, pose/ancrage et sauvegarde, 60 plans identiques, falaise 4 ambiances/4 images, accès aller-retour, grille et mobile hors ligne.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 import argparse, mimetypes
 
 O=Path(__file__).resolve().parent.parent;G=O.parent;PAGE=G/'Guilde-Destiny-Lianes-et-PMU-100.html'; ORIGINAL=G/'Guilde-Destiny-Toutes-les-Salles.html'
-FILES={'/':PAGE,'/Guilde-Destiny-Lianes-et-PMU-100.html':PAGE,'/reference-sans-verdure':ORIGINAL,'/Tilesheet-PMU-Halcyon-100.png':O/'Tilesheet-PMU-Halcyon-100.png','/Kit-PMU-Halcyon-et-Lianes-Reverie.zip':O/'Kit-PMU-Halcyon-et-Lianes-Reverie.zip'}
+FILES={'/':PAGE,'/Guilde-Destiny-Lianes-et-PMU-100.html':PAGE,'/reference-sans-verdure':ORIGINAL,'/Tilesheet-PMU-Destiny-100.png':O/'Tilesheet-PMU-Destiny-100.png','/Kit-PMU-Destiny-et-Lianes-Reverie.zip':O/'Kit-PMU-Destiny-et-Lianes-Reverie.zip'}
 class Handler(BaseHTTPRequestHandler):
  def do_GET(self):self.serve(False)
  def do_HEAD(self):self.serve(True)

@@ -10,7 +10,7 @@
         }
       },
       "Released": true,
-      "Comment": "Emote de repas de la Guilde de Réverie Town, calquée sur celle d'Halcyon (FrameTime 3, LocHeight 10, AnimDir 0, 6 images 32x32). Cycles 0 = repas continu.",
+      "Comment": "Emote de repas de la Guilde de Réverie Town : FrameTime 3, LocHeight 10, AnimDir 0, 6 images 32x32. Cycles 0 = repas continu. Sources : docs/PROVENANCE_RESSOURCES.md.",
       "SortOrder": 9
     },
     "reveil": {
@@ -32,7 +32,7 @@
         }
       },
       "Released": true,
-      "Comment": "Pose de service de Mélofée : calot posé sur la tête (LocHeight 6), à la manière de la pose d'Audino dans Halcyon.",
+      "Comment": "Pose de service de Mélofée : calot posé sur la tête, LocHeight 6. Sources : docs/PROVENANCE_RESSOURCES.md.",
       "SortOrder": 11
     }
   }

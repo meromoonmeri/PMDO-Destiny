@@ -28,55 +28,55 @@
   },
   "dir_objects_count": 321,
   "dir_objects": {
-    "Guilde_PMU_IA_01_ia_cheminee_portrait": {
+    "Guilde_PMU_Variante_01_cheminee_portrait": {
       "w": 60,
       "h": 68,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_02_ia_grande_bibliotheque": {
+    "Guilde_PMU_Variante_02_grande_bibliotheque": {
       "w": 59,
       "h": 94,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_03_ia_lit_baldaquin": {
+    "Guilde_PMU_Variante_03_lit_baldaquin": {
       "w": 68,
       "h": 100,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_04_ia_trone_royal": {
+    "Guilde_PMU_Variante_04_trone_royal": {
       "w": 81,
       "h": 67,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_05_ia_orgue_guilde": {
+    "Guilde_PMU_Variante_05_orgue_guilde": {
       "w": 67,
       "h": 62,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_06_ia_grande_armoire": {
+    "Guilde_PMU_Variante_06_grande_armoire": {
       "w": 52,
       "h": 100,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_07_ia_comptoir_reserve": {
+    "Guilde_PMU_Variante_07_comptoir_reserve": {
       "w": 108,
       "h": 91,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_08_ia_comptoir_oracle": {
+    "Guilde_PMU_Variante_08_comptoir_oracle": {
       "w": 98,
       "h": 81,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_09_ia_comptoir_techniques": {
+    "Guilde_PMU_Variante_09_comptoir_techniques": {
       "w": 98,
       "h": 81,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
-    "Guilde_PMU_IA_10_ia_comptoir_banque": {
+    "Guilde_PMU_Variante_10_comptoir_banque": {
       "w": 108,
       "h": 83,
-      "source": "IA_Destiny"
+      "source": "Etude_Destiny"
     },
     "Guilde_PMU_Mob_001": {
       "w": 60,

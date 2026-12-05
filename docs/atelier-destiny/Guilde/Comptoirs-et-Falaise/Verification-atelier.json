@@ -19,9 +19,9 @@
   "png_identique": true,
   "import_export_et_reprise_locaux": true,
   "grille_et_balade_nuit": true,
-  "halcyon_preserve": true,
+  "mobilier_preserve": true,
   "sandbox_mobile_hors_ligne": true,
   "longueur_px_cliff": 520,
-  "sha256_atelier": "75d013ed375a82ac83690593fe91b766e7755ac41050f1bbed70ad7f274f91c3",
-  "sha256_base": "0f249392c60360f3c65e5db6b1ba7b691857445d7d4c9d50df0948889304204b"
+  "sha256_atelier": "079c6376d5e452e5c997961821bf4e805a10467796523a5e826a323ae7854623",
+  "sha256_base": "4957f643db4923de6def4c59e9c8e72ce712062cb4471fd0910b6f2dc4ea8c72"
 }

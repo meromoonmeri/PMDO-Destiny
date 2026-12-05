@@ -147,7 +147,7 @@
     }
   ],
   "source": {
-    "fichier": "Reference/Drapeau-etude-IA.png",
+    "fichier": "Reference/Drapeau-etude.png",
     "sha256": "440dfdec0665c6e4137100a34d59acbcb962128acc03bccae235515c4c7d2048"
   },
   "projection": "maillage tissu recto/verso avec hampe, barre et pied en volumes"

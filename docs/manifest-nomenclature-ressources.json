@@ -1,0 +1,610 @@
+{
+  "description": "Banques de jeu renommées sans modification des pixels ni du format PMDO.",
+  "ressources": [
+    {
+      "path": "base/Content/Particle/Chaos_Draconique_Impact.dir",
+      "sha256": "9dfcc2dd791655021243a0a3fe29b22af1d2eeb7129c5f7701f06a0fa1d85fb8",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Cocon_Fatal.dir",
+      "sha256": "016c1e1923894c658e4d279b9ca0b75c26d70d578bf30faac890a09f1b7640fd",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Cryo_Impact.dir",
+      "sha256": "034fe6e4ca67c66e62e3abb4199c3648c4091dfe4e3b3121b484f959314adb13",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Fulguro_Impact.dir",
+      "sha256": "ed2ae170eafc41c11d6f23109ecd0867e3515857eb7c9553ac21cb3060a7ed91",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Gigalithe.dir",
+      "sha256": "bea85fa806ba07007f377ef1d315e06e07ade048911833d15d614dbc6268127f",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Petalexplosion_Impact.dir",
+      "sha256": "200aac50a113902ce2bf08c8e45ff34a730817319d16f2473fcfb2372030fb3d",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Pikachute_Aura.dir",
+      "sha256": "ee6ad15c5b07079b0dd23e70f46979d55a9299979e137ad0c0034e61a30142a9",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Ronflex_Impact_Normal.dir",
+      "sha256": "1375562d9cb41be80f71aa17c228cb8778573947f910b86bc2fc17135e99ff7b",
+      "famille": "particule"
+    },
+    {
+      "path": "base/Content/Particle/Vrille_Impact.dir",
+      "sha256": "821eb223acb2fc241259f46f21723dc8bac668a82c67a55344e6e4f4a26690ca",
+      "famille": "particule"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_apricorn_big.dir",
+      "sha256": "ebf8ac84913f4c2259c938b3d410ead30556559d438b41cf4fd80331111943b8",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_bureau_parchemin_maitre.dir",
+      "sha256": "07f93c44a6522d3c4a2663857b965fc1f21045fba1e71f5665d21770fcd053fa",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_comptoir_cloche.dir",
+      "sha256": "9172ca064b60181e0811a299e070d0e660a664f7297c16dbaa8387e7bca8d742",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_diary_blue_closing.dir",
+      "sha256": "33cdb605b55b6e6fe9ec790153d5830a6072ce33032cbc671b649a6b6e1b3cd6",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_diary_blue_opening.dir",
+      "sha256": "a818eb76be87dcc5681ec4f91157d01e0830e255ebbe732c59fe270ce3ab811d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_diary_red_closing.dir",
+      "sha256": "e7c8a121454ccf7d0a15d9915ed8f1a302003fe6a90704172f47dfdb82927922",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_diary_red_opening.dir",
+      "sha256": "0b353d62799c412dcf256db7bf7b036f3e7946d5aab07ee97fe8b76eec4cd92e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_01_emeraude.dir",
+      "sha256": "dfe2f05bc9416850a36d12c1b8e32ca3c049db4f00a530fbe9c0ab0223c6b9c6",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_02_saphir.dir",
+      "sha256": "ee7f4924a9dce9bf16b7c90ea11659df70e3e2eb8f3b73226fa22b7403673fef",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_03_rubis.dir",
+      "sha256": "c469dea2e241a457bdd215d58d0c1001d89c932d3f2da43d57e09f302238524b",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_04_amethyste.dir",
+      "sha256": "823a6bff1b66f389346deb990f77d83dbbcbf70ae4a6a16454cbf9766f508f1b",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_05_turquoise.dir",
+      "sha256": "6ea7a8d5cf34ff7bee6734006e682ee3a2f893c7aa92931e2dccdab50ffba63e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_06_ambre.dir",
+      "sha256": "f51f87a9f9c02bb68dab9e5ba43e50898d238d792ffe3c9165a961753ce9d86f",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_07_bordeaux.dir",
+      "sha256": "5996f8a1cd63be069619b85de25f968ddd45007697ec23720c6e131e35a45ae5",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_08_ardoise.dir",
+      "sha256": "b2d1a076dd01446cf8ad69b6639b3b8930816ce728bd8f13ae2a425af7c5c0de",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_09_corail.dir",
+      "sha256": "c7e609b405e6f707bd14ff3706962ec6fab65bc6794cead9f2af757da16fa010",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_10_ivoire.dir",
+      "sha256": "f460edcff6588883ec50418a38fc69df0525ea090b09700f8bc1da61b0c27c71",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_quetes_emeraude.dir",
+      "sha256": "d6a6c5a7b2811cd672cdda76ceedf920b8c8e7b935ef60b105c42837d8d1caca",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_quetes_rubis.dir",
+      "sha256": "8720651343c08f79554d4e35dd555508ea1fb39305143cc9c49e6ca150b0b14d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_drapeau_quetes_saphir.dir",
+      "sha256": "7b36aa9409b1eb8b55cf8d50590e852bc1352e4ffedccf477e27d75d837d2f2e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_food.dir",
+      "sha256": "09e991243e702bc71b5771468a13ed30fb7a6f237bdd2c36af9afe4a1e8d2dd8",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_food_big.dir",
+      "sha256": "9a963477b222b9b1721a4cb7f553e4f6cce753139b2e205058dfe332e5c19486",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_food_flipped.dir",
+      "sha256": "12dbf70122e20f4fed0e08a45b680f4dc217b27e231e5fd4c21b831f7c62832b",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_lierre_mural_01.dir",
+      "sha256": "3722440f582086d74fd0ef16e63961a5109f811547adf89824de89cb1c7706e5",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_lierre_mural_02.dir",
+      "sha256": "2ebe54646ad4c59a99b12202ca07eb0fbf3c2ea7503a099a2a6a313ddbfebb9b",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_04.dir",
+      "sha256": "a0c89eef4b8adccb2bb8f5ecde94ffa5ae8e22d5540a0e6117453292c4290b17",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_07.dir",
+      "sha256": "c5b6a9008ed6e81a38c0bfb1cb668ac6a8f68f0f2e52612719668038e8377ca8",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_08.dir",
+      "sha256": "35253d709adcab4bc7737137c74ca22b3fefe1e3b0cb8883cecc8a0ad008b961",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_09.dir",
+      "sha256": "c7a1b2986e30fa3a123bcb41d6d2aa817e97839c2b411160f3316014ece1e041",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_10.dir",
+      "sha256": "6091856fca5b08e8eeb921985a55400d99ded2edd5da6cd20541c2cd10f19c5e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_11.dir",
+      "sha256": "8f095557f9533c9b5733576a139526920df291e796fb82ac240355e6cd3e3088",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_12.dir",
+      "sha256": "4c382d11184780781b0b26ab0ae3a4a16c11f4e6a21021e6572b23ba68376048",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_13.dir",
+      "sha256": "edbaf20b38b2a744a822f175f182f84aa972a1bf1ad21ae2a313bb73a493aef4",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_14.dir",
+      "sha256": "6d660652b33e981d6430c2d4268c3800db2774114da88ef807b4a5230f9f170d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_15.dir",
+      "sha256": "baa91ffc25915c7837966b56b3c0bead9fc6f893e90419844a8e6649b51675e7",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_16.dir",
+      "sha256": "14c3acd93415c0f64f99ffaa137ad069044a3fdd1ac7b66cdc727e09b39fde40",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_17.dir",
+      "sha256": "1c5d8718b1c9b41add849c7d14634eb2650f4157c2655442afc32f9e5563ab40",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_19.dir",
+      "sha256": "b2a0e00ba6be03adb4057bf1a7623eda3f0ca0c9c458d42120dcddca865e9d1d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_20.dir",
+      "sha256": "74829144001fd0be6906815ab18416866a66dca18a625a5e1a774e123b0a9804",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_21.dir",
+      "sha256": "b91478f31fd15b456e477c503491f8b8336a13da6dc00378c318a0700cb7a92e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_24.dir",
+      "sha256": "2c5a4281eb49c37e3f392c9fa83dc05614c989ef0ea82856e4394595cb632149",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_25.dir",
+      "sha256": "82f4be6aeca82e0c8ecf17975a86e4c86ce65960a4bfc145c42c26640de604c0",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_26.dir",
+      "sha256": "9bd338bd613c1a688d4f2c33b61f548ecf097e5035664fa2a6d965fe6f41c7a9",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_27.dir",
+      "sha256": "64760c78112619255a51ff839f7fb9efb40ce649ab616eb46384e0836262f537",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_28.dir",
+      "sha256": "68498abaac391c0792775d94dd8af835593e7d5046ed1229ed28944ed56b2d8b",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_29.dir",
+      "sha256": "496eda989698968a2bd970841a8e0ee404b712563814dce49f4e47687ffd6676",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_31.dir",
+      "sha256": "d22b8ac1dfa9b2e970e30f4625ba38e20505c1d1ef2221256672ccb929fb46a3",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_32.dir",
+      "sha256": "4da6f6f9866b67919fe6683fc8c178d9dcb7b4a328bf95952103a76e5377b807",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_33.dir",
+      "sha256": "ba6c7105711dc586bb1dfd75c48ef8a68bc78b00591b09c7aad3a846419d12bb",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_34.dir",
+      "sha256": "f49c5648b37956e6350513e25bd05745c6c7c48f52437c0e01f9d60d3b3a4b8d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_35.dir",
+      "sha256": "07f6de9fe19d99e606b3cdce00f1bfd63023b9e450bbefae363b8189c0b7fb70",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_36.dir",
+      "sha256": "9c0db989de9e6c0fbecab5ecf6fbc10b2260085847a0164ce20f2c50560b012f",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_37.dir",
+      "sha256": "2bb82bfeabf97f86091d6513d0ad7e43eeb1839620545251ea1fa305c5552335",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_38.dir",
+      "sha256": "0193aa75057c0346b771ca43d111efa85b5182a1a6608032027b99645d329d5a",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_39.dir",
+      "sha256": "7e3da1b2b5bb78ad7df626b5db3c42d71ba0c0e92feeb2df535faf8f475b5eac",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_40.dir",
+      "sha256": "f1c2e70117fe68289a17f47e064e43700429c3b8fbd26bbffb2b1c1f3d0f3d9d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_41.dir",
+      "sha256": "64a4f77c94c28aaaec32968b8fc6c146d86e6daa190587b4bc9d98f6547b2d93",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_42.dir",
+      "sha256": "2cbff2b8d0b9dd2a3f445f4222f37ba306567607387b137da00e3dcd279eedc4",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_43.dir",
+      "sha256": "af642a7f6434a0b53ff8b20c28d5df27df129fe3a2b8b8b923ef0e67219a4812",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_44.dir",
+      "sha256": "9ca33fd262f0b8249998551f4bd340170a731e5098ee7350ca0f05f3cbfbd661",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_45.dir",
+      "sha256": "cfb58ca03416ad4b3f7b46a968bacb695b17d5295f6098f1947c9cff6afc4a19",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_46.dir",
+      "sha256": "1e373a4865116ab3292ff23819ebdce6842f618cc6064823075700113f0c52b0",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_47.dir",
+      "sha256": "7d03d8bac420deed5b2aa5a0c092513cd8eccf212c3c657bf92f0c34086e5fe1",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_49.dir",
+      "sha256": "6d2e11624d57c945060450005f893430c66ac62a3d8ad7e5392e04a4f1136d31",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_50.dir",
+      "sha256": "c52ab416666f15c5c16c83dab5a0c106419935618f86f0367521e5992d17a251",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_51.dir",
+      "sha256": "bea808b2dffc352286c0acba8ab6c3910e42f2af0f5a84be8c8ea216e619d630",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_52.dir",
+      "sha256": "4a98c921ae021ecc00cce49db372d473e8182b92b09be256cf08daa3d4912062",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_53.dir",
+      "sha256": "20f57dd88f35482fa7da726f93cf3aab236463b4d5034c90f2f07770b633b22d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_54.dir",
+      "sha256": "3fdd7b367b39a1b243465b750aaa2449ae1358a343ab285a2c22a8800d04aba7",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_55.dir",
+      "sha256": "87fdc0303bb5ef097de1d3cf87f542ff85431c97fc83f6073d443b4ac2324ea8",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_57.dir",
+      "sha256": "ac5e560c9672cc5c71fdcc7cc958d9e87721163d7d7bb2a25098ddab7cafe487",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_58.dir",
+      "sha256": "649816b45fd9fd3e39f606957d531a51d0ba46d3e9b8ca5f72d17dd1efc08cd7",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_59.dir",
+      "sha256": "3c5669100e1afdcd3a09db7e1162d0c7b299e54337daa06c112a294143d0f253",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_60.dir",
+      "sha256": "cdad99d93811bca979ad64e8fadec4577dc9c27f29c379df8533742ededb3ab7",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_62.dir",
+      "sha256": "c7b2fc2fc575ca6ba5d545e23b84fbf17dc1ed81efb35326408c76551b9a0012",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_64.dir",
+      "sha256": "fb10e7d4eb7f189ffe19d7788aadcc41a6d1f2a76869e2c5466307f64cca4fa2",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_65.dir",
+      "sha256": "8860aae27eeca37496cc7cca67402f01481acc1e8204b5b7ede1404bf1b8ff97",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_66.dir",
+      "sha256": "74f22bbe553c13bd977a9dc1f000f8f375a0109dc721c11eab9b2be3fcb5b605",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_67.dir",
+      "sha256": "5a364de05e2b9b24f74dcde16cf5eb73c76c8078863832981354f082dd2db0cb",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_objet_69.dir",
+      "sha256": "23ecd956ecfea2eac935afab44823ab343a6a7c2ece666a215fdf2a011b56052",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_table_banquet_tapis.dir",
+      "sha256": "32efd2ab12c1da064a4bec78aae9c580c455dcdf6f7f5a484a2f4b2cef329e82",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tableau_quetes_mural.dir",
+      "sha256": "51956551e6c7be82286202abf23c83aafda22824ddd136b8d85de11535ffd56e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_06.dir",
+      "sha256": "7b4898926c2f0630e60a9028c9030f0af62451b6d01f46fa291d6a721f4fa254",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_18.dir",
+      "sha256": "c8a35e3704878d97af4974c08a33faeea9af0376d42b9cbb165700a3a4793412",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_23.dir",
+      "sha256": "5a6d91dffc1bc1368fa583c433e81e5fab92f76114e8bd07b5d5057127a02a0e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_48.dir",
+      "sha256": "06648f93c89d945b870a0563b997c3ba86374d54c0fc8dd5551844bf37a1b2a6",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_56.dir",
+      "sha256": "501a382e05aeb704c35271fe2508bb7fdea064ecf3a05750d0c4af5b9d46df62",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_61.dir",
+      "sha256": "bcc50c44fb16c753f63cf1ab119c1472d9bbc09d2ff70b6629dec625558c9f84",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_63.dir",
+      "sha256": "bc401208331b83fe1255139d13c12abfe150c61b8b930b7eb97d65ae6be0097e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_68.dir",
+      "sha256": "aaf2c9ca7757a39dda14732eefc506713d45b5be01c6860684380b685c2ca006",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_embleme_amethyste.dir",
+      "sha256": "57937d1fb4512769636180ec3a6927bfd04cb616b337088dc4d52183844f7ee0",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_embleme_emeraude.dir",
+      "sha256": "b0052371610568c235a464f69b58c28aec8234c15179003945c5e9ec5ce78246",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_embleme_rubis.dir",
+      "sha256": "0ea371991d4d844b4f55d86a2e996cd22b3bf54e304f5470d9ca082c218dc6b6",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_embleme_saphir.dir",
+      "sha256": "9f7cdc8d337bf432dc9bd7b0a4d31cb0758dfe8a47d1937cb2c49c8b35fa9824",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tapis_quetes_sans_oeuf.dir",
+      "sha256": "4ec92ca9c1a49f93d5a3666fb4b37628c65a131af42ff164205406d3e56ec8d4",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_yellow_box.dir",
+      "sha256": "384a21e194b259e91e4d7388d5e9f85683a29cc74bc29494cc5afcf306f97a97",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_comptoir_cloche_acajou.dir",
+      "sha256": "6f9c960f432b565061162aed93baa8dc08be3c2c568d772912b78a97fa04e0fa",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_fourneau_brique_ardoise.dir",
+      "sha256": "d5a3426c2c00c0043af49981ec209c5b67b0ff85bab77dc389a469159f29874e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tableau_quetes_lierre_acajou.dir",
+      "sha256": "32e78000d74e4a068bfe12b87ccd185e171a2e9ac64bd0b95c597120c128eb21",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tableau_quetes_mural_ardoise.dir",
+      "sha256": "380349177d9b97d955580252eed39fe6750dff7d42aa459f925472242730eebf",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tableau_quetes_poteaux_acajou.dir",
+      "sha256": "72fd32d33ee080cee95193f7568a0ab186fe5476c262c3713612864ce348f3a3",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_Imm_tableau_quetes_toit_emeraude.dir",
+      "sha256": "b0d23c1473bcc6947ec6da4d3756e63332bc46394dbe17c07de81bdfdba3ffea",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_01_cheminee_portrait.dir",
+      "sha256": "050e6108f13f12140c0fee028afa47805d3c262372132f7c1324b7955592b715",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_02_grande_bibliotheque.dir",
+      "sha256": "8bf750959abb1111aa505507e988a68a3582b34fe52bdf62e93b39bfae7b005e",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_03_lit_baldaquin.dir",
+      "sha256": "99917f7f0660afb0d5e42fbbbba2d9de43f56114c6654a6d77f18ec23de76c65",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_04_trone_royal.dir",
+      "sha256": "5f369f7defb3f561b224cdcbf9af04cea59c7141169c601177fbedf169ecc33d",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_05_orgue_guilde.dir",
+      "sha256": "779966737e643820a678ac7f6f2bb03f2b53ecfeb39c6a8bd820a778efe50a61",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_06_grande_armoire.dir",
+      "sha256": "0ef1d5527c43eaee0a0359c48334d3988e87a1e756e0a72eb6476ee8ea968c86",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_07_comptoir_reserve.dir",
+      "sha256": "34ff639fcb73d351aa772af54b4f1feb8796bad6b84fff7572cda144b1060dce",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_08_comptoir_oracle.dir",
+      "sha256": "ce345f5fd98c23ada7d9b0ef4f507ca9f089cc3693a885b373a1efa2dadc4bdb",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_09_comptoir_techniques.dir",
+      "sha256": "28b5ea7e1747cac8e11663bfdc0ba5105493e26c1aa0c9dd40e2109303bafdc8",
+      "famille": "objet"
+    },
+    {
+      "path": "game/Content/Object/Guilde_PMU_Variante_10_comptoir_banque.dir",
+      "sha256": "a77f86d9a9eb349a6d5663f1cc66e520ac7c29b22db77a7cb21ee3df8b6d5d1d",
+      "famille": "objet"
+    }
+  ]
+}

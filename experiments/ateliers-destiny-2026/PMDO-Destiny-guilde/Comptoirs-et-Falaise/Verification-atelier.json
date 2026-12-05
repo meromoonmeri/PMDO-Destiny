@@ -1,0 +1,27 @@
+{
+  "statut": "PASS",
+  "orientations": 8,
+  "plans_identiques": 60,
+  "cadres_sud": 7,
+  "accessibilite_cliff_et_retour": true,
+  "quatre_ambiances": true,
+  "phases_originales_animees": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "mer_animee": true,
+  "gel_animation": true,
+  "respect_perimetre_lueur": true,
+  "garde_seuil_et_allee": true,
+  "rotation_ancree": true,
+  "png_identique": true,
+  "import_export_et_reprise_locaux": true,
+  "grille_et_balade_nuit": true,
+  "mobilier_preserve": true,
+  "sandbox_mobile_hors_ligne": true,
+  "longueur_px_cliff": 520,
+  "sha256_atelier": "079c6376d5e452e5c997961821bf4e805a10467796523a5e826a323ae7854623",
+  "sha256_base": "4957f643db4923de6def4c59e9c8e72ce712062cb4471fd0910b6f2dc4ea8c72"
+}

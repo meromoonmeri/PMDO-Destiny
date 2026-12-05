@@ -32,7 +32,7 @@ def stage():
             compact.append([q['fichier'],p.width,p.height,*q['pivot']])
         ap=atlas/(r['repere']+'-8.png');b=png(np.asarray(a));ap.write_bytes(b)
         ff=ap.relative_to(K).as_posix();r['atlas']={'fichier':ff,'taille':list(a.size),'grille':[4,2],'cellule':[w,h],'pivot_case':[mx,my],'sha256':digest(b)}
-        reader.append({'id':r['id'],'code':r['repere'],'nom':r['nom'],'prov':'new' if r['nouvelle_generation'] else 'ai' if r['ia_existante'] else 'pmu','methode':r['reconstruction']['methode'],'collection':r['collection'],'famille':r['famille'],'frame':[w,h,mx,my],'vues':compact,'atlas':ff})
+        reader.append({'id':r['id'],'code':r['repere'],'nom':r['nom'],'prov':'new' if r['nouvelle_generation'] else 'etude' if r['variante_existante'] else 'pmu','methode':r['reconstruction']['methode'],'collection':r['collection'],'famille':r['famille'],'frame':[w,h,mx,my],'vues':compact,'atlas':ff})
     js(K/INDEX,D)
     with (K/'Index-PMU-8.csv').open('w',encoding='utf-8-sig',newline='') as f:
         cw=csv.writer(f,delimiter=';');cw.writerow(['Code','Objet','Famille','Catégorie','Orientation','PNG','Largeur','Hauteur','Pivot X','Pivot Y','Atlas PNG','Atlas X','Atlas Y','Pivot case X','Pivot case Y'])
@@ -68,7 +68,7 @@ def verify(D):
             if not 0<=px<w or not 0<=py<h:offset.append((r['repere'],v['direction']))
         assert not am[~mask,3].any()
         if len(set(hashes))<8:dupes.append({'code':r['repere'],'vues_distinctes':len(set(hashes))})
-        numbers['Créations inédites' if r['nouvelle_generation'] else 'Créations existantes' if r['ia_existante'] else 'PMU 0.7.7']+=1
+        numbers['Créations inédites' if r['nouvelle_generation'] else 'Créations existantes' if r['variante_existante'] else 'PMU 0.7.7']+=1
     assert original.keys()<=seen and numbers=={'PMU 0.7.7':346,'Créations existantes':10,'Créations inédites':4};assert len(refs)==2880
     assert set(p.relative_to(K).as_posix() for p in (K/'PNG').glob('*/*.png'))==refs
     assert len(list((K/'Atlas-4x2').glob('*.png')))==360

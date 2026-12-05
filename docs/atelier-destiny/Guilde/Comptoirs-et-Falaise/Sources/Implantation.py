@@ -3,7 +3,7 @@
 from pathlib import Path
 import json,re
 from collections import deque
-ROOT=Path(__file__).resolve().parents[1]; BASE=ROOT.parent/'Guilde-Destiny-Mobilier-Halcyon-IA.html'
+ROOT=Path(__file__).resolve().parents[1]; BASE=ROOT.parent/'Guilde-Destiny-Mobilier-Etudes.html'
 H='guilde_destiny_accueil'
 DEMO={'guilde_destiny_accueil':(156,188),'guilde_destiny_refectoire':(214,190),'guilde_destiny_cuisine':(325,151)}
 AXES={H:[[232,132,48,221]]}

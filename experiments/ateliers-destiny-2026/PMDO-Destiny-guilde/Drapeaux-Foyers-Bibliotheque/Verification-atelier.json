@@ -1,0 +1,21 @@
+{
+  "statut": "PASS",
+  "plans": 15,
+  "cadres_sud": 7,
+  "version_precedente_intacte": true,
+  "nouveau_libelle": "Bibliothèque",
+  "id_et_passages_conserves": true,
+  "drapeaux": 8,
+  "poses_drapeaux": 6,
+  "pose_et_rotation_ancree": true,
+  "cheminées": 2,
+  "poses_foyers": 4,
+  "allumer_eteindre_masquer": true,
+  "calque_mural_rgba_exporte": true,
+  "granularite_niches": 3,
+  "cliff_comparatif": true,
+  "grille_intacte": true,
+  "iframe_mobile_hors_ligne": true,
+  "sha256_precedent": "079c6376d5e452e5c997961821bf4e805a10467796523a5e826a323ae7854623",
+  "sha256_atelier": "4000a244aee734e5b1c9e50bcdd329c6a4093afd666d965cbdaee0db365247ff"
+}

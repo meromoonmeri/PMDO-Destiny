@@ -38,7 +38,7 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
   await pg.locator('#search').fill('');await pg.locator('#family').selectOption('new');assert.match(await pg.locator('#results').textContent(),/^4 modèles/);
   await pg.locator('#search').fill('grainotheque');assert.equal(await pg.locator('#object-name').textContent(),'Grainothèque');
   await pg.locator('#search').fill('pomme-de-terreabsente');assert.equal(await pg.locator('.empty').count(),1);
-  await pg.locator('#search').fill('');await pg.locator('#family').selectOption('ai');assert.match(await pg.locator('#results').textContent(),/^10 modèles/);
+  await pg.locator('#search').fill('');await pg.locator('#family').selectOption('etude');assert.match(await pg.locator('#results').textContent(),/^10 modèles/);
   await pg.setViewportSize({width:390,height:840});await pg.goto(pageURL);await pg.waitForSelector('#sprite[data-direction="Down"]');
   const sizes=await pg.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(sizes[0]<=sizes[1]);
   assert.equal(await pg.locator('#dirs button').count(),8);await pg.screenshot({path:p.join(W,'Catalogue-mobile.png'),fullPage:true});

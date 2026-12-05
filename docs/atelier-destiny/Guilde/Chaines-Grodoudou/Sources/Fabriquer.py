@@ -193,7 +193,7 @@ def build(d):
 
 
 if __name__ == '__main__':
-    p=argparse.ArgumentParser();p.add_argument('--ia',type=Path);args=p.parse_args()
-    if args.ia: prepare(args.ia)
+    p=argparse.ArgumentParser();p.add_argument('--source-image',type=Path);args=p.parse_args()
+    if args.source_image: prepare(args.source_image)
     _, d, _=page(); layer, report=build(d)
     print(f"PASS · {len(report['sprites'])} sprites · {report['taille']} · EscalierNord libre sur {report['escalier']['largeur_libre']} px.")

@@ -49,7 +49,7 @@ class Pages:
 M={}
 
 def shape(row,a):
-    s=norm(row.get('halcyon','')+' '+row['id']+' '+row['label'].split('·')[0]);w,t=a.size
+    s=norm(row.get('mobilier','')+' '+row['id']+' '+row['label'].split('·')[0]);w,t=a.size
     def has(n):return any(re.search(r'\b'+v,s) for v in n.split('|'))
     if has('tapis|paillasson|carpette|rug'):return 'sol'
     if row['wall'] or has('panneau|fanion|enseigne|lierre mural|tabl[e]?au|etoile murale|miroir|horloge mural|lampion mural'):
@@ -182,7 +182,7 @@ def main():
             I,hh=read_dir(file);code=file.stem;n=code.removeprefix('Guilde_Imm_').replace('_',' ');lab=n.capitalize()
             r={'id':code,'label':lab,'wall':bool(re.search(r'mural|lierre|tenture|banniere',n))};fam='Immobilier natif 0.7.7';source={'fichier':file.name,'sha256_dir':hh}
         else:
-            I=img64(r['m'][0]);code=r['id'];lab=r['label'];fam={'halcyon':'Halcyon','metano':'Auberge de Metano','halcyon-ia':'Halcyon · créations','pmu100':'Nuancier PMU','drapeaux':'Comptoirs & drapeaux'}.get(r.get('collection'),'Immobilier de la guilde');source='Atelier Destiny · '+fam
+            I=img64(r['m'][0]);code=r['id'];lab=r['label'];fam={'mobilier':'Mobilier de guilde','metano':'Auberge de Metano','mobilier-etudes':'Études de mobilier','pmu100':'Nuancier PMU','drapeaux':'Comptoirs & drapeaux'}.get(r.get('collection'),'Immobilier de la guilde');source='Atelier Destiny · '+fam
         kind=shape(r,I);V,real=posed(I,kind)
         assert np.array_equal(np.array(V[0][0]),np.array(I.crop(I.getbbox()))),(code,I.size,V[0][0].size)
         e=dict(id=code,nom=lab,code=code,alias=[code],famille=fam,source=source,gabarit=real,mur=bool(r['wall']),v=[pg.sprite(a,ax) for a,ax in V],plan=real=='sol')

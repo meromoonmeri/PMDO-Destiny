@@ -21,7 +21,7 @@ with (K/'Index-poses.csv').open('w',newline='',encoding='utf-8-sig') as f:
 assert v==8864 and b['ressources_Guilde_Imm']==135 and len([a for a in aliases if a.startswith('Guilde_Imm')])==135
 # A small optional example, kept outside the workshop's local saved slot.
 probe=json.loads((ROOT/'Verification-poses.json').read_text())['pivots_verifies'][0]
-exid='guilde_destiny_cuisine';ex={'v':1,'rid':exid,'pp':0,'sel':'halcyon-bureau-rouleau-lierre','items':{exid:[{'id':'halcyon-bureau-rouleau-lierre','x':probe['x'],'y':probe['y'],'d':1,'m':False},{'id':'coffre_bois_bleu','x':356,'y':244,'d':0,'m':False}]}}
+exid='guilde_destiny_cuisine';ex={'v':1,'rid':exid,'pp':0,'sel':'mobilier-bureau-rouleau-lierre','items':{exid:[{'id':'mobilier-bureau-rouleau-lierre','x':probe['x'],'y':probe['y'],'d':1,'m':False},{'id':'coffre_bois_bleu','x':356,'y':244,'d':0,'m':False}]}}
 (K/'Exemple-Bibliotheque.json').write_text(json.dumps(ex,ensure_ascii=False,indent=2)+'\n')
 vid=ROOT/'Immobilier-Destiny-Pose-8-Sens.mp4';meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(vid)]));s=meta['streams'];assert len(s)==1 and s[0]['codec_name']=='h264' and s[0]['pix_fmt']=='yuv420p' and int(s[0]['nb_frames'])==540 and float(meta['format']['duration'])==18
 subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(vid),'-f','null','-'],check=True)

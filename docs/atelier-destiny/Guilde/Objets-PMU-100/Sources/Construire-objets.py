@@ -132,7 +132,7 @@ def main():
    (W/'PNG'/name).write_bytes(asset);red=dict(numero=number,id=identite,modele=ident,nom=title,palette=code,palette_nom=label,categorie=cat,fichier='PNG/'+name,cellule=[c*SLOTS[0],r*SLOTS[1],*SLOTS],rectangle=[x,y,w,h],ancre=[w//2,max(0,h-3)],sha256=digest,source=origin);records.append(red)
    entities.append(dict(n=number,id=identite,label=title+' · '+label,category=cat,wall=ident in ('banniere','miroir'),w=w,h=h,palette=code,collection='pmu100',previewOnly=True,m=[base64.b64encode(asset).decode('ascii')]))
  records.sort(key=lambda x:x['numero']);entities.sort(key=lambda x:x['n']);assert [r['numero'] for r in records]==list(range(1,101))
- path=O/'Tilesheet-PMU-Halcyon-100.png';atlas.save(path,optimize=True);data=np.asarray(atlas);mask=np.zeros(data.shape[:2],bool)
+ path=O/'Tilesheet-PMU-Destiny-100.png';atlas.save(path,optimize=True);data=np.asarray(atlas);mask=np.zeros(data.shape[:2],bool)
  for q in records:
   x,y,w,h=q['rectangle'];a=np.asarray(Image.open(W/q['fichier']).convert('RGBA'));assert np.array_equal(data[y:y+h,x:x+w],a) and not mask[y:y+h,x:x+w].any()
   mask[y:y+h,x:x+w]=True

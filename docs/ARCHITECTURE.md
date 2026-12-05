@@ -45,6 +45,14 @@ Le paquet Windows contient alors :
 
 Le paquet final n'a plus besoin de `MODS/` ni du paramètre `-quest`. L'utilisateur n'a ni à installer un PMDO générique ni à sélectionner manuellement un épisode spécial.
 
+## Nomenclature des ressources
+
+Les noms propres à Destiny décrivent la fonction ou le contenu de la ressource. Ils ne portent pas de signature d'outil, de statut de fabrication ou d'identité empruntée à un projet de référence. Un changement de nom doit être répercuté dans les fiches, les manifestes, les index concernés et les constructeurs existants, sans reconstruire les ressources pour cette seule raison.
+
+Les identifiants natifs du moteur et les formats d'import déjà distribués sont conservés ou accompagnés d'une compatibilité explicite. Les preuves historiques ne sont pas réécrites pour obtenir une recherche textuelle vide.
+
+Les crédits et les sources sont documentés séparément dans [la notice de provenance](PROVENANCE_RESSOURCES.md). Un nom technique neutre ne change ni l'auteur, ni les conditions d'utilisation, ni l'origine effective ou le statut de validation artistique. Le contrôle structurel dédié est `python tools/tests/test_nomenclature_ressources.py`.
+
 ## Écran-titre
 
 PMDO dessine `Content/UI/Title.png` au-dessus du fond de titre. Destiny utilise une image opaque de 320 × 240 pixels, couvrant toute la surface interne du jeu. Le fichier source haute définition est conservé dans `art/`.

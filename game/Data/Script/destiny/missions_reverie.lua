@@ -1,4 +1,4 @@
--- Missions quotidiennes autonomes de Réverie ; aucune dépendance à Halcyon.
+-- Missions quotidiennes autonomes de Réverie.
 -- Les champs Destiny sont ajoutés à la sauvegarde existante, sans toucher au scénario.
 local missions = {}
 local RECOMPENSE = 300

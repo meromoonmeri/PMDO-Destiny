@@ -2,7 +2,7 @@
   guilde_reveil.lua — la tournée du matin de Mélofée.
 
   Mélofée réveille la Guilde « à la Audino » : le corps prend la pose de service
-  (PoseGroundAction, comme la pose d'Audino dans Halcyon), la cloche `reveil`
+  (PoseGroundAction), la cloche `reveil`
   sonne au-dessus de sa tête, le dormeur passe de `Sleep` à `Wake`, puis le
   calot de service (`pose_infirmiere`) reprend sa place.
 

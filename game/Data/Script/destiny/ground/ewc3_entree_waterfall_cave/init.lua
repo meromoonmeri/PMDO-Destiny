@@ -707,8 +707,8 @@ end
 
 -- Statue-relais Kangourex : l'incompréhension muette et l'explication se jouent
 -- une seule fois (repli pour une ancienne sauvegarde qui aurait déjà ouvert la
--- cascade), puis l'interaction ouvre le stockage de l'équipe, exactement comme
--- le rocher Kangourex de Halcyon : entreposer un objet, en retirer un, tout
+-- cascade), puis l'interaction ouvre le stockage de l'équipe :
+-- entreposer un objet, en retirer un, tout
 -- entreposer et gérer l'argent. Le service destiny.services.statue_kangourex
 -- n'ouvre pas un second menu : statue_kangourex mémorise l'ouverture.
 function ewc3.Statue_Kangourex_Action(obj, activator)

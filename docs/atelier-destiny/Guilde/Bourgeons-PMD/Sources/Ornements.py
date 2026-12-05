@@ -8,7 +8,7 @@ from scipy import ndimage as nd
 import numpy as np
 
 O=Path(__file__).resolve().parents[1]/'Ornements'
-IA=Path.home()/'.cache/braseros-falaise/ia'
+SOURCE_IMAGES=Path.home()/'.cache/braseros-falaise/ia'
 S={'frise':('Frise.png',(88,16),'Frise-laurier.png'),'ecusson':('Ecusson.png',(38,60),'Ecusson-aile.png')}
 # Anchor in the face of the real panelling. dx and dx² terms follow the curve, with a
 # smaller cross-slope on the relief to preserve a vertical impression on the wall.
@@ -26,7 +26,7 @@ PLACEMENTS={
 
 
 def acquire(k):
- f,sz,dst=S[k];photo=IA/f;out=O/dst
+ f,sz,dst=S[k];photo=SOURCE_IMAGES/f;out=O/dst
  if not out.exists():
   with Image.open(photo) as im:a=np.array(im.convert('RGB'))
   r,g,b=a.astype(np.int16).transpose(2,0,1);mask=~((r>=85)&(b>=80)&(r-g>=47)&(b-g>=28)&(b>=r*.56))

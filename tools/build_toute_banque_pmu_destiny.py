@@ -2,7 +2,7 @@
 """
 Génère TOUTE la banque PMU intérieure, architecturale et décorative dans les touches
 de la Guilde Destiny (contraste noyer foncé / acajou / ardoise / tons joyaux + ombres
-chaudes + 10 nouvelles éditions IA `generate_image` recalées au pixel 1x exact),
+chaudes + dix variantes de mobilier recalées au pixel 1x exact),
 sans jamais modifier les 40 fichiers `PMU_00..10.tile` d'origine (intégrité SHA-256).
 
 Sorties produites dans `game/` :
@@ -10,7 +10,7 @@ Sorties produites dans `game/` :
   - `Content/Tile/Destiny_PMU_Guilde_02_Mobilier_Interieur.tile` (912 x 2080 px, Avec Ombre + Sans Ombre)
   - `Content/Tile/Destiny_PMU_Guilde_03_Decoratifs_A.tile`       (912 x 2976 px, Avec Ombre + Sans Ombre)
   - `Content/Tile/Destiny_PMU_Guilde_04_Decoratifs_B.tile`       (912 x 2528 px, Avec Ombre + Sans Ombre)
-  - `Content/Tile/Destiny_PMU_Guilde_05_Comptoirs_Et_Tresors.tile` (912 x 2432 px, Avec Ombre + Sans Ombre + 10 IA)
+  - `Content/Tile/Destiny_PMU_Guilde_05_Comptoirs_Et_Tresors.tile` (912 x 2432 px, Avec Ombre + Sans Ombre + 10 variantes)
   - `Content/Object/Guilde_PMU_*.dir` (160+ objets indépendants prêts à poser en GroundObject)
 """
 from __future__ import annotations
@@ -240,11 +240,11 @@ def composite_rgba(bottom: np.ndarray, top: np.ndarray) -> np.ndarray:
     return np.array(b_im, dtype=np.uint8)
 
 
-def extract_ai_on_exact_1x_mask(ai_path: Path, ref_1x_rgba: np.ndarray) -> np.ndarray:
-    """Recale une image IA générée à partir d'une planche `6x` (marge 24px) sur la silhouette `1x` exacte."""
+def fit_image_to_reference_mask(source_image_path: Path, ref_1x_rgba: np.ndarray) -> np.ndarray:
+    """Recale une image source à partir d'une planche `6x` (marge 24px) sur la silhouette `1x` exacte."""
     h1, w1 = ref_1x_rgba.shape[:2]
-    ai_im = Image.open(ai_path).convert("RGB")
-    aw, ah = ai_im.size
+    source_image = Image.open(source_image_path).convert("RGB")
+    aw, ah = source_image.size
     # La planche 6x avait `W6 = w1*6 + 48`, `H6 = h1*6 + 48`
     exp_w, exp_h = w1 * 6 + 48, h1 * 6 + 48
     sx = aw / exp_w
@@ -253,7 +253,7 @@ def extract_ai_on_exact_1x_mask(ai_path: Path, ref_1x_rgba: np.ndarray) -> np.nd
     y0 = int(round(24 * sy))
     x1 = int(round((24 + w1 * 6) * sx))
     y1 = int(round((24 + h1 * 6) * sy))
-    cropped = ai_im.crop((x0, y0, x1, y1)).resize((w1, h1), Image.Resampling.BOX)
+    cropped = source_image.crop((x0, y0, x1, y1)).resize((w1, h1), Image.Resampling.BOX)
     rgb = np.array(cropped, dtype=np.uint8)
     out = np.zeros((h1, w1, 4), dtype=np.uint8)
     out[..., :3] = rgb
@@ -395,8 +395,8 @@ def main() -> None:
     s03_sheet = make_side_by_side_sheet(s03_obj)
     s04_sheet = make_side_by_side_sheet(s04_obj)
 
-    # --- BANQUE 05 : Comptoirs de Services Guilde (`Tiles2`), Intérieurs `Tiles0`, Cristaux/Or `Tiles3` & 10 Éditions IA ---
-    print("5/6 Assemblage & Transformation Destiny : Banque 05 Comptoirs, Trésors & 10 Éditions IA...")
+    # --- BANQUE 05 : Comptoirs de Services Guilde (`Tiles2`), Intérieurs `Tiles0`, Cristaux/Or `Tiles3` & 10 variantes de mobilier ---
+    print('5/6 Assemblage & Transformation Destiny : Banque 05 Comptoirs, Trésors & 10 Variantes de mobilier...')
     s05_col = np.zeros((1888, 448, 4), dtype=np.uint8)
     # A) Tiles2 y=0..1152 nettoyé de ses deux rectangles noirs opaques vides `(0,0,0,255)`
     t2_sub = t2[0:1152, 0:224].copy()
@@ -419,33 +419,33 @@ def main() -> None:
     s05_col[1248:1472, 0:160] = apply_destiny_touches(t9[5700:5924, 64:224], arch_mode=False)
     s05_col[1328:1536, 232:360] = apply_destiny_touches(t9[592:800, 0:128], arch_mode=False)
 
-    # D) Intégration des 10 nouvelles éditions IA `generate_image` (recalées sur silhouette `1x` exacte !)
+    # D) Dix variantes de mobilier recalées sur leur silhouette 1x ; voir la notice de provenance.
     ref_dir = IMM_DIR / "refs_ia"
-    ia_dir = IMM_DIR / "ia_bruts"
-    ai_specs = [
-        ("ia_cheminee_portrait", "pmu_cheminee_portrait_1x.png", "ia_pmu_cheminee_portrait_destiny.png", False),
-        ("ia_grande_bibliotheque", "pmu_grande_bibliotheque_1x.png", "ia_pmu_grande_bibliotheque_destiny.png", False),
-        ("ia_lit_baldaquin", "pmu_lit_baldaquin_1x.png", "ia_pmu_lit_baldaquin_destiny.png", False),
-        ("ia_trone_royal", "pmu_trone_royal_1x.png", "ia_pmu_trone_royal_destiny.png", False),
-        ("ia_orgue_guilde", "pmu_orgue_guilde_1x.png", "ia_pmu_orgue_guilde_destiny.png", False),
-        ("ia_grande_armoire", "pmu_grande_armoire_1x.png", "ia_pmu_grande_armoire_destiny.png", False),
-        ("ia_comptoir_reserve", "pmu_comptoir_kangourex_1x.png", "ia_pmu_comptoir_kangourex_destiny.png", False),
-        ("ia_comptoir_oracle", "pmu_comptoir_kecleon_1x.png", "ia_pmu_comptoir_kecleon_destiny.png", False),
-        ("ia_comptoir_techniques", "pmu_comptoir_stand_1_1x.png", "ia_pmu_comptoir_stand_destiny.png", True),
-        ("ia_comptoir_banque", "pmu_comptoir_banque_1x.png", "ia_pmu_comptoir_banque_destiny.png", False),
+    variant_source_dir = IMM_DIR / "ia_bruts"
+    variant_specs = [
+        ("cheminee_portrait", "pmu_cheminee_portrait_1x.png", "ia_pmu_cheminee_portrait_destiny.png", False),
+        ("grande_bibliotheque", "pmu_grande_bibliotheque_1x.png", "ia_pmu_grande_bibliotheque_destiny.png", False),
+        ("lit_baldaquin", "pmu_lit_baldaquin_1x.png", "ia_pmu_lit_baldaquin_destiny.png", False),
+        ("trone_royal", "pmu_trone_royal_1x.png", "ia_pmu_trone_royal_destiny.png", False),
+        ("orgue_guilde", "pmu_orgue_guilde_1x.png", "ia_pmu_orgue_guilde_destiny.png", False),
+        ("grande_armoire", "pmu_grande_armoire_1x.png", "ia_pmu_grande_armoire_destiny.png", False),
+        ("comptoir_reserve", "pmu_comptoir_kangourex_1x.png", "ia_pmu_comptoir_kangourex_destiny.png", False),
+        ("comptoir_oracle", "pmu_comptoir_kecleon_1x.png", "ia_pmu_comptoir_kecleon_destiny.png", False),
+        ("comptoir_techniques", "pmu_comptoir_stand_1_1x.png", "ia_pmu_comptoir_stand_destiny.png", True),
+        ("comptoir_banque", "pmu_comptoir_banque_1x.png", "ia_pmu_comptoir_banque_destiny.png", False),
     ]
 
-    ai_extracted: list[tuple[str, np.ndarray]] = []
+    fitted_variants: list[tuple[str, np.ndarray]] = []
     cx, cy, row_h = 8, 1512, 0
-    for ai_name, r1x_fn, ai_fn, trim_stand in ai_specs:
+    for variant_name, r1x_fn, source_filename, trim_stand in variant_specs:
         ref_arr = np.array(Image.open(ref_dir / r1x_fn).convert("RGBA"), dtype=np.uint8)
-        sp = extract_ai_on_exact_1x_mask(ia_dir / ai_fn, ref_arr)
+        sp = fit_image_to_reference_mask(variant_source_dir / source_filename, ref_arr)
         if trim_stand:
             # Retire le petit résidu 8px de tapis rayé sous `y=76` sur `pmu_comptoir_stand_1`
             sp[76:, :36] = 0
             ys, xs = np.where(sp[..., 3] > 0)
             sp = sp[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
-        ai_extracted.append((ai_name, sp))
+        fitted_variants.append((variant_name, sp))
         sh_h, sh_w = sp.shape[:2]
         pw, ph = ((sh_w + 7) // 8) * 8, ((sh_h + 7) // 8) * 8
         if cx + pw + 8 > 448:
@@ -476,15 +476,15 @@ def main() -> None:
         print(f"  [OK] {bname}.tile : {barr.shape[1]}x{barr.shape[0]} px ({ntiles} cases 8x8)")
 
     # --- Extraction automatique d'objets `.dir` autonomes (`Guilde_PMU_*.dir`) ---
-    # 1) Les 10 nouvelles pièces maîtresses IA (avec leur ombre chaude intégrée)
+    # 1) Dix variantes de mobilier avec leur ombre chaude intégrée.
     dir_manifest = {}
-    for idx, (ai_name, sp) in enumerate(ai_extracted, start=1):
+    for idx, (variant_name, sp) in enumerate(fitted_variants, start=1):
         pad = np.zeros((sp.shape[0] + 4, sp.shape[1] + 4, 4), dtype=np.uint8)
         pad[: sp.shape[0], : sp.shape[1]] = sp
         comp = composite_rgba(make_warm_guild_shadow(pad), pad)
-        dname = f"Guilde_PMU_IA_{idx:02d}_{ai_name}"
+        dname = f"Guilde_PMU_Variante_{idx:02d}_{variant_name}"
         write_dir_object(comp, GAME / f"Content/Object/{dname}.dir")
-        dir_manifest[dname] = {"w": int(comp.shape[1]), "h": int(comp.shape[0]), "source": "IA_Destiny"}
+        dir_manifest[dname] = {"w": int(comp.shape[1]), "h": int(comp.shape[0]), "source": "Etude_Destiny"}
 
     # 2) Les grands meubles/comptoirs/bannières/totems multi-tuiles (>= 28x28 px) de Mobilier Intérieur, Comptoirs & Décoratifs
     auto_sources = [
@@ -526,12 +526,12 @@ def main() -> None:
     print(f"  [OK] {len(dir_manifest)} objets `Guilde_PMU_*.dir` générés dans Content/Object/ !")
 
     # --- Planches d'aperçu visuel sur notre parquet Chêne Miel ---
-    # Planche 1 : Mobilier Intérieur (02) + Comptoirs, Trésors & 10 IA (05) sur parquet !
+    # Planche 1 : Mobilier Intérieur (02) + Comptoirs, Trésors & 10 variantes (05) sur parquet !
     p1_w = 468 + 468 + 24
     p1_h = max(s02_sheet.shape[0], s05_sheet.shape[0]) + 72
     board1 = Image.new("RGBA", (p1_w, p1_h), (34, 22, 14, 255))
     d1 = ImageDraw.Draw(board1)
-    d1.text((16, 12), "BANQUE PMU -> TOUCHES DESTINY (PLANCHE 1/2) : MOBILIER INTERIEUR COMPLET + COMPTOIRS, TRESORS & 10 IA", fill=(255, 230, 170, 255))
+    d1.text((16, 12), 'BANQUE PMU -> TOUCHES DESTINY (PLANCHE 1/2) : MOBILIER INTERIEUR COMPLET + COMPTOIRS, TRESORS & 10 variantes', fill=(255, 230, 170, 255))
     d1.text((16, 34), "Rendu réel avec ombres chaudes sur notre parquet Chêne Miel (Contraste Noyer / Acajou / Ardoise / Tons Joyaux)", fill=(214, 188, 148, 255))
 
     bg_02 = render_parquet_bg(448, s02_sheet.shape[0])
@@ -541,7 +541,7 @@ def main() -> None:
 
     bg_05 = render_parquet_bg(448, s05_sheet.shape[0])
     bg_05.alpha_composite(Image.fromarray(s05_sheet[:, :448], "RGBA"))
-    d1.text((484, 54), "Destiny_PMU_Guilde_05_Comptoirs_Et_Tresors.tile (+ 10 nouvelles éditions IA en bas)", fill=(255, 218, 145, 255))
+    d1.text((484, 54), 'Destiny_PMU_Guilde_05_Comptoirs_Et_Tresors.tile (+ 10 nouvelles variantes de mobilier en bas)', fill=(255, 218, 145, 255))
     board1.alpha_composite(bg_05, (484, 70))
     board1.convert("RGB").save(OUT_PMU_DIR / "Apercu_PMU_Destiny_Planche_1_Mobilier_Comptoirs_IA.jpg", quality=93)
 

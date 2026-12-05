@@ -1,0 +1,48 @@
+  <section id="mobilier-page" aria-labelledby="mobilier-title" hidden>
+    <div class="mobilier-mast">
+      <div class="mobilier-copy">
+        <span class="mobilier-tag"><i></i> Collection 01 · Guilde</span>
+        <h2 id="mobilier-title">Des meubles pour les salles de Destiny</h2>
+        <p>Les silhouettes originales de la guilde de Halcyon, recolorées pour le parquet, les ronces et les nuits bleues de Destiny. L’auberge de Metano a son propre rayon.</p>
+        <div class="mobilier-cta"><button id="mobilier-browse" class="mobilier-primary" type="button">Feuilleter le catalogue <span aria-hidden="true">↓</span></button><button id="mobilier-visit" class="mobilier-outline" type="button"><svg aria-hidden="true"><use href="#i-moon"/></svg> Visiter de nuit</button></div>
+        <div class="mobilier-caption"><span>PNG transparents</span><span>Pixels natifs 1×</span><span>Sans installation</span></div>
+      </div>
+      <figure class="mobilier-vignette">
+        <div class="mobilier-scene-wrap"><canvas id="mobilier-scene" width="368" height="236" role="img" aria-label="Mise en situation du mobilier dans le réfectoire"></canvas><span class="mobilier-scene-label" id="mobilier-scene-tone">Lierre</span></div>
+        <figcaption><div><b>Sur le parquet de Destiny</b><br><span>Réfectoire · exemple, rien n’est posé</span></div><div class="mobilier-light" aria-label="Lumière de l’exemple" role="group"><button type="button" id="mobilier-day" aria-pressed="true">Jour</button><button type="button" id="mobilier-night" aria-pressed="false">Nuit</button></div></figcaption>
+      </figure>
+    </div>
+    <section class="mobilier-teintes" aria-labelledby="mobilier-teintes-title">
+      <header><div><span class="mobilier-over">01 / COULEURS</span><h2 id="mobilier-teintes-title">Dix palettes pour les assortir</h2></div><p id="mobilier-note-tone" aria-live="polite"></p></header>
+      <div class="mobilier-swatches" id="mobilier-swatches" role="group" aria-label="Palettes du catalogue"></div>
+    </section>
+    <section class="mobilier-collection" id="mobilier-rayons" aria-labelledby="mobilier-browse-title">
+      <header class="mobilier-heading"><div><span class="mobilier-over">02 / OBJETS</span><h2 id="mobilier-browse-title" tabindex="-1">Le catalogue</h2></div><span class="mobilier-stamp">MOBILIER SOURCE · TEINTES DESTINY</span></header>
+      <div class="mobilier-filterbar">
+        <div class="mobilier-origins" id="mobilier-origins" role="group" aria-label="Provenance du mobilier"></div>
+        <div class="mobilier-search"><label for="mobilier-family">Type d’objet</label><select id="mobilier-family"></select></div>
+        <div class="mobilier-search"><label for="mobilier-search">Rechercher</label><div><svg aria-hidden="true"><use href="#i-search"/></svg><input id="mobilier-search" type="search" placeholder="Tapis, coffre…" autocomplete="off"></div></div>
+      </div>
+      <div class="mobilier-shelf">
+        <div class="mobilier-results">
+          <div class="mobilier-result-head"><p id="mobilier-count" role="status" aria-live="polite"></p><span id="mobilier-paging-top"></span></div>
+          <div id="mobilier-grid" class="mobilier-grid"></div>
+          <div class="mobilier-paging" id="mobilier-paging"><button id="mobilier-prev" type="button" class="mobilier-outline" aria-label="Page précédente">←</button><span id="mobilier-page-number"></span><button id="mobilier-next" type="button" class="mobilier-outline" aria-label="Page suivante">→</button></div>
+        </div>
+        <article class="mobilier-detail" id="mobilier-detail" aria-labelledby="mobilier-detail-name" hidden>
+          <div class="mobilier-detail-head"><span class="mobilier-over" id="mobilier-detail-provenance"></span><button id="mobilier-to-list" class="mobilier-quiet" type="button">↑ Liste</button></div>
+          <h3 id="mobilier-detail-name" tabindex="-1"></h3>
+          <div class="mobilier-stage" id="mobilier-detail-stage"><img id="mobilier-detail-image" alt=""><span id="mobilier-size"></span></div>
+          <div class="mobilier-detail-caption"><b id="mobilier-detail-palette"></b><button type="button" class="mobilier-quiet" id="mobilier-original" aria-pressed="false">Voir l’original</button></div>
+          <div id="mobilier-choices" class="mobilier-choices" role="group" aria-label="Dix teintes pour cet objet"></div>
+          <div class="mobilier-pose">
+            <label for="mobilier-room">Essayer dans une salle</label>
+            <select id="mobilier-room"></select>
+            <div><button id="mobilier-place" class="mobilier-primary" type="button">Choisir pour la pose <span aria-hidden="true">↗</span></button><button id="mobilier-png" class="mobilier-outline" type="button" aria-label="Télécharger le PNG transparent" title="Télécharger le PNG transparent"><svg aria-hidden="true"><use href="#i-download"/></svg> PNG</button></div>
+          </div>
+          <a id="mobilier-source" class="mobilier-source" target="_blank" rel="noopener noreferrer">Voir la carte source sur GitHub ↗</a>
+        </article>
+      </div>
+    </section>
+    <p class="mobilier-credit">Attribution déclarée par le propriétaire : Kaori / PMU. Les meubles de cette collection sont distincts de la banque PMU. Les localisateurs source sont conservés dans les index.</p>
+  </section>

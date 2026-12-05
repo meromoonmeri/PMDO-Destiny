@@ -1,0 +1,189 @@
+{
+  "image": "Atlas-Etudes-30.png",
+  "dimensions": [
+    528,
+    960
+  ],
+  "cases": {
+    "mobilier-etude-banquet-lierre": [
+      6,
+      40,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-lierre": [
+      246,
+      58,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-lierre": [
+      417,
+      12,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-minuit": [
+      6,
+      136,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-minuit": [
+      246,
+      154,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-minuit": [
+      417,
+      108,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-miel": [
+      6,
+      232,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-miel": [
+      246,
+      250,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-miel": [
+      417,
+      204,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-ronce": [
+      6,
+      328,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-ronce": [
+      246,
+      346,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-ronce": [
+      417,
+      300,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-brume": [
+      6,
+      424,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-brume": [
+      246,
+      442,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-brume": [
+      417,
+      396,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-mousse": [
+      6,
+      520,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-mousse": [
+      246,
+      538,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-mousse": [
+      417,
+      492,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-braise": [
+      6,
+      616,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-braise": [
+      246,
+      634,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-braise": [
+      417,
+      588,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-lin": [
+      6,
+      712,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-lin": [
+      246,
+      730,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-lin": [
+      417,
+      684,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-riviere": [
+      6,
+      808,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-riviere": [
+      246,
+      826,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-riviere": [
+      417,
+      780,
+      46,
+      77
+    ],
+    "mobilier-etude-banquet-bruyere": [
+      6,
+      904,
+      163,
+      49
+    ],
+    "mobilier-etude-coffre-bruyere": [
+      246,
+      922,
+      36,
+      31
+    ],
+    "mobilier-etude-bureau-bruyere": [
+      417,
+      876,
+      46,
+      77
+    ]
+  }
+}

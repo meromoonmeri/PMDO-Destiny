@@ -30,7 +30,7 @@
       ],
       "fichier": "Calques/Lieu-guilde.png",
       "distance_reverie": 47.13,
-      "croquis_ia": false
+      "croquis_etude": false
     },
     "fosse": {
       "nom": "Fosse Cascade",
@@ -46,7 +46,7 @@
       ],
       "fichier": "Calques/Lieu-fosse.png",
       "distance_reverie": 52.7,
-      "croquis_ia": true
+      "croquis_etude": true
     },
     "bois": {
       "nom": "Bois Perdus",
@@ -62,7 +62,7 @@
       ],
       "fichier": "Calques/Lieu-bois.png",
       "distance_reverie": 43.46,
-      "croquis_ia": false
+      "croquis_etude": false
     },
     "reverie": {
       "nom": "Réverie Town",
@@ -78,7 +78,7 @@
       ],
       "fichier": "Calques/Lieu-reverie.png",
       "distance_reverie": 0.0,
-      "croquis_ia": true
+      "croquis_etude": true
     },
     "passage": {
       "nom": "Passage Aquatique",
@@ -94,7 +94,7 @@
       ],
       "fichier": "Calques/Lieu-passage.png",
       "distance_reverie": 35.36,
-      "croquis_ia": true
+      "croquis_etude": true
     }
   },
   "chemins": {

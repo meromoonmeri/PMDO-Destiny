@@ -9,7 +9,7 @@ N=6;DT=125
 
 
 def weave():
-    im=Image.open(REF/'Drapeau-etude-IA.png').convert('RGB');assert im.size==(1408,768)
+    im=Image.open(REF/'Drapeau-etude.png').convert('RGB');assert im.size==(1408,768)
     im=im.crop((577,156,831,603)).resize((35,49),Image.Resampling.NEAREST)
     a=np.array(im.quantize(colors=22,dither=Image.Dither.NONE).convert('RGB'));y,x=np.indices(a.shape[:2]);
     end=48-14*(1-np.abs((x-17)/17));m=(y<=end)&~((a[...,0]>175)&(a[...,2]>133)&(a[...,1]<70));
@@ -81,7 +81,7 @@ def main():
         rows.append({'id':'etendard-'+direc.lower(),'direction':direc,'nom':n,'flèche':sign,'pivot':p,'w':w,'h':h,'png':f0,'atlas':name,'poses':N,'colonnes':3,'duree_ms':DT,'sha256':filehash(ROOT/f0)})
         assert len({g.tobytes() for g in f})==N
     assert len({v['sha256'] for v in rows})==8
-    data={'nom':'Étendard au gland','variantes':rows,'source':{'fichier':'Reference/Drapeau-etude-IA.png','sha256':filehash(REF/'Drapeau-etude-IA.png')},'projection':'maillage tissu recto/verso avec hampe, barre et pied en volumes'}
+    data={'nom':'Étendard au gland','variantes':rows,'source':{'fichier':'Reference/Drapeau-etude.png','sha256':filehash(REF/'Drapeau-etude.png')},'projection':'maillage tissu recto/verso avec hampe, barre et pied en volumes'}
     write_json(D/'Index-Drapeaux.json',data)
     out=Image.new('RGB',(808,530),'#24302b');d=ImageDraw.Draw(out)
     for i,im in enumerate(demo):

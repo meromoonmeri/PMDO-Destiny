@@ -1,4 +1,4 @@
--- Stockage Kangourex (statue-relais), à la manière du rocher Kangourex de Halcyon.
+-- Stockage d'objets et d'argent via la statue-relais Kangourex.
 --
 -- Un seul point d'entrée pour les deux façons de poser une statue :
 --   * le script de carte (ewc3_entree_waterfall_cave) appelle OuvrirStockage()

@@ -8,7 +8,7 @@
         "fr": "Manger"
       }
     },
-    "Comment": "Emote de repas de la Guilde de Réverie Town, calquée sur celle d'Halcyon (FrameTime 3, LocHeight 10, AnimDir 0, 6 images 32x32). Cycles 0 = repas continu.",
+    "Comment": "Emote de repas de la Guilde de Réverie Town : FrameTime 3, LocHeight 10, AnimDir 0, 6 images 32x32. Cycles 0 = repas continu. Sources : docs/PROVENANCE_RESSOURCES.md.",
     "LocHeight": 10,
     "Anim": {
       "AnimIndex": "Emote_Eating",

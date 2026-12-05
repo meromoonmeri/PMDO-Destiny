@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 from Commun import *
+sys.path.insert(0, str(G/'Mobilier-Guilde/Sources'))
+from Fragments import remplacer_fragment
 S=ROOT/'Sources'
 
 def relocate(q):
@@ -27,7 +29,7 @@ def main():
     src,data,js=h[:m.start(2)],json.loads(m[2]),h[m.end(2):];assert len(data['rooms'])==15 and len(data['catalog'])==685
     extension_data(data)
     def sub(s,a,b):
-        assert s.count(a)==1,(a[:160],s.count(a));return s.replace(a,b,1)
+        return remplacer_fragment(s,a,b)
     def html(a,b):
         nonlocal src
         src=sub(src,a,b)
@@ -69,28 +71,13 @@ def main():
     code('const bits=[...r.m[i],...lianesAt', 'const bits=[...r.m[i],...planArchitecture(r,i,ms).bits,...lianesAt')
     # Ensure animations move in each room view, not only at night.
     left=js.index('function drawMotion(){');right=js.index('function advance(now){',left)
-    js=js[:left]+'''function drawMotion(){
-  if(s.page==='extensions'){extPaint(true);return;}
-  if(s.page==='comptoirs'){if((s.phase===3&&s.lianes||areFoyersMoving(gameMap.get(cfDemo.room)))&&inWindow(cfPlan))showCounter();return;}
-  if(s.page==='halcyon'){if((s.phase===3&&s.lianes||areFoyersMoving(gameMap.get(halData.demo.salle)))&&inWindow($('hal-scene')))halPaint();return;}
-  if(s.page!=='atelier'){
-    if(s.page==='atlas'&&s.phase===3&&s.lianes){paintSeuil(true);paintGrille(true);}
-    for(const [r,c,v] of (s.page==='sud'?southPairs:atlasCards))if((s.phase===3&&s.lianes||areFoyersMoving(r))&&inWindow(c))drawScene(c.getContext('2d'),r,s.phase,v,{gates:s.gates});
-    return;
-  }
-  const r=s.room,v=viewport(),cloth=dataFor(r).some(o=>data.etoffes[o.meuble])||data.etoffes[s.tool]||areFoyersMoving(r);
-  if(s.compare){
-    for(const [i,c] of comparison.entries())if((cloth||(i===3&&s.lianes))&&inWindow(c))drawScene(c.getContext('2d'),r,i,v,{grid:s.grid,gates:s.gates});
-  }else if((cloth||(s.phase===3&&s.lianes))&&inWindow(canvas))drawScene(ctx,r,s.phase,v,{grid:s.grid,gates:s.gates,interactive:s.mode==='plan'});
-  if(clothPreviews.length)showCloth(true);
-}
-'''+js[right:]
+    js=js[:left]+"function drawMotion(){\n  if(s.page==='extensions'){extPaint(true);return;}\n  if(s.page==='comptoirs'){if((s.phase===3&&s.lianes||areFoyersMoving(gameMap.get(cfDemo.room)))&&inWindow(cfPlan))showCounter();return;}\n  if(s.page==='mobilier'){if((s.phase===3&&s.lianes||areFoyersMoving(gameMap.get(mobilierData.demo.salle)))&&inWindow($('mobilier-scene')))mobilierPaint();return;}\n  if(s.page!=='atelier'){\n    if(s.page==='atlas'&&s.phase===3&&s.lianes){paintSeuil(true);paintGrille(true);}\n    for(const [r,c,v] of (s.page==='sud'?southPairs:atlasCards))if((s.phase===3&&s.lianes||areFoyersMoving(r))&&inWindow(c))drawScene(c.getContext('2d'),r,s.phase,v,{gates:s.gates});\n    return;\n  }\n  const r=s.room,v=viewport(),cloth=dataFor(r).some(o=>data.etoffes[o.meuble])||data.etoffes[s.tool]||areFoyersMoving(r);\n  if(s.compare){\n    for(const [i,c] of comparison.entries())if((cloth||(i===3&&s.lianes))&&inWindow(c))drawScene(c.getContext('2d'),r,i,v,{grid:s.grid,gates:s.gates});\n  }else if((cloth||(s.phase===3&&s.lianes))&&inWindow(canvas))drawScene(ctx,r,s.phase,v,{grid:s.grid,gates:s.gates,interactive:s.mode==='plan'});\n  if(clothPreviews.length)showCloth(true);\n}\n"+js[right:]
     code('// Shared renderer: the overview never substitutes thumbnails for the native maps.',(S/'Modules.js').read_text()+'\n// Shared renderer: the overview never substitutes thumbnails for the native maps.')
     code("const atlasTabs={comptoirs:", "const atlasTabs={extensions:'tab-ext',comptoirs:")
-    code("const source=hal?halData.palettes.map", "const source=collection==='etendards'?[['lierre-or','Lierre et or']]:hal?halData.palettes.map")
+    code('const source=mobilier?mobilierData.palettes.map', "const source=collection==='etendards'?[['lierre-or','Lierre et or']]:mobilier?mobilierData.palettes.map")
     code("el.disabled=['origine','comptoirs'].includes(collection);", "el.disabled=['origine','comptoirs','etendards'].includes(collection);")
     code("$('editor-bank-name').textContent=collection==='comptoirs'?", "$('editor-bank-name').textContent=collection==='etendards'?'Étendards orientés':collection==='comptoirs'?")
-    code("setupAtlas();setupHalcyon();setupCF();editorBank('comptoirs','tout');", "setupAtlas();setupHalcyon();setupCF();setupExt();editorBank('etendards','tout');")
+    code("setupAtlas();setupMobilier();setupCF();editorBank('comptoirs','tout');", "setupAtlas();setupMobilier();setupCF();setupExt();editorBank('etendards','tout');")
     full=src+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+js;OUT.write_text(full)
     W.mkdir(parents=True,exist_ok=True);(W/'atelier.js').write_text(js.split('<script>',1)[1].split('</script>',1)[0]);print(len(data['rooms']),'salles ·',len(data['catalog']),'objets ·',OUT.stat().st_size,'octets',OUT.name)
 
