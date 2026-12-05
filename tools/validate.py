@@ -13,6 +13,13 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB_LIMIT = 100 * 1024 * 1024
+GENERATED_LARGE = frozenset({
+    'game/Data/Ground/WaterfallVillageCapital.rsground',
+    'game/Content/Tile/index.idx',
+})
+
+def is_generated_large(rel: Path) -> bool:
+    return rel.as_posix() in GENERATED_LARGE
 
 
 def main() -> None:
@@ -31,11 +38,7 @@ def main() -> None:
             errors.append(f'Symlink forbidden: {rel}')
         if path.name == '.gitmodules':
             errors.append(f'Submodule metadata remains: {rel}')
-        generated_large = {
-            'game/Data/Ground/WaterfallVillageCapital.rsground',
-            'game/Content/Tile/index.idx',
-        }
-        if path.is_file() and path.stat().st_size > GITHUB_LIMIT and str(rel) not in generated_large:
+        if path.is_file() and path.stat().st_size > GITHUB_LIMIT and not is_generated_large(rel):
             # (Ces deux fichiers sont ignorés par git et reconstitués localement :
             # la ville depuis payload/, l'index depuis les en-têtes des .tile.)
             errors.append(f'File exceeds GitHub limit: {rel} ({path.stat().st_size} bytes)')

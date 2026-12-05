@@ -132,5 +132,5 @@ Destiny est un fangame non officiel et non commercial. Pokémon et Pokémon Myst
 
 - [Résultats et limites de la migration PMDO 0.8.13](docs/VALIDATION_PMDO_0813.md).
 - [Origine humaine, assistance, ressources tierces et niveau de preuve](docs/PREUVES_ORIGINE_HUMAINE.md).
-- Suite automatisée complète : `python -m pip install Pillow ijson lupa`, puis `python tools/run_full_validation.py`. Les résultats ne remplacent pas une partie complète ni la vérification des autorisations de redistribution.
+- Suite automatisée complète : `python -m pip install -r tools/requirements-validation.txt`, puis `python tools/run_full_validation.py`. Les résultats ne remplacent pas une partie complète ni la vérification des autorisations de redistribution.
 - Aucun fichier, crédit ou fonction n’a été retiré pour fabriquer une apparence de création intégralement humaine.

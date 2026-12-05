@@ -64,3 +64,11 @@ Les hashes de 3 836 fichiers de contenu, 156 scripts Lua, 98 grounds et 27 carte
 Un contrôle d’initialisation du standalone via le moteur a produit les catalogues Moves, Items et Abilities, sans exception relevée. Le quatrième catalogue Encounters n’a pas terminé dans les 480 s allouées : **ce contrôle global reste NON VALIDÉ**, et n’est pas converti en succès du seul fait que trois sorties existent. Le parcours graphique Windows reste à effectuer.
 
 La CI candidate prévoit en plus un lancement réel du PE Windows avec `-help` après packaging, et n’envoie le ZIP que si cette étape réussit. Ce smoke test charge le runtime natif mais ne remplace pas une partie jouée. Les preuves sont envoyées après ce contrôle, y compris en cas d’échec.
+
+## Premier passage CI Windows et correctifs de portabilité
+
+Le run 47558544546 du commit 83de59f a terminé les 115 contrôles : **111 réussis, 4 échoués**, sans expiration. Deux imports manquaient de NumPy, l’exception de taille des fichiers dérivés comparait un chemin Windows à des chaînes POSIX, et le nouveau contrôle du helper a détecté une normalisation incohérente de la casse des variables d’environnement Windows. Le packaging n’a pas été lancé après cet échec de suite.
+
+Corrections : dépendances de validation explicites et épinglées dans `tools/requirements-validation.txt` ; comparaison `as_posix()` limitée aux deux fichiers générés déjà exemptés ; respect de l’insensibilité à la casse de l’environnement Windows sans double clé. La limite GitHub de 100 Mio n’est pas changée, aucune exemption générique n’est ajoutée, aucune ressource de jeu n’est retirée. Un nouveau test couvre les chemins Windows et POSIX et les refus hors des deux exceptions. Le test du helper reproduit désormais les noms de variable en majuscules pour détecter localement ce cas Windows.
+
+Après correction : **116/116 contrôles réussis sous Linux**, zéro échec/expiration/signal masqué. Le second passage Windows est nécessaire pour conclure sur cette plateforme. Les premières erreurs et les artefacts de preuve sont conservés.

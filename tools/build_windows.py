@@ -60,8 +60,14 @@ def merge_quest(publish_dir: Path, helper_dir: Path | None, skip_helper_publish:
     # Limit only the build helper, never the distributed game process.
     # A bounded GC completed the real 0.8.13 merge on a 2 GiB validation host.
     merge_env = os.environ.copy()
-    merge_env.setdefault('DOTNET_GCHeapHardLimit', '30000000')  # hexadecimal: 768 MiB
-    merge_env.setdefault('DOTNET_GCConserveMemory', '9')
+    def merge_default(key: str, value: str) -> None:
+        # Windows os.environ normalizes keys, but its plain dict copy does not.
+        # Do not create a second case variant overriding a user-supplied budget.
+        if os.name == 'nt' and any(k.casefold() == key.casefold() for k in merge_env):
+            return
+        merge_env.setdefault(key, value)
+    merge_default('DOTNET_GCHeapHardLimit', '30000000')  # hexadecimal: 768 MiB
+    merge_default('DOTNET_GCConserveMemory', '9')
     run([executable, '-quest', 'Destiny', '-build'], helper, env=merge_env, timeout=1800)
     merged = helper / 'BUILD' / 'Destiny'
     if not (merged / 'Data' / 'StartParams.xml').is_file():

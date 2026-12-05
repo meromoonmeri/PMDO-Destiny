@@ -50,7 +50,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install validation dependency
-        run: python -m pip install Pillow ijson lupa
+        run: python -m pip install -r tools/requirements-validation.txt
       - name: Run complete sequential validation suite
         run: python tools/run_full_validation.py
       - name: Validate source tree

@@ -1,0 +1,5 @@
+# Versions présentes lors des contrôles de référence, dépendances du jeu distinctes.
+Pillow==13.0.0
+ijson==3.6.0
+lupa==2.8
+numpy==2.3.5

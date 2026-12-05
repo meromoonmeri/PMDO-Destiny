@@ -6,7 +6,7 @@ Ce document décrit le candidat ; sa présence ne signifie pas qu’une release 
 - Raccordement des surcharges Quest, dont Falinks, et conservation explicite des poses locales Kecleon en conflit.
 - Aucun retrait de carte, scénario, fonction ou crédit pour modifier artificiellement la provenance.
 - Crédits et limites de provenance inclus dans le paquet ; références du moteur épinglées.
-- Suite complète 115/115 réussie ; compilations Release win-x64 et Linux réussies.
+- Suite Linux complète 116/116 réussie ; compilations Release win-x64 et Linux réussies. Le premier passage de validation Windows a révélé quatre problèmes d’outillage/portabilité, corrigés et en attente du nouveau passage Windows.
 - Fusion native complète réussie, 98 grounds Quest présents ; contrôle des ressources, scripts, index et départ.
 - Le budget mémoire est isolé au helper de build ; le lanceur du jeu n’est pas contraint par cette modification.
 
