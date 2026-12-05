@@ -1,5 +1,12 @@
 # Pokémon Mystery Dungeon: Destiny
 
+## Auteur et lecture des fichiers
+
+**Destiny est un projet de Kaori**, qui déclare son travail créatif comme une création humaine. Les crédits du moteur et des ressources tierces restent distincts et sont conservés dans [CREDITS.md](CREDITS.md).
+
+Les mentions « généré », les scripts de conversion et les comptes d’exécution ne suffisent pas à attribuer les idées ou les contenus à une IA. La [notice auteur et lecture technique](docs/AUTEUR_ET_LECTURE_TECHNIQUE.md) explique les points d’entrée des cinématiques, les données sources et les sorties produites par programme, sans effacer l’assistance ou les apports tiers effectivement documentés.
+
+
 Base autonome du fangame **Pokémon Mystery Dungeon: Destiny**, construite avec le moteur open source PMDO 0.8.12.
 
 Ce dépôt est volontairement **sans Git LFS, sans sous-module et sans lien symbolique**. Le moteur, les ressources de base et le mod Destiny sont de vrais fichiers présents dans le dépôt.
