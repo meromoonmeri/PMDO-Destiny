@@ -24,7 +24,7 @@ Les noms neutres de catégories ne changent pas les faits de provenance. Le code
 2. **Anciens plans** : les préfixes `halcyon-` et `halcyon-ia-`, ainsi que les anciennes clés localStorage, restent dans les lecteurs hérités. Ils sont traduits à l’import. L’ancienne sauvegarde n’est pas effacée ; une entrée illisible ne doit pas écraser une sauvegarde valide.
 3. **Provenance factuelle** : les URL de dépôts, révisions, localisateurs bruts, prompts et descriptions du procédé de fabrication sont conservés. Les branches historiques citées sont des références documentaires, pas des noms actifs de cette branche de travail.
 4. **Historique protégé** : patches, bundles, sauvegardes et traces de preuve ne sont pas réécrits. Certains restent sous l’ancien chemin d’atelier ; les liens documentaires sont adaptés à cette conservation.
-5. **Entrées externes de constructeurs** : certains scripts historiques attendent des fichiers sous `/tmp/Halcyon`, `/tmp/hal_tpl.npz`, `ia_bruts` ou des noms de PNG externes conservés comme localisateurs. Ces entrées ne sont pas présentes dans ce dépôt et ne sont ni téléchargées implicitement pour produire de l’art ni remplacées par des chemins imaginaires. Leurs noms ne sont pas des sorties runtime de Destiny.
+5. **Entrées externes de constructeurs** : les deux constructeurs PMU acceptent désormais des chemins explicites (`--repo`, entrées et sortie) et `--check-inputs` pour contrôler leur présence sans génération. Les valeurs historiques `/tmp/Halcyon`, `/tmp/hal_tpl.npz` et les noms externes restent des localisateurs par défaut ; `ia_bruts` reste un repli en lecture si `variantes_brutes` est absent. Aucun de ces noms ne devient une sortie runtime. Les entrées ne sont pas téléchargées implicitement et les ressources graphiques ne sont pas reconstruites pour ce contrôle.
 6. **Terme informatique générique** : `generated` pour une sortie calculée, un horodatage ou un artefact de compilation n’est pas, à lui seul, un marqueur de génération d’images assistée.
 
 L’attribution déclarée par le propriétaire pour les ressources corrigées est **Kaori / PMU**, selon `PROVENANCE_RESSOURCES.md`. Les licences et crédits moteur, bibliothèques, musique et autres tiers non concernés ne sont pas réattribués.
@@ -41,3 +41,11 @@ Le premier contrôle vérifie notamment les 121 banques du manifeste d’intégr
 Les remplacements de fragments des assembleurs exigent un ancrage unique. Leur repli tolère les guillemets et espaces JavaScript, mais refuse un ancrage absent ou ambigu. Les lecteurs hérités sont partagés dans `Mobilier-Guilde/Sources/Fragments.py` : ne pas les recopier ou les remplacer par une substitution globale.
 
 Les tests de nomenclature ne prouvent pas la disponibilité d’une capacité, l’accessibilité d’une salle ni le comportement du jeu. Les vérifications en moteur et la revue artistique restent des activités distinctes.
+
+## Compatibilité du kit huit sens et limites de contrôle
+
+Dans le kit huit sens, 520 anciens identifiants deviennent des alias uniques des identifiants canoniques ; codes d’objet, huit poses, pivots, miroirs, images et ordre restent inchangés. Le format des plans ne change pas. La sélection héritée est résolue comme les objets posés. Avant une migration automatique, le texte brut localStorage est sauvegardé sous une clé de secours distincte ; un refus de stockage ou une donnée illisible bloque l’écrasement automatique.
+
+Les lecteurs de planches acceptent `mobilier` et l’ancienne clé `halcyon`. Le cache de prélèvement historique reste lisible. Les manifestes de génération et les URL/révisions restent factuels et conservés. Les 45 patches/bundles historiques ne sont ni déplacés ni supprimés ; les doublons présumés ne constituent pas une preuve d’inutilité.
+
+La copie isolée a fait l’objet de tests automatisés avant/après chaque lot. L’échec préexistant de comparaison de pixels de `test_dojo_kingambit_troupes` reste explicitement signalé ; il n’est pas corrigé en modifiant les images. Les essais en moteur et le chargement de sauvegardes de jeu représentatives ne sont pas réalisés dans ce contrôle. Aucun commit, push ou intégration n’est implicite.

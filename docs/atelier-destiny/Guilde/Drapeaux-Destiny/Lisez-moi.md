@@ -1,6 +1,6 @@
 # Drapeaux et ornements de la guilde Destiny
 
-**6 modèles créés avec le générateur d’image** d’après l’emblème ailé et les boiseries de la guilde, détourés et ramenés à l’échelle du jeu (1×, tuiles de 8 px).
+**6 modèles d’ornements** d’après l’emblème ailé et les boiseries de la guilde, détourés et ramenés à l’échelle du jeu (1×, tuiles de 8 px).
 
 | Colonne | Modèle | Pose |
 |---|---|---|
@@ -15,4 +15,8 @@
 
 **`Guilde-Destiny-Drapeaux-et-Lianes.html`** est un nouvel aperçu hors ligne. Ouvre **Aménager → Drapeaux et tentures** pour placer toi-même les ornements, par palette. Le catalogue permet de revenir aux 100 variantes PMU ou aux 33 objets d’origine sans perdre tes placements. Les quatre ambiances et les lianes commutables sont toujours disponibles dans les 15 salles. Tu peux importer le JSON de ton atlas précédent ; ce nouvel aperçu utilise une sauvegarde locale distincte.
 
-Cette collection complète la planche PMU/Halcyon de 100 sans la modifier. Aucun ornement n’est posé d’avance et rien n’est installé dans le jeu. Garde tes placements via l’export JSON ou PNG : les nouveaux sprites sont des éléments d’atelier et ne sont pas exportés dans les cartes natives.
+Cette collection complète la planche de 100 variantes de mobilier sans la modifier. Aucun ornement n’est posé d’avance et rien n’est installé dans le jeu. Garde tes placements via l’export JSON ou PNG : les nouveaux sprites sont des éléments d’atelier et ne sont pas exportés dans les cartes natives.
+
+## Provenance
+
+Les six modèles ont été créés avec le générateur d’image d’après l’emblème ailé et les boiseries de la guilde, puis détourés et ramenés à l’échelle 1×. La planche précédente était désignée PMU/Halcyon ; ce nom de référence n’est pas une dépendance logicielle. Aucun fait de fabrication ni crédit tiers n’est réattribué par le changement d’intitulé.

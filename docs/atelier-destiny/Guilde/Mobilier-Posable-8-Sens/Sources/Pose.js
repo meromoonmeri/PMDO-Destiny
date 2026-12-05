@@ -4,7 +4,22 @@ const B=window.DESTINY_POSE,$=id=>document.getElementById(id), cv=$('map'), ctx=
 const KEY='destiny:atelier-pose-8:v1', U='guilde_destiny_', FIRST=U+'cuisine', ARENA='table-vide', NB=12;
 const by=new Map(B.ob.map(a=>[a.id,a])),alias=new Map(B.ob.flatMap(a=>a.alias.map(x=>[x,a.id]))), rooms=new Map(B.rooms.map(r=>[r.id,r]));
 rooms.set(ARENA,{id:ARENA,nom:'Plateau d’essai',w:648,h:488,sol:Array(61).fill('1'.repeat(81)),seuils:[],images:[]});
-const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}})();
+const resoudreId=id=>by.has(id)?id:alias.get(id);
+let ecriturePossible=true,chargement=true;
+const saved=(()=>{try{
+  const brut=localStorage.getItem(KEY);if(!brut)return null;
+  const plan=JSON.parse(brut);
+  const ids=[plan?.sel,...Object.values(plan?.items||{}).flatMap(v=>Array.isArray(v)?v.map(o=>o?.id):[])];
+  if(ids.some(id=>typeof id==='string'&&resoudreId(id)&&resoudreId(id)!==id)){
+    try{
+      const prefixe=KEY+':avant-nomenclature';let cle=prefixe,n=0,ancien=localStorage.getItem(cle);
+      while(ancien!==null&&ancien!==brut&&n<1000){cle=prefixe+':'+(++n);ancien=localStorage.getItem(cle);}
+      if(ancien!==null&&ancien!==brut)throw Error('Emplacements de secours occupés');
+      if(ancien===null)localStorage.setItem(cle,brut);
+    }catch{ecriturePossible=false;}
+  }
+  return plan;
+}catch{ecriturePossible=false;return null}})();
 let sel='comptoir-u',rid=FIRST,pp=0,direction=0,mirror=false,items={},focus=null,placing=false,grid=false,page=0,mouse=null,drag=null,serial=0,dirty=true;
 const glyph=['↓','↘','→','↗','↑','↖','←','↙'];const names=['Face','Avant droit','Profil droit','Arrière droit','Dos','Arrière gauche','Profil gauche','Avant gauche'];
 const tilt=[['3','2'],['3','3'],['2','3'],['1','3'],['1','2'],['1','1'],['2','1'],['3','1']];let dirs=[];
@@ -13,7 +28,7 @@ const mk=(tag,t,cl)=>{const e=document.createElement(tag);if(t)e.textContent=t;i
 const pages=new Map(),imgs=new Map(),pending=new Map();
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function iid(){return `p${Date.now().toString(36)}${(serial++).toString(36)}`;}
-function keep(){try{localStorage.setItem(KEY,JSON.stringify({v:1,rid,pp,items,sel}))}catch{}}
+function keep(){if(chargement||!ecriturePossible)return;try{localStorage.setItem(KEY,JSON.stringify({v:1,rid,pp,items,sel}))}catch{ecriturePossible=false;}}
 function fresh(){return items[rid]??(items[rid]=[]);}
 function one(){return fresh().find(a=>a.uid===focus)||null;}
 function selected(){return by.get(one()?.id||sel)||B.ob[0];}
@@ -94,8 +109,8 @@ async function savePNG(){const o=one(),a=selected(),i=o?.d??direction,m=o?.m??mi
 function savePlan(){const o={v:1,rid,pp,items,sel};saveBlob(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}),'Destiny-plan-de-pose.json');}
 function importObj(o){
   if(!o||o.v!==1||!o.items||Array.isArray(o.items)||!rooms.has(o.rid))throw Error('Plan incorrect ou version non reconnue.');
-  const M={};for(const [r,v] of Object.entries(o.items)){const mm=rooms.get(r);if(!mm||!Array.isArray(v)||v.length>256)throw Error('Salle inconnue ou trop de meubles.');M[r]=[];for(const e of v){const z={uid:iid(),id:by.has(e.id)?e.id:alias.get(e.id),d:e.d,m:!!e.m,x:e.x,y:e.y};if(!Number.isInteger(z.d)||z.d<0||z.d>7||![z.x,z.y].every(Number.isInteger)||error(z,mm))throw Error('Pose invalide dans '+mm.nom);M[r].push(z);}}
-  items=M;sel=by.has(o.sel)?o.sel:'comptoir-u';room(o.rid);setPhase(o.pp===1?1:0);status('Plan restauré. Les pivots et les sens ont été conservés.');catalogMarks();
+  const M={};for(const [r,v] of Object.entries(o.items)){const mm=rooms.get(r);if(!mm||!Array.isArray(v)||v.length>256)throw Error('Salle inconnue ou trop de meubles.');M[r]=[];for(const e of v){const z={uid:iid(),id:resoudreId(e.id),d:e.d,m:!!e.m,x:e.x,y:e.y};if(!Number.isInteger(z.d)||z.d<0||z.d>7||![z.x,z.y].every(Number.isInteger)||error(z,mm))throw Error('Pose invalide dans '+mm.nom);M[r].push(z);}}
+  items=M;sel=resoudreId(o.sel)||'comptoir-u';room(o.rid);setPhase(o.pp===1?1:0);status('Plan restauré. Les pivots et les sens ont été conservés.');catalogMarks();
 }
 for(const [i,c] of glyph.entries()){const a=mk('button',c);a.type='button';a.dataset.dir=B.dirs[i];a.title=B.dirs[i]+' · '+names[i];a.setAttribute('aria-label',a.title);a.style.gridRow=tilt[i][0];a.style.gridColumn=tilt[i][1];a.onclick=()=>rotate(i);dirs.push(a);$('directions').append(a);}
 $('query').oninput=$('famille').onchange=()=>{page=0;list();};$('prev').onclick=()=>{page--;list()};$('next').onclick=()=>{page++;list()};
@@ -106,7 +121,7 @@ $('png').onclick=savePNG;$('save').onclick=savePlan;$('planpng').onclick=()=>{co
 $('load').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1e6)throw Error('Fichier trop grand.');importObj(JSON.parse(await f.text()));}catch(err){status(err.message);}e.target.value='';};
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='r'||k==='m'){e.preventDefault();if(k==='r')$('rot').click();else mir();}else if(k==='escape'){placing=false;focus=null;mouse=null;update();status('Pose annulée.');}else if(k==='delete'&&one()){remove();e.preventDefault();}else if(k.startsWith('arrow')&&one()&&document.activeElement===cv){const o=one(),p={...o};p.x+=k==='arrowleft'?-8:k==='arrowright'?8:0;p.y+=k==='arrowup'?-8:k==='arrowdown'?8:0;if(!error(p)){Object.assign(o,p);update();keep();}e.preventDefault();}});
 safeText($('total'),`${B.chiffres.ids.toLocaleString('fr')} éléments · 8 sens`);$('famille').append(new Option('Toutes les collections',''));for(const n of Object.keys(B.chiffres.familles).sort((a,b)=>a.localeCompare(b,'fr')))$('famille').append(new Option(n,n));for(const r of rooms.values())$('salle').append(new Option(r.nom,r.id));
-room(FIRST);if(saved)try{importObj(saved);}catch{}list();update();
+room(FIRST);if(saved)try{importObj(saved);}catch{ecriturePossible=false;}chargement=false;list();update();if(saved&&ecriturePossible)keep();if(!ecriturePossible)status('Stockage conservé sans écrasement ; exporte ton plan pour le sauvegarder.');
 let last=0;function loop(time){if(dirty||(!still&&time-last>87)){last=time;dirty=false;scene(ctx,still?0:time,active(),true);preview(still?0:time);}requestAnimationFrame(loop);}requestAnimationFrame(loop);
 // The local reproduction test reads the exact same canvas transforms as the controls.
 window.poseTest={list:()=>B.chiffres,pose:()=>one()?{...one()}:null,exists:id=>by.has(id),scene:()=>JSON.parse(JSON.stringify({v:1,rid,pp,items,sel})),wanted:id=>{curr(by.has(id)?id:alias.get(id));},error,importObj,assets:()=>B.ob.map(a=>[a.id,a.v.length]),room:()=>({id:rid,w:cv.width,h:cv.height}),view:i=>selected().v[i],ready:()=>!pending.size};

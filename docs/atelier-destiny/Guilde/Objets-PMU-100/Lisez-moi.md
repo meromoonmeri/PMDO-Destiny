@@ -1,11 +1,11 @@
-# Destiny — 100 objets PMU / Halcyon et lianes de Reverie
+# Destiny — 100 variantes de mobilier et lianes de Reverie
 
 ## La planche transparente
 
 **`Tilesheet-PMU-Destiny-100.png`** : 1 920 × 1 280 px, 10 × 10 cases de 192 × 128 px, à l’échelle 1× du jeu (la tuile logique fait 8 px). Les objets sont centrés dans leurs cases et n’empiètent pas les uns sur les autres. La transparence est conservée jusque dans les détails des silhouettes.
 
 - **20 modèles PMU** conservés à leur taille native : tables, banc, sièges, couchages, rangements, objets de cuisine et ornements.
-- **5 grands tapis inspirés de Halcyon**, réalisés avec le générateur d’image, détourés et ramenés à l’échelle pixel du jeu : salon, passage, médaillon, tresse et missions.
+- **5 grands tapis**, détourés et ramenés à l’échelle pixel du jeu : salon, passage, médaillon, tresse et missions.
 - **4 palettes pour chaque modèle** : **Chêne & miel**, **Noyer & grenat**, **Châtaigne & sauge**, **Bois fumé & ardoise**. Chaque bloc 2 × 2 suit cet ordre : miel / grenat en haut, sauge / ardoise en bas.
 
 `PNG/` dans le ZIP contient les **100 sprites détourés individuellement**. Les fichiers `Index-100.json` et `Index-100.csv` associent chaque sprite à sa case et à son rectangle exact dans la planche. Les coordonnées commencent en haut à gauche et les rectangles sont `[x, y, largeur, hauteur]` en pixels. L’index JSON comprend aussi des ancres indicatives, les dimensions sources, les rampes de couleur et les empreintes SHA-256.
@@ -30,4 +30,4 @@ Les quatre motifs de lianes sont des créations du générateur d’image inspir
 
 ### Provenance
 
-Silhouettes : banque PMU de la guilde Destiny 0.7.7, dérivée des banques graphiques historiques PMU-Client. Les références précises aux fichiers source sont dans l’index. Tapis et motifs des lianes : créations originales de cette série avec le générateur d’image ; Halcyon et Reverie servent de références visuelles.
+Silhouettes : banque PMU de la guilde Destiny 0.7.7, dérivée des banques graphiques historiques PMU-Client. Les références précises aux fichiers source sont dans l’index. Tapis et motifs des lianes : créations originales de cette série avec le générateur d’image ; Halcyon et Reverie servent de références visuelles. Les cinq tapis étaient décrits comme inspirés de Halcyon. Le changement de titre n’efface ni ce procédé ni les références précises de l’index.

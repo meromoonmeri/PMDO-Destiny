@@ -6,6 +6,6 @@ Le commit contient uniquement les corrections de Réverie (avec le compacteur al
 
 **Build Windows** a été déclenché en `mode=build` sur le même SHA : [run 44526442621](https://github.com/meromoonmeri/PMDO-Destiny/actions/runs/44526442621). Statut au moment de la dernière vérification : **en cours**, sans conclusion. Aucun tag ni release.
 
-Révoquer le jeton qui a été partagé dans le chat. Cette révocation n’interrompt pas le run déjà lancé. Si la clé `Arena Réverie temporaire` de l’essai SSH précédent est encore listée, la retirer : sa partie privée a été supprimée.
+Pour une nouvelle publication, authentifier Git avec ses propres accès et vérifier la branche cible. Ne jamais versionner de jeton ni de clé privée ; révoquer tout accès exposé ou devenu inutile. Les références de commit et de build ci-dessus décrivent cette publication historique, pas une opération à relancer automatiquement.
 
 Le bundle reste disponible pour archive. SHA-256 : `93dab4b7b3a0f404c82da7b8b326996170062772136f6145db2ad4b858fdd090`.

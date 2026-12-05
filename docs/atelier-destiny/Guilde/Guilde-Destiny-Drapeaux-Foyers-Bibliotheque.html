@@ -289,8 +289,8 @@ main{max-width:1550px;margin:auto;padding:0 24px}.intro{display:flex;align-items
     <div class="mobilier-mast">
       <div class="mobilier-copy">
         <span class="mobilier-tag"><i></i> Études de mobilier · trois sélections</span>
-        <h2 id="mobilier-title">Les trois meubles générés</h2>
-        <p>La table de banquet en Lierre, le grand coffre en Minuit et le bureau aux parchemins en Ronce. Trois dessins générés, puis neuf autres teintes par dessin.</p>
+        <h2 id="mobilier-title">Les trois études de mobilier</h2>
+        <p>La table de banquet en Lierre, le grand coffre en Minuit et le bureau aux parchemins en Ronce. Trois versions choisies, puis neuf autres teintes par modèle.</p>
         <div class="mobilier-cta"><button id="mobilier-browse" class="mobilier-primary" type="button">Feuilleter le catalogue <span aria-hidden="true">↓</span></button><button id="mobilier-visit" class="mobilier-outline" type="button"><svg aria-hidden="true"><use href="#i-moon"/></svg> Visiter de nuit</button></div>
         <div class="mobilier-caption"><span>PNG transparents</span><span>Sprites à l’échelle 1×</span><span>Sans installation</span></div>
       </div>
@@ -1285,7 +1285,7 @@ function setupExt(){
 
 // Shared renderer: the overview never substitutes thumbnails for the native maps.
 const atlasCards=[], southPairs=[], atlasPhases=[];
-const atlasTabs={extensions:'tab-ext',comptoirs:'tab-cf',cliff:'tab-cliff',halcyon:'tab-mobilier',atlas:'tab-all',sud:'tab-south',atelier:'tab-work'};
+const atlasTabs={extensions:'tab-ext',comptoirs:'tab-cf',cliff:'tab-cliff',mobilier:'tab-mobilier',atlas:'tab-all',sud:'tab-south',atelier:'tab-work'};
 const countText=(n,label)=>n+' '+label+(n===1?'':'s');
 const tags=(r)=>[String(r.n).padStart(2,'0'),countText(r.gates.length,'passage')];
 function planVue(r){return {x:0,y:0,w:r.w,h:r.h};}

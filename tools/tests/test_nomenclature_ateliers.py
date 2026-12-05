@@ -90,5 +90,72 @@ class NomenclatureAteliers(unittest.TestCase):
         self.assertEqual(noms, [])
 
 
+    def test_producteur_mobilier_canonique(self):
+        source=(GUILDE/'Mobilier-Guilde/Sources/Fabriquer.py').read_text()
+        self.assertNotIn("'id':f'halcyon-",source)
+        self.assertIn("'id':f'mobilier-",source)
+
+    def test_lecteurs_planches_deux_schemas(self):
+        for chemin,variable in [('Mobilier-Guilde/Sources/Planches.py','j'),
+                                ('Mobilier-Guilde-Etudes/Sources/Planche.py','d')]:
+            arbre=ast.parse((GUILDE/chemin).read_text())
+            expressions=[n for n in ast.walk(arbre) if isinstance(n,ast.Subscript)
+                         and isinstance(n.slice,ast.Constant) and n.slice.value=='bois'
+                         and isinstance(n.value,ast.IfExp)]
+            self.assertEqual(len(expressions),1)
+            code=compile(ast.Expression(expressions[0]),'<lecture-sans-dessin>','eval')
+            for cle in ['mobilier','halcyon']:
+                self.assertEqual(eval(code,{variable:{cle:{'bois':'pixels-inchanges'}}}), 'pixels-inchanges')
+
+    def test_banque_pose_identifiants_et_alias(self):
+        source=ast.parse((GUILDE/'Mobilier-Posable-8-Sens/Sources/Banque.py').read_text())
+        fonction=next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=='normaliser_entree')
+        env={};exec(compile(ast.Module(body=[fonction],type_ignores=[]),'<metadata-only>','exec'),env)
+        for ancien,nouveau in [('halcyon-banc-lierre','mobilier-banc-lierre'),
+                               ('halcyon-ia-bureau-lierre','mobilier-etude-bureau-lierre'),
+                               ('Guilde_Imm_coffre','Guilde_Imm_coffre')]:
+            entree={'id':ancien,'code':ancien,'alias':[ancien],'v':[[0,2,2,8,8,4,8]],'anim':[[1,2]]}
+            sortie=env['normaliser_entree'](entree)
+            self.assertEqual(sortie['id'],nouveau)
+            self.assertIn(ancien,sortie['alias'])
+            self.assertEqual(sortie['v'],entree['v']);self.assertEqual(sortie['anim'],entree['anim'])
+            self.assertEqual(env['normaliser_entree'](sortie),sortie)
+        with zipfile.ZipFile(GUILDE/'Mobilier-Posable-8-Sens/Atelier-Immobilier-Destiny-8-Sens.zip') as z:
+            paquet=json.loads(z.read('Atelier/Banque.js').decode().split('=',1)[1].strip().removesuffix(';'))
+            objets=paquet['ob'];self.assertEqual(len(objets),1108)
+            self.assertEqual(len({a['id'] for a in objets}),1108)
+            self.assertFalse(any(a['id'].startswith('halcyon-') for a in objets))
+            aliases={}
+            for a in objets:
+                self.assertEqual(len(a['v']),8)
+                for ancien in a['alias']:
+                    self.assertIn(aliases.get(ancien,a['id']),[a['id']]);aliases[ancien]=a['id']
+            self.assertEqual(sum(k.startswith('halcyon-') for k in aliases),520)
+            lignes=list(csv.DictReader(io.StringIO(z.read('Index-poses.csv').decode('utf-8-sig')),delimiter=';'))
+            self.assertEqual(len(lignes),8864)
+            par_code={a['code']:a for a in objets}
+            for r in lignes:
+                self.assertNotIn('halcyon',r['Code'].lower())
+                self.assertEqual(r['Nom'],par_code[r['Code']]['nom'])
+                self.assertEqual(r['Famille'],par_code[r['Code']]['famille'])
+
+    def test_onglets_courants(self):
+        for nom in ['Comptoirs-et-Falaise','Drapeaux-Foyers-Bibliotheque']:
+            html=(GUILDE/('Guilde-Destiny-'+nom+'.html')).read_text()
+            table=re.search(r'atlasTabs\s*=\s*\{([^}]+)\}',html)[1]
+            self.assertIn("mobilier:'tab-mobilier'",table)
+            self.assertNotIn("halcyon:",table)
+
+    def test_constructeurs_sans_ecriture_import(self):
+        for nom in ['build_immobilier_guilde_pmu_contraste.py','build_toute_banque_pmu_destiny.py']:
+            code=(ROOT/'tools'/nom).read_text();arbre=ast.parse(code)
+            self.assertNotIn('Path("/var/tmp/PMDO-Destiny")',code)
+            self.assertIn('--check-inputs',code)
+            self.assertIn('--variant-source-dir',code)
+            for noeud in arbre.body:
+                self.assertFalse(isinstance(noeud,ast.Expr) and isinstance(noeud.value,ast.Call)
+                                 and isinstance(noeud.value.func,ast.Attribute) and noeud.value.func.attr=='mkdir')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

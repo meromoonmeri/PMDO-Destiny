@@ -1,6 +1,6 @@
 # Destiny — Atlas des 150 lieux
 
-**Aperçu interactif dans Arena :** choisir **Atlas Destiny · 150 lieux** parmi les aperçus actifs (port 4190). La vue **Monde entier** s’ouvre sur le parchemin, avec les 150 décors. **Départ Réverie** rapproche la carte des premiers chemins. **Dévoiler** joue l’ouverture des nuages à partir du village ; le même bouton met l’animation en pause ou la reprend.
+**Aperçu interactif local :** ouvrir `Atlas-Destiny-150-Hors-Ligne.html` dans un navigateur, ou servir `Apercu/` avec `python -m http.server 4190 --bind 0.0.0.0 --directory Apercu` depuis ce dossier, puis ouvrir `http://localhost:4190/`. La vue **Monde entier** s’ouvre sur le parchemin, avec les 150 décors. **Départ Réverie** rapproche la carte des premiers chemins. **Dévoiler** joue l’ouverture des nuages à partir du village ; le même bouton met l’animation en pause ou la reprend.
 
 - Glisser la carte, zoomer à la molette, avec `+` et `−` ou en pinçant sur mobile. Au clavier, les flèches déplacent la carte, `+` et `−` zooment et `0` revient au monde entier.
 - Cliquer un décor ou le chercher dans l’index. Le filtre **Repères** ajoute uniquement des points pour les résultats courants ; les noms ne sont jamais inscrits dans le dessin. Quand un lieu est choisi, son fragment dans l’URL permet de revenir à la fiche.

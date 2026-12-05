@@ -16,6 +16,7 @@ Sorties produites dans `game/` :
 from __future__ import annotations
 
 import io
+import argparse
 import json
 import struct
 from pathlib import Path
@@ -24,10 +25,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-REPO = Path("/var/tmp/PMDO-Destiny")
+REPO = Path(__file__).resolve().parents[1]
 GAME = REPO / "game"
-IMM_DIR = Path("/home/user/guilde_destiny_reseau/immobilier_guilde")
+IMM_DIR = REPO / "art/guilde_destiny_reseau/immobilier_guilde"
 OUT_PMU_DIR = IMM_DIR / "banque_pmu_destiny"
+VARIANT_SOURCE_DIR = None
 
 
 def decode_page_rgba(pages_meta: dict[str, dict], name: str) -> np.ndarray:
@@ -361,7 +363,31 @@ def render_parquet_bg(w: int, h: int) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
+def configurer_entrees():
+    """Valide les entrées locales ; aucun service de génération externe."""
+    global REPO,GAME,IMM_DIR,OUT_PMU_DIR,VARIANT_SOURCE_DIR
+    p=argparse.ArgumentParser(description='Constructeur de la banque PMU Destiny.')
+    p.add_argument('--repo',type=Path,default=REPO)
+    p.add_argument('--immobilier-dir',type=Path)
+    p.add_argument('--out-dir',type=Path)
+    p.add_argument('--variant-source-dir',type=Path)
+    p.add_argument('--check-inputs',action='store_true',help='Vérifier les entrées sans créer de sortie')
+    a=p.parse_args();REPO=a.repo.resolve();GAME=REPO/'game'
+    IMM_DIR=(a.immobilier_dir or REPO/'art/guilde_destiny_reseau/immobilier_guilde').resolve()
+    OUT_PMU_DIR=(a.out_dir or IMM_DIR/'banque_pmu_destiny').resolve()
+    actuel=IMM_DIR/'variantes_brutes';ancien=IMM_DIR/'ia_bruts'  # Lecture des anciens dossiers d'entrée uniquement.
+    VARIANT_SOURCE_DIR=(a.variant_source_dir or (actuel if actuel.is_dir() or not ancien.is_dir() else ancien)).resolve()
+    requis=[GAME/'Content/Tile',REPO/'tools/pmu_banques_manifest.json',IMM_DIR,VARIANT_SOURCE_DIR]
+    manquants=[str(f) for f in requis if not f.exists()]
+    if manquants:p.error('Entrées absentes : '+', '.join(manquants))
+    if a.check_inputs:
+        print(json.dumps({'entrees_presentes':[str(f) for f in requis],'sorties_creees':False},ensure_ascii=False));return False
+    return True
+
+
 def main() -> None:
+    if not configurer_entrees():
+        return
     OUT_PMU_DIR.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((REPO / "tools/pmu_banques_manifest.json").read_text(encoding="utf-8"))
     pages_meta = {p["nom"]: p for p in manifest["pages"]}
@@ -421,7 +447,7 @@ def main() -> None:
 
     # D) Dix variantes de mobilier recalées sur leur silhouette 1x ; voir la notice de provenance.
     ref_dir = IMM_DIR / "refs_ia"
-    variant_source_dir = IMM_DIR / "ia_bruts"
+    variant_source_dir = VARIANT_SOURCE_DIR
     variant_specs = [
         ("cheminee_portrait", "pmu_cheminee_portrait_1x.png", "ia_pmu_cheminee_portrait_destiny.png", False),
         ("grande_bibliotheque", "pmu_grande_bibliotheque_1x.png", "ia_pmu_grande_bibliotheque_destiny.png", False),

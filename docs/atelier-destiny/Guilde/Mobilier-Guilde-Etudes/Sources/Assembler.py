@@ -7,7 +7,7 @@ from Fragments import remplacer_fragment
 import hashlib,base64,json
 S=Path(__file__).resolve().parent;O=S.parent;G=O.parent
 BASE=G/'Guilde-Destiny-Mobilier.html';OUT=G/'Guilde-Destiny-Mobilier-Etudes.html'
-SHA='415ecb852624dfe25e0b4833ca952bac53b543f60d3df849c5877d0dd87fc5cd'
+SHA='aa6811b52a9972a8abc95689f6a402cb87aff54deddd9c788e06244a8b5cd2f9'
 OPEN='<script id="donnees" type="application/json">'
 
 def check(b):return hashlib.sha256(b).hexdigest()
@@ -32,15 +32,15 @@ def main():
      ('<title>Destiny · Mobilier de guilde</title>','<title>Destiny · Mobilier de guilde — Études</title>'),
      ('ATELIER MOBILIER <i></i> TEINTES DESTINY','ÉTUDES DE MOBILIER <i></i> MOBILIER DE GUILDE'),
      ('Le mobilier de Destiny<span>.</span>','Mobilier de guilde · Études<span>.</span>'),
-     ('490 variantes pixel art : 420 de la guilde de Halcyon et 70 de l’auberge de Metano. Essaie-les dans les quinze salles de Destiny, de jour comme de nuit.',
-      'Trois meubles passés au générateur d’image à partir des sprites de Halcyon. Les versions choisies sont détourées, adaptées en pixel art et déclinées dans les teintes de Destiny.'),
+     ('490 variantes pixel art : 420 pour la guilde et 70 pour l’auberge de Metano. Essaie-les dans les quinze salles de Destiny, de jour comme de nuit.',
+      'Trois études de mobilier pour les salles de Destiny. Les versions choisies sont détourées, adaptées en pixel art et déclinées dans les teintes de Destiny.'),
      ('<div><strong>49</strong><span>MODÈLES</span></div><div><strong>10</strong><span>PALETTES</span></div><div><strong>490</strong><span>VARIANTES</span></div>',
       '<div><strong>3</strong><span>MODÈLES D’ÉTUDE</span></div><div><strong>10</strong><span>PALETTES</span></div><div><strong>30</strong><span>VARIANTES ET TEINTES</span></div>'),
      ('<span>Mobilier de guilde</span></button>','<span>Catalogue de mobilier</span></button>'),
      ('Collection 01 · Guilde','Études de mobilier · trois sélections'),
-     ('Des meubles pour les salles de Destiny','Les trois meubles générés'),
-     ('Les silhouettes originales de la guilde de Halcyon, recolorées pour le parquet, les ronces et les nuits bleues de Destiny. L’auberge de Metano a son propre rayon.',
-      'La table de banquet en Lierre, le grand coffre en Minuit et le bureau aux parchemins en Ronce. Trois dessins générés, puis neuf autres teintes par dessin.'),
+     ('Des meubles pour les salles de Destiny','Les trois études de mobilier'),
+     ('Des silhouettes recolorées pour le parquet, les ronces et les nuits bleues de Destiny. L’auberge de Metano a son propre rayon.',
+      'La table de banquet en Lierre, le grand coffre en Minuit et le bureau aux parchemins en Ronce. Trois versions choisies, puis neuf autres teintes par modèle.'),
      ('Réfectoire · exemple, rien n’est posé','Réfectoire · essai visuel, aucun placement ajouté'),
      ('Pixels natifs 1×','Sprites à l’échelle 1×'),
      ('<p id="mobilier-note-tone" aria-live="polite"></p>','<div class="mobilier-selected-note"><p id="mobilier-note-tone" aria-live="polite"></p><button id="mobilier-chosen" type="button" class="mobilier-outline" aria-pressed="true">Teintes choisies</button></div>'),

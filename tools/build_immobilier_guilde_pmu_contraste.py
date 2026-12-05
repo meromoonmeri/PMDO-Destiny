@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import colorsys
 import io
+import argparse
 import json
 import struct
 from pathlib import Path
@@ -26,12 +27,14 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-REPO = Path("/var/tmp/PMDO-Destiny")
+REPO = Path(__file__).resolve().parents[1]
 PMU_TILE_DIR = REPO / "game/Content/Tile"
 OBJ_OUT_DIR = REPO / "game/Content/Object"
-SOURCE_DIR = Path("/tmp/Halcyon")
-OUT_DIR = Path("/home/user/guilde_destiny_reseau/immobilier_guilde")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+SOURCE_DIR = None
+OUT_DIR = REPO / "art/guilde_destiny_reseau/immobilier_guilde"
+VARIANT_SOURCE_DIR = None
+TEMPLATE_PATH = None
+FLOOR_IMAGE = None
 
 SH_R, SH_G, SH_B = 36, 16, 6
 
@@ -497,7 +500,34 @@ def pack_dir_object(rgba_combined: np.ndarray, out_path: Path) -> None:
     out_path.write_bytes(payload)
 
 
+def configurer_entrees():
+    """Valide les chemins explicites sans générer ni télécharger de ressource."""
+    global REPO,PMU_TILE_DIR,OBJ_OUT_DIR,SOURCE_DIR,OUT_DIR,VARIANT_SOURCE_DIR,TEMPLATE_PATH,FLOOR_IMAGE
+    p=argparse.ArgumentParser(description='Constructeur de mobilier ; entrées artistiques locales requises.')
+    p.add_argument('--repo',type=Path,default=REPO)
+    p.add_argument('--source-dir',type=Path,required=True,help='Copie locale de la révision source documentée')
+    p.add_argument('--out-dir',type=Path)
+    p.add_argument('--variant-source-dir',type=Path)
+    p.add_argument('--template',type=Path,required=True)
+    p.add_argument('--floor-image',type=Path,required=True)
+    p.add_argument('--check-inputs',action='store_true',help='Vérifier les entrées sans créer de sortie')
+    a=p.parse_args();REPO=a.repo.resolve();PMU_TILE_DIR=REPO/'game/Content/Tile';OBJ_OUT_DIR=REPO/'game/Content/Object'
+    SOURCE_DIR=a.source_dir.resolve();OUT_DIR=(a.out_dir or REPO/'art/guilde_destiny_reseau/immobilier_guilde').resolve()
+    actuel=OUT_DIR/'variantes_brutes';ancien=OUT_DIR/'ia_bruts'  # Compatibilité des dossiers locaux existants.
+    VARIANT_SOURCE_DIR=(a.variant_source_dir or (actuel if actuel.is_dir() or not ancien.is_dir() else ancien)).resolve()
+    TEMPLATE_PATH=a.template.resolve();FLOOR_IMAGE=a.floor_image.resolve()
+    requis=[PMU_TILE_DIR,SOURCE_DIR,VARIANT_SOURCE_DIR,TEMPLATE_PATH,FLOOR_IMAGE]
+    manquants=[str(f) for f in requis if not f.exists()]
+    if manquants:p.error('Entrées absentes : '+', '.join(manquants))
+    if a.check_inputs:
+        print(json.dumps({'entrees_presentes':[str(f) for f in requis],'sorties_creees':False},ensure_ascii=False));return False
+    OUT_DIR.mkdir(parents=True,exist_ok=True)
+    return True
+
+
 def main() -> None:
+    if not configurer_entrees():
+        return
     s83 = load_pmu_sheet_rgba("PMU_08_partie_03")
     s84 = load_pmu_sheet_rgba("PMU_08_partie_04")
     s85 = load_pmu_sheet_rgba("PMU_08_partie_05")
@@ -662,8 +692,8 @@ def main() -> None:
             sprites[f"{dp.stem.lower()}"] = (*adapt_contrast_and_shadow(f0, kind="rug", wood_mode="keep", strip_pmu_black_shadow=False), "rug")
 
     # --- E. Six études de mobilier recalées sur une grille 1x ; provenance dans docs/PROVENANCE_RESSOURCES.md. ---
-    variant_source_dir = OUT_DIR / "ia_bruts"
-    d_tpl = np.load("/tmp/hal_tpl.npz")
+    variant_source_dir = VARIANT_SOURCE_DIR
+    d_tpl = np.load(TEMPLATE_PATH)
     variant_specs = [
         ("tableau_quetes_toit_emeraude",  variant_source_dir / "ia_pmu_tableau_toit_noyer.png",      isolate_main_component(s83[3848:3904, 62:130]),  "standing"),
         ("tableau_quetes_poteaux_acajou", variant_source_dir / "ia_pmu_tableau_poteaux_noyer.png",   isolate_main_component(s83[3816:3872, 160:224]), "standing"),
@@ -720,7 +750,7 @@ def main() -> None:
     )
 
     # Render crystal-clear preview over our real honey-oak floor (`03_grand_salon_central_1x_base.png`)!
-    sal_floor = Image.open("/home/user/guilde_destiny_reseau/cartes_base_sans_decors/03_grand_salon_central_1x_base.png").convert("RGB").crop((140, 180, 396, 308))
+    sal_floor = Image.open(FLOOR_IMAGE).convert("RGB").crop((140, 180, 396, 308))
     oak_bg = Image.new("RGBA", (atlas_w, atlas_h), (186, 126, 62, 255))
     for ty in range(0, atlas_h, 128):
         for tx in range(0, atlas_w, 256):
@@ -728,7 +758,7 @@ def main() -> None:
     oak_bg.alpha_composite(Image.fromarray(atlas_shd, "RGBA"))
     oak_bg.alpha_composite(Image.fromarray(atlas_obj, "RGBA"))
     oak_bg.convert("RGB").save(OUT_DIR / "Apercu_Banque_Immobilier_Guilde_Sur_Parquet.png")
-    print(f"[OK] Built {len(sprites)} Halcyon+PMU Contrast-Adapted Guild sprites ({atlas_w}x{atlas_h}) + {len(sprites)} .dir objects!")
+    print(f"[OK] Built {len(sprites)} Destiny Contrast-Adapted Guild sprites ({atlas_w}x{atlas_h}) + {len(sprites)} .dir objects!")
 
 
 if __name__ == "__main__":

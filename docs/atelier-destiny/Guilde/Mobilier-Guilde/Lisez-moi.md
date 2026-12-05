@@ -26,3 +26,7 @@ Le kit et son aperçu ne placent aucun objet dans une partie et n'installent auc
 ## Sources de reconstruction
 
 Les scripts existants de `Sources/` sont conservés. Les chemins d'entrée, révisions et empreintes qui leur servent à retrouver leurs fichiers ne sont pas remplacés par des adresses inventées. Aucun de ces scripts n'a été exécuté pour cette correction de crédits.
+
+## Référence et attribution
+
+Le dépôt Halcyon et sa révision épinglée restent des localisateurs techniques de récupération dans `Index.json` et les sources. Un dépôt de récupération ne suffit pas, à lui seul, à établir l’auteur d’une ressource. La déclaration ciblée Kaori / PMU ci-dessus n’altère ni les fichiers ni les crédits légitimes des ressources tierces distinctes.

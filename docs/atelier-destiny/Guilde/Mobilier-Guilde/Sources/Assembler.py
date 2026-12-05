@@ -64,7 +64,7 @@ def main():
       ('PLANS NATIFS <i></i> LUMIÈRE DES BOURGEONS','ATELIER MOBILIER <i></i> TEINTES DESTINY'),
       ('La guilde de Destiny<span>.</span>','Le mobilier de Destiny<span>.</span>'),
       ('Le halo de Grodoudou et le tapis PMU sont posés sur le seuil de l’Accueil. Dans les salles, les bourgeons conservent leur lumière tamisée en mode Nuit.',
-       '490 variantes pixel art : 420 de la guilde de Halcyon et 70 de l’auberge de Metano. Essaie-les dans les quinze salles de Destiny, de jour comme de nuit.'),
+       '490 variantes pixel art : 420 pour la guilde et 70 pour l’auberge de Metano. Essaie-les dans les quinze salles de Destiny, de jour comme de nuit.'),
       ('<div><strong>15</strong><span>SALLES</span></div><div><strong>42</strong><span>POTEAUX HABILLÉS</span></div><div><strong>04</strong><span>AMBIANCES</span></div>',
        '<div><strong>49</strong><span>MODÈLES</span></div><div><strong>10</strong><span>PALETTES</span></div><div><strong>490</strong><span>VARIANTES</span></div>'),
       ('    <button id="tab-all" class="soft" type="button" aria-pressed="true">',

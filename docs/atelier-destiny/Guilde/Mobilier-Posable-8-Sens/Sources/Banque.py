@@ -171,6 +171,30 @@ def rooms(D):
     return rooms
 
 
+def normaliser_entree(entree):
+    """Noms canoniques d'atelier ; anciens noms conservés pour les plans existants.
+
+    Aucune donnée de vue, de pivot, d'image ou d'animation n'est transformée.
+    """
+    def courant(identifiant):
+        if identifiant.startswith('halcyon-ia-'):
+            return 'mobilier-etude-'+identifiant[11:]
+        if identifiant.startswith('halcyon-'):
+            return 'mobilier-'+identifiant[8:]
+        return identifiant
+    original=entree['id']; identifiant=courant(original)
+    resultat=dict(entree)
+    resultat['id']=identifiant
+    resultat['code']=courant(entree['code'])
+    anciens=list(entree.get('alias',[]))
+    if identifiant.startswith('mobilier-etude-'):
+        anciens.append('halcyon-ia-'+identifiant[len('mobilier-etude-'):])
+    elif identifiant.startswith('mobilier-'):
+        anciens.append('halcyon-'+identifiant[len('mobilier-'):])
+    resultat['alias']=list(dict.fromkeys([*anciens,original,identifiant]))
+    return resultat
+
+
 def main():
     D=prev();B={r['id']:r for r in D['catalog']};seen=set();pg=Pages();src={r['sheet']:r for r in B.values() if 'sheet'in r}
     assert len(src)==33 and len(B)==693
@@ -192,6 +216,7 @@ def main():
     ids=[i['id'] for i in data];assert len(ids)==len(set(ids)) and set(B)<=seen and {p.stem for p in native}<=seen
     assert all(len(t['v'])==8 for t in data)
     pg.finish();roomsdata=rooms(D)
+    data=[normaliser_entree(e) for e in data]
     data.sort(key=lambda e:(e['famille'],norm(e['nom']),e['id']))
     cells={'ids':len(data),'vues':len(data)*8,'catalogue_couvert':len(B),'ressources_Guilde_Imm':len(native),'pmu_repris':360,'familles':dict(Counter(e['famille'] for e in data)),'recettes':dict(Counter(e['gabarit'] for e in data)),'sprites_distincts':len(pg.box),'pages':len(pg.entries),'sha256_atelier_avant':h(PREV.read_bytes()),'sha256_coffret_pmu':h(KIT.read_bytes())}
     packet={'ob':data,'dirs':list(DIRS),'pages':pg.entries,'rooms':roomsdata,'chiffres':cells,'notes':'8 angles dont 7 reconstitués lorsque la source ne possède qu’une vue. Le miroir est indépendant et ancré.'}

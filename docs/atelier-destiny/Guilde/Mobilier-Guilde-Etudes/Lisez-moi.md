@@ -23,3 +23,7 @@ Ouvre `Guilde-Destiny-Mobilier-Etudes.html`, fourni séparément. Choisis une te
 ## Crédits
 
 **Kaori / PMU** — attribution fournie par le propriétaire du projet pour les ressources de ce dossier. Voir la [notice des ressources](../../../PROVENANCE_RESSOURCES.md) pour le périmètre de la correction. Aucune nouvelle méthode de fabrication ni validation artistique n'est affirmée par cette mise à jour documentaire.
+
+## Provenance de fabrication conservée
+
+Les trois modèles ont été obtenus par génération d’image à partir des sprites de référence du dépôt Halcyon, puis sélectionnés, détourés et adaptés en pixel art avant déclinaison des teintes. L’attribution Kaori / PMU déclarée ci-dessus ne vaut pas certification d’origine humaine. Les dimensions, empreintes, sources de carte et relevés de traitement restent consultables dans `Sources/Manifest-generation.json` et `Index.json` ; leurs clés historiques sont conservées.

@@ -6,7 +6,7 @@ from io import BytesIO
 import json,base64
 O=Path(__file__).resolve().parents[1];G=O.parent
 j=json.loads((O/'Index.json').read_text());vs={(v['modele'],v['palette']):v for v in j['variantes']};ps=j['palettes'];stems=j['modeles']
-P=G/'Guilde-Destiny-Mobilier-Etudes.html';d=json.loads(P.read_text().split('<script id="donnees" type="application/json">')[1].split('</script>',1)[0]);wood=Image.open(BytesIO(base64.b64decode(d['halcyon']['bois']))).convert('RGB')
+P=G/'Guilde-Destiny-Mobilier-Etudes.html';d=json.loads(P.read_text().split('<script id="donnees" type="application/json">')[1].split('</script>',1)[0]);wood=Image.open(BytesIO(base64.b64decode((d['mobilier'] if 'mobilier' in d else d['halcyon'])['bois']))).convert('RGB')
 
 def font(px,f='serif'):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+{'serif':'DejaVuSerif.ttf','sans':'DejaVuSans.ttf','mono':'DejaVuSansMono.ttf'}[f],px)

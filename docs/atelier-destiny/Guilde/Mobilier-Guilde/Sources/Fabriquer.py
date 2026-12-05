@@ -175,7 +175,7 @@ def fabriquer(modele, palettes):
             out=dest/(m['id']+'.png');im.save(out,optimize=True)
             x=i%cols*case_x+(case_x-im.width)//2;y=i//cols*case_y+case_y-im.height-8
             can.alpha_composite(im,(x,y))
-            variants.append({'id':f'halcyon-{m["id"]}-{p["id"]}','modele':m['id'],'nom':m['nom'],'origine':m['origine'],
+            variants.append({'id':f'mobilier-{m["id"]}-{p["id"]}','modele':m['id'],'nom':m['nom'],'origine':m['origine'],
               'famille':m['famille'],'palette':p['id'],'nom_palette':p['nom'],'w':im.width,'h':im.height,
               'png':out.relative_to(O).as_posix(),'atlas':f_atlas.relative_to(O).as_posix(),'rect_atlas':[x,y,*im.size],
               'rgb_modifie_pct':round(frac*100,1),'sha256':sha(out.read_bytes())})

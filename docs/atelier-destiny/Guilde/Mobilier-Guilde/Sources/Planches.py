@@ -72,7 +72,7 @@ def plateau(planche,index,wood):
     image.save(planche,optimize=True)
 
 def main():
-    index=read(O/'Index.json');text=(O.parent/'Guilde-Destiny-Mobilier.html').read_text(encoding='utf-8');j=json.loads(text.split('<script id="donnees" type="application/json">',1)[1].split('</script>',1)[0]);base=Image.open(BytesIO(base64.b64decode(j['halcyon']['bois']))).convert('RGB');base=Image.blend(base,Image.new('RGB',base.size,'#423623'),.24)
+    index=read(O/'Index.json');text=(O.parent/'Guilde-Destiny-Mobilier.html').read_text(encoding='utf-8');j=json.loads(text.split('<script id="donnees" type="application/json">',1)[1].split('</script>',1)[0]);base=Image.open(BytesIO(base64.b64decode((j['mobilier'] if 'mobilier' in j else j['halcyon'])['bois']))).convert('RGB');base=Image.blend(base,Image.new('RGB',base.size,'#423623'),.24)
     plateau(O/'Planche-10-Palettes.png',index,base)
     print('Planche comparée : 10 modèles × 10 palettes')
 

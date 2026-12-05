@@ -1,6 +1,6 @@
 # Travaux expérimentaux Destiny — sauvegarde de session
 
-Ces fichiers sont publiés comme **prototypes, sources, audits et captures**, pas comme une intégration jouable dans le jeu. Les répertoires de travail sont placés sous `experiments/travaux-arena/` afin de ne pas modifier les fichiers actifs du projet.
+Ces fichiers sont publiés comme **prototypes, sources, audits et captures**, pas comme une intégration jouable dans le jeu. Les répertoires de travail sont placés sous `experiments/ateliers-destiny-2026/Capacites-Z/` afin de ne pas modifier les fichiers actifs du projet.
 
 - `Capacites-Z/` : inventaires, prototypes des capacités Z, sources et galerie vidéo. Les nouvelles fins V2 sont à valider.
 - `Capacites-de-base/` : Lame en Peine V6 charge calibrée et Canon Blindé V2 corrigée validées visuellement, Spatio-Rift et essais précédents. La validation visuelle ne signifie pas intégration ni validation exhaustive des mécaniques.

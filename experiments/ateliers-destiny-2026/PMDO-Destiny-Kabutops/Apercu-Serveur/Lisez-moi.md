@@ -8,7 +8,7 @@ Vitrine interactive en français de la préversion Kingambit/Réverie : MP4 chap
 node serveur.mjs
 ```
 
-Node 20+, aucune dépendance. Le serveur démarre sur `0.0.0.0:4173` ; `PORT` change le port si nécessaire. L’aperçu est embarquable dans Arena. La navigation, le catalogue, les images, les polices et la lecture vidéo utilisent le même serveur. Les liens de téléchargement pointent vers la publication officielle et s’ouvrent à part.
+Node 20+, aucune dépendance. Le serveur démarre sur `0.0.0.0:4173` ; `PORT` change le port si nécessaire. L’aperçu se consulte dans un navigateur, sans outil d’hébergement particulier. La navigation, le catalogue, les images, les polices et la lecture vidéo utilisent le même serveur. Les liens de téléchargement pointent vers la publication officielle et s’ouvrent à part.
 
 `public/` est le seul dossier publié. Le montage `../Kingambit-Mise-a-jour/Apercu-18-wooshes-PMD.mp4` est publié sur une route explicite avec lecture par plages d’octets, sans exposer les autres fichiers de livraison. Les sources de la vitrine et les fichiers du workspace restent privés au serveur.
 

@@ -33,7 +33,7 @@ def main():
         suffix=sub(suffix,o,n)
     pre('Destiny · Mobilier de guilde — Études','Destiny · Comptoirs &amp; falaise')
     pre('</style>',(S/'Vues.css').read_text()+'\n</style>')
-    prev='<div class="kicker"><b>0.7.7</b> ÉTUDES DE MOBILIER <i></i> MOBILIER DE GUILDE</div>\n      <h1 id="titre">Mobilier de guilde · Études<span>.</span></h1>\n      <p>Trois meubles passés au générateur d’image à partir des sprites de Halcyon. Les versions choisies sont détourées, adaptées en pixel art et déclinées dans les teintes de Destiny.</p>'
+    prev='<div class="kicker"><b>0.7.7</b> ÉTUDES DE MOBILIER <i></i> MOBILIER DE GUILDE</div>\n      <h1 id="titre">Mobilier de guilde · Études<span>.</span></h1>\n      <p>Trois études de mobilier pour les salles de Destiny. Les versions choisies sont détourées, adaptées en pixel art et déclinées dans les teintes de Destiny.</p>'
     pre(prev,'<div class="kicker"><b>0.7.7</b> GUILDE DESTINY <i></i> ATELIER MOBILIER</div>\n      <h1 id="titre">Comptoirs &amp; falaise<span>.</span></h1>\n      <p>Huit orientations pour aménager les salles et deux braseros de Grodoudou pour éclairer la porte, dehors, la nuit.</p>')
     pre('<div><strong>3</strong><span>MODÈLES D’ÉTUDE</span></div><div><strong>10</strong><span>PALETTES</span></div><div><strong>30</strong><span>VARIANTES ET TEINTES</span></div>','<div><strong>8</strong><span>ORIENTATIONS</span></div><div><strong>15</strong><span>SALLES</span></div><div><strong>2</strong><span>BRASEROS EXT.</span></div>')
     pre('    <button id="tab-mobilier" class="soft" type="button" aria-pressed="true">','    <button id="tab-cf" class="soft" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>Comptoirs</span></button>\n    <button id="tab-cliff" class="soft" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg><span>Falaise</span></button>\n    <button id="tab-mobilier" class="soft" type="button" aria-pressed="false">')
@@ -72,7 +72,7 @@ def main():
     js('Figer les étoffes, les halos et les ombres','Figer les animations, y compris les flammes à la falaise')
     js('Relancer les étoffes, les halos et les ombres','Relancer les animations, y compris les flammes à la falaise')
     js('// Shared renderer: the overview never substitutes thumbnails for the native maps.',(S/'Vues.js').read_text()+'\n// Shared renderer: the overview never substitutes thumbnails for the native maps.')
-    js("atlasTabs={mobilier:'tab-mobilier'", "atlasTabs={comptoirs:'tab-cf',cliff:'tab-cliff',halcyon:'tab-mobilier'")
+    js("atlasTabs={mobilier:'tab-mobilier'", "atlasTabs={comptoirs:'tab-cf',cliff:'tab-cliff',mobilier:'tab-mobilier'")
     js("$('atlas-page').hidden=atelier||mobilier;", "$('atlas-page').hidden=!['atlas','sud'].includes(s.page);")
     js('  if(gameMap.has(g.dest))selectRoom(g.dest);',"  if(cliffData.maps.includes(g.dest)){openCliff();return;}\n  if(gameMap.has(g.dest))selectRoom(g.dest);")
     js("    const p=to?button('portal',(i+1)+' · '+to.label,()=>suivrePassage(r,g)):make('span','portal-out',(i+1)+' · Falaise');", "    const p=(to||cliffData.maps.includes(g.dest))?button('portal',(i+1)+' · '+(to?.label||'Falaise'),()=>suivrePassage(r,g)):make('span','portal-out',(i+1)+' · Falaise');\n    p.dataset.passage=g.id;")

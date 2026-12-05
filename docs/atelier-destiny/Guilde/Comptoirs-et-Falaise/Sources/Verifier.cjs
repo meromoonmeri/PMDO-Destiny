@@ -7,7 +7,7 @@ const read=n=>fs.readFileSync(n,'utf8'),parse=h=>JSON.parse(h.split('<script id=
 const text=read(path.join(G,'Guilde-Destiny-Comptoirs-et-Falaise.html')),base=read(path.join(G,'Guilde-Destiny-Mobilier-Etudes.html')),b=parse(base);
 const {comptoirs,cliff,catalog,...d}=parse(text),k=JSON.parse(read(path.join(O,'Index-Comptoirs.json'))).orientations;
 const sha=x=>createHash('sha256').update(x).digest('hex');
-A.deepEqual({...d,catalog:catalog.slice(0,677)},b);A.equal(sha(base),'4957f643db4923de6def4c59e9c8e72ce712062cb4471fd0910b6f2dc4ea8c72');
+A.deepEqual({...d,catalog:catalog.slice(0,677)},b);A.equal(sha(base),'1ee574030385954d5d7cfee643f8fca558b3ad295f418848b9b27fb708f9a91a');
 const added=catalog.slice(677);A.equal(added.length,8);A.equal(new Set(added.map(v=>v.m[0])).size,8);A.equal(d.rooms.length,15);
 for(const v of k){const a=added.find(a=>a.id===v.id),x=Buffer.from(a.m[0],'base64');A(a.previewOnly);A.deepEqual(x,fs.readFileSync(path.join(O,v.png)));A.equal(sha(x),v.sha256);}
 const rooms=Object.keys(comptoirs.exemples),[hall,refectoire,cuisine]=rooms,carrefour=d.balade_nuit.depart, store='pmd-destiny:guilde:comptoirs-cliff:077:v1';

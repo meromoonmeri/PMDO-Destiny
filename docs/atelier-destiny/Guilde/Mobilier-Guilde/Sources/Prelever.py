@@ -98,9 +98,12 @@ def telecharger(cache, manifest):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--cache',type=Path,default=Path.home()/'.cache/halcyon-mobilier/sources')
-    p.add_argument('--telecharger',action='store_true',help='Récupérer les fichiers Halcyon de la révision épinglée, sans les redistribuer dans le kit')
-    args=p.parse_args(); cache=args.cache.resolve()
+    p.add_argument('--cache',type=Path,default=None)
+    p.add_argument('--telecharger',action='store_true',help='Récupérer les fichiers de la révision source épinglée, sans les redistribuer dans le kit')
+    args=p.parse_args()
+    cache_actuel=Path.home()/'.cache/destiny-mobilier/sources'
+    cache_ancien=Path.home()/'.cache/halcyon-mobilier/sources'  # Lecture des caches existants, sans les effacer.
+    cache=(args.cache if args.cache is not None else cache_ancien if not cache_actuel.exists() and cache_ancien.is_dir() else cache_actuel).resolve()
     if args.telecharger: telecharger(cache, json.loads(SOURCE.read_text()))
     out=O/'Originaux-1x';out.mkdir(exist_ok=True)
     modeles=json.loads(MODELES.read_text())

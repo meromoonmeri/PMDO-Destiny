@@ -38,5 +38,5 @@ class App(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=4184);args=p.parse_args()
-    print(f'Atelier de mobilier Halcyon · :{args.port}',flush=True)
+    print(f'Atelier de mobilier Destiny · :{args.port}',flush=True)
     ThreadingHTTPServer(('0.0.0.0',args.port),App).serve_forever()

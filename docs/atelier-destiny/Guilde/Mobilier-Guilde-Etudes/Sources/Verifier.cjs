@@ -7,7 +7,7 @@ const file=f=>fs.readFileSync(f,'utf8'),parse=h=>JSON.parse(h.split('<script id=
 const text=file(path.join(G,'Guilde-Destiny-Mobilier-Etudes.html')),base=file(path.join(G,'Guilde-Destiny-Mobilier.html'));
 const d=parse(text),b=parse(base),k=JSON.parse(file(path.join(O,'Index.json'))),sha=x=>createHash('sha256').update(x).digest('hex');
 const {catalog,mobilier,...rest}=d;A.deepEqual({...rest,catalog:catalog.slice(0,647),mobilier:{...mobilier,modele:mobilier.modele.slice(0,49),demo:b.mobilier.demo}},b);
-const ids=new Map(catalog.slice(647).map(a=>[a.id,a]));A.equal(ids.size,30);A.equal(sha(base),'415ecb852624dfe25e0b4833ca952bac53b543f60d3df849c5877d0dd87fc5cd');
+const ids=new Map(catalog.slice(647).map(a=>[a.id,a]));A.equal(ids.size,30);A.equal(sha(base),'aa6811b52a9972a8abc95689f6a402cb87aff54deddd9c788e06244a8b5cd2f9');
 for(const v of k.variantes){const a=ids.get(v.id);A(a.previewOnly);A.equal(a.collection,"mobilier-etudes");A.equal(a.traitement,v.traitement);
  const p=Buffer.from(a.m[0],'base64');A.deepEqual(p,fs.readFileSync(path.join(O,v.png)));A.equal(sha(p),v.sha256);}
 const m=k.modeles,room=d.mobilier.demo.salle,cross=d.balade_nuit.depart,store="pmd-destiny:guilde:mobilier-etudes:077:v2";
