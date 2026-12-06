@@ -1,774 +1,1719 @@
-﻿{
-"Version": "0.8.11.0",
-"Object": {
-"$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
-"mega_abomasite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 716,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Abomasite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_absolite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 706,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Absolite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_aerodactylite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 684,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Aerodactylite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_aggronite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 699,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Aggronite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_alakazite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 678,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Alakazite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_altarianite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 704,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Altarianite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_ampharosite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 687,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Ampharosite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_audinite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 718,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Audinite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_banettite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 705,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Banettite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_beedrillite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 676,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Beedrillite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_blastoisinite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 675,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Blastoisinite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_blazikenite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 694,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Blazikenite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_cameruptite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 703,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Cameruptite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_charizardite_x": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 673,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Charizardite X",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_charizardite_y": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 674,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Charizardite Y",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_delta_meteorite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 712,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Delta Meteorite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_diancite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 719,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Diancite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_galladite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 717,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Galladite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_garchompite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 714,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Garchompite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_gardevoirite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 696,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Gardevoirite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_gengarite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 680,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Gengarite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_glalitite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 707,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Glalitite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_gyaradosite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 683,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Gyaradosite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_heracronite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 690,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Heracronite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_houndoominite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 691,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Houndoominite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_kangaskhanite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 681,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Kangaskhanite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_latiasite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 710,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Latiasite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_latiosite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 711,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Latiosite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_lopunnite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 713,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Lopunnite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_lucarionite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 715,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Lucarionite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_manectite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 701,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Manectite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_mawilite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 698,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Mawilite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_medichamite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 700,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Medichamite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_metagrossite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 709,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Metagrossite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_mewtwonite_x": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 685,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Mewtwonite X",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_mewtwonite_y": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 686,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Mewtwonite Y",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_pidgeotite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 677,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Pidgeotite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_pinsirite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 682,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Pinsirite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_sablenite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 697,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Sablenite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_salamencite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 708,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Salamencite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_sceptilite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 693,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Sceptilite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_scizorite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 689,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Scizorite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_sharpedonite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 702,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Sharpedonite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_slowbronite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 679,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Slowbronite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_steelixite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 688,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Steelixite",
-"LocalTexts": {}
-},
-"Released": true,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_swampertite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 695,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Swampertite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_tyranitarite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 692,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Tyranitarite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-},
-"mega_venusaurite": {
-"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-"Icon": 672,
-"UsageType": 2,
-"States": [],
-"MaxStack": -1,
-"CannotDrop": true,
-"BagEffect": false,
-"Name": {
-"DefaultText": "Venusaurite",
-"LocalTexts": {}
-},
-"Released": false,
-"Comment": "",
-"SortOrder": 13
-}
-}
+{
+  "Version": "0.8.11.0",
+  "Object": {
+    "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
+    "mega_abomasite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 716,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Abomasite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_absolite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 706,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Absolite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_aerodactylite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 684,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Aerodactylite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_aggronite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 699,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Aggronite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_alakazite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 678,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Alakazite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_altarianite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 704,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Altarianite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_ampharosite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 687,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Ampharosite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_audinite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 718,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Audinite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_banettite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 705,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Banettite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_beedrillite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 676,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Beedrillite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_blastoisinite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 675,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Blastoisinite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_blazikenite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 694,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Blazikenite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_cameruptite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 703,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Cameruptite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_charizardite_x": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 673,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Charizardite X",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_charizardite_y": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 674,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Charizardite Y",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_delta_meteorite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 712,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Delta Meteorite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_diancite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 719,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Diancite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_galladite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 717,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Galladite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_garchompite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 714,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Garchompite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_gardevoirite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 696,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Gardevoirite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_gengarite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 680,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Gengarite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_glalitite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 707,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Glalitite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_gyaradosite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 683,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Gyaradosite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_heracronite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 690,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Heracronite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_houndoominite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 691,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Houndoominite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_kangaskhanite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 681,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Kangaskhanite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_latiasite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 710,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Latiasite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_latiosite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 711,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Latiosite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_lopunnite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 713,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Lopunnite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_lucarionite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 715,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Lucarionite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_manectite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 701,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Manectite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_mawilite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 698,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mawilite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_medichamite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 700,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Medichamite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_metagrossite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 709,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Metagrossite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_mewtwonite_x": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 685,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mewtwonite X",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_mewtwonite_y": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 686,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mewtwonite Y",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_pidgeotite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 677,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Pidgeotite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_pinsirite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 682,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Pinsirite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_sablenite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 697,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Sablenite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_salamencite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 708,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Salamencite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_sceptilite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 693,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Sceptilite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_scizorite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 689,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Scizorite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_sharpedonite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 702,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Sharpedonite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_slowbronite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 679,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Slowbronite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_steelixite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 688,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Steelixite",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_swampertite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 695,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Swampertite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_tyranitarite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 692,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Tyranitarite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "mega_venusaurite": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 672,
+      "UsageType": 2,
+      "States": [],
+      "MaxStack": -1,
+      "CannotDrop": true,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Venusaurite",
+        "LocalTexts": {}
+      },
+      "Released": false,
+      "Comment": "",
+      "SortOrder": 13
+    },
+    "held_z_steel": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 736,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Steelium Z",
+        "LocalTexts": {
+          "fr": "Métallozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_fighting": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 737,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Fightinium Z",
+        "LocalTexts": {
+          "fr": "Combazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_dragon": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 738,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Dragonium Z",
+        "LocalTexts": {
+          "fr": "Dracozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_water": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 739,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Waterium Z",
+        "LocalTexts": {
+          "fr": "Aquazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_electric": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 740,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Electrium Z",
+        "LocalTexts": {
+          "fr": "Voltazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_fairy": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 741,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Fairium Z",
+        "LocalTexts": {
+          "fr": "Nymphézélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_fire": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 742,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Firium Z",
+        "LocalTexts": {
+          "fr": "Pyrozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_ice": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 743,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Icium Z",
+        "LocalTexts": {
+          "fr": "Cryozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_bug": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 744,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Buginium Z",
+        "LocalTexts": {
+          "fr": "Insectozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_normal": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 745,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Normalium Z",
+        "LocalTexts": {
+          "fr": "Normazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_grass": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 746,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Grassium Z",
+        "LocalTexts": {
+          "fr": "Florazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_poison": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 747,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Poisonium Z",
+        "LocalTexts": {
+          "fr": "Toxizélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_psychic": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 748,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Psychium Z",
+        "LocalTexts": {
+          "fr": "Psychézélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_rock": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 749,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Rockium Z",
+        "LocalTexts": {
+          "fr": "Rocazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_ground": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 750,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Groundium Z",
+        "LocalTexts": {
+          "fr": "Terrazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_ghost": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 751,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Ghostium Z",
+        "LocalTexts": {
+          "fr": "Spectrozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_dark": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 752,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Darkinium Z",
+        "LocalTexts": {
+          "fr": "Ténébrozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_flying": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 753,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Flyinium Z",
+        "LocalTexts": {
+          "fr": "Aérozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_catastropika": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 754,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Pikanium Z",
+        "LocalTexts": {
+          "fr": "Pikazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_ten_million_volt_thunderbolt": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 755,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Pikashunium Z",
+        "LocalTexts": {
+          "fr": "Pikachazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_stoked_sparksurfer": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 756,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Aloraichium Z",
+        "LocalTexts": {
+          "fr": "Aloraïzélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_extreme_evoboost": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 757,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Eevium Z",
+        "LocalTexts": {
+          "fr": "Évolizélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_pulverizing_pancake": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 758,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Snorlium Z",
+        "LocalTexts": {
+          "fr": "Ronflézélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_genesis_supernova": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 759,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mewnium Z",
+        "LocalTexts": {
+          "fr": "Mewzélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_sinister_arrow_raid": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 760,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Decidium Z",
+        "LocalTexts": {
+          "fr": "Archézélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_malicious_moonsault": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 761,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Incinium Z",
+        "LocalTexts": {
+          "fr": "Félinozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_oceanic_operetta": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 762,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Primarium Z",
+        "LocalTexts": {
+          "fr": "Oratozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_splintered_stormshards": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 763,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Lycanium Z",
+        "LocalTexts": {
+          "fr": "Lougarozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_lets_snuggle_forever": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 764,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Mimikium Z",
+        "LocalTexts": {
+          "fr": "Mimiquizélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_clangorous_soulblaze": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 765,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Kommonium Z",
+        "LocalTexts": {
+          "fr": "Ékaïzélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_guardian_of_alola": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 766,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Tapunium Z",
+        "LocalTexts": {
+          "fr": "Tokozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_searing_sunraze_smash": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 767,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Solganium Z",
+        "LocalTexts": {
+          "fr": "Solgazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_menacing_moonraze_maelstrom": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 768,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Lunalium Z",
+        "LocalTexts": {
+          "fr": "Lunazélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_light_that_burns_the_sky": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 769,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Ultranecrozium Z",
+        "LocalTexts": {
+          "fr": "Ultranécrozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    },
+    "held_z_soul_stealing_7_star_strike": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 770,
+      "UsageType": 0,
+      "States": [
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.EquipState"
+        },
+        {
+          "assembly": "PMDC, Version=0.8.12.0, Culture=neutral, PublicKeyToken=null",
+          "type": "PMDC.Dungeon.HeldState"
+        }
+      ],
+      "MaxStack": 0,
+      "CannotDrop": false,
+      "BagEffect": false,
+      "Name": {
+        "DefaultText": "Marshadium Z",
+        "LocalTexts": {
+          "fr": "Marshadozélite"
+        }
+      },
+      "Released": true,
+      "Comment": "",
+      "SortOrder": 1
+    }
+  }
 }

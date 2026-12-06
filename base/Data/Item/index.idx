@@ -84683,7 +84683,7 @@
     },
     "held_z_steel": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 736,
       "UsageType": 0,
       "States": [
         {
@@ -84710,7 +84710,7 @@
     },
     "held_z_fighting": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 737,
       "UsageType": 0,
       "States": [
         {
@@ -84737,7 +84737,7 @@
     },
     "held_z_dragon": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 738,
       "UsageType": 0,
       "States": [
         {
@@ -84764,7 +84764,7 @@
     },
     "held_z_water": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 739,
       "UsageType": 0,
       "States": [
         {
@@ -84791,7 +84791,7 @@
     },
     "held_z_electric": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 740,
       "UsageType": 0,
       "States": [
         {
@@ -84818,7 +84818,7 @@
     },
     "held_z_fairy": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 741,
       "UsageType": 0,
       "States": [
         {
@@ -84845,7 +84845,7 @@
     },
     "held_z_fire": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 742,
       "UsageType": 0,
       "States": [
         {
@@ -84872,7 +84872,7 @@
     },
     "held_z_ice": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 743,
       "UsageType": 0,
       "States": [
         {
@@ -84899,7 +84899,7 @@
     },
     "held_z_bug": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 744,
       "UsageType": 0,
       "States": [
         {
@@ -84926,7 +84926,7 @@
     },
     "held_z_normal": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 745,
       "UsageType": 0,
       "States": [
         {
@@ -84953,7 +84953,7 @@
     },
     "held_z_grass": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 746,
       "UsageType": 0,
       "States": [
         {
@@ -84980,7 +84980,7 @@
     },
     "held_z_poison": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 747,
       "UsageType": 0,
       "States": [
         {
@@ -85007,7 +85007,7 @@
     },
     "held_z_psychic": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 748,
       "UsageType": 0,
       "States": [
         {
@@ -85034,7 +85034,7 @@
     },
     "held_z_rock": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 749,
       "UsageType": 0,
       "States": [
         {
@@ -85061,7 +85061,7 @@
     },
     "held_z_ground": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 750,
       "UsageType": 0,
       "States": [
         {
@@ -85088,7 +85088,7 @@
     },
     "held_z_ghost": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 751,
       "UsageType": 0,
       "States": [
         {
@@ -85115,7 +85115,7 @@
     },
     "held_z_dark": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 752,
       "UsageType": 0,
       "States": [
         {
@@ -85142,7 +85142,7 @@
     },
     "held_z_flying": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 753,
       "UsageType": 0,
       "States": [
         {
@@ -85169,7 +85169,7 @@
     },
     "held_z_catastropika": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 754,
       "UsageType": 0,
       "States": [
         {
@@ -85196,7 +85196,7 @@
     },
     "held_z_ten_million_volt_thunderbolt": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 755,
       "UsageType": 0,
       "States": [
         {
@@ -85223,7 +85223,7 @@
     },
     "held_z_stoked_sparksurfer": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 756,
       "UsageType": 0,
       "States": [
         {
@@ -85250,7 +85250,7 @@
     },
     "held_z_extreme_evoboost": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 757,
       "UsageType": 0,
       "States": [
         {
@@ -85277,7 +85277,7 @@
     },
     "held_z_pulverizing_pancake": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 758,
       "UsageType": 0,
       "States": [
         {
@@ -85304,7 +85304,7 @@
     },
     "held_z_genesis_supernova": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 759,
       "UsageType": 0,
       "States": [
         {
@@ -85331,7 +85331,7 @@
     },
     "held_z_sinister_arrow_raid": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 760,
       "UsageType": 0,
       "States": [
         {
@@ -85358,7 +85358,7 @@
     },
     "held_z_malicious_moonsault": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 761,
       "UsageType": 0,
       "States": [
         {
@@ -85385,7 +85385,7 @@
     },
     "held_z_oceanic_operetta": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 762,
       "UsageType": 0,
       "States": [
         {
@@ -85412,7 +85412,7 @@
     },
     "held_z_splintered_stormshards": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 763,
       "UsageType": 0,
       "States": [
         {
@@ -85439,7 +85439,7 @@
     },
     "held_z_lets_snuggle_forever": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 764,
       "UsageType": 0,
       "States": [
         {
@@ -85466,7 +85466,7 @@
     },
     "held_z_clangorous_soulblaze": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 765,
       "UsageType": 0,
       "States": [
         {
@@ -85493,7 +85493,7 @@
     },
     "held_z_guardian_of_alola": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 766,
       "UsageType": 0,
       "States": [
         {
@@ -85520,7 +85520,7 @@
     },
     "held_z_searing_sunraze_smash": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 767,
       "UsageType": 0,
       "States": [
         {
@@ -85547,7 +85547,7 @@
     },
     "held_z_menacing_moonraze_maelstrom": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 768,
       "UsageType": 0,
       "States": [
         {
@@ -85574,7 +85574,7 @@
     },
     "held_z_light_that_burns_the_sky": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 769,
       "UsageType": 0,
       "States": [
         {
@@ -85601,7 +85601,7 @@
     },
     "held_z_soul_stealing_7_star_strike": {
       "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
-      "Icon": -1,
+      "Icon": 770,
       "UsageType": 0,
       "States": [
         {
