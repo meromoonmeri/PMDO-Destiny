@@ -25,7 +25,13 @@ for n, floor in enumerate(floors, 1):
     assert starts[0]['Value']['ArgTable'] == '{ Etage = %d }' % n
     assert starts[1]['Value']['Script'] == 'DestinyLostWoodGrassRefresh'
     assert starts[1]['Value']['ArgTable'] == '{}'
-    assert all(not v for k, v in events[0]['Effect'].items() if k != 'OnMapStarts')
+    # Les herbes actualisent aussi la visibilité en marchant et à chaque tour.
+    for hook in ('OnTurnStarts', 'OnTurnEnds', 'OnWalks'):
+        entries = events[0]['Effect'][hook]
+        assert len(entries) == 1 and entries[0]['Value']['Script'] == 'DestinyLostWoodGrassRefresh'
+        assert entries[0]['Value']['ArgTable'] == '{}'
+    assert all(not v for k, v in events[0]['Effect'].items()
+               if k not in ('OnMapStarts', 'OnTurnStarts', 'OnTurnEnds', 'OnWalks'))
 
 # Le segment 1 est le chemin du retour : mêmes générateurs, ordre inverse.
 reverse_floors = segments[1]['Floors']
