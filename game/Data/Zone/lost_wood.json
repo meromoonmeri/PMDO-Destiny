@@ -56,9 +56,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
-                  "CellY": 4,
-                  "CellWall": 6,
+                  "CellX": 4,
+                  "CellY": 3,
+                  "CellWall": 3,
                   "Wrap": false
                 }
               },
@@ -69,8 +69,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathBranch`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -156,7 +155,16 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "RoomRatio": {
+                    "Min": 80,
+                    "Max": 90
+                  },
+                  "BranchRatio": {
+                    "Min": 0,
+                    "Max": 20
+                  },
+                  "NoForcedBranches": false
                 }
               },
               {
@@ -167,7 +175,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 10,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -640,9 +648,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
+                  "CellX": 4,
                   "CellY": 4,
-                  "CellWall": 6,
+                  "CellWall": 3,
                   "Wrap": false
                 }
               },
@@ -653,8 +661,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathCircle`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -740,7 +747,15 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "CircleRoomRatio": {
+                    "Min": 80,
+                    "Max": 90
+                  },
+                  "Paths": {
+                    "Min": 2,
+                    "Max": 4
+                  }
                 }
               },
               {
@@ -751,7 +766,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 15,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -1224,9 +1239,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
-                  "CellY": 4,
-                  "CellWall": 6,
+                  "CellX": 4,
+                  "CellY": 3,
+                  "CellWall": 4,
                   "Wrap": false
                 }
               },
@@ -1237,8 +1252,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathBranch`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -1324,7 +1338,16 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "RoomRatio": {
+                    "Min": 85,
+                    "Max": 95
+                  },
+                  "BranchRatio": {
+                    "Min": 65,
+                    "Max": 100
+                  },
+                  "NoForcedBranches": false
                 }
               },
               {
@@ -1335,7 +1358,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 15,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -2325,9 +2348,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
+                  "CellX": 4,
                   "CellY": 4,
-                  "CellWall": 6,
+                  "CellWall": 3,
                   "Wrap": false
                 }
               },
@@ -2338,8 +2361,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathGrid`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -2425,7 +2447,9 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "RoomRatio": 90,
+                  "HallRatio": 35
                 }
               },
               {
@@ -2436,7 +2460,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 20,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -4196,9 +4220,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
+                  "CellX": 4,
                   "CellY": 4,
-                  "CellWall": 6,
+                  "CellWall": 3,
                   "Wrap": false
                 }
               },
@@ -4209,8 +4233,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathGrid`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -4296,7 +4319,9 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "RoomRatio": 90,
+                  "HallRatio": 35
                 }
               },
               {
@@ -4307,7 +4332,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 20,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -5037,9 +5062,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
-                  "CellY": 4,
-                  "CellWall": 6,
+                  "CellX": 4,
+                  "CellY": 3,
+                  "CellWall": 4,
                   "Wrap": false
                 }
               },
@@ -5050,8 +5075,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathBranch`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -5137,7 +5161,16 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "RoomRatio": {
+                    "Min": 85,
+                    "Max": 95
+                  },
+                  "BranchRatio": {
+                    "Min": 65,
+                    "Max": 100
+                  },
+                  "NoForcedBranches": false
                 }
               },
               {
@@ -5148,7 +5181,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 15,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -6138,9 +6171,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
+                  "CellX": 4,
                   "CellY": 4,
-                  "CellWall": 6,
+                  "CellWall": 3,
                   "Wrap": false
                 }
               },
@@ -6151,8 +6184,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathCircle`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -6238,7 +6270,15 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "CircleRoomRatio": {
+                    "Min": 80,
+                    "Max": 90
+                  },
+                  "Paths": {
+                    "Min": 2,
+                    "Max": 4
+                  }
                 }
               },
               {
@@ -6249,7 +6289,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 15,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",
@@ -6722,9 +6762,9 @@
                   "$type": "RogueElements.InitGridPlanStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "CellWidth": 10,
                   "CellHeight": 8,
-                  "CellX": 2,
-                  "CellY": 4,
-                  "CellWall": 6,
+                  "CellX": 4,
+                  "CellY": 3,
+                  "CellWall": 3,
                   "Wrap": false
                 }
               },
@@ -6735,8 +6775,7 @@
                   ]
                 },
                 "Value": {
-                  "$type": "RogueElements.GridPathTwoSides`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "GapAxis": 1,
+                  "$type": "RogueElements.GridPathBranch`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
                   "GenericRooms": {
                     "$type": "RogueElements.SpawnList`1[[RogueElements.RoomGen`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements]], RogueElements",
                     "$values": [
@@ -6822,7 +6861,16 @@
                       "$type": "PMDC.LevelGen.ConnectivityRoom, PMDC",
                       "Connection": 1
                     }
-                  ]
+                  ],
+                  "RoomRatio": {
+                    "Min": 80,
+                    "Max": 90
+                  },
+                  "BranchRatio": {
+                    "Min": 0,
+                    "Max": 20
+                  },
+                  "NoForcedBranches": false
                 }
               },
               {
@@ -6833,7 +6881,7 @@
                 },
                 "Value": {
                   "$type": "RogueElements.ConnectGridBranchStep`1[[RogueEssence.LevelGen.MapGenContext, RogueEssence]], RogueElements",
-                  "ConnectPercent": 75,
+                  "ConnectPercent": 10,
                   "Filters": [
                     {
                       "$type": "RogueElements.RoomFilterComponent, RogueElements",

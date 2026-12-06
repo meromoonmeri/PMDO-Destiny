@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Banc de géométrie RogueElements uniquement, pas un test complet PMDO. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS1591;SYSLIB0051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../engine/RogueEssence/RogueElements/RogueElements/**/*.cs" Exclude="**/obj/**;**/bin/**;**/Properties/AssemblyInfo.cs" />
+    <Compile Include="../../../engine/RogueEssence/RogueElements/RogueElements.Examples/Common/BaseMap.cs" />
+    <Compile Include="../../../engine/RogueEssence/RogueElements/RogueElements.Examples/Common/BaseMapGenContext.cs" />
+    <Compile Include="../../../engine/RogueEssence/RogueElements/RogueElements.Examples/Common/Tile.cs" />
+    <Compile Include="../../../engine/RogueEssence/RogueElements/RogueElements.Examples/Common/Stairs*.cs" />
+    <Compile Include="../../../engine/RogueEssence/RogueElements/RogueElements.Examples/Ex4_Stairs/Map*.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>
