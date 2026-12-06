@@ -299,10 +299,9 @@ def main() -> None:
                 errors.append(f"Personality quiz mapped starter missing: {item}")
                 continue
             fluid_assets = [
-                (f"game/Content/Particle/Quiz_Etoile_Particule_{starter.get('EtoileType')}.dir", (24, 24)),
-                (f"game/Content/Object/Quiz_Etoile_Halo_{starter.get('EtoileType')}.dir", (192, 192)),
-                (f"game/Content/Object/Quiz_Etoile_Ondes_{starter.get('EtoileType')}.dir", (224, 224)),
-                (f"game/Content/Object/Quiz_Etoile_Forme_{starter.get('EtoileType')}.dir", (192, 216)),
+                ('game/Content/Object/Quiz_Ruban_Fond_Aura_V5.dir', (320,240)),
+                (f"game/Content/Object/Quiz_Etoile_Aura_{starter.get('EtoileType')}_V3.dir",(320,240)),
+                (f"game/Content/Object/Quiz_Ruban_Forme_{starter.get('EtoileType')}_V4.dir",(192,216)),
             ]
             for rel, tile in fluid_assets:
                 path = ROOT / rel
@@ -315,7 +314,7 @@ def main() -> None:
         quiz_init = quiz_init_path.read_text(encoding='utf-8-sig') if quiz_init_path.is_file() else ''
         for needle in ['INPUT_RIGHT_MOUSE = 30', 'GAME:IsInputDown',
                        'MetaInputManager.MouseLoc', 'GraphicsManager.WindowZoom',
-                       'RogueEssence.Menu.ScriptableMenu', 'FLUIDE_CONVERGENCE = 0.70',
+                       'RogueEssence.Menu.ScriptableMenu', 'etat.charge>=420', 'Quiz_Ruban_Fond_Aura_V5', 'SOUND:FadeOutBattleSE',
                        'Quelqu’un comme toi serait ', "UI:SetSpeaker('', false, starter.espece"]:
             if needle not in quiz_init:
                 errors.append(f'Personality quiz reveal is incomplete: missing {needle!r}')
@@ -323,7 +322,7 @@ def main() -> None:
             errors.append('Personality quiz questions must be shown without a progress prefix')
         for forbidden in ['UI:WaitShowBG', 'UI:WaitHideBG', 'UI:TextPopUp']:
             if forbidden in quiz_init:
-                errors.append(f'Personality quiz reveal must keep its base background and dialogue-only prompt: {forbidden}')
+                errors.append(f'Personality quiz reveal must keep its map data and dialogue-only prompt: {forbidden}')
         if list((ROOT / 'game/Content/BG').glob('Quiz_Etoile*.dir')):
             errors.append('Legacy full-screen quiz star backgrounds must not be shipped')
     except Exception as exc:

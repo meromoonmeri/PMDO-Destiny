@@ -11,7 +11,7 @@ zone = json.loads((GAME / 'Data/Zone/lost_wood.json').read_text(encoding='utf-8-
 segments = zone['Segments']
 assert len(segments) == 2
 floors = segments[0]['Floors']
-assert len(floors) == 7
+assert len(floors) == 4
 for n, floor in enumerate(floors, 1):
     assert floor['$type'].startswith('RogueEssence.LevelGen.GridFloorGen')
     steps = floor['GenSteps']
@@ -26,15 +26,15 @@ for n, floor in enumerate(floors, 1):
 
 # Le segment 1 est le chemin du retour : mêmes générateurs, ordre inverse.
 reverse_floors = segments[1]['Floors']
-assert len(reverse_floors) == 7
+assert len(reverse_floors) == 4
 for n, floor in enumerate(reverse_floors, 1):
     events = [s['Value'] for s in floor['GenSteps']
               if s['Value']['$type'].startswith('RogueEssence.LevelGen.MapEffectStep')]
     starts = events[0]['Effect']['OnMapStarts']
-    assert starts[0]['Value']['ArgTable'] == '{ Etage = %d }' % (8 - n)
+    assert starts[0]['Value']['ArgTable'] == '{ Etage = %d }' % (5 - n)
 
-# Convention PMDO : l'aller monte en 1F→7F avec stairs_go_up,
-# le retour descend en étages négatifs B1F→B7F avec stairs_go_down.
+# Convention PMDO : l'aller monte en 1F→4F avec stairs_go_up,
+# le retour descend en étages négatifs B1F→B4F avec stairs_go_down.
 def _find_steps(node, needle):
     found = []
     if isinstance(node, dict):
@@ -64,8 +64,8 @@ for segment in segments:
 assert floor_names == ['Bois Perdus\n{0}F', 'Bois Perdus\nB{0}F']
 for segment, expected_stairs in ((segments[0], 'stairs_go_up'), (segments[1], 'stairs_go_down')):
     stairs_steps = _find_steps(segment['Floors'], 'FloorStairsStep')
-    assert len(stairs_steps) == 7
-    assert [step['Exits'][0]['Tile']['ID'] for step in stairs_steps] == [expected_stairs] * 7
+    assert len(stairs_steps) == 4
+    assert [step['Exits'][0]['Tile']['ID'] for step in stairs_steps] == [expected_stairs] * 4
 assert _count_strings(segments[0]['Floors'], 'stairs_secret_up') == 2
 assert _count_strings(segments[1]['Floors'], 'stairs_secret_down') == 2
 assert _count_strings(segments[1]['Floors'], 'stairs_secret_up') == 0
@@ -577,7 +577,7 @@ for _ground_path in sorted((GAME / 'Data/Ground').glob('*.rsground')):
 for _lua_path in sorted((GAME / 'Data/Script/destiny').rglob('*.lua')):
     assert 'ScrollEdge.Blank' not in _lua_path.read_text(encoding='utf-8'), _lua_path
 
-print('OK : prologue, aller, retour inverse 7→1, arrivée au jour, Team Dazzling (social + combat), tutoriel et statue.')
+print('OK : prologue, aller, retour inverse 4→1, arrivée au jour, Team Dazzling (social + combat), tutoriel et statue.')
 
 # couleur de l’interface : réglage natif et persistant du menu Options,
 # sans aucun mod séparé. Le vert reste le thème par défaut (feuilles de

@@ -1,3 +1,5 @@
+> **Historique du décor précédent.** Le biome actif passe à la variante Fleurs nocturnes. Les lucioles sont conservées ; ruines et galets ne sont plus placés. Voir [la mise à jour](BOIS_PERDUS_FLEURS_NOCTURNES.md). Les contrôles décrits ci-dessous portent sur l’ancienne version.
+
 # Lost Wood — forêt aux lucioles et ruines
 
 Les sept étages conservent leurs leçons françaises, leurs rencontres, leurs événements particuliers et `Tiny Woods.ogg`. La génération utilise deux rives et une rivière : les passages de sol traversent l'eau, tandis que des galets décoratifs apparaissent sur l'eau près des berges. L'eau reste bloquée pour les déplacements ordinaires. Les sentiers sont sur une couche sous les personnages et ne changent pas les collisions.

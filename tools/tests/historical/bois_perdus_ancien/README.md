@@ -1,0 +1,1 @@
+Contrats historiques des ruines et du biome precedent. Non executables sur la variante Fleurs nocturnes 4+4. Remplaces dans la CI par test_bois_perdus_fleurs.py (pixels, raccords, animation) et test_bois_perdus_4_etages.py (parcours). Code conserve sans le faire passer artificiellement.

@@ -73,23 +73,27 @@ function SINGLE_CHAR_SCRIPT.DestinyLostWoodLesson(owner, ownerChar, context, arg
   if context.User ~= GAME:GetPlayerPartyMember(GAME:GetTeamLeaderIndex()) then return end
   if not SV.Destiny or SV.Destiny.LostWoodTrip ~= 'aller' then return end
   local etage = tonumber(args.Etage)
-  if etage == nil or lecon(etage) == nil then return end
-  SV.Destiny.LostWoodLessonsSeen = SV.Destiny.LostWoodLessonsSeen or {}
+  if etage == nil or etage < 1 or etage > 4 or etage % 1 ~= 0 then return end
+  SV.Destiny.LostWoodLessonsSeen4 = SV.Destiny.LostWoodLessonsSeen4 or {}
   local cle = tostring(etage)
-  if SV.Destiny.LostWoodLessonsSeen[cle] then return end
+  if SV.Destiny.LostWoodLessonsSeen4[cle] then return end
 
   -- OnMapStarts est déclenché pour chaque personnage ; comme dans le modèle
   -- de leçons, on ne programme qu'une seule coroutine pour le meneur.
   GAME:QueueLeaderEvent(function()
-    if SV.Destiny.LostWoodLessonsSeen[cle] then return end
+    if SV.Destiny.LostWoodLessonsSeen4[cle] then return end
     GAME:WaitFrames(15)
     -- Aucun locuteur : la page d'aide appartient au donjon, pas au meneur.
     UI:ResetSpeaker()
-    for _, texte in ipairs(lecon(etage)) do UI:WaitShowDialogue(texte) end
+    -- Les sept leçons restent intégrales, réparties sur quatre étages.
+    local groupes = { {1}, {2, 3}, {4, 5}, {6, 7} }
+    for _, numero in ipairs(groupes[etage]) do
+      for _, texte in ipairs(lecon(numero)) do UI:WaitShowDialogue(texte) end
+    end
     UI:ResetSpeaker()
-    -- Marquer après la dernière page : une interruption ne perd pas la leçon.
-    SV.Destiny.LostWoodLessonsSeen[cle] = true
-    if etage == 7 then SV.Destiny.LostWoodTutorialDone = true end
+    -- Marquer après toutes les pages : une interruption ne perd pas la leçon.
+    SV.Destiny.LostWoodLessonsSeen4[cle] = true
+    if etage == 4 then SV.Destiny.LostWoodTutorialDone = true end
     GAME:WaitFrames(10)
   end)
 end

@@ -5,10 +5,9 @@ Contrôle, sans lancer PMDO :
   * 20 questions synchronisées en JSON, réponses de 2 à 5 choix ;
   * aucun compteur de progression dans les textes visibles ;
   * les 16 natures gagnent leur test ciblé ;
-  * chaque starter conclu a ses quatre calques VFX transparents
-    (particules, halo, ondes et étoile en 73 poses), sans fond de secours ;
+  * chaque starter conclu possède son ruban V4/aura V3 et le fond EoS temporaire ;
   * format binaire des DirSheet et alpha prémultiplié des sprites ;
-  * présence du suivi de la souris, du clic droit, du portrait et de la
+  * présence du maintien/relâchement, du clic droit, du portrait et de la
     phrase finale dans le Lua.
 """
 from __future__ import annotations
@@ -133,61 +132,25 @@ def main() -> int:
         needed_types.add(asset_type)
     check(not missing_assets, f"starters conclus et types d'étoile présents ({len(needed_types)} types)")
 
-    missing_fluid = []
-    for asset_type in sorted(t for t in needed_types if t):
-        for path in (
-            PARTICLE_DIR / f"Quiz_Etoile_Particule_{asset_type}.dir",
-            OBJECT_DIR / f"Quiz_Etoile_Halo_{asset_type}.dir",
-            OBJECT_DIR / f"Quiz_Etoile_Ondes_{asset_type}.dir",
-            OBJECT_DIR / f"Quiz_Etoile_Forme_{asset_type}.dir",
-        ):
-            if not path.exists():
-                missing_fluid.append(str(path))
-    check(not missing_fluid, "particules, halo, ondes et étoile présents pour chaque type conclu")
-
-    legacy_backgrounds = sorted((GAME / "Content/BG").glob("Quiz_Etoile*.dir"))
-    check(not legacy_backgrounds, "aucun ancien fond plein écran du quiz conservé")
-
-    fluid_specs = []
-    for asset_type in sorted(t for t in needed_types if t):
-        fluid_specs.extend([
-            (PARTICLE_DIR / f"Quiz_Etoile_Particule_{asset_type}.dir", (144, 96), (24, 24, 0, 24), True),
-            (OBJECT_DIR / f"Quiz_Etoile_Halo_{asset_type}.dir", (1728, 1728), (192, 192, 0, 81), True),
-            (OBJECT_DIR / f"Quiz_Etoile_Ondes_{asset_type}.dir", (1344, 1344), (224, 224, 0, 36), True),
-            (OBJECT_DIR / f"Quiz_Etoile_Forme_{asset_type}.dir", (1536, 2160), (192, 216, 0, 73), True),
-        ])
-    bad_fluid = []
-    bad_premultiply = []
-    fluid_atlases = {}
-    for path, atlas_size, trailer_expected, needs_premultiply in fluid_specs:
+    specs = [(OBJECT_DIR / 'Quiz_Ruban_Fond_Aura_V5.dir', (320,240,0,97))]
+    for asset_type in sorted(needed_types | {'Normal'}):
+        specs += [(OBJECT_DIR / f'Quiz_Ruban_Forme_{asset_type}_V4.dir',(192,216,0,97)),
+                  (OBJECT_DIR / f'Quiz_Etoile_Aura_{asset_type}_V3.dir',(320,240,0,96))]
+    for path, expected in specs:
         try:
-            im, trailer = read_dirsheet(path)
-            fluid_atlases[path.name] = im
-            if im.size != atlas_size or trailer != trailer_expected:
-                bad_fluid.append(path.name)
-            if needs_premultiply and not premultiplied_ok(im):
-                bad_premultiply.append(path.name)
-        except Exception:
-            bad_fluid.append(path.name)
-    check(not bad_fluid, "formats DirSheet fluides : 24 poses particule, 81 halo, 36 ondes, 73 étoile" +
-          (f" — KO: {bad_fluid}" if bad_fluid else ""))
-    check(not bad_premultiply, "alpha prémultiplié des sprites fluides" +
-          (f" — KO: {bad_premultiply}" if bad_premultiply else ""))
-
-    growth_ok = True
-    for asset_type in sorted(t for t in needed_types if t):
-        try:
-            halo = fluid_atlases[f"Quiz_Etoile_Halo_{asset_type}.dir"]
-            star = fluid_atlases[f"Quiz_Etoile_Forme_{asset_type}.dir"]
-            halo_values = [frame_alpha_sum(halo, f, 192, 192) for f in (0, 20, 40, 60, 80)]
-            star_values = [frame_alpha_sum(star, f, 192, 216) for f in (0, 14, 28, 42, 56, 72)]
-            if not (star_values[0] == 0 and
-                    all(b > a for a, b in zip(halo_values, halo_values[1:])) and
-                    all(b > a for a, b in zip(star_values, star_values[1:]))):
-                growth_ok = False
-        except Exception:
-            growth_ok = False
-    check(growth_ok, "halo et matérialisation de l'étoile progressent sans pose vide intermédiaire")
+            im,trailer=read_dirsheet(path)
+            w,h,_,count=expected
+            check(trailer==expected and im.size==(w*8,h*((count+7)//8)), f'format V3 : {path.name}')
+            check(premultiplied_ok(im), f'alpha prémultiplié : {path.name}')
+            if 'Fond' in path.name:
+                # Chaque pose du fond doit couvrir intégralement le canevas.
+                check(all(frame_alpha_sum(im,i,w,h)==w*h*255 for i in range(count)), 'fond V3 opaque à toutes les poses')
+            elif 'Forme' in path.name:
+                check(frame_alpha_sum(im,0,w,h)==0 and all(frame_alpha_sum(im,i,w,h)>0 for i in range(1,count)), f'aucune pose vide intermédiaire : {path.name}')
+        except Exception as exc:
+            check(False,f'{path.name}: {exc}')
+    for sound in ('Toucher','Souffle','Pret','Revelation'):
+        check((GAME / f'Content/Sound/Battle/Destiny_Quiz_Etoile_{sound}_V3.ogg').is_file(), f'son V3 {sound}')
 
     init = INIT.read_text(encoding="utf-8")
     init_visible = visible_lua_without_comments(INIT)
@@ -198,21 +161,20 @@ def main() -> int:
           "point d'ancrage lu à la souris et converti en 320×240")
     check("RogueEssence.Menu.ScriptableMenu" in init and "UI:SetCustomMenu(hote)" in init,
           "menu scriptable mis à jour à chaque frame")
-    check("Quiz_Etoile_Particule_" in init and "Quiz_Etoile_Halo_" in init and
-          "Quiz_Etoile_Ondes_" in init and "Quiz_Etoile_Forme_" in init,
-          "particules, halo, ondes et étoile dessinés séparément au point du clic")
-    check("FLUIDE_CONVERGENCE = 0.70" in init and "etat.progression > FLUIDE_CONVERGENCE" in init,
-          "l'étoile ne se matérialise qu'après la convergence des particules")
-    check("StartFrame = pose_etoile" in init and "EndFrame = pose_etoile" in init,
-          "parcours fluide des poses de matérialisation et de scintillement")
-    check("clic_droit and not etat.clic_droit_precedent" in init,
-          "ancrage immédiat au point où le clic droit commence")
+    check('Quiz_Ruban_Fond_Aura_V5' in init and 'Quiz_Etoile_Aura_' in init and 'Quiz_Ruban_Forme_' in init,
+          'fond EoS, ruban V4 et aura V3')
+    check('etat.charge>=420' in init and "etat.etape='attente';etat.charge=0;souffle(false)" in init,
+          'maintien continu de sept secondes et reprise si relâchement anticipé')
+    check('not brut or etat.secours' in init and 'etat.delai>=45' in init,
+          'relâchement obligatoire après la lecture, avec respiration')
+    check('SOUND:LoopBattleSE' in init and 'SOUND:FadeOutBattleSE' in init,
+          'boucle sonore arrêtée avec fondu')
     check("UI:WaitShowBG" not in init and "UI:WaitHideBG" not in init,
-          "le fond de base du quiz n'est jamais remplacé")
+          "la carte de base reste intacte ; fond temporaire contenu dans le menu")
     check("UI:TextPopUp" not in init,
           "aucune consigne ni symbole de souris en surimpression en bas")
-    check("clic droit[color] sans le relâcher" in init,
-          "la consigne du clic droit est donnée dans la boîte de dialogue")
+    check("Relâche quand il scintille" in init,
+          "la consigne maintien/relâchement est donnée dans le dialogue")
     check("Quelqu’un comme toi serait " in init, "phrase finale demandée")
     check("UI:SetSpeaker('', false, starter.espece, starter.forme" in init,
           "portrait du starter avant sa création")

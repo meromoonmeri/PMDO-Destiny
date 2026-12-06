@@ -5,16 +5,16 @@
      Flux (schéma de sélection complet, code entièrement rédigé pour
      PMD Destiny) :
        purge de l'équipe par défaut → 20 questions sans compteur affiché
-       → nature (max de points, réponses récentes en départage) → étoile
-       déjà formée mais sans couleur, puis clic du joueur : l'animation de
-       couleur jaillit au point cliqué, teintée selon le type du starter
+       → nature (max de points, réponses récentes en départage) → ruban
+       incolore sur fond bleu EoS, maintien puis relâchement du joueur :
+       révélation centrée, teintée selon le type du starter
        → recommandation selon la nature ou choix libre
        → sexe → talent → confirmation → choix du partenaire (pool complet, espèce
        différente du héros) → sexe + talent du partenaire → NOM du
        partenaire (NameMenu + confirmation) → la faille du rêve : héros
        endormi dans la prairie du réveil (zrv2_zone_reveil_nuit), puis scène
        du partenaire sur cliffdaytest (version nuit) → donjon Bois Perdus
-       (7 étages) → retrouvailles dans la même prairie.
+       (4 étages à l’aller, 4 au retour) → retrouvailles dans la même prairie.
      Données : questions et recommandations dans quiz_data.lua ; 85 choix
      source dans starters_source.lua, plus les choix Destiny sans doublon.
 ]]
@@ -34,23 +34,6 @@ local INPUT_CONFIRM = 0
 local INPUT_LEFT_MOUSE = 29
 local INPUT_RIGHT_MOUSE = 30
 local CHARGE_MAX = 150 -- secours sans VFX : environ 2,5 s à 60 images/s
-
--- Animation fluide : progression continue calculée à chaque frame, sans
--- jamais remplacer le fond Dream de la carte. Les particules ont toutes
--- rejoint le point à 70 % ; l'étoile ne commence donc à se matérialiser
--- qu'après cette convergence. Les ondes bouclent à leur propre rythme,
--- le halo suit la charge et l'étoile finit par seize poses scintillantes.
-local FLUIDE_FRAMES = 192 -- environ 3,2 secondes de maintien à 60 images/s
-local FLUIDE_CONVERGENCE = 0.70
-local FLUIDE_PARTICULES = 72
-local FLUIDE_HALO_POSES = 81
-local FLUIDE_ONDES_POSES = 36
-local FLUIDE_ETOILE_POSES = 73
-local FLUIDE_ETOILE_MATERISATION_FIN = 56
-local FLUIDE_HALO_TAILLE = 192
-local FLUIDE_ONDES_TAILLE = 224
-local FLUIDE_PARTICULE_TAILLE = 24
-local FLUIDE_ETOILE_L, FLUIDE_ETOILE_H = 192, 216
 
 -- ----------------------------------------------------------------- helpers
 
@@ -215,506 +198,159 @@ end
 -- Le menu hôte est placé entièrement hors écran. L'overlay plein écran est
 -- volontairement débordant (-16 en x/y) afin qu'un sprite centré ou presque
 -- sur le point de la souris ne soit pas coupé par la zone du menu.
+-- V4 : ruban d'aura EoS adapté, rendue en banques natives PMDO.
+-- Le fond opaque est un calque de menu temporaire : la carte Dream reste intacte.
+-- Provenances : art/source/ruban_aura_v4/ et art/source/quiz_etoile_v3/.
 local function former_etoile_fluide(starter, options)
   options = options or {}
-  -- Phase « incolore » : l'étoile sans couleur (assets « Normal ») apparaît
-  -- d'abord au centre du rêve. Chaque clic ou maintien du joueur envoie des
-  -- ondes et éclats en répercussion avant de déclencher la couleur (phase « auto »).
-  local type_slug = starter.etoile_type or 'Normal'
-  if options.incolore then type_slug = 'Normal' end
-  local etat = {
-    progression = options.incolore and (FLUIDE_CONVERGENCE + 0.01) or 0,
-    aura_resonance = 0,
-    repercussion = 0,
-    clic_ondes_frame = -1,
-    maintien_ondes_cd = 0,
-    climax_frames = 0,
-    temps = 0,
-    frames = 0,
-    final_frames = 0,
-    ancre_x = 160,
-    ancre_y = 102,
-    clic_x = 160,
-    clic_y = 102,
-    ancre_prete = false,
-    clic_droit_precedent = false,
-    clic_gauche_precedent = false,
-    clic_arme = false,
-    clic_gauche_arme = false,
-    confirmer_precedent = false,
-    confirmer_arme = false,
-    phase_incolore = options.incolore == true,
-    auto_couleur = options.auto == true,
-    entree_vue = false,
-    mode_secours = false,
-    son_materisation = false,
-    ferme = false,
-    termine = false,
-    erreur = false,
-    pose_halo = -1,
-    pose_etoile = -1,
-    pose_clic_ondes = -1,
-    ondes_anim = nil,
-    ondes_element = nil,
-    clic_ondes_anim = nil,
-    clic_ondes_element = nil,
-    halo_anim = nil,
-    halo_element = nil,
-    etoile_anim = nil,
-    etoile_element = nil,
-    indice_element = nil,
-  }
-
-  -- Particules déterministes : chaque type garde la même constellation
-  -- d'une session à l'autre, sans dépendre du hasard global du jeu.
-  local base_hasard = 17.31
-  for i = 1, #type_slug do
-    base_hasard = base_hasard + string.byte(type_slug, i) * 0.731
+  local incolore = options.incolore == true
+  local type_slug = incolore and 'Normal' or (starter.etoile_type or 'Normal')
+  local palettes = {Normal=true, Feu=true, Eau=true, Plante=true, Electrik=true, Glace=true, Tenebres=true}
+  if not palettes[type_slug] then type_slug = 'Normal' end
+  local etat = {frames=0, charge=0, delai=0, etape=incolore and 'apparition' or 'revelation',
+    arme=false, entree_vue=false, secours=false, ferme=false, termine=false, erreur=false,
+    fond_pose=-1, forme_pose=-1, aura_pose=-1, souffle=false}
+  local fond, forme, aura, fond_anim, forme_anim, aura_anim
+  local diagnostics = {}
+  local function signaler(etape, err)
+    if diagnostics[etape] then return end
+    diagnostics[etape] = true
+    print('[Destiny] ruban V4 (' .. etape .. ') : ' .. tostring(err))
   end
-  local function hasard(n)
-    local v = math.sin(base_hasard + n * 12.9898) * 43758.5453
-    return v - math.floor(v)
+  local function son(nom)
+    local ok, err = pcall(function() SOUND:PlayBattleSE('Destiny_Quiz_Etoile_' .. nom .. '_V3') end)
+    if not ok then signaler('son ' .. nom, err) end
   end
-
-  local particules = {}
-  for i = 1, FLUIDE_PARTICULES do
-    particules[i] = {
-      angle = hasard(i * 7 + 1) * math.pi * 2,
-      rayon = 82 + hasard(i * 7 + 2) * 82,
-      depart = hasard(i * 7 + 3) * 0.12,
-      arrivee = 0.48 + hasard(i * 7 + 4) * 0.20, -- toutes arrivent avant 0,70
-      rotation = 0.45 + hasard(i * 7 + 5) * 1.35,
-      orbite = 0.22 + hasard(i * 7 + 6) * 0.38,
-      anneau = 50 + hasard(i * 7 + 7) * 34,
-      phase = (i - 1) % 16,
-      element = nil,
-    }
+  local function souffle(actif)
+    if actif == etat.souffle then return end
+    etat.souffle = actif
+    local ok, err = pcall(function()
+      if actif then SOUND:LoopBattleSE('Destiny_Quiz_Etoile_Souffle_V3')
+      else SOUND:FadeOutBattleSE('Destiny_Quiz_Etoile_Souffle_V3', 10) end
+    end)
+    if not ok then signaler('boucle sonore', err) end
   end
-
-  local fermer
-  fermer = function()
+  local function fermer()
     if etat.ferme then return end
+    souffle(false)
     etat.ferme = true
-    local ok = pcall(function() _MENU:RemoveMenu() end)
-    if not ok then etat.erreur = true end
+    local ok, err = pcall(function() _MENU:RemoveMenu() end)
+    if not ok then etat.erreur=true;signaler('fermeture',err) end
   end
-
-  -- Les coordonnées d'un MenuDirTex sont relatives au SummaryMenu, lui-même
-  -- dessiné depuis (-16, -16). On ajoute donc 16 pour obtenir un sprite
-  -- centré sur les coordonnées écran réelles demandées.
-  local function placer_elements()
-    if etat.ondes_element == nil or etat.halo_element == nil or etat.etoile_element == nil then return end
-    local cx, cy = etat.ancre_x, etat.ancre_y
-    if etat.phase_incolore then
-      -- Flottement doux façon ruban d'aura + léger sursaut à chaque clic.
-      cy = 102 + math.sin(etat.temps * 2.4) * 2.5
-      if etat.repercussion > 0 then
-        cy = cy - 2.2 * math.sin(etat.repercussion * math.pi)
-      end
-    end
-
-    etat.ondes_element.Loc = RogueElements.Loc(
-      math.floor(cx - FLUIDE_ONDES_TAILLE / 2 + 16 + 0.5),
-      math.floor(cy - FLUIDE_ONDES_TAILLE / 2 + 16 + 0.5))
-    etat.halo_element.Loc = RogueElements.Loc(
-      math.floor(cx - FLUIDE_HALO_TAILLE / 2 + 16 + 0.5),
-      math.floor(cy - FLUIDE_HALO_TAILLE / 2 + 16 + 0.5))
-    etat.etoile_element.Loc = RogueElements.Loc(
-      math.floor(cx - FLUIDE_ETOILE_L / 2 + 16 + 0.5),
-      math.floor(cy - FLUIDE_ETOILE_H / 2 + 16 + 0.5))
-
-    if etat.clic_ondes_element ~= nil and etat.clic_ondes_anim ~= nil then
-      if etat.clic_ondes_frame >= 0 and etat.clic_ondes_frame < FLUIDE_ONDES_POSES then
-        local pose_clic = math.floor(etat.clic_ondes_frame)
-        if pose_clic ~= etat.pose_clic_ondes then
-          etat.clic_ondes_anim.StartFrame = pose_clic
-          etat.clic_ondes_anim.EndFrame = pose_clic
-          etat.pose_clic_ondes = pose_clic
-        end
-        etat.clic_ondes_element.Loc = RogueElements.Loc(
-          math.floor(etat.clic_x - FLUIDE_ONDES_TAILLE / 2 + 16 + 0.5),
-          math.floor(etat.clic_y - FLUIDE_ONDES_TAILLE / 2 + 16 + 0.5))
-      else
-        etat.clic_ondes_element.Loc = RogueElements.Loc(-500, -500)
-      end
-    end
-
-    -- Halo : une pose par frame de progression, avec un sursaut lumineux à
-    -- chaque répercussion de clic pendant la phase incolore.
-    local halo_t
-    if etat.phase_incolore then
-      halo_t = 0.22 + 0.34 * etat.aura_resonance + 0.44 * etat.repercussion
-        + 0.05 * math.sin(etat.temps * 3.0)
-      halo_t = borner(halo_t, 0.08, 1.0)
-    elseif etat.final_frames > 0 then
-      halo_t = 0.82 + 0.12 * math.sin(etat.final_frames * 0.16)
-    else
-      halo_t = 0.08 + 0.92 * etat.progression
-    end
-    local pose_halo = borner(math.floor(halo_t * (FLUIDE_HALO_POSES - 1) + 0.5),
-      0, FLUIDE_HALO_POSES - 1)
-    if pose_halo ~= etat.pose_halo then
-      etat.halo_anim.StartFrame = pose_halo
-      etat.halo_anim.EndFrame = pose_halo
-      etat.pose_halo = pose_halo
-    end
-
-    -- Étoile : invisible tant que la convergence n'est pas terminée.
-    -- Les poses 1 à 56 la matérialisent ; les poses 57 à 72 forment ensuite
-    -- une courte boucle de scintillement pendant le maintien final.
-    local pose_etoile = 0
-    if etat.phase_incolore and etat.progression >= 1 then
-      local poses_finales = FLUIDE_ETOILE_POSES - FLUIDE_ETOILE_MATERISATION_FIN - 1
-      local pas = etat.repercussion > 0 and 2 or 4
-      pose_etoile = FLUIDE_ETOILE_MATERISATION_FIN + 1 +
-        (math.floor(etat.frames / pas) % poses_finales)
-    elseif etat.final_frames > 0 then
-      local poses_finales = FLUIDE_ETOILE_POSES - FLUIDE_ETOILE_MATERISATION_FIN - 1
-      pose_etoile = FLUIDE_ETOILE_MATERISATION_FIN + 1 +
-        (math.floor(etat.final_frames / 3) % poses_finales)
-    elseif etat.progression > FLUIDE_CONVERGENCE then
-      local t = (etat.progression - FLUIDE_CONVERGENCE) / (1 - FLUIDE_CONVERGENCE)
-      pose_etoile = 1 + math.floor(t * (FLUIDE_ETOILE_MATERISATION_FIN - 1) + 0.5)
-    end
-    if pose_etoile ~= etat.pose_etoile then
-      etat.etoile_anim.StartFrame = pose_etoile
-      etat.etoile_anim.EndFrame = pose_etoile
-      etat.pose_etoile = pose_etoile
-    end
-
-    for _, p in ipairs(particules) do
-      if p.element ~= nil then
-        local px, py
-        if etat.phase_incolore then
-          -- Orbite calme autour de l'étoile vierge + onde de répercussion
-          -- radiale qui projette les éclats à chaque clic du joueur.
-          local bt = math.min(1, etat.frames / 28)
-          local onde_choc = etat.repercussion > 0 and (28 * math.sin(etat.repercussion * math.pi)) or 0
-          local resserrement = etat.climax_frames > 0 and math.max(0.15, 1 - (etat.climax_frames / 18) * 0.85) or 1
-          local rayon = (p.anneau * (0.45 + 0.55 * bt) + onde_choc) * resserrement
-          local angle = p.angle + p.rotation + etat.temps * (0.45 + p.orbite + etat.aura_resonance * 0.8)
-          local centre_x = cx + (etat.clic_x - cx) * etat.repercussion * 0.25
-          local centre_y = cy + (etat.clic_y - cy) * etat.repercussion * 0.25
-          px = centre_x + math.cos(angle) * rayon
-          py = centre_y + math.sin(angle) * rayon * 0.78
-        else
-          local locale = 0
-          if etat.progression > p.depart then
-            locale = math.min(1, (etat.progression - p.depart) / (p.arrivee - p.depart))
-          end
-          -- Smoothstep : les particules restent réparties au début, puis
-          -- accélèrent et ralentissent juste avant le point de convergence.
-          local ease = locale * locale * (3 - 2 * locale)
-          local rayon = p.rayon * (1 - ease)
-          local angle = p.angle + p.rotation * ease + etat.temps * p.orbite * (1 - ease)
-
-          if etat.final_frames > 0 then
-            -- Après la formation, les étincelles ressortent en douceur et
-            -- tournent en anneau autour de l'étoile au lieu de disparaître.
-            local ft = math.min(1, etat.final_frames / 50)
-            local fe = 1 - (1 - ft) ^ 3
-            rayon = p.anneau * fe
-            angle = p.angle + p.rotation + etat.final_frames * 0.012 * (0.6 + p.orbite)
-          end
-
-          px = cx + math.cos(angle) * rayon
-          py = cy + math.sin(angle) * rayon * 0.76
-        end
-        p.element.Loc = RogueElements.Loc(
-          math.floor(px - FLUIDE_PARTICULE_TAILLE / 2 + 16 + 0.5),
-          math.floor(py - FLUIDE_PARTICULE_TAILLE / 2 + 16 + 0.5))
-      end
+  local function pose(anim, valeur, cle)
+    if etat[cle] ~= valeur then
+      anim.StartFrame=valeur;anim.EndFrame=valeur;etat[cle]=valeur
     end
   end
-
-  local function declencher_repercussion(rx, ry, sonore)
-    etat.clic_x = borner(rx or 160, 24, 296)
-    etat.clic_y = borner(ry or 102, 24, 200)
-    etat.repercussion = 1.0
-    etat.clic_ondes_frame = 0
-    if sonore then
-      pcall(function() SOUND:PlaySE('Menu/Skip') end)
+  local function afficher()
+    local fp, sp, ap = 0, 25, 0
+    if etat.etape == 'apparition' then
+      sp=math.max(1,math.min(24,etat.frames));ap=0
+    elseif etat.etape == 'maintien' then
+      fp=1+math.min(47,math.floor(etat.charge/420*47))
+      sp=25+math.floor(etat.frames/2)%24
+      ap=math.floor(etat.frames/2)%48
+    elseif etat.etape == 'pret' then
+      fp=49+math.floor(etat.delai/3)%16
+      sp=25+math.floor(etat.frames/2)%24
+      ap=72+math.floor(etat.frames/3)%24
+    elseif etat.etape == 'revelation' then
+      local t=etat.frames
+      fp=65+math.min(15,math.floor(t/2))
+      sp=49+math.min(31,math.floor(t/2))
+      if t>=64 then sp=81+math.floor((t-64)/3)%16 end
+      ap=t<48 and (48+math.min(23,math.floor(t/2))) or (72+math.floor(t/3)%24)
     end
+    pose(fond_anim,fp,'fond_pose');pose(forme_anim,sp,'forme_pose');pose(aura_anim,ap,'aura_pose')
+    -- En attente, pas de cercles tournants : l'objet reste lisible comme le ruban.
+    aura.Loc = (etat.etape=='attente' or etat.etape=='apparition') and
+      RogueElements.Loc(-500,-500) or RogueElements.Loc(16,16)
   end
-
   local function maj_interne()
-    if etat.ferme then return end
-
-    etat.frames = etat.frames + 1
-    etat.temps = etat.temps + (1 / 60)
-
-    local mx, my, souris_ok = souris_ecran()
-    local clic_droit = entree_maintenue(INPUT_RIGHT_MOUSE)
-    local clic_gauche = entree_maintenue(INPUT_LEFT_MOUSE)
-    local confirmer_brut = entree_maintenue(INPUT_CONFIRM)
-    -- Exiger un relâchement préalable après la voice-over précédente pour
-    -- ne pas consommer le clic/Confirm qui vient de fermer le texte.
-    if not confirmer_brut then etat.confirmer_arme = true end
-    if not clic_droit then etat.clic_arme = true end
-    if not clic_gauche then etat.clic_gauche_arme = true end
-    local confirmer = confirmer_brut and etat.confirmer_arme
-    local droit_actif = clic_droit and etat.clic_arme
-    local gauche_actif = clic_gauche and etat.clic_gauche_arme
-
-    if droit_actif or gauche_actif or confirmer then etat.entree_vue = true end
-    if etat.frames >= 2700 and not etat.entree_vue then etat.mode_secours = true end
-    local maintenu = droit_actif or gauche_actif or confirmer or etat.mode_secours or etat.auto_couleur
-
-    -- Phase incolore : l'étoile vierge se matérialise d'abord au centre, puis
-    -- chaque clic (gauche/droit/Confirm) produit une onde de répercussion et
-    -- charge l'aura avant de libérer la couleur du starter.
-    if etat.phase_incolore then
-      if etat.progression < 1 then
-        etat.progression = math.min(1, etat.progression + ((1 - FLUIDE_CONVERGENCE) / 26))
-      end
-
-      if etat.repercussion > 0 then
-        etat.repercussion = math.max(0, etat.repercussion - (1 / 28))
-      end
-      if etat.clic_ondes_frame >= 0 then
-        etat.clic_ondes_frame = etat.clic_ondes_frame + 1.35
-        if etat.clic_ondes_frame >= FLUIDE_ONDES_POSES then
-          etat.clic_ondes_frame = -1
-        end
-      end
-
-      if etat.climax_frames > 0 then
-        etat.climax_frames = etat.climax_frames + 1
-        if etat.climax_frames >= 18 then
-          etat.ancre_x, etat.ancre_y = etat.clic_x, etat.clic_y
-          etat.termine = true
-          placer_elements()
-          fermer()
-          return
-        end
-        placer_elements()
-        return
-      end
-
-      local appui_droit = clic_droit and not etat.clic_droit_precedent and etat.clic_arme
-      local appui_gauche = clic_gauche and not etat.clic_gauche_precedent and etat.clic_gauche_arme
-      local appui_conf = confirmer and not etat.confirmer_precedent
-      etat.clic_droit_precedent = clic_droit
-      etat.clic_gauche_precedent = clic_gauche
-      etat.confirmer_precedent = confirmer
-
-      local rx, ry = 160, 102
-      if souris_ok and (droit_actif or gauche_actif) then
-        rx, ry = mx, my
-      end
-
-      if appui_droit or appui_gauche or appui_conf then
-        etat.aura_resonance = math.min(1, etat.aura_resonance + 0.34)
-        declencher_repercussion(rx, ry, etat.aura_resonance < 1)
-        etat.maintien_ondes_cd = 22
-      elseif droit_actif or gauche_actif or confirmer then
-        etat.aura_resonance = math.min(1, etat.aura_resonance + (1 / 120))
-        etat.maintien_ondes_cd = etat.maintien_ondes_cd - 1
-        if etat.maintien_ondes_cd <= 0 then
-          declencher_repercussion(rx, ry, etat.aura_resonance < 1)
-          etat.maintien_ondes_cd = 22
-        end
-      elseif etat.mode_secours then
-        etat.aura_resonance = math.min(1, etat.aura_resonance + (1 / 90))
-        if etat.frames % 28 == 0 then
-          declencher_repercussion(160, 102, false)
-        end
-      else
-        etat.aura_resonance = math.max(0, etat.aura_resonance - (0.08 / 120))
-      end
-
-      if etat.aura_resonance >= 1 then
-        etat.climax_frames = 1
-        declencher_repercussion(etat.clic_x, etat.clic_y, false)
-        if etat.indice_element ~= nil then
-          pcall(function() etat.indice_element:SetText('') end)
-        end
-        pcall(function() SOUND:PlaySE('Menu/Confirm') end)
-      end
-
-      placer_elements()
+    etat.frames=etat.frames+1
+    if not incolore then
+      if etat.frames==1 then son('Revelation') end
+      afficher()
+      if etat.frames>=180 then etat.termine=true;fermer() end
       return
     end
-    etat.confirmer_precedent = confirmer
-
-    if etat.auto_couleur then
-      -- Phase couleur : part du dernier point cliqué et glisse en douceur vers
-      -- le centre (160, 104) pour garder toute l'étoile bien cadrée.
-      if not etat.ancre_prete then
-        etat.ancre_x = borner(options.ancre_x or 160, 48, 272)
-        etat.ancre_y = borner(options.ancre_y or 104, 48, 176)
-        etat.ancre_prete = true
+    local mx,my,souris_ok=souris_ecran()
+    local touche=entree_maintenue(INPUT_CONFIRM)
+    local gauche=entree_maintenue(INPUT_LEFT_MOUSE)
+    local droite=entree_maintenue(INPUT_RIGHT_MOUSE)
+    local brut=touche or gauche or droite
+    if not brut then etat.arme=true end
+    local dans_ruban=souris_ok and math.abs(mx-160)<=78 and math.abs(my-120)<=70
+    local actif=etat.arme and (touche or ((gauche or droite) and dans_ruban))
+    if actif then etat.entree_vue=true end
+    if etat.frames>=2700 and not etat.entree_vue then etat.secours=true end
+    actif=actif or etat.secours
+    if etat.etape=='apparition' then
+      if etat.frames>=24 then etat.etape='attente' end
+    elseif etat.etape=='attente' then
+      if actif then etat.etape='maintien';etat.charge=0;son('Toucher');souffle(true) end
+    elseif etat.etape=='maintien' then
+      if not actif then
+        -- Comme EoS : relâcher trop tôt réinitialise le maintien, pas de cumul de clics.
+        etat.etape='attente';etat.charge=0;souffle(false)
       else
-        etat.ancre_x = etat.ancre_x + (160 - etat.ancre_x) * 0.06
-        etat.ancre_y = etat.ancre_y + (104 - etat.ancre_y) * 0.06
+        etat.charge=etat.charge+1
+        if etat.charge>=420 then
+          etat.etape='pret';etat.delai=0;souffle(false);son('Pret')
+        end
       end
-    -- Le point où le clic droit commence devient immédiatement l'ancre.
-    -- Pendant le maintien, les particules suivent ensuite la souris avec un
-    -- léger amortissement pour éviter tout tremblement.
-    elseif not etat.ancre_prete then
-      etat.ancre_x, etat.ancre_y = mx, my
-      etat.ancre_prete = true
-    elseif clic_droit and not etat.clic_droit_precedent and souris_ok then
-      etat.ancre_x, etat.ancre_y = mx, my
-    else
-      local cible_x, cible_y = etat.ancre_x, etat.ancre_y
-      if not etat.auto_couleur and (clic_droit or (souris_ok and not confirmer_brut)) then
-        cible_x, cible_y = mx, my
-      end
-      if etat.mode_secours and not clic_droit then
-        cible_x, cible_y = 160, 104
-      end
-      local suivi = maintenu and 0.20 or 0.38
-      etat.ancre_x = etat.ancre_x + (cible_x - etat.ancre_x) * suivi
-      etat.ancre_y = etat.ancre_y + (cible_y - etat.ancre_y) * suivi
+    elseif etat.etape=='pret' then
+      etat.delai=etat.delai+1
+      -- Relâchement explicite après une brève respiration, comme le ruban EoS.
+      if etat.delai>=45 and (not brut or etat.secours) then etat.termine=true;fermer() end
     end
-    etat.clic_droit_precedent = clic_droit
-    etat.clic_gauche_precedent = clic_gauche
-
-    if etat.progression >= 1 then
-      etat.final_frames = etat.final_frames + 1
-      if etat.final_frames >= 55 and not etat.phase_incolore then
-        etat.termine = true
-        placer_elements()
-        fermer()
-        return
-      end
-    elseif maintenu then
-      local avant = etat.progression
-      etat.progression = math.min(1, etat.progression + (1 / FLUIDE_FRAMES))
-      if not etat.son_materisation and avant < FLUIDE_CONVERGENCE and etat.progression >= FLUIDE_CONVERGENCE then
-        etat.son_materisation = true
-        pcall(function() SOUND:PlaySE('Menu/Skip') end)
-      end
-    else
-      -- Relâcher fait repartir les particules en arrière sans saut, et
-      -- l'étoile repasse ses poses de matérialisation dans l'autre sens.
-      etat.progression = math.max(0, etat.progression - (0.35 / FLUIDE_FRAMES))
-      if etat.progression < FLUIDE_CONVERGENCE - 0.08 then
-        etat.son_materisation = false
-      end
-    end
-
-    placer_elements()
+    afficher()
   end
-
-  -- Toute erreur NLua dans le callback ferme proprement ce menu ; le
-  -- secours temporisé ci-dessous ne remplace jamais le fond de la carte.
   local function maj_menu(_input)
-    local ok = pcall(maj_interne)
-    if not ok then
-      etat.erreur = true
-      fermer()
-    end
+    if etat.ferme then return end
+    local ok,err=pcall(maj_interne)
+    if not ok then etat.erreur=true;signaler('mise à jour',err);fermer() end
   end
-
-  local ok_construction, hote = pcall(function()
-    local menu = RogueEssence.Menu.ScriptableMenu('DESTINY_QUIZ_ETOILE', 400, 400, 16, 16, maj_menu)
-    local overlay = RogueEssence.Menu.SummaryMenu('DESTINY_QUIZ_ETOILE_OVERLAY',
-      RogueElements.Rect.FromPoints(RogueElements.Loc(-16, -16), RogueElements.Loc(336, 256)))
-    pcall(function()
-      menu.Borderless = true
-      overlay.Borderless = true
-    end)
-
-    local tex = RogueEssence.Menu.MenuDirTex.TexType
-    local type_objet = tex.Object or tex.OBJ
-    local type_particule = tex.Particle
-
-    -- Les ondes sont le calque le plus profond : leur AnimData boucle seul
-    -- pendant que le callback déplace l'ensemble autour du point choisi.
-    etat.ondes_anim = RogueEssence.Content.AnimData('Quiz_Etoile_Ondes_' .. type_slug, 2)
-    etat.ondes_anim.StartFrame = 0
-    etat.ondes_anim.EndFrame = FLUIDE_ONDES_POSES - 1
-    etat.ondes_element = RogueEssence.Menu.MenuDirTex('DESTINY_QUIZ_ONDES',
-      RogueElements.Loc(64, 24), type_objet, etat.ondes_anim)
-    overlay.Elements:Add(etat.ondes_element)
-
-    if etat.phase_incolore then
-      etat.clic_ondes_anim = RogueEssence.Content.AnimData('Quiz_Etoile_Ondes_' .. type_slug, 999)
-      etat.clic_ondes_anim.StartFrame = 0
-      etat.clic_ondes_anim.EndFrame = 0
-      etat.clic_ondes_element = RogueEssence.Menu.MenuDirTex('DESTINY_QUIZ_CLIC_ONDES',
-        RogueElements.Loc(-500, -500), type_objet, etat.clic_ondes_anim)
-      overlay.Elements:Add(etat.clic_ondes_element)
+  local ok,hote=pcall(function()
+    local menu=RogueEssence.Menu.ScriptableMenu('DESTINY_QUIZ_RUBAN_V4',400,400,16,16,maj_menu)
+    local overlay=RogueEssence.Menu.SummaryMenu('DESTINY_QUIZ_RUBAN_V4_OVERLAY',
+      RogueElements.Rect.FromPoints(RogueElements.Loc(-16,-16),RogueElements.Loc(336,256)))
+    menu.Borderless=true;overlay.Borderless=true
+    local tex=RogueEssence.Menu.MenuDirTex.TexType.Object or RogueEssence.Menu.MenuDirTex.TexType.OBJ
+    local function couche(label,banque,x,y)
+      local anim=RogueEssence.Content.AnimData(banque,1);anim.StartFrame=0;anim.EndFrame=0
+      local element=RogueEssence.Menu.MenuDirTex(label,RogueElements.Loc(x,y),tex,anim)
+      overlay.Elements:Add(element);return element,anim
     end
-
-    etat.halo_anim = RogueEssence.Content.AnimData('Quiz_Etoile_Halo_' .. type_slug, 999)
-    etat.halo_anim.StartFrame = 0
-    etat.halo_anim.EndFrame = 0
-    etat.halo_element = RogueEssence.Menu.MenuDirTex('DESTINY_QUIZ_HALO',
-      RogueElements.Loc(96, 40), type_objet, etat.halo_anim)
-    overlay.Elements:Add(etat.halo_element)
-
-    local particule_index = 'Quiz_Etoile_Particule_' .. type_slug
-    for i, p in ipairs(particules) do
-      local anim = RogueEssence.Content.AnimData(particule_index, 3 + (i % 3))
-      anim.StartFrame = p.phase
-      anim.EndFrame = p.phase + 7
-      p.element = RogueEssence.Menu.MenuDirTex('DESTINY_QUIZ_PARTICULE_' .. i,
-        RogueElements.Loc(16, 16), type_particule, anim)
-      overlay.Elements:Add(p.element)
-    end
-
-    etat.etoile_anim = RogueEssence.Content.AnimData('Quiz_Etoile_Forme_' .. type_slug, 999)
-    etat.etoile_anim.StartFrame = 0
-    etat.etoile_anim.EndFrame = 0
-    etat.etoile_element = RogueEssence.Menu.MenuDirTex('DESTINY_QUIZ_ETOILE',
-      RogueElements.Loc(96, 28), type_objet, etat.etoile_anim)
-    overlay.Elements:Add(etat.etoile_element)
-
-    if etat.phase_incolore then
-      etat.indice_element = RogueEssence.Menu.MenuText('DESTINY_QUIZ_INDICE',
-        "[color=#FFE16A]Clique[color] ou [color=#FFE16A]maintiens[color] pour faire vibrer ton aura",
-        RogueElements.Loc(176, 224), RogueElements.DirH.None)
-      overlay.Elements:Add(etat.indice_element)
-    end
-
-    -- LowerSummaryMenus est l'emplacement déjà utilisé par le service du
-    -- titre Destiny pour ses overlays plein écran.
-    menu.LowerSummaryMenus:Insert(0, overlay)
-    return menu
+    fond,fond_anim=couche('DESTINY_FOND_EOS','Quiz_Ruban_Fond_Aura_V5',16,16)
+    -- Pendentif puis aura : les petits éclats passent aussi devant les facettes.
+    forme,forme_anim=couche('DESTINY_RUBAN_V4','Quiz_Ruban_Forme_'..type_slug..'_V4',80,28)
+    aura,aura_anim=couche('DESTINY_AURA_V3','Quiz_Etoile_Aura_'..type_slug..'_V3',16,16)
+    menu.LowerSummaryMenus:Insert(0,overlay)
+    afficher();return menu
   end)
-
-  if not ok_construction or hote == nil then return false end
-
-  if not etat.phase_incolore then
-    etat.ancre_x, etat.ancre_y = souris_ecran()
-    if options.ancre_x ~= nil and options.ancre_y ~= nil then
-      etat.ancre_x = borner(options.ancre_x, 48, 272)
-      etat.ancre_y = borner(options.ancre_y, 48, 176)
-    end
-  end
-  etat.ancre_prete = true
-  local ok_premier_placement = pcall(placer_elements)
-  if not ok_premier_placement then return false end
-
-  -- Aucun fond de substitution et aucune consigne en surimpression : les
-  -- quatre calques du VFX se dessinent directement sur Dream_Back et
-  -- Dream_Front, déjà animés par la carte personality_test.
-  local ok_menu = pcall(function() UI:SetCustomMenu(hote) end)
-  if not ok_menu then return false end
+  if not ok or hote==nil then signaler('construction',hote);return false end
+  local ouvert,err=pcall(function() UI:SetCustomMenu(hote) end)
+  if not ouvert then souffle(false);signaler('ouverture',err);return false end
   UI:WaitForChoice()
-
-  return etat.termine and not etat.erreur, etat.ancre_x, etat.ancre_y
+  souffle(false)
+  return etat.termine and not etat.erreur,160,120
 end
 
--- Révélation interactive : l'étoile sans couleur apparaît d'abord au centre,
--- réagit aux clics par des ondes en répercussion, puis laisse jaillir la
--- couleur du starter avant de se matérialiser au cœur du rêve.
+-- Révélation V4 : ruban incolore, maintien continu puis relâchement,
+-- fond bleu tramé et révélation sur lumière crème adaptés de la scène du ruban EoS.
 local function reveler_starter(nature, starter)
   UI:ResetSpeaker()
   UI:WaitShowVoiceOver("L'analyse est terminée...", -1)
-  UI:WaitShowVoiceOver("Une étoile sans couleur apparaît au cœur de ton rêve...\nElle attend la teinte de ton aura.", -1)
-  UI:WaitShowVoiceOver("Touche l'étoile ou clique ([color=#FFE16A]clic droit[color] sans le relâcher, ou clic gauche)\npour libérer sa couleur !", -1)
+  UI:WaitShowVoiceOver("Un ruban sans couleur apparaît au cœur de ton rêve...\nIl attend la teinte de ton aura.", -1)
+  UI:WaitShowVoiceOver("Maintiens le ruban ou la touche de confirmation pendant que ton aura se rassemble.\nRelâche quand il scintille pour révéler sa couleur !", -1)
 
-  -- Phase 1 : l'étoile vierge se forme (assets « Normal ») et répond à chaque
-  -- clic par des ondes et éclats en répercussion avant d'éveiller la couleur.
+  -- Phase 1 : ruban vierge, maintien continu puis relâchement avant la couleur.
   local ok_incolore, ancre_x, ancre_y = former_etoile_fluide(starter, { incolore = true })
   if not ok_incolore then ancre_x, ancre_y = nil, nil end
 
-  -- Chemin normal : animation continue au point du clic droit, directement
-  -- sur le fond de la carte. Le secours ci-dessous ne sert que si le menu
+  -- Chemin V3 : maintien puis relâchement, révélation centrée sur fond temporaire.
+  -- Le secours ci-dessous ne sert que si le menu
   -- scriptable ou l'un de ses sprites ne peut pas être construit ; même
   -- dans ce cas, aucun fond n'est remplacé et rien n'est écrit en bas.
   if not former_etoile_fluide(starter, { auto = true, ancre_x = ancre_x, ancre_y = ancre_y }) then

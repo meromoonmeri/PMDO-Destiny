@@ -1,8 +1,6 @@
--- Variante Forêt aux lucioles des Bois Perdus.
--- La géométrie des deux rives reprend le principe du donjon de rivière ;
--- les décors de ruines sont placés séparément par le générateur natif.
--- Les lucioles sont des animations sans collision. Les passages restent du
--- sol praticable ; les galets décoratifs ne changent pas l’eau.
+-- Bois Perdus : variante Fleurs nocturnes, base MystifyingForest adaptee.
+-- Riviere, sentiers praticables et lucioles conserves ; ni ruines ni galets.
+-- Les fleurs sont dans les autotiles et ne changent pas les collisions.
 
 local function est_eau(map, x, y)
   if x < 0 or x >= map.Width or y < 0 or y >= map.Height then return false end
@@ -18,7 +16,6 @@ function FLOOR_GEN_SCRIPT.DestinyLostWoodRiviereEtLucioles(map, args)
   local right = center + 3 + shift
   local leftOffset, rightOffset = map.Rand:Next(-1, 2), map.Rand:Next(-1, 2)
   local leftCount, rightCount = map.Rand:Next(1, 5), map.Rand:Next(1, 5)
-  local stoneCount = 0
 
   for y = 0, map.Height - 1 do
     if leftCount <= 0 then
@@ -36,7 +33,7 @@ function FLOOR_GEN_SCRIPT.DestinyLostWoodRiviereEtLucioles(map, args)
     for x = math.max(1, left + leftOffset), math.min(map.Width - 2, right + rightOffset) do
       local loc = RogueElements.Loc(x, y)
       local tile = map:GetTile(loc)
-      -- Les murs seuls deviennent de l'eau : ruines indestructibles, salles,
+      -- Les murs seuls deviennent de l'eau : salles,
       -- escaliers, herbes et couloirs restent à leur place.
       if tile ~= nil and tile:TileEquivalent(map.WallTerrain) and tile.Effect.ID == '' then
         map:TrySetTile(loc, RogueEssence.Dungeon.Tile('water'))
@@ -45,39 +42,12 @@ function FLOOR_GEN_SCRIPT.DestinyLostWoodRiviereEtLucioles(map, args)
     leftCount, rightCount = leftCount - 1, rightCount - 1
   end
 
-  -- Comme dans le donjon de référence, les couloirs de terre/herbe restent
-  -- continus au-dessus de l'eau : ils ne sont pas changés en une file de
-  -- galets. Quelques pierres moussues décorent au contraire l'eau des berges.
-  -- Leur présence ne change aucune collision : l'eau reste de l'eau.
-  map.Map:AddLayer('Galets de rivière')
-  local coucheGalets = map.Map.Layers[map.Map.Layers.Count - 1]
-  coucheGalets.Layer = RogueEssence.Content.DrawLayer.Bottom
-  local galets = {}
-  local function bord_sol(x, y)
-    local tile = map:GetTile(RogueElements.Loc(x, y))
-    return tile ~= nil and tile:TileEquivalent(map.RoomTerrain)
-  end
-  for y = 2, map.Height - 3 do
-    for x = 2, map.Width - 3 do
-      local bord = bord_sol(x - 1, y) or bord_sol(x + 1, y) or bord_sol(x, y - 1) or bord_sol(x, y + 1)
-      if stoneCount < 6 and est_eau(map, x, y) and bord and map.Rand:Next(100) < 24 then
-        local proche = false
-        for _, p in ipairs(galets) do
-          if math.abs(p.x - x) <= 2 and math.abs(p.y - y) <= 2 then proche = true break end
-        end
-        if not proche then
-          local variant = (x * 29 + y * 17) % 6
-          coucheGalets.Tiles[x][y].Layers:Add(RogueEssence.Dungeon.TileLayer(RogueElements.Loc(variant, 0), 'LostWoodPierresV3'))
-          table.insert(galets, {x = x, y = y})
-          stoneCount = stoneCount + 1
-        end
-      end
-    end
-  end
+  -- Fleurs nocturnes : aucun galet decoratif ajoute sur les berges.
+  -- Les fleurs sont portees par le sol DTEF, sans collision supplementaire.
 
   -- Sentiers de terre discrets dans les couloirs du plan natif. Les raccords
   -- sont purement visuels, dessinés sous les personnages et les objets. Les
-  -- tuiles de ruines et les gués gardent leur aspect et leurs collisions.
+  -- gues gardent leur aspect et leurs collisions.
   local sentiers = {}
   local function cle(x, y) return y * map.Width + x end
   for hall = 0, map.RoomPlan.HallCount - 1 do

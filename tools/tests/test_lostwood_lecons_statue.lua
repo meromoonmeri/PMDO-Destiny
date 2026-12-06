@@ -29,25 +29,25 @@ local function apply(user, floor)
 end
 apply(autre, 1); assert(pending == nil)
 apply(leader, 1); assert(pending); pending(); pending = nil
-assert(SV.Destiny.LostWoodLessonsSeen['1'] and #pages == 2)
+assert(SV.Destiny.LostWoodLessonsSeen4['1'] and #pages == 2)
 apply(leader, 1); assert(pending == nil) -- même étage et après KO/reprise
 SV.Destiny.LostWoodTrip = 'echec_aller'; apply(leader, 2); assert(pending == nil)
 SV.Destiny.LostWoodTrip = 'aller'; apply(leader, 2); assert(pending); pending(); pending = nil
-for floor = 3, 7 do
+for floor = 3, 4 do
   apply(leader, floor); assert(pending); pending(); pending = nil
-  assert(SV.Destiny.LostWoodLessonsSeen[tostring(floor)])
+  assert(SV.Destiny.LostWoodLessonsSeen4[tostring(floor)])
 end
-assert(#pages == 14 and resets == 14 and SV.Destiny.LostWoodTutorialDone)
+assert(#pages == 14 and resets == 8 and SV.Destiny.LostWoodTutorialDone)
 SV.Destiny.LostWoodTrip = 'retour'; apply(leader, 7); assert(pending == nil)
 -- Une interruption au milieu d'une leçon ne la marque pas comme terminée.
 SV.Destiny = { LostWoodTrip = 'aller' }
 local normal = UI.WaitShowDialogue
 UI.WaitShowDialogue = function() error('interruption simulée') end
 apply(leader, 1); assert(pending); assert(not pcall(pending)); pending = nil
-assert(not SV.Destiny.LostWoodLessonsSeen['1'])
+assert(not SV.Destiny.LostWoodLessonsSeen4['1'])
 UI.WaitShowDialogue = normal
 apply(leader, 1); assert(pending); pending(); pending = nil
-assert(SV.Destiny.LostWoodLessonsSeen['1'])
+assert(SV.Destiny.LostWoodLessonsSeen4['1'])
 
 -- Simule les collections .NET, la classe de service et les callbacks de carte.
 package.loaded['origin.common'] = true

@@ -1,0 +1,37 @@
+{
+  "reference": "https://lparchive.org/Pokemon-Mystery-Dungeon-Explorers-of-Sky/Update%2001/",
+  "background": "Reconstitution du fond bleu horizontal tramé à partir de la bande gauche sans objet de la capture 32-pmdsky0029.png. Fond de référence EoS/Chunsoft, pas revendiqué original. Variation crème et effets procéduraux.",
+  "star": "Source visuelle générée V2 conservée et retraitée ; aucune prétention de création exclusivement humaine.",
+  "audio": "Quatre nouvelles synthèses originales, pas des extractions Nintendo.",
+  "sounds": {
+    "Toucher": {
+      "duration": 0.85,
+      "peak_before_ogg": 0.47,
+      "loop": false
+    },
+    "Souffle": {
+      "duration": 2.0,
+      "peak_before_ogg": 0.47,
+      "loop": true
+    },
+    "Pret": {
+      "duration": 1.55,
+      "peak_before_ogg": 0.47,
+      "loop": false
+    },
+    "Revelation": {
+      "duration": 3.2,
+      "peak_before_ogg": 0.47,
+      "loop": false
+    }
+  },
+  "colors": {
+    "Normal": "#E8E5FF",
+    "Feu": "#FF793F",
+    "Eau": "#479FFF",
+    "Plante": "#61D54D",
+    "Electrik": "#FFD33F",
+    "Glace": "#99ECFF",
+    "Tenebres": "#9D6BE4"
+  }
+}

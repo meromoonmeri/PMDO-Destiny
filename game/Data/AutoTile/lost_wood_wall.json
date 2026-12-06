@@ -3,23 +3,23 @@
   "Object": {
     "$type": "RogueEssence.Data.AutoTileData, RogueEssence",
     "Name": {
-      "DefaultText": "Lost Wood — Mur raciné",
+      "DefaultText": "Bois Perdus — Fleurs nocturnes (wall)",
       "LocalTexts": {
-        "fr": "Lost Wood — Mur raciné"
+        "fr": "Bois Perdus — Fleurs nocturnes (wall)"
       }
     },
-    "Comment": "Création PMD Destiny originale ; données d’autotiling PMDO natives, pixels générés (art_approved:false).",
+    "Comment": "Variante approuvee par Kaori ; derivee de MystifyingForest / PMDCollab RawAsset. Palette et corolles adaptees par code ; credits conserves dans art/source/bois_perdus_fleurs_nocturnes/PROVENANCE_ET_CONTROLES.json.",
     "Tiles": {
       "$type": "RogueEssence.Dungeon.AutoTileAdjacent, RogueEssence",
-      "Tilex00": [
+      "Tilex89": [
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 4,
-                  "Y": 1
+                  "X": 0,
+                  "Y": 0
                 }
               }
             ],
@@ -27,46 +27,42 @@
           }
         ]
       ],
-      "Tilex01": [
+      "Tilex9B": [
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 4,
-                  "Y": 2
+                  "X": 1,
+                  "Y": 0
                 }
               }
             ],
             "FrameLength": 999
           }
-        ]
-      ],
-      "Tilex02": [
+        ],
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 5,
-                  "Y": 3
+                  "X": 19,
+                  "Y": 0
                 }
               }
             ],
             "FrameLength": 999
           }
-        ]
-      ],
-      "Tilex03": [
+        ],
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 5,
+                  "X": 37,
                   "Y": 0
                 }
               }
@@ -80,182 +76,10 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 2,
                   "Y": 0
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex04": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 4,
-                  "Y": 4
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex05": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 3,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex06": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 5,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex26": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 2,
-                  "Y": 2
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex07": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 5,
-                  "Y": 4
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex17": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 3,
-                  "Y": 6
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex27": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 3,
-                  "Y": 5
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex37": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 2,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 20,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 38,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex08": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 3,
-                  "Y": 3
                 }
               }
             ],
@@ -268,25 +92,9 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 3,
-                  "Y": 0
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex89": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 0,
                   "Y": 0
                 }
               }
@@ -300,10 +108,346 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 4,
                   "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex03": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 5,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "TilexCD": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 0,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 18,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 36,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "TilexFF": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 1,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 19,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 37,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex37": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 2,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 20,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 38,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex05": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 3,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex00": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 4,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex06": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 5,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex4C": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 0,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex6E": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 1,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 19,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 37,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex26": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 2,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex0C": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 3,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex01": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 4,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex3F": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 0,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "TilexCF": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 1,
+                  "Y": 3
                 }
               }
             ],
@@ -316,10 +460,218 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 2,
                   "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex08": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 3,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex0F": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 4,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex02": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 5,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex9F": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 0,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex6F": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 1,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex0E": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 2,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex0D": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 3,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex04": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 4,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex07": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 5,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex7F": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 0,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "TilexEF": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 1,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex4D": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 2,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex27": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 3,
+                  "Y": 5
                 }
               }
             ],
@@ -332,7 +684,7 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 4,
                   "Y": 5
@@ -348,7 +700,7 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 5,
                   "Y": 5
@@ -359,75 +711,15 @@
           }
         ]
       ],
-      "Tilex9B": [
+      "TilexBF": [
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 1,
-                  "Y": 0
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 19,
-                  "Y": 0
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 37,
-                  "Y": 0
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex0C": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 3,
-                  "Y": 2
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex4C": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 0,
-                  "Y": 2
+                  "Y": 6
                 }
               }
             ],
@@ -435,31 +727,15 @@
           }
         ]
       ],
-      "Tilex0D": [
+      "TilexDF": [
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 3,
-                  "Y": 4
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex4D": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 2,
-                  "Y": 5
+                  "X": 1,
+                  "Y": 6
                 }
               }
             ],
@@ -472,7 +748,7 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 2,
                   "Y": 6
@@ -483,59 +759,15 @@
           }
         ]
       ],
-      "TilexCD": [
+      "Tilex17": [
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 0,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 18,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 36,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex0E": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 2,
-                  "Y": 4
+                  "X": 3,
+                  "Y": 6
                 }
               }
             ],
@@ -548,7 +780,7 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 4,
                   "Y": 6
@@ -564,7 +796,7 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 5,
                   "Y": 6
@@ -575,59 +807,15 @@
           }
         ]
       ],
-      "Tilex6E": [
+      "Tilex8F": [
         [
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
-                  "X": 1,
-                  "Y": 2
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 19,
-                  "Y": 2
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 37,
-                  "Y": 2
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex0F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 4,
-                  "Y": 3
+                  "X": 0,
+                  "Y": 7
                 }
               }
             ],
@@ -640,9 +828,25 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 1,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ]
+      ],
+      "Tilex4F": [
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusFleursNocturnes",
+                "TexLoc": {
+                  "X": 2,
                   "Y": 7
                 }
               }
@@ -656,41 +860,9 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 3,
-                  "Y": 7
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex3F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 0,
-                  "Y": 3
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex4F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 2,
                   "Y": 7
                 }
               }
@@ -704,74 +876,10 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 4,
                   "Y": 7
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex6F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 1,
-                  "Y": 4
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex7F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 0,
-                  "Y": 5
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex8F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 0,
-                  "Y": 7
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "Tilex9F": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 0,
-                  "Y": 4
                 }
               }
             ],
@@ -784,118 +892,10 @@
           {
             "Frames": [
               {
-                "Sheet": "LostWoodLucioles",
+                "Sheet": "BoisPerdusFleursNocturnes",
                 "TexLoc": {
                   "X": 5,
                   "Y": 7
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "TilexBF": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 0,
-                  "Y": 6
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "TilexCF": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 1,
-                  "Y": 3
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "TilexDF": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 1,
-                  "Y": 6
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "TilexEF": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 1,
-                  "Y": 5
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ]
-      ],
-      "TilexFF": [
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 1,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 19,
-                  "Y": 1
-                }
-              }
-            ],
-            "FrameLength": 999
-          }
-        ],
-        [
-          {
-            "Frames": [
-              {
-                "Sheet": "LostWoodLucioles",
-                "TexLoc": {
-                  "X": 37,
-                  "Y": 1
                 }
               }
             ],

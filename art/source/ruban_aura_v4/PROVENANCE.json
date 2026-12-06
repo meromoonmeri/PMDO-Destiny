@@ -1,0 +1,20 @@
+{
+  "visual": "Ruban et poses de maintien adaptés de captures du questionnaire Pokémon Mystery Dungeon Explorers of Sky (Chunsoft / Nintendo / The Pokémon Company). Pas une nouvelle création originale Destiny et pas une extraction directe de ROM.",
+  "reference_url": "https://lparchive.org/Pokemon-Mystery-Dungeon-Explorers-of-Sky/Update%2001/",
+  "source_files": {
+    "reference_ruban_eos.png": "5fb51f3aa6f39af01af4e8acb30f21893fe0ab2d0b79d0e0b2e2e3921596596f",
+    "reference_maintien_eos.gif": "1b45e61c28485afd185614cb86fd516bcdf35de7e71048bfb0f57f0a8ca3945d"
+  },
+  "adaptation": "Détourage, adaptation 320x240, interpolation des poses, coloration progressive et reflets assistés/procéduraux. Sept banques natives de 97 poses.",
+  "background_audio": "Réutilisation du fond, des auras et des quatre sons originaux V3 ; aucun son EoS extrait.",
+  "credits": "Crédits du jeu conservés sans modification ; origine du nouvel actif explicitée ici.",
+  "colors": {
+    "Normal": "#E8E5FF",
+    "Feu": "#FF793F",
+    "Eau": "#479FFF",
+    "Plante": "#61D54D",
+    "Electrik": "#FFD33F",
+    "Glace": "#99ECFF",
+    "Tenebres": "#9D6BE4"
+  }
+}
