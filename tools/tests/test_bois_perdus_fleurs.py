@@ -50,7 +50,9 @@ def main():
   for floor in seg['Floors']:
    steps=floor['GenSteps'];text=json.dumps(steps);assert 'destiny_lost_wood_ruine_' not in text
    assert sum(v['Value'].get('Script')=='DestinyLostWoodRiviereEtLucioles' for v in steps)==1
-   assert sum('GridPathTwoSides' in v['Value'].get('$type','') for v in steps)==1
+   # Les plans procéduraux ont été diversifiés en 0.8.4 ; il reste un seul générateur de grille par étage.
+   paths=[v['Value'].get('$type','') for v in steps if '.GridPath' in v['Value'].get('$type','')]
+   assert len(paths)==1 and any(t in paths[0] for t in ('GridPathBranch', 'GridPathCircle', 'GridPathGrid'))
    assert 'Tiny Woods.ogg' in text and 'DestinyLostWoodLesson' in text
  s=(ROOT/'game/Data/Script/destiny/mapgen_lost_wood.lua').read_text()
  assert 'LostWoodPierresV3' not in s and 'coucheGalets' not in s

@@ -20,8 +20,11 @@ for n, floor in enumerate(floors, 1):
     events = [s['Value'] for s in steps if s['Value']['$type'].startswith('RogueEssence.LevelGen.MapEffectStep')]
     assert len(events) == 1 and 'MapGenContext' in events[0]['$type'], n
     starts = events[0]['Effect']['OnMapStarts']
-    assert len(starts) == 1 and starts[0]['Value']['Script'] == 'DestinyLostWoodLesson'
+    assert len(starts) == 2
+    assert starts[0]['Value']['Script'] == 'DestinyLostWoodLesson'
     assert starts[0]['Value']['ArgTable'] == '{ Etage = %d }' % n
+    assert starts[1]['Value']['Script'] == 'DestinyLostWoodGrassRefresh'
+    assert starts[1]['Value']['ArgTable'] == '{}'
     assert all(not v for k, v in events[0]['Effect'].items() if k != 'OnMapStarts')
 
 # Le segment 1 est le chemin du retour : mêmes générateurs, ordre inverse.

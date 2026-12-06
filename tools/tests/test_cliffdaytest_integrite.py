@@ -250,6 +250,7 @@ def main() -> None:
     _, front24 = load_tile_sheet('CLIFFDAYTEST_BATTLE_FRONT_24')
     _, base24 = load_tile_sheet('CLIFFDAYTEST_BATTLE_BASE_24')
     _, sea = load_tile_sheet('PICHU_CLIFF_DAY_SEA')
+    _, raccord = load_tile_sheet('Destiny_Cliff_Raccord_Barriere')
 
     floors = {(rx, ry) for rx in range(MAP24_W) for ry in range(MAP24_H) if rsmap['Tiles'][rx][ry]['Data']['ID'] == 'floor'}
     ep = rsmap['EntryPoints'][0]['Loc']
@@ -288,7 +289,8 @@ def main() -> None:
                     for sub in tiles[x][y].get('Layers', []):
                         frs = sub['Frames']
                         fr = frs[ph % len(frs)]
-                        sh = sea if 'SEA' in fr['Sheet'] else (ter if 'TERRAIN' in fr['Sheet'] else can)
+                        sh = (raccord if fr['Sheet'] == 'Destiny_Cliff_Raccord_Barriere'
+                              else sea if 'SEA' in fr['Sheet'] else ter if 'TERRAIN' in fr['Sheet'] else can)
                         loc = (fr['TexLoc']['X'], fr['TexLoc']['Y'])
                         if loc in sh:
                             comp.alpha_composite(sh[loc], (x * 8, y * 8))
