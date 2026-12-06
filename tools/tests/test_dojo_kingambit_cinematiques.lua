@@ -33,15 +33,19 @@ GAME={CutsceneMode=function(_,v)_DATA.Save.CutsceneMode=v end,
   FadeIn=function(_,t)assert(t==12 or t==0);noir=false;signe('rallume')end}
 SOUND={GetCurrentSong=function()return son end,FadeOutBGM=function(_,t)assert(t==26);son=''end,
   PlayBattleSE=function(_,s)assert(not noir);signe(s)end,
-  PlayBGM=function(_,s,b)assert(not b);son=s end}
+  PlayBGM=function(_,s,b)assert(not b and raccord==1 and s=='Boss Battle!.ogg');son=s;signe('musique-boss')end}
 UI={ResetSpeaker=function()voix,visage=nil,nil end, SetSpeaker=function(_,n,_,e,f)
     voix,visage=n,e;if noir then assert(n=='???' and e=='' and f==-1)end
-  end,SetSpeakerEmotion=function()end,
+  end,SetSpeakerLoc=function(_,x,y)assert(x==256 and y==132)end,SetSpeakerEmotion=function(_,e,rev)assert(e=='Normal' and rev)end,
   WaitShowDialogue=function(_,s)
     if noir then
       assert(voix=='???' and visage=='' and s==voie.noir and son=='');signe('anonyme')
       if malade=='voix' then error('Dialogue injecté en panne') end
-    else assert(voix==voie.chef and visage=='altaria' and s==voie.replique and entree==1);signe('portrait') end
+    else
+      assert(voix==voie.chef and visage=='altaria' and s==voie.replique and entree==1)
+      if malade=='portrait' then error('Portrait injecté en panne') end
+      signe('portrait')
+    end
   end}
 DUNGEON={PlayVFXAnim=function(_,e,l)assert(noir and l==5);signe('signaux')end,
   CharSetEmote=function()end,CharTurnToChar=function(_,c,h)c.CharDir=4 end,
@@ -57,21 +61,25 @@ end,function()
 end)
 local function run(k,panne)
   seq,rapport,malade,entree,raccord,son,voie={},{},panne,0,0,'Marowak Dojo.ogg',P[k]
-  map.Element=k
+  map.Element=k;map.Music='Marowak Dojo.ogg'
   hook(nil,nil,{}, {Type=k,Pose=6})
-  assert(entree==1 and raccord==1 and son==map.Music and not noir and not _DATA.Save.CutsceneMode)
+  assert(entree==1 and raccord==1 and son=='Boss Battle!.ogg' and map.Music==son and not noir and not _DATA.Save.CutsceneMode)
   if not panne then
     assert(#rapport==0)
-    assert(table.concat(seq,'|')=='noir|anonyme|signaux|rallume|'..table.concat(voie.sons,'|')..'|entrée|portrait|précombat')
+    assert(table.concat(seq,'|')=='noir|anonyme|signaux|rallume|'..table.concat(voie.sons,'|')..'|entrée|portrait|précombat|musique-boss')
+  elseif panne=='portrait' then
+    assert(#rapport==1)
+    assert(table.concat(seq,'|')=='noir|anonyme|signaux|rallume|'..table.concat(voie.sons,'|')..'|entrée|précombat|musique-boss')
   else
     assert(#rapport==1)
-    assert(table.concat(seq,'|')=='noir|anonyme|rallume|entrée|précombat')
+    assert(table.concat(seq,'|')=='noir|anonyme|rallume|entrée|précombat|musique-boss')
   end
 end
 for _,t in ipairs(types) do run(t[1]) end
 run('dragon','banque')
 run('ghost','voix')
+run('fire','portrait')
 scene.ActiveTeam.Players.Count=1;run('normal')
 for _,c in ipairs({{}, {User=hero}}) do hook(nil,nil,c,{Type='notype'}) end
 assert(entree==1 and raccord==1)
-print('PASS Cinématiques Lua — 18 introductions, noir indépendant du dialogue, 3 accents, portrait, caméra et musique restaurées ; solo et deux pannes récupérées.')
+print('PASS Cinématiques Lua — 18 introductions, noir indépendant du dialogue, 3 accents, portrait, caméra restaurée, duel direct et musique boss ; solo et trois pannes récupérées.')

@@ -3,6 +3,8 @@
 local plans = require 'destiny.dojo_kingambit_plans'
 local M = {}
 local FONDU, NOIR = 26, 32
+-- Piste déjà présente dans Destiny ; démarre au raccord, jamais sur l’approche.
+local MUSIQUE_DUEL = 'Boss Battle!.ogg'
 local SOURCES = {{180,92},{132,116},{228,116}}
 local VOLANTES = {
   charizard=true,altaria=true,swablu=true,gastly=true,haunter=true,shuppet=true,
@@ -33,7 +35,8 @@ local function portrait(chef,plan)
   local forme=chef.Appearance
   UI:ResetSpeaker()
   UI:SetSpeaker(plan.chef,true,forme.Species,forme.Form,forme.Skin,forme.Gender)
-  UI:SetSpeakerEmotion('Normal')
+  UI:SetSpeakerLoc(256,132)
+  UI:SetSpeakerEmotion('Normal',true)
   UI:WaitShowDialogue(plan.replique)
   UI:ResetSpeaker()
 end
@@ -94,17 +97,19 @@ local function voilette(scene, map, plan, args, etat, lancer)
   TASK:JoinCoroutines({etat.entree})
   -- Regard et réaction décalés. Aucun déplacement de case, même en solo.
   local chef=map.MapTeams[0].Players[0]
-  if leader then DUNGEON:CharSetEmote(leader,'notice',1) end
+  -- Le partenaire, plus expressif, découvre le maître en premier.
+  -- 6 ticks : décalage court, sans répéter le son des signaux d’entrée.
   if second then
-    GAME:WaitFrames(6)
-    if leader then DUNGEON:CharTurnToChar(second,leader) end
-    DUNGEON:CharSetEmote(second,'question',1)
-    GAME:WaitFrames(14)
     DUNGEON:CharTurnToChar(second,chef)
-  else
-    GAME:WaitFrames(20)
+    DUNGEON:CharSetEmote(second,'exclaim',1)
+    GAME:WaitFrames(6)
   end
-  if leader then DUNGEON:CharTurnToChar(leader,chef) end
+  if leader then
+    DUNGEON:CharTurnToChar(leader,chef)
+    DUNGEON:CharSetEmote(leader,'notice',1)
+  end
+  GAME:WaitFrames(20)
+
 end
 
 local function parole(map, plan)
@@ -134,8 +139,6 @@ function M.Avec(apparition, woosh)
     local scene=RogueEssence.Dungeon.DungeonScene.Instance
     local mode=_DATA.Save.CutsceneMode
     local centre=map.ViewCenter
-    local chanson=SOUND:GetCurrentSong()
-    if not chanson or chanson=='' then chanson=map.Music end
     local poses={}
     for i=0,scene.ActiveTeam.Players.Count-1 do
       local ch=scene.ActiveTeam.Players[i]
@@ -184,7 +187,10 @@ function M.Avec(apparition, woosh)
     map.ViewCenter=centre
     GAME:CutsceneMode(mode)
     woosh(owner,char,context,args)
-    if etat.silence and chanson and chanson~='' then SOUND:PlayBGM(chanson,false) end
+    -- Pas de retour au thème du dojo, ni de confirmation intermédiaire.
+    -- Music est aussi actualisé pour une sauvegarde/reprise en plein duel.
+    map.Music=MUSIQUE_DUEL
+    SOUND:PlayBGM(MUSIQUE_DUEL,false)
   end
 end
 
