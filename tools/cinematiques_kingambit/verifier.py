@@ -39,6 +39,7 @@ def main():
     for i,(k,z) in enumerate(p.items()):
         assert set(z['sons'])<=sons,(k,z['sons'])
         assert z['accueil'] in planslua and z['replique'] in planslua and z['chef'] in planslua
+        assert 'couleur='+json.dumps(z['teinte']) in planslua
         assert sorted(z['ordre'])==[1,2,3]
         m=read(s/'game/Data/Map'/f'dojo_kingambit_dedales_{k}.rsmap')['Object']
         ev=m['MapEffect']['OnMapStarts']

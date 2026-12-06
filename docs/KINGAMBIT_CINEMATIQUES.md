@@ -45,3 +45,9 @@ Le fondu noir supplémentaire et l’attente dans le noir ont été supprimés d
 Le champ `noir` des plans devient `accueil` dans le JSON canonique, le générateur, le vérificateur et le Lua généré. Les panoramiques latéraux successifs sont remplacés par un cadrage stable pendant les entrées, pour laisser lire les gestes des trois acteurs. Les mouvements propres à chaque type (saut, marche, émergence, vol, téléportation, etc.) restent ceux des troupes existantes, maintenant visibles sans extinction préalable.
 
 Le test Python vérifie aussi les SHA-256 des 18 banques modifiées, leur transparence initiale/finale, l’opacité de fond et la faible surface occupée par les motifs. Le test Lua interdit les appels de fondu écran et exige l’ordre **signaux → entrée → accueil visible → défi → raccord → musique de boss**. Ces contrôles techniques ne remplacent pas le visionnage dans PMDO.
+
+## Noms des interlocuteurs et couleurs
+
+Les 18 maîtres des finales portent explicitement une balise `[color=#RRGGBB]Nom[color]`, assortie à la teinte du dédale dans `Plans.json`. La couleur se ferme avant le texte : elle ne déborde ni sur les répliques ni sur le prochain interlocuteur. Le portrait conserve espèce, forme, skin et genre d’origine. Les autres interlocuteurs du dojo (Kaito, Ossatueur, sensei et élève) utilisent `UI:SetSpeaker(acteur)` : les surcharges Ground/Dungeon de PMDO passent par `GetDisplayName()`, qui colore déjà les noms. Le code natif distingue également chef et coéquipier ; aucun surnom ni crédit n’est modifié.
+
+Les tests vérifient le format des 18 couleurs, leur présence dans les données générées, le nom coloré effectivement fourni à l’UI sur les 18 scènes et le nettoyage du locuteur avant le combat.

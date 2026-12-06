@@ -224,7 +224,7 @@ def main():
         for f,name in enumerate(('Sol','Rebord')):
             banks.append(sheet(root/'Particle'/f'Kingambit_Mecanisme_{k}_{name}.dir',[r[f] for r in plans],6))
         def q(s):return json.dumps(s,ensure_ascii=False)
-        lua += [f"  {k} = {{", f"    chef={q(plan['chef'])}, titre={q(plan['titre'])}, accueil={q(plan['accueil'])}, replique={q(plan['replique'])},",
+        lua += [f"  {k} = {{", f"    chef={q(plan['chef'])}, titre={q(plan['titre'])}, couleur={q(plan['teinte'])}, accueil={q(plan['accueil'])}, replique={q(plan['replique'])},",
                 '    ordre={'+','.join(map(str,plan['ordre']))+'}, sons={'+','.join(map(q,plan['sons']))+'},','  },']
     lua+=['}','']
     out=a.out/'game/Data/Script/destiny/dojo_kingambit_plans.lua';out.parent.mkdir(parents=True,exist_ok=True);out.write_text('\n'.join(lua),encoding='utf-8')

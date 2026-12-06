@@ -33,7 +33,9 @@ end
 local function portrait(chef,plan)
   local forme=chef.Appearance
   UI:ResetSpeaker()
-  UI:SetSpeaker(plan.chef,true,forme.Species,forme.Form,forme.Skin,forme.Gender)
+  -- Nom seul coloré ; la balise de fermeture garde le dialogue lisible en blanc.
+  local nom='[color='..plan.couleur..']'..plan.chef..'[color]'
+  UI:SetSpeaker(nom,true,forme.Species,forme.Form,forme.Skin,forme.Gender)
   UI:SetSpeakerLoc(256,132)
   UI:SetSpeakerEmotion('Normal',true)
   UI:WaitShowDialogue(plan.accueil)

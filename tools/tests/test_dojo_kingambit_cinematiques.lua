@@ -38,7 +38,7 @@ UI={ResetSpeaker=function()voix,visage=nil,nil end, SetSpeaker=function(_,n,_,e,
     voix,visage=n,e;if noir then assert(n=='???' and e=='' and f==-1)end
   end,SetSpeakerLoc=function(_,x,y)assert(x==256 and y==132)end,SetSpeakerEmotion=function(_,e,rev)assert(e=='Normal' and rev)end,
   WaitShowDialogue=function(_,s)
-    assert(not noir and voix==voie.chef and visage=='altaria' and entree==1 and son=='')
+    assert(not noir and voix=='[color='..voie.couleur..']'..voie.chef..'[color]' and visage=='altaria' and entree==1 and son=='')
     if s==voie.accueil then
       if malade=='voix' then error('Accueil injecté en panne') end
       signe('accueil')

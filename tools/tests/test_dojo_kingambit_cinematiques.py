@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import re
 import struct
 from PIL import Image
 from pathlib import Path
@@ -16,6 +17,8 @@ def main():
     generated = (ROOT / 'game/Data/Script/destiny/dojo_kingambit_plans.lua').read_text(encoding='utf-8')
     assert len(plans) == 18
     for plan in plans.values():
+        assert re.fullmatch(r'#[0-9a-fA-F]{6}', plan['teinte'])
+        assert 'couleur=' + json.dumps(plan['teinte']) in generated
         for field in ('accueil', 'replique'):
             text = plan[field]
             assert len(text) < 200
@@ -37,6 +40,12 @@ def main():
                 assert alpha.getbbox() is None
             assert alpha.getpixel((192, 230)) <= 36, bank['path']
             assert sum(count for level, count in enumerate(alpha.histogram()) if level > 64) < 384*288*.08
+    # Les autres interlocuteurs du dojo utilisent la surcharge acteur de PMDO,
+    # qui colore nativement le nom (GroundChar.GetDisplayName).
+    for rel in ('dojo_kingambit_entrainement.lua', 'ground/dojo_ossatueur/init.lua', 'ground/ledian_dojo/init.lua'):
+        source = (ROOT / 'game/Data/Script/destiny' / rel).read_text(encoding='utf-8')
+        for name in re.findall(r'UI:SetSpeaker\(([^)]+)\)', source):
+            assert name in ('maitre', 'chara'), (rel, name)
     music = ROOT / 'game/Content/Music/Boss Battle!.ogg'
     data = music.read_bytes()
     assert data.startswith(b'OggS')
