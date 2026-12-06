@@ -1,0 +1,1029 @@
+{
+  "items": [
+    {
+      "id": "held_z_steel",
+      "name": "Métallozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "steel",
+      "species_forms": {},
+      "sprite": "Destiny_Z_steel",
+      "icon": 736,
+      "glyph": "U+E380",
+      "sha256": "96dc79443dac8d3944dfc75e933b6211a44da4b4479ba855004d623d0c0201cc"
+    },
+    {
+      "id": "held_z_fighting",
+      "name": "Combazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "fighting",
+      "species_forms": {},
+      "sprite": "Destiny_Z_fighting",
+      "icon": 737,
+      "glyph": "U+E381",
+      "sha256": "36a0f5ecd27b90e1756b81a11fa7367219ca8d915a08d23e19f73d33883d069e"
+    },
+    {
+      "id": "held_z_dragon",
+      "name": "Dracozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "dragon",
+      "species_forms": {},
+      "sprite": "Destiny_Z_dragon",
+      "icon": 738,
+      "glyph": "U+E382",
+      "sha256": "6f708fd9f9a588605ea61bb55a0714448c52e60f84e21b81266673b0d7c5935a"
+    },
+    {
+      "id": "held_z_water",
+      "name": "Aquazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "water",
+      "species_forms": {},
+      "sprite": "Destiny_Z_water",
+      "icon": 739,
+      "glyph": "U+E383",
+      "sha256": "980edb237d9d013a7c96f10506281be0f0180c6ab17627ea3955ce1e26cb94a0"
+    },
+    {
+      "id": "held_z_electric",
+      "name": "Voltazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "electric",
+      "species_forms": {},
+      "sprite": "Destiny_Z_electric",
+      "icon": 740,
+      "glyph": "U+E384",
+      "sha256": "e72c3f1eac257b99bd93127aa076a523a1aaaf8f9d1ec93e4682828a7464aae5"
+    },
+    {
+      "id": "held_z_fairy",
+      "name": "Nymphézélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "fairy",
+      "species_forms": {},
+      "sprite": "Destiny_Z_fairy",
+      "icon": 741,
+      "glyph": "U+E385",
+      "sha256": "9d64044fbfd34e33cb11b55144b38140a3ac5c0e673c66c29732500c9d2b7ed3"
+    },
+    {
+      "id": "held_z_fire",
+      "name": "Pyrozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "fire",
+      "species_forms": {},
+      "sprite": "Destiny_Z_fire",
+      "icon": 742,
+      "glyph": "U+E386",
+      "sha256": "aff0ebb74962bb27b47dd34ec3040bbeff12a2ba9966424ab6d1570f663dcc00"
+    },
+    {
+      "id": "held_z_ice",
+      "name": "Cryozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "ice",
+      "species_forms": {},
+      "sprite": "Destiny_Z_ice",
+      "icon": 743,
+      "glyph": "U+E387",
+      "sha256": "0112d640a5d221cc3f60b1d3b33530f37da4f31e907d665fdd4f44e1afe46c8e"
+    },
+    {
+      "id": "held_z_bug",
+      "name": "Insectozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "bug",
+      "species_forms": {},
+      "sprite": "Destiny_Z_bug",
+      "icon": 744,
+      "glyph": "U+E388",
+      "sha256": "1b32e2ad0c8eefc8ec231fa6d8f4363b72b0978787f536baac6324b8b153cd49"
+    },
+    {
+      "id": "held_z_normal",
+      "name": "Normazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "normal",
+      "species_forms": {},
+      "sprite": "Destiny_Z_normal",
+      "icon": 745,
+      "glyph": "U+E389",
+      "sha256": "ed2a2b5328823ecf621fc097aef8753f3206aae8d9fa530c55d9126cd77bd916"
+    },
+    {
+      "id": "held_z_grass",
+      "name": "Florazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "grass",
+      "species_forms": {},
+      "sprite": "Destiny_Z_grass",
+      "icon": 746,
+      "glyph": "U+E38A",
+      "sha256": "42e004e2380c7b1619b991b8e17604a07be68e557b27e6239de7253e14c82f26"
+    },
+    {
+      "id": "held_z_poison",
+      "name": "Toxizélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "poison",
+      "species_forms": {},
+      "sprite": "Destiny_Z_poison",
+      "icon": 747,
+      "glyph": "U+E38B",
+      "sha256": "8e6c874541bf8c48d91706064697e3320b40a8710e29d36cfb7c83ea68049f50"
+    },
+    {
+      "id": "held_z_psychic",
+      "name": "Psychézélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "psychic",
+      "species_forms": {},
+      "sprite": "Destiny_Z_psychic",
+      "icon": 748,
+      "glyph": "U+E38C",
+      "sha256": "58499e9d67c357e002adcd6d3d05e126ff39b0f61e09228ac907e5f279a596de"
+    },
+    {
+      "id": "held_z_rock",
+      "name": "Rocazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "rock",
+      "species_forms": {},
+      "sprite": "Destiny_Z_rock",
+      "icon": 749,
+      "glyph": "U+E38D",
+      "sha256": "1f2dba5aad377821d88ac0014ee3e8d7c3bf814999d42607af2e2d3d6d95ddb3"
+    },
+    {
+      "id": "held_z_ground",
+      "name": "Terrazélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "ground",
+      "species_forms": {},
+      "sprite": "Destiny_Z_ground",
+      "icon": 750,
+      "glyph": "U+E38E",
+      "sha256": "4e2c8cb515e6db0c5e83be0f8632963116d1e90149ce642e76b5de408064fb9f"
+    },
+    {
+      "id": "held_z_ghost",
+      "name": "Spectrozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "ghost",
+      "species_forms": {},
+      "sprite": "Destiny_Z_ghost",
+      "icon": 751,
+      "glyph": "U+E38F",
+      "sha256": "bd509bb1dd30837b8bcbea7874b9351ca44f7dcbf3ca7c871ecf8a6ba74d7382"
+    },
+    {
+      "id": "held_z_dark",
+      "name": "Ténébrozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "dark",
+      "species_forms": {},
+      "sprite": "Destiny_Z_dark",
+      "icon": 752,
+      "glyph": "U+E390",
+      "sha256": "887d8d6951ada23c3b24784dc0a6f9e61107012edbde55b26d350fba2552ccdd"
+    },
+    {
+      "id": "held_z_flying",
+      "name": "Aérozélite",
+      "family": "z",
+      "kind": "generic",
+      "element": "flying",
+      "species_forms": {},
+      "sprite": "Destiny_Z_flying",
+      "icon": 753,
+      "glyph": "U+E391",
+      "sha256": "752c08a588e6399fc94d72d84033b48f25f989438f173bb0635d658b89c8f789"
+    },
+    {
+      "id": "held_z_catastropika",
+      "name": "Pikazélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "electric",
+      "species_forms": {
+        "pikachu": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_catastropika",
+      "icon": 754,
+      "glyph": "U+E392",
+      "sha256": "4a3df6af81eb22dc43e3b78f244531e939715f889801c91f3b14086363576fa0"
+    },
+    {
+      "id": "held_z_ten_million_volt_thunderbolt",
+      "name": "Pikachazélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "electric",
+      "species_forms": {
+        "pikachu": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_ten_million_volt_thunderbolt",
+      "icon": 755,
+      "glyph": "U+E393",
+      "sha256": "856836d7cc086e99404b5dd4480b8bf3166ab762a9fb63f94e60747c4f1f1ca3"
+    },
+    {
+      "id": "held_z_stoked_sparksurfer",
+      "name": "Aloraïzélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "electric",
+      "species_forms": {
+        "raichu": [
+          1
+        ]
+      },
+      "sprite": "Destiny_Z_stoked_sparksurfer",
+      "icon": 756,
+      "glyph": "U+E394",
+      "sha256": "42da5b39c30df9059cf632321825fdfec02e9951ed3c439822b2afbb4b8d32ba"
+    },
+    {
+      "id": "held_z_extreme_evoboost",
+      "name": "Évolizélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "normal",
+      "species_forms": {
+        "eevee": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_extreme_evoboost",
+      "icon": 757,
+      "glyph": "U+E395",
+      "sha256": "7d3602ae65cd55196f1a3d475d65f8b82b18ef8f5bd05a7ebc866d792d6cbb4c"
+    },
+    {
+      "id": "held_z_pulverizing_pancake",
+      "name": "Ronflézélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "normal",
+      "species_forms": {
+        "snorlax": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_pulverizing_pancake",
+      "icon": 758,
+      "glyph": "U+E396",
+      "sha256": "ae60c46ffe47bd5647d36baf16722693d597230d5ed125cf11106f9e2491b5c0"
+    },
+    {
+      "id": "held_z_genesis_supernova",
+      "name": "Mewzélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "psychic",
+      "species_forms": {
+        "mew": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_genesis_supernova",
+      "icon": 759,
+      "glyph": "U+E397",
+      "sha256": "aa727f77a2f05976f3eb508ef54869a729510ba0a7305fab052a9313e4cd6a9f"
+    },
+    {
+      "id": "held_z_sinister_arrow_raid",
+      "name": "Archézélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "ghost",
+      "species_forms": {
+        "decidueye": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_sinister_arrow_raid",
+      "icon": 760,
+      "glyph": "U+E398",
+      "sha256": "90699b01827f219156487470a977e4b71eb1ade0437942969aa3f7f7f72f4daf"
+    },
+    {
+      "id": "held_z_malicious_moonsault",
+      "name": "Félinozélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "dark",
+      "species_forms": {
+        "incineroar": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_malicious_moonsault",
+      "icon": 761,
+      "glyph": "U+E399",
+      "sha256": "91c4138191c39eb15beff311a36d2cea2c51f3269f1c9ce575df6ad21e44322d"
+    },
+    {
+      "id": "held_z_oceanic_operetta",
+      "name": "Oratozélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "water",
+      "species_forms": {
+        "primarina": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_oceanic_operetta",
+      "icon": 762,
+      "glyph": "U+E39A",
+      "sha256": "e2880922433435b6f8255541c9b721d44f12cb9389c89dc79ca8cec8a0125e3d"
+    },
+    {
+      "id": "held_z_splintered_stormshards",
+      "name": "Lougarozélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "rock",
+      "species_forms": {
+        "lycanroc": [
+          0,
+          1,
+          2
+        ]
+      },
+      "sprite": "Destiny_Z_splintered_stormshards",
+      "icon": 763,
+      "glyph": "U+E39B",
+      "sha256": "789f1c382e9e90e9dc9dbc9f45a606b07fc9939e00ad9b3b3947291d63d71a79"
+    },
+    {
+      "id": "held_z_lets_snuggle_forever",
+      "name": "Mimiquizélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "fairy",
+      "species_forms": {
+        "mimikyu": [
+          0,
+          1
+        ]
+      },
+      "sprite": "Destiny_Z_lets_snuggle_forever",
+      "icon": 764,
+      "glyph": "U+E39C",
+      "sha256": "9b326ee2303cfbb2ef5c8615e4fa7902209e10419150a8b4178caa2152d5c29f"
+    },
+    {
+      "id": "held_z_clangorous_soulblaze",
+      "name": "Ékaïzélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "dragon",
+      "species_forms": {
+        "kommo_o": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_clangorous_soulblaze",
+      "icon": 765,
+      "glyph": "U+E39D",
+      "sha256": "39bf1a99d9c9989896a0487ba0c83f684338664dbf3836433ee5a0456ff0fb81"
+    },
+    {
+      "id": "held_z_guardian_of_alola",
+      "name": "Tokozélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "fairy",
+      "species_forms": {
+        "tapu_koko": [
+          0
+        ],
+        "tapu_lele": [
+          0
+        ],
+        "tapu_bulu": [
+          0
+        ],
+        "tapu_fini": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_guardian_of_alola",
+      "icon": 766,
+      "glyph": "U+E39E",
+      "sha256": "3f9ac29eda21e73a7ce04029a1f15e20150fb2454ee091209fdd0d6a5712e2ef"
+    },
+    {
+      "id": "held_z_searing_sunraze_smash",
+      "name": "Solgazélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "steel",
+      "species_forms": {
+        "solgaleo": [
+          0
+        ],
+        "necrozma": [
+          1
+        ]
+      },
+      "sprite": "Destiny_Z_searing_sunraze_smash",
+      "icon": 767,
+      "glyph": "U+E39F",
+      "sha256": "95a444c01bce46f6822fce9bac831203fa2d887fc0a9963e6e7d6c5321e9b28d"
+    },
+    {
+      "id": "held_z_menacing_moonraze_maelstrom",
+      "name": "Lunazélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "ghost",
+      "species_forms": {
+        "lunala": [
+          0
+        ],
+        "necrozma": [
+          2
+        ]
+      },
+      "sprite": "Destiny_Z_menacing_moonraze_maelstrom",
+      "icon": 768,
+      "glyph": "U+E3A0",
+      "sha256": "79a7d32d0022eccd909d090cb40544519079a4f3f8b4c2bbac8b694f63f01de5"
+    },
+    {
+      "id": "held_z_light_that_burns_the_sky",
+      "name": "Ultranécrozélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "psychic",
+      "species_forms": {
+        "necrozma": [
+          3
+        ]
+      },
+      "sprite": "Destiny_Z_light_that_burns_the_sky",
+      "icon": 769,
+      "glyph": "U+E3A1",
+      "sha256": "4d7d3c6b63893f9eee9cbfa2081d4e5b15ca0fd4c46616bb5ebc3eae52b92102"
+    },
+    {
+      "id": "held_z_soul_stealing_7_star_strike",
+      "name": "Marshadozélite",
+      "family": "z",
+      "kind": "signature",
+      "element": "ghost",
+      "species_forms": {
+        "marshadow": [
+          0
+        ]
+      },
+      "sprite": "Destiny_Z_soul_stealing_7_star_strike",
+      "icon": 770,
+      "glyph": "U+E3A2",
+      "sha256": "457ca0e9d4238d04f0cd37d41666ecbae4b27953855a94ad6f141db8f5b771ff"
+    },
+    {
+      "id": "mega_venusaurite",
+      "name": "Venusaurite",
+      "family": "mega",
+      "species": "venusaur",
+      "form": 1,
+      "sprite": "MegaStone_venusaur",
+      "icon": 672,
+      "sha256": "88cc5c5ada09631f8b4688fdccfb91de665b835aa5896e36044f770948554f77"
+    },
+    {
+      "id": "mega_charizardite_x",
+      "name": "Charizardite X",
+      "family": "mega",
+      "species": "charizard",
+      "form": 1,
+      "sprite": "MegaStone_charizard_X",
+      "icon": 673,
+      "sha256": "371085c80b9a714f26864f357f21046817cf5682a6bcda29289169c736a9c57d"
+    },
+    {
+      "id": "mega_charizardite_y",
+      "name": "Charizardite Y",
+      "family": "mega",
+      "species": "charizard",
+      "form": 2,
+      "sprite": "MegaStone_charizard_Y",
+      "icon": 674,
+      "sha256": "7507666a7f23b36c05b1e43de004b5746275ec316fb7a3f4c1e897668015f391"
+    },
+    {
+      "id": "mega_blastoisinite",
+      "name": "Blastoisinite",
+      "family": "mega",
+      "species": "blastoise",
+      "form": 1,
+      "sprite": "MegaStone_blastoise",
+      "icon": 675,
+      "sha256": "3f302c32016afbcd7582ee6132820d94c88075f4eb5b0c7ecce6f57997ba08f4"
+    },
+    {
+      "id": "mega_beedrillite",
+      "name": "Beedrillite",
+      "family": "mega",
+      "species": "beedrill",
+      "form": 1,
+      "sprite": "MegaStone_beedrill",
+      "icon": 676,
+      "sha256": "aada31bf17276a6ae879d5c2a4ccdc46fc36532e89e9dd235395ea9c2213ac6b"
+    },
+    {
+      "id": "mega_pidgeotite",
+      "name": "Pidgeotite",
+      "family": "mega",
+      "species": "pidgeot",
+      "form": 1,
+      "sprite": "MegaStone_pidgeot",
+      "icon": 677,
+      "sha256": "fd14a853b3925e969250e82826b12992a430119f36f9b7e72147c1ce870e5564"
+    },
+    {
+      "id": "mega_alakazite",
+      "name": "Alakazite",
+      "family": "mega",
+      "species": "alakazam",
+      "form": 1,
+      "sprite": "MegaStone_alakazam",
+      "icon": 678,
+      "sha256": "ff11dbedb1d9fa532657694979c3833a07ccc708e89d881e71aa9e99c9353183"
+    },
+    {
+      "id": "mega_slowbronite",
+      "name": "Slowbronite",
+      "family": "mega",
+      "species": "slowbro",
+      "form": 1,
+      "sprite": "MegaStone_slowbro",
+      "icon": 679,
+      "sha256": "edcada2da1c461f18cfa9f805f9ed08a7ece2f39c0fbd7339813f3db2517115b"
+    },
+    {
+      "id": "mega_gengarite",
+      "name": "Gengarite",
+      "family": "mega",
+      "species": "gengar",
+      "form": 1,
+      "sprite": "MegaStone_gengar",
+      "icon": 680,
+      "sha256": "20bc128d89a605e4fbcf9d5e25e28ae7ff5f3dec94436e0de3c400979e670c03"
+    },
+    {
+      "id": "mega_kangaskhanite",
+      "name": "Kangaskhanite",
+      "family": "mega",
+      "species": "kangaskhan",
+      "form": 1,
+      "sprite": "MegaStone_kangaskhan",
+      "icon": 681,
+      "sha256": "629c1c00602e4232b0a03c47e9f5a6071479666e417124b188f7b96786881e00"
+    },
+    {
+      "id": "mega_pinsirite",
+      "name": "Pinsirite",
+      "family": "mega",
+      "species": "pinsir",
+      "form": 1,
+      "sprite": "MegaStone_pinsir",
+      "icon": 682,
+      "sha256": "98ebf745cb20681ef3f459bfafe2c4da3024b5b48f904e73256511a5f2e0faca"
+    },
+    {
+      "id": "mega_gyaradosite",
+      "name": "Gyaradosite",
+      "family": "mega",
+      "species": "gyarados",
+      "form": 1,
+      "sprite": "MegaStone_gyarados",
+      "icon": 683,
+      "sha256": "0cd7cffe009c868d2649237e946fe15d577fc68d3ee3994b90d66f7183626310"
+    },
+    {
+      "id": "mega_aerodactylite",
+      "name": "Aerodactylite",
+      "family": "mega",
+      "species": "aerodactyl",
+      "form": 1,
+      "sprite": "MegaStone_aerodactyl",
+      "icon": 684,
+      "sha256": "9450b4fc9c67939b2e9ca3cb13fff5b23f9a9332fd124f570355fc55bda9ad42"
+    },
+    {
+      "id": "mega_mewtwonite_x",
+      "name": "Mewtwonite X",
+      "family": "mega",
+      "species": "mewtwo",
+      "form": 1,
+      "sprite": "MegaStone_mewtwo_X",
+      "icon": 685,
+      "sha256": "0b621d067501619da10f7405cdd89a2e7fb4d39825787fa1ce7583331c343f65"
+    },
+    {
+      "id": "mega_mewtwonite_y",
+      "name": "Mewtwonite Y",
+      "family": "mega",
+      "species": "mewtwo",
+      "form": 2,
+      "sprite": "MegaStone_mewtwo_Y",
+      "icon": 686,
+      "sha256": "e1a76d2ec9c663d4ed219794ed17253c513f8889f6ae53d02595900ed3d071a7"
+    },
+    {
+      "id": "mega_ampharosite",
+      "name": "Ampharosite",
+      "family": "mega",
+      "species": "ampharos",
+      "form": 1,
+      "sprite": "MegaStone_ampharos",
+      "icon": 687,
+      "sha256": "2e1c6142b9c49aee572e794b0d74650046932c24d23c3adb157d99cb6f8d9f34"
+    },
+    {
+      "id": "mega_steelixite",
+      "name": "Steelixite",
+      "family": "mega",
+      "species": "steelix",
+      "form": 1,
+      "sprite": "MegaStone_steelix",
+      "icon": 688,
+      "sha256": "19cba86ddc205383abf427ad68a712b838efc217649fd059d01843fe0e4aae53"
+    },
+    {
+      "id": "mega_scizorite",
+      "name": "Scizorite",
+      "family": "mega",
+      "species": "scizor",
+      "form": 1,
+      "sprite": "MegaStone_scizor",
+      "icon": 689,
+      "sha256": "24bfc8e079f87387ffa9a257bc0fcd380764e7dec1c414da73fff75c9b59e812"
+    },
+    {
+      "id": "mega_heracronite",
+      "name": "Heracronite",
+      "family": "mega",
+      "species": "heracross",
+      "form": 1,
+      "sprite": "MegaStone_heracross",
+      "icon": 690,
+      "sha256": "5bbaa6571068d248d5fdc25ae9ccf7cf99efcfd9f4ac4860fed929a4dab1bf2f"
+    },
+    {
+      "id": "mega_houndoominite",
+      "name": "Houndoominite",
+      "family": "mega",
+      "species": "houndoom",
+      "form": 1,
+      "sprite": "MegaStone_houndoom",
+      "icon": 691,
+      "sha256": "5e5ab445abc2d340cd99d69d9501d0b73a3b8eb1d09cf740555b43bf2923be9b"
+    },
+    {
+      "id": "mega_tyranitarite",
+      "name": "Tyranitarite",
+      "family": "mega",
+      "species": "tyranitar",
+      "form": 1,
+      "sprite": "MegaStone_tyranitar",
+      "icon": 692,
+      "sha256": "81846178eb56f57186198c014af60b45d88aceaf0a86dbfb346ab9aa2967efd0"
+    },
+    {
+      "id": "mega_sceptilite",
+      "name": "Sceptilite",
+      "family": "mega",
+      "species": "sceptile",
+      "form": 1,
+      "sprite": "MegaStone_sceptile",
+      "icon": 693,
+      "sha256": "262e42d6f0263d3f069cf45a48530fc3315437e70800d393550435195921dfe9"
+    },
+    {
+      "id": "mega_blazikenite",
+      "name": "Blazikenite",
+      "family": "mega",
+      "species": "blaziken",
+      "form": 1,
+      "sprite": "MegaStone_blaziken",
+      "icon": 694,
+      "sha256": "db2c621a28ad1d06f2f5e83a82cb86fb8828a4f83dc0bab019294219f5b3dc59"
+    },
+    {
+      "id": "mega_swampertite",
+      "name": "Swampertite",
+      "family": "mega",
+      "species": "swampert",
+      "form": 1,
+      "sprite": "MegaStone_swampert",
+      "icon": 695,
+      "sha256": "a707e11fb7ab59e7cdb19a5efcd371185573e6484e3e1861071ee5714d796cfb"
+    },
+    {
+      "id": "mega_gardevoirite",
+      "name": "Gardevoirite",
+      "family": "mega",
+      "species": "gardevoir",
+      "form": 1,
+      "sprite": "MegaStone_gardevoir",
+      "icon": 696,
+      "sha256": "8205b6e2fb8378b7bb14de534eac6bad46444ed893a30818924c922a713d0e1e"
+    },
+    {
+      "id": "mega_sablenite",
+      "name": "Sablenite",
+      "family": "mega",
+      "species": "sableye",
+      "form": 1,
+      "sprite": "MegaStone_sableye",
+      "icon": 697,
+      "sha256": "fd009182f856b032cfdbb43a6edbe20d4e524b6edccee2853336f792f5dff3ce"
+    },
+    {
+      "id": "mega_mawilite",
+      "name": "Mawilite",
+      "family": "mega",
+      "species": "mawile",
+      "form": 1,
+      "sprite": "MegaStone_mawile",
+      "icon": 698,
+      "sha256": "1397abf547419f1f49b3f6293b9af5f2356b85e7784421cebcd205e27cd4cef9"
+    },
+    {
+      "id": "mega_aggronite",
+      "name": "Aggronite",
+      "family": "mega",
+      "species": "aggron",
+      "form": 1,
+      "sprite": "MegaStone_aggron",
+      "icon": 699,
+      "sha256": "7db278561703cc8617a17e2c705d96032bb275181297a3a0904794d63b223f01"
+    },
+    {
+      "id": "mega_medichamite",
+      "name": "Medichamite",
+      "family": "mega",
+      "species": "medicham",
+      "form": 1,
+      "sprite": "MegaStone_medicham",
+      "icon": 700,
+      "sha256": "72d2439b420bb2a3b2abc57456c4442a5ab6e0add9026e4ff98700a8142121d3"
+    },
+    {
+      "id": "mega_manectite",
+      "name": "Manectite",
+      "family": "mega",
+      "species": "manectric",
+      "form": 1,
+      "sprite": "MegaStone_manectric",
+      "icon": 701,
+      "sha256": "7fbc130ad2c0f63917904ff7d6dde28b9c0824df8b9b97faf576ec662885d2d4"
+    },
+    {
+      "id": "mega_sharpedonite",
+      "name": "Sharpedonite",
+      "family": "mega",
+      "species": "sharpedo",
+      "form": 1,
+      "sprite": "MegaStone_sharpedo",
+      "icon": 702,
+      "sha256": "4e55c5bbfe6522607c3b1cc29c9a68b82db1ce4de7c32d3ce92408bd451af14b"
+    },
+    {
+      "id": "mega_cameruptite",
+      "name": "Cameruptite",
+      "family": "mega",
+      "species": "camerupt",
+      "form": 1,
+      "sprite": "MegaStone_camerupt",
+      "icon": 703,
+      "sha256": "b35e65876953d7763b97bc62bde6894bd4598e04fdda92c775077feb54f9814a"
+    },
+    {
+      "id": "mega_altarianite",
+      "name": "Altarianite",
+      "family": "mega",
+      "species": "altaria",
+      "form": 1,
+      "sprite": "MegaStone_altaria",
+      "icon": 704,
+      "sha256": "decd76e7a086ad3f0880e40d42f5c37f7735112cb61c517ff0839c8e6d270126"
+    },
+    {
+      "id": "mega_banettite",
+      "name": "Banettite",
+      "family": "mega",
+      "species": "banette",
+      "form": 1,
+      "sprite": "MegaStone_banette",
+      "icon": 705,
+      "sha256": "e29a31e03b36da20e2822a18b594f338d89602533fd1cedd35f51aa1ce0df479"
+    },
+    {
+      "id": "mega_absolite",
+      "name": "Absolite",
+      "family": "mega",
+      "species": "absol",
+      "form": 1,
+      "sprite": "MegaStone_absol",
+      "icon": 706,
+      "sha256": "6d6074d1f57e7815b7a7f8973764c7afbb6c98cbc46800c3d600d343a3e03d34"
+    },
+    {
+      "id": "mega_glalitite",
+      "name": "Glalitite",
+      "family": "mega",
+      "species": "glalie",
+      "form": 1,
+      "sprite": "MegaStone_glalie",
+      "icon": 707,
+      "sha256": "075f24b6970607ea3c66904f7e58c3ef9a71d3b25cac7f1aa8f156f8662f867d"
+    },
+    {
+      "id": "mega_salamencite",
+      "name": "Salamencite",
+      "family": "mega",
+      "species": "salamence",
+      "form": 1,
+      "sprite": "MegaStone_salamence",
+      "icon": 708,
+      "sha256": "a21b67fb41b42255714a477d78620a4d548c7e40f7d4c8695a4e98cf67258822"
+    },
+    {
+      "id": "mega_metagrossite",
+      "name": "Metagrossite",
+      "family": "mega",
+      "species": "metagross",
+      "form": 1,
+      "sprite": "MegaStone_metagross",
+      "icon": 709,
+      "sha256": "c8b635d2d5508d53c2b1a0258d6e7f743bdca581a455ebdaf5f77d89420da57a"
+    },
+    {
+      "id": "mega_latiasite",
+      "name": "Latiasite",
+      "family": "mega",
+      "species": "latias",
+      "form": 1,
+      "sprite": "MegaStone_latias",
+      "icon": 710,
+      "sha256": "43523dafc77577d713b2c43735ec5945db8cff852d5d90732fecdd9ffb53ef61"
+    },
+    {
+      "id": "mega_latiosite",
+      "name": "Latiosite",
+      "family": "mega",
+      "species": "latios",
+      "form": 1,
+      "sprite": "MegaStone_latios",
+      "icon": 711,
+      "sha256": "6ee2f076ec0e26d54aebd25c4ff6e12435dec6dd3027118c6407aab048d8ff14"
+    },
+    {
+      "id": "mega_delta_meteorite",
+      "name": "Delta Meteorite",
+      "family": "delta",
+      "species": "rayquaza",
+      "form": 1,
+      "sprite": "MegaStone_Meteorite_Delta",
+      "icon": 712,
+      "sha256": "4f1263ed13ab214297ea1d7f8549937da4da18e1095a80653833e5d398cac1de"
+    },
+    {
+      "id": "mega_lopunnite",
+      "name": "Lopunnite",
+      "family": "mega",
+      "species": "lopunny",
+      "form": 1,
+      "sprite": "MegaStone_lopunny",
+      "icon": 713,
+      "sha256": "450592964175dc8920a139dd5c429a749e1b75ceabc2fec9f1e285ce19bc7635"
+    },
+    {
+      "id": "mega_garchompite",
+      "name": "Garchompite",
+      "family": "mega",
+      "species": "garchomp",
+      "form": 1,
+      "sprite": "MegaStone_garchomp",
+      "icon": 714,
+      "sha256": "73a7d086ce7745df4dade2c4d536ab5479528ab901c02796b5c52e1abc940ebf"
+    },
+    {
+      "id": "mega_lucarionite",
+      "name": "Lucarionite",
+      "family": "mega",
+      "species": "lucario",
+      "form": 1,
+      "sprite": "MegaStone_lucario",
+      "icon": 715,
+      "sha256": "cab523e680a306fcc17efda8eb3318fb2bf36157ebc5fdca0cbe571a1084fa67"
+    },
+    {
+      "id": "mega_abomasite",
+      "name": "Abomasite",
+      "family": "mega",
+      "species": "abomasnow",
+      "form": 1,
+      "sprite": "MegaStone_abomasnow",
+      "icon": 716,
+      "sha256": "2a5fa610068b9c83627f70907275356f9d4de96f9a43f50d3e9622f7d7598538"
+    },
+    {
+      "id": "mega_galladite",
+      "name": "Galladite",
+      "family": "mega",
+      "species": "gallade",
+      "form": 1,
+      "sprite": "MegaStone_gallade",
+      "icon": 717,
+      "sha256": "275b2d67f53a5bbb3eef1425a7d3b7efda7fb2e6a11300cc559e783c3abee729"
+    },
+    {
+      "id": "mega_audinite",
+      "name": "Audinite",
+      "family": "mega",
+      "species": "audino",
+      "form": 1,
+      "sprite": "MegaStone_audino",
+      "icon": 718,
+      "sha256": "3be5886cd406c31dfcfa5964cc3a3ef72d3446d4d026afa9ddfaf02f4fc6e6d0"
+    },
+    {
+      "id": "mega_diancite",
+      "name": "Diancite",
+      "family": "mega",
+      "species": "diancie",
+      "form": 1,
+      "sprite": "MegaStone_diancie",
+      "icon": 719,
+      "sha256": "2d04387d2c33f4a9ffb4f34c2b9cbae98899e2ea7fae414dc1a945baea97b71f"
+    }
+  ],
+  "fonts": {
+    "base/text.font": {
+      "avant": 24112,
+      "apres": 24147,
+      "sha256_source": "8b5367c099fd132af23151b74cd4298ac55f84013ee9aae6431fdedfa3540cf8",
+      "sha256_fusion": "f9d3723a929c932b0fa56039af6768c40601dbe8dff172c39d712b077e90e7b6"
+    },
+    "base/text.zh-hans.font": {
+      "avant": 24202,
+      "apres": 24237,
+      "sha256_source": "77eae5203a167c21adab36ee86b2823b8d6aa9dc0ef6ed584b7eea82f1b3cfd4",
+      "sha256_fusion": "08fa1d061e73c46a05b28135f5d19d4fc1a39bb8f5ae7f25e0401507d136bd7a"
+    },
+    "game/text.font": {
+      "avant": 24166,
+      "apres": 24201,
+      "sha256_source": "af20f6f9187c25870e3cb4e6807f78b2d3f4f008b713a1144bd59ddd14fee185",
+      "sha256_fusion": "e8c4a2adcdb5b8b1ee69616e3e9204fdee95e29cccc5d030a4c905df3262d1d6"
+    },
+    "game/text.zh-hans.font": {
+      "avant": 24256,
+      "apres": 24291,
+      "sha256_source": "29378545b7e01495c02a8f2e4b246a53b8e982a8a332a57b270bcf5d142d9280",
+      "sha256_fusion": "d4737e3caec643c61e4c40cf4dba8fa3652b0679ff12d37ea8c13e227c150de5"
+    },
+    "addons/Mega_Stones_Reverie/text.font": {
+      "avant": 24166,
+      "apres": 24201,
+      "sha256_source": "af20f6f9187c25870e3cb4e6807f78b2d3f4f008b713a1144bd59ddd14fee185",
+      "sha256_fusion": "e8c4a2adcdb5b8b1ee69616e3e9204fdee95e29cccc5d030a4c905df3262d1d6"
+    },
+    "addons/Mega_Stones_Reverie/text.zh-hans.font": {
+      "avant": 24256,
+      "apres": 24291,
+      "sha256_source": "29378545b7e01495c02a8f2e4b246a53b8e982a8a332a57b270bcf5d142d9280",
+      "sha256_fusion": "d4737e3caec643c61e4c40cf4dba8fa3652b0679ff12d37ea8c13e227c150de5"
+    }
+  },
+  "method": "Nouveaux cristaux Z : dessin procédural aux tailles natives. Méga-Gemmes : dessins existants conservés, données et crédits préservés."
+}
