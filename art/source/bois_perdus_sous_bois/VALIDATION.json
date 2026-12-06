@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "source_pngs": 36,
+  "dtef_folders": 2,
+  "variants_per_folder": 3,
+  "adjacency_masks": 47,
+  "water_animation_pngs_identical_per_folder": 32,
+  "water_static_regions_identical": 6,
+  "walls_static_regions_identical": 6,
+  "path_adjacency_cases": 2048,
+  "water_timing_ticks": {
+    "layer0": 25,
+    "layer1": 15
+  },
+  "pmdo_native_import_tested": false,
+  "game_modified": false
+}

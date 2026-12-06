@@ -3,12 +3,10 @@
   "Object": {
     "$type": "RogueEssence.Data.AutoTileData, RogueEssence",
     "Name": {
-      "DefaultText": "Bois Perdus — Fleurs nocturnes (floor)",
-      "LocalTexts": {
-        "fr": "Bois Perdus — Fleurs nocturnes (floor)"
-      }
+      "DefaultText": "Bois Perdus — SousBois (floor)",
+      "LocalTexts": {}
     },
-    "Comment": "Variante approuvee par Kaori ; derivee de MystifyingForest / PMDCollab RawAsset. Palette et corolles adaptees par code ; credits conserves dans art/source/bois_perdus_fleurs_nocturnes/PROVENANCE_ET_CONTROLES.json.",
+    "Comment": "Pack SousBois/Sentiers valide par Kaori. Sol adapte par code ; eau, parois et animations canoniques MystifyingForest conservees. Sources et provenance : art/source/bois_perdus_sous_bois/. Ancienne version florale conservee.",
     "Tiles": {
       "$type": "RogueEssence.Dungeon.AutoTileAdjacent, RogueEssence",
       "Tilex89": [
@@ -16,9 +14,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 0
                 }
               }
@@ -32,9 +58,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 0
                 }
               }
@@ -48,9 +102,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 0
                 }
               }
@@ -64,9 +146,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 0
                 }
               }
@@ -80,9 +190,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 0
                 }
               }
@@ -96,9 +234,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 0
                 }
               }
@@ -112,9 +278,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 1
                 }
               }
@@ -128,7 +322,7 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
                   "Y": 1
@@ -142,7 +336,7 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 31,
                   "Y": 1
@@ -156,7 +350,7 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 49,
                   "Y": 1
@@ -172,9 +366,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 1
                 }
               }
@@ -188,9 +410,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 1
                 }
               }
@@ -204,9 +454,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 1
                 }
               }
@@ -220,9 +498,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 1
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 1
                 }
               }
@@ -236,9 +542,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 2
                 }
               }
@@ -252,9 +586,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 2
                 }
               }
@@ -268,9 +630,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 2
                 }
               }
@@ -284,9 +674,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 2
                 }
               }
@@ -300,9 +718,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 2
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 2
                 }
               }
@@ -316,9 +762,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 3
                 }
               }
@@ -332,9 +806,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 3
                 }
               }
@@ -348,9 +850,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 3
                 }
               }
@@ -364,9 +894,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 3
                 }
               }
@@ -380,9 +938,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 3
                 }
               }
@@ -396,9 +982,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 3
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 3
                 }
               }
@@ -412,9 +1026,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 4
                 }
               }
@@ -428,9 +1070,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 4
                 }
               }
@@ -444,9 +1114,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 4
                 }
               }
@@ -460,9 +1158,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 4
                 }
               }
@@ -476,9 +1202,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 4
                 }
               }
@@ -492,9 +1246,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 4
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 4
                 }
               }
@@ -508,9 +1290,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 5
                 }
               }
@@ -524,9 +1334,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 5
                 }
               }
@@ -540,9 +1378,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 5
                 }
               }
@@ -556,9 +1422,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 5
                 }
               }
@@ -572,9 +1466,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 5
                 }
               }
@@ -588,9 +1510,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 5
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 5
                 }
               }
@@ -604,9 +1554,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 6
                 }
               }
@@ -620,9 +1598,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 6
                 }
               }
@@ -636,9 +1642,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 6
                 }
               }
@@ -652,9 +1686,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 6
                 }
               }
@@ -668,9 +1730,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 6
                 }
               }
@@ -684,9 +1774,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 6
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 6
                 }
               }
@@ -700,9 +1818,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 12,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 30,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 48,
                   "Y": 7
                 }
               }
@@ -716,9 +1862,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 13,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 31,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 49,
                   "Y": 7
                 }
               }
@@ -732,9 +1906,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 14,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 32,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 50,
                   "Y": 7
                 }
               }
@@ -748,9 +1950,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 15,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 33,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 51,
                   "Y": 7
                 }
               }
@@ -764,9 +1994,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 16,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 34,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 52,
                   "Y": 7
                 }
               }
@@ -780,9 +2038,37 @@
           {
             "Frames": [
               {
-                "Sheet": "BoisPerdusFleursNocturnes",
+                "Sheet": "BoisPerdusSousBois",
                 "TexLoc": {
                   "X": 17,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 35,
+                  "Y": 7
+                }
+              }
+            ],
+            "FrameLength": 999
+          }
+        ],
+        [
+          {
+            "Frames": [
+              {
+                "Sheet": "BoisPerdusSousBois",
+                "TexLoc": {
+                  "X": 53,
                   "Y": 7
                 }
               }

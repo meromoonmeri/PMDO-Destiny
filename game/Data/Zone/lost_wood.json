@@ -277,12 +277,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 1 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -383,7 +434,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -809,12 +861,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 2 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -915,7 +1018,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -1577,12 +1681,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 3 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -1871,7 +2026,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -2390,12 +2546,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 4 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -2753,7 +2960,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -4209,12 +4417,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 4 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -4572,7 +4831,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -5234,12 +5494,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 3 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -5528,7 +5839,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -6047,12 +6359,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 2 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -6153,7 +6516,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,
@@ -6579,12 +6943,63 @@
                           "Script": "DestinyLostWoodLesson",
                           "ArgTable": "{ Etage = 1 }"
                         }
+                      },
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
                       }
                     ],
-                    "OnTurnStarts": [],
-                    "OnTurnEnds": [],
+                    "OnTurnStarts": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
+                    "OnTurnEnds": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnMapTurnEnds": [],
-                    "OnWalks": [],
+                    "OnWalks": [
+                      {
+                        "Key": {
+                          "str": [
+                            -10
+                          ]
+                        },
+                        "Value": {
+                          "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+                          "Script": "DestinyLostWoodGrassRefresh",
+                          "ArgTable": "{}"
+                        }
+                      }
+                    ],
                     "OnDeaths": [],
                     "OnRefresh": [],
                     "OnMapRefresh": [],
@@ -6685,7 +7100,8 @@
                     "water": "lost_wood_secondary",
                     "lava": "lost_wood_secondary",
                     "pit": "lost_wood_secondary",
-                    "water_poison": "lost_wood_secondary"
+                    "water_poison": "lost_wood_secondary",
+                    "lost_wood_grass": "tall_grass_dark"
                   },
                   "BlankBG": "lost_wood_wall",
                   "LayeredGround": true,

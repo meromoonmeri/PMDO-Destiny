@@ -1,0 +1,81 @@
+{
+  "Version": "0.8.13.0",
+  "Object": {
+    "$type": "RogueEssence.Data.TerrainData, RogueEssence",
+    "Name": {
+      "DefaultText": "Bois Perdus — Hautes herbes",
+      "LocalTexts": {
+        "fr": "Bois Perdus — Hautes herbes"
+      }
+    },
+    "Comment": "Terrain local passable derive du feuillage natif. Vision Murky (3x3) tant que le personnage occupe ce terrain. Le rafraichissement natif restaure les autres effets et la vision habituelle en sortie.",
+    "Element": 0,
+    "BlockType": 0,
+    "MinimapColor": "0, 128, 128, 255",
+    "BlockDiagonal": false,
+    "BlockLight": true,
+    "ShadowType": 0,
+    "ItemLand": 0,
+    "ItemDraw": 1,
+    "ItemAllow": 0,
+    "TerrainStates": [
+      {
+        "$type": "PMDC.Dungeon.FoliageTerrainState, PMDC"
+      }
+    ],
+    "LandedOnTiles": [],
+    "OnEquips": [],
+    "OnPickups": [],
+    "BeforeStatusAdds": [],
+    "BeforeStatusAddings": [],
+    "OnStatusAdds": [],
+    "OnStatusRemoves": [],
+    "OnMapStatusAdds": [],
+    "OnMapStatusRemoves": [],
+    "OnMapStarts": [],
+    "OnTurnStarts": [],
+    "OnTurnEnds": [],
+    "OnMapTurnEnds": [],
+    "OnWalks": [],
+    "OnDeaths": [],
+    "OnRefresh": [
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.SetSightEvent, PMDC",
+          "CharSight": false,
+          "Sight": 2
+        }
+      },
+      {
+        "Key": {
+          "str": [
+            0
+          ]
+        },
+        "Value": {
+          "$type": "PMDC.Dungeon.SetSightEvent, PMDC",
+          "CharSight": true,
+          "Sight": 2
+        }
+      }
+    ],
+    "BeforeTryActions": [],
+    "BeforeActions": [],
+    "OnActions": [],
+    "BeforeHittings": [],
+    "BeforeBeingHits": [],
+    "AfterHittings": [],
+    "AfterBeingHits": [],
+    "OnHitTiles": [],
+    "AfterActions": [],
+    "UserElementEffects": [],
+    "TargetElementEffects": [],
+    "ModifyHPs": [],
+    "RestoreHPs": []
+  }
+}

@@ -4,35 +4,38 @@
     "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
     "lost_wood_floor": {
       "Name": {
-        "DefaultText": "Lost Wood — Sol ancien",
-        "LocalTexts": {
-          "fr": "Lost Wood — Sol ancien"
-        }
+        "DefaultText": "Bois Perdus — SousBois (floor)",
+        "LocalTexts": {}
       },
       "Released": true,
-      "Comment": "Création PMD Destiny originale ; données d’autotiling PMDO natives, pixels générés (art_approved:false).",
+      "Comment": "Pack SousBois/Sentiers valide par Kaori. Sol adapte par code ; eau, parois et animations canoniques MystifyingForest conservees. Sources et provenance : art/source/bois_perdus_sous_bois/. Ancienne version florale conservee.",
       "SortOrder": 0
     },
     "lost_wood_secondary": {
       "Name": {
-        "DefaultText": "Lost Wood — Eau et marécage",
-        "LocalTexts": {
-          "fr": "Lost Wood — Eau et marécage"
-        }
+        "DefaultText": "Bois Perdus — SousBois (secondary)",
+        "LocalTexts": {}
       },
       "Released": true,
-      "Comment": "Création PMD Destiny originale ; données d’autotiling PMDO natives, pixels générés (art_approved:false).",
+      "Comment": "Pack SousBois/Sentiers valide par Kaori. Sol adapte par code ; eau, parois et animations canoniques MystifyingForest conservees. Sources et provenance : art/source/bois_perdus_sous_bois/. Ancienne version florale conservee.",
       "SortOrder": 0
     },
     "lost_wood_wall": {
       "Name": {
-        "DefaultText": "Lost Wood — Mur raciné",
-        "LocalTexts": {
-          "fr": "Lost Wood — Mur raciné"
-        }
+        "DefaultText": "Bois Perdus — SousBois (wall)",
+        "LocalTexts": {}
       },
       "Released": true,
-      "Comment": "Création PMD Destiny originale ; données d’autotiling PMDO natives, pixels générés (art_approved:false).",
+      "Comment": "Pack SousBois/Sentiers valide par Kaori. Sol adapte par code ; eau, parois et animations canoniques MystifyingForest conservees. Sources et provenance : art/source/bois_perdus_sous_bois/. Ancienne version florale conservee.",
+      "SortOrder": 0
+    },
+    "lost_wood_sentiers": {
+      "Name": {
+        "DefaultText": "Bois Perdus — Sentiers (floor)",
+        "LocalTexts": {}
+      },
+      "Released": true,
+      "Comment": "Pack SousBois/Sentiers valide par Kaori. Sol adapte par code ; eau, parois et animations canoniques MystifyingForest conservees. Sources et provenance : art/source/bois_perdus_sous_bois/. Ancienne version florale conservee.",
       "SortOrder": 0
     }
   }

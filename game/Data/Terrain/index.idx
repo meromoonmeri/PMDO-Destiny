@@ -1,0 +1,17 @@
+{
+  "Version": "0.8.13.0",
+  "Object": {
+    "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
+    "lost_wood_grass": {
+      "Name": {
+        "DefaultText": "Bois Perdus — Hautes herbes",
+        "LocalTexts": {
+          "fr": "Bois Perdus — Hautes herbes"
+        }
+      },
+      "Released": true,
+      "Comment": "Terrain local passable derive du feuillage natif. Vision Murky (3x3) tant que le personnage occupe ce terrain. Le rafraichissement natif restaure les autres effets et la vision habituelle en sortie.",
+      "SortOrder": 0
+    }
+  }
+}

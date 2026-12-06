@@ -1,0 +1,221 @@
+{
+  "source": {
+    "repository": "PMDCollab/RawAsset",
+    "commit": "cc5fed660939e64c0d5ea7b2379e1a656da5c701",
+    "directory": "TileDtef/MystifyingForest",
+    "url": "https://github.com/PMDCollab/RawAsset/tree/cc5fed660939e64c0d5ea7b2379e1a656da5c701/TileDtef/MystifyingForest",
+    "blobs": {
+      "tileset_0.png": "209c1c006df5e4d0630cbe1cab467e93e27399f2",
+      "tileset_0_frame0_0.25.png": "184debf31fdfd34ac1f656c132f16f01e0045b8a",
+      "tileset_0_frame0_1.25.png": "458a0514acd2de1fe3d1b1e943b188cfbcbf1336",
+      "tileset_0_frame0_10.25.png": "019c93031b8b6a7a9047c053d4b6d1a6197fdfc2",
+      "tileset_0_frame0_11.25.png": "bd6e7ec5039dfbbd8405ffa83d5feaf08d20b6b2",
+      "tileset_0_frame0_12.25.png": "bbf1a77d3c1ce3b82335256aed4ce1f52ceaeb32",
+      "tileset_0_frame0_13.25.png": "f07225cc801a09257cc126a079bfa078d01831f0",
+      "tileset_0_frame0_14.25.png": "eee34cff41e723a42ad3bc18ac69e8bf4244a1f7",
+      "tileset_0_frame0_15.25.png": "184debf31fdfd34ac1f656c132f16f01e0045b8a",
+      "tileset_0_frame0_2.25.png": "eee34cff41e723a42ad3bc18ac69e8bf4244a1f7",
+      "tileset_0_frame0_3.25.png": "c81ac95191ac2c63bf11ad63fa87263536fa42f9",
+      "tileset_0_frame0_4.25.png": "2a5b9c37521403206e582d6c63a39f425e83f2dc",
+      "tileset_0_frame0_5.25.png": "72ef4677d6a5d147c316414dfaa9c56e6cddd7df",
+      "tileset_0_frame0_6.25.png": "5fb49b9d03b712b957cc48e70a1913886d2d3e51",
+      "tileset_0_frame0_7.25.png": "e1cfec3aa3fdc8b213291f88ef4f80ce2d26da13",
+      "tileset_0_frame0_8.25.png": "3d9ac74f768055e9c70e022fe885855fb26e5367",
+      "tileset_0_frame0_9.25.png": "ecf8adba6353c091ab773ac3589a9429c79c52c3",
+      "tileset_0_frame1_0.15.png": "48ab446fb21ed1eab904df8289cb980acdaa5d83",
+      "tileset_0_frame1_1.15.png": "602f40f4850e71683a9747a9af55e2e75e69b7d3",
+      "tileset_0_frame1_10.15.png": "9489cd294159efef1e15208d21ede1bd06f1056a",
+      "tileset_0_frame1_11.15.png": "b7e960f0dc8e23f5d560acf5baaec4070bf9ac49",
+      "tileset_0_frame1_12.15.png": "48ab446fb21ed1eab904df8289cb980acdaa5d83",
+      "tileset_0_frame1_13.15.png": "602f40f4850e71683a9747a9af55e2e75e69b7d3",
+      "tileset_0_frame1_14.15.png": "9489cd294159efef1e15208d21ede1bd06f1056a",
+      "tileset_0_frame1_15.15.png": "b7e960f0dc8e23f5d560acf5baaec4070bf9ac49",
+      "tileset_0_frame1_2.15.png": "9489cd294159efef1e15208d21ede1bd06f1056a",
+      "tileset_0_frame1_3.15.png": "b7e960f0dc8e23f5d560acf5baaec4070bf9ac49",
+      "tileset_0_frame1_4.15.png": "48ab446fb21ed1eab904df8289cb980acdaa5d83",
+      "tileset_0_frame1_5.15.png": "602f40f4850e71683a9747a9af55e2e75e69b7d3",
+      "tileset_0_frame1_6.15.png": "9489cd294159efef1e15208d21ede1bd06f1056a",
+      "tileset_0_frame1_7.15.png": "b7e960f0dc8e23f5d560acf5baaec4070bf9ac49",
+      "tileset_0_frame1_8.15.png": "48ab446fb21ed1eab904df8289cb980acdaa5d83",
+      "tileset_0_frame1_9.15.png": "602f40f4850e71683a9747a9af55e2e75e69b7d3",
+      "tileset_1.png": "2fe9b2a097ecfacecb6b9589a2c550a642a44a0a",
+      "tileset_2.png": "6a52e15820745facb27bb3b7c443f670e580bcd6",
+      "tileset_more.png": "8f31a8ea02c0d9f31f32d1f282db6a6237dece83"
+    },
+    "credit_note": "Ressource de jeu/communautaire PMDCollab RawAsset ; attribution individuelle et droits de redistribution non déduits d’une simple présence sur GitHub."
+  },
+  "method": "Adaptation procédurale pixel par pixel : sous-bois terreux/moussu, sentiers assortis. Parois et région eau inchangées ; 32 fichiers d’animation copiés octet pour octet. Pas de génération d’image par modèle.",
+  "tile_size": 24,
+  "adjacency_masks": 47,
+  "terrain_variants": 3,
+  "checks": [
+    {
+      "folder": "MystifyingForest_SousBois",
+      "file": "tileset_0.png",
+      "water_pixels_identical": true,
+      "forest_walls_identical": true
+    },
+    {
+      "folder": "MystifyingForest_SousBois",
+      "file": "tileset_1.png",
+      "water_pixels_identical": true,
+      "forest_walls_identical": true
+    },
+    {
+      "folder": "MystifyingForest_SousBois",
+      "file": "tileset_2.png",
+      "water_pixels_identical": true,
+      "forest_walls_identical": true
+    },
+    {
+      "folder": "MystifyingForest_Sentiers",
+      "file": "tileset_0.png",
+      "water_pixels_identical": true,
+      "forest_walls_identical": true
+    },
+    {
+      "folder": "MystifyingForest_Sentiers",
+      "file": "tileset_1.png",
+      "water_pixels_identical": true,
+      "forest_walls_identical": true
+    },
+    {
+      "folder": "MystifyingForest_Sentiers",
+      "file": "tileset_2.png",
+      "water_pixels_identical": true,
+      "forest_walls_identical": true
+    }
+  ],
+  "animations": [
+    {
+      "file": "tileset_0_frame0_0.25.png",
+      "sha256": "fcb7d67ea3efa7d3d867c58217adee535db3e752d10c091e5b66d93cbd21dc84"
+    },
+    {
+      "file": "tileset_0_frame0_1.25.png",
+      "sha256": "91e7fa56ce5d70faf2e1f6d62a36fe4bb3aa823d15386026db8166f3558bca00"
+    },
+    {
+      "file": "tileset_0_frame0_10.25.png",
+      "sha256": "da586f498ff54a407fd0cec92b293eb7cf0084db0286bf6d409d5ee4f7e766b5"
+    },
+    {
+      "file": "tileset_0_frame0_11.25.png",
+      "sha256": "6aafb66180fa89bde47d035af95a753fb45a70387b76e4e1e1e6c5799aca3cca"
+    },
+    {
+      "file": "tileset_0_frame0_12.25.png",
+      "sha256": "cb0e76fc796b771004faf33e81fa65dff39d8120759eab097d057172901458ba"
+    },
+    {
+      "file": "tileset_0_frame0_13.25.png",
+      "sha256": "1a99220a8f2cc6a247d75f920512d581bb0da329f8397d6f7aeefe42918c3455"
+    },
+    {
+      "file": "tileset_0_frame0_14.25.png",
+      "sha256": "8dbf7df4bc0f020f8acf31650515d6a2ff5c325260df5cd5c68d168422a35a63"
+    },
+    {
+      "file": "tileset_0_frame0_15.25.png",
+      "sha256": "fcb7d67ea3efa7d3d867c58217adee535db3e752d10c091e5b66d93cbd21dc84"
+    },
+    {
+      "file": "tileset_0_frame0_2.25.png",
+      "sha256": "8dbf7df4bc0f020f8acf31650515d6a2ff5c325260df5cd5c68d168422a35a63"
+    },
+    {
+      "file": "tileset_0_frame0_3.25.png",
+      "sha256": "a5a7ca5b1d77ffa45474b795e4e5db3fb1de1fd6e277071dccbde055872f9c5c"
+    },
+    {
+      "file": "tileset_0_frame0_4.25.png",
+      "sha256": "80741cd11fbcb25759c72a50cafa8bad306bd39876ab9215a8eb43c6faaa6781"
+    },
+    {
+      "file": "tileset_0_frame0_5.25.png",
+      "sha256": "391d5a7b152cc0d777a1bdd1ebb35b5ea806c8ed091a334f0f04b526b0c52b80"
+    },
+    {
+      "file": "tileset_0_frame0_6.25.png",
+      "sha256": "4d609b5355b4c7eb583683d88c1774782392b25b5cc9137bc020c845c7bff121"
+    },
+    {
+      "file": "tileset_0_frame0_7.25.png",
+      "sha256": "6c3ba8c2ef01077cb276a17167fda7e22ea4c3810cdbd71277fbac2dbd239d92"
+    },
+    {
+      "file": "tileset_0_frame0_8.25.png",
+      "sha256": "22b00b566175bc366e525edb0820b6fc2335456b6ee2d5797a76b33219939090"
+    },
+    {
+      "file": "tileset_0_frame0_9.25.png",
+      "sha256": "495a7e4e6e223a245624d6e8633da3548b1ca975d9d0a480f2b457f7ae5c31fe"
+    },
+    {
+      "file": "tileset_0_frame1_0.15.png",
+      "sha256": "da7e06279a09a46b9ddcab9dc42b4502ae7f7dfd301ec47fc6c13dacb52f7572"
+    },
+    {
+      "file": "tileset_0_frame1_1.15.png",
+      "sha256": "d03ad1f69bd7605a04302b51af122f22c286699a773423b387b2f8096717d54c"
+    },
+    {
+      "file": "tileset_0_frame1_10.15.png",
+      "sha256": "30c8fe87d5c15b630c2378dae43d9e65871261762f1bc349619ad38847cce226"
+    },
+    {
+      "file": "tileset_0_frame1_11.15.png",
+      "sha256": "1b4c418d552a31a01b37e863d0c1fdcaf4c34927982867680a64f98b95cd0db8"
+    },
+    {
+      "file": "tileset_0_frame1_12.15.png",
+      "sha256": "da7e06279a09a46b9ddcab9dc42b4502ae7f7dfd301ec47fc6c13dacb52f7572"
+    },
+    {
+      "file": "tileset_0_frame1_13.15.png",
+      "sha256": "d03ad1f69bd7605a04302b51af122f22c286699a773423b387b2f8096717d54c"
+    },
+    {
+      "file": "tileset_0_frame1_14.15.png",
+      "sha256": "30c8fe87d5c15b630c2378dae43d9e65871261762f1bc349619ad38847cce226"
+    },
+    {
+      "file": "tileset_0_frame1_15.15.png",
+      "sha256": "1b4c418d552a31a01b37e863d0c1fdcaf4c34927982867680a64f98b95cd0db8"
+    },
+    {
+      "file": "tileset_0_frame1_2.15.png",
+      "sha256": "30c8fe87d5c15b630c2378dae43d9e65871261762f1bc349619ad38847cce226"
+    },
+    {
+      "file": "tileset_0_frame1_3.15.png",
+      "sha256": "1b4c418d552a31a01b37e863d0c1fdcaf4c34927982867680a64f98b95cd0db8"
+    },
+    {
+      "file": "tileset_0_frame1_4.15.png",
+      "sha256": "da7e06279a09a46b9ddcab9dc42b4502ae7f7dfd301ec47fc6c13dacb52f7572"
+    },
+    {
+      "file": "tileset_0_frame1_5.15.png",
+      "sha256": "d03ad1f69bd7605a04302b51af122f22c286699a773423b387b2f8096717d54c"
+    },
+    {
+      "file": "tileset_0_frame1_6.15.png",
+      "sha256": "30c8fe87d5c15b630c2378dae43d9e65871261762f1bc349619ad38847cce226"
+    },
+    {
+      "file": "tileset_0_frame1_7.15.png",
+      "sha256": "1b4c418d552a31a01b37e863d0c1fdcaf4c34927982867680a64f98b95cd0db8"
+    },
+    {
+      "file": "tileset_0_frame1_8.15.png",
+      "sha256": "da7e06279a09a46b9ddcab9dc42b4502ae7f7dfd301ec47fc6c13dacb52f7572"
+    },
+    {
+      "file": "tileset_0_frame1_9.15.png",
+      "sha256": "d03ad1f69bd7605a04302b51af122f22c286699a773423b387b2f8096717d54c"
+    }
+  ],
+  "game_modified": false,
+  "native_pmdo_import_tested": false
+}

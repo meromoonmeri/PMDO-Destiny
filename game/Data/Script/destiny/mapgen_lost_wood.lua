@@ -1,6 +1,21 @@
--- Bois Perdus : variante Fleurs nocturnes, base MystifyingForest adaptee.
--- Riviere, sentiers praticables et lucioles conserves ; ni ruines ni galets.
--- Les fleurs sont dans les autotiles et ne changent pas les collisions.
+-- Bois Perdus : pack SousBois/Sentiers approuve, base MystifyingForest.
+-- Eau et animations canoniques ; lucioles conservees ; ni ruines ni galets.
+-- Hautes herbes natives passables : terrain local, vision geree par OnRefresh.
+
+function SINGLE_CHAR_SCRIPT.DestinyLostWoodGrassRefresh(owner, ownerChar, context, args)
+  -- Hook de carte (et non du seul terrain) : indispensable aussi EN SORTIE.
+  -- Ne pas affecter directement TileSight/CharSight : le moteur recalcule tous
+  -- les passifs, y compris les statuts, objets, talents et la case actuelle.
+  if context.User ~= nil then
+    context.User:RefreshTraits()
+    -- UpdateExploration ne se declenche pas automatiquement si SEULE la
+    -- vision change. Synchroniser aussi la decouverte, sans effacer la carte.
+    local team = context.User.MemberTeam
+    if team ~= nil and team.ContainingMap ~= nil then
+      team.ContainingMap:UpdateExploration(context.User)
+    end
+  end
+end
 
 local function est_eau(map, x, y)
   if x < 0 or x >= map.Width or y < 0 or y >= map.Height then return false end
@@ -42,8 +57,7 @@ function FLOOR_GEN_SCRIPT.DestinyLostWoodRiviereEtLucioles(map, args)
     leftCount, rightCount = leftCount - 1, rightCount - 1
   end
 
-  -- Fleurs nocturnes : aucun galet decoratif ajoute sur les berges.
-  -- Les fleurs sont portees par le sol DTEF, sans collision supplementaire.
+  -- Aucun galet decoratif ajoute sur les berges.
 
   -- Sentiers de terre discrets dans les couloirs du plan natif. Les raccords
   -- sont purement visuels, dessinés sous les personnages et les objets. Les
@@ -71,12 +85,55 @@ function FLOOR_GEN_SCRIPT.DestinyLostWoodRiviereEtLucioles(map, args)
   for y = 1, map.Height - 2 do
     for x = 1, map.Width - 2 do
       if sentiers[cle(x, y)] then
-        local masque = 0
-        if sentiers[cle(x, y - 1)] then masque = masque + 1 end
-        if sentiers[cle(x + 1, y)] then masque = masque + 2 end
-        if sentiers[cle(x, y + 1)] then masque = masque + 4 end
-        if sentiers[cle(x - 1, y)] then masque = masque + 8 end
-        coucheSentier.Tiles[x][y].Layers:Add(RogueEssence.Dungeon.TileLayer(RogueElements.Loc(masque, 0), 'LostWoodSentiers'))
+        -- Autotile natif : 47 raccords, diagonales et trois variantes du pack.
+        coucheSentier.Tiles[x][y] = RogueEssence.Dungeon.AutoTile('lost_wood_sentiers')
+      end
+    end
+  end
+
+  -- Massifs de hautes herbes hors sentiers. La graine du donjon commande
+  -- chaque tirage ; pas d'alea global ni de changement des rencontres.
+  local proteges = {}
+  for _, liste in ipairs({map.GenEntrances, map.GenExits}) do
+    for i = 0, liste.Count - 1 do
+      local pos = liste[i].Loc
+      for dy = -2, 2 do
+        for dx = -2, 2 do
+          local x, y = pos.X + dx, pos.Y + dy
+          if x >= 0 and x < map.Width and y >= 0 and y < map.Height then
+            proteges[cle(x, y)] = true
+          end
+        end
+      end
+    end
+  end
+  local function libre(x, y)
+    if x < 1 or x >= map.Width - 1 or y < 1 or y >= map.Height - 1 then return false end
+    local loc = RogueElements.Loc(x, y)
+    local tile = map:GetTile(loc)
+    if proteges[cle(x, y)] or sentiers[cle(x, y)] or map:HasTileEffect(loc) then return false end
+    if tile == nil or not tile:TileEquivalent(map.RoomTerrain) or tile.Data.StableTex then return false end
+    for i = 0, map.Map.Layers.Count - 1 do
+      if not map.Map.Layers[i].Tiles[x][y]:IsEmpty() then return false end
+    end
+    return true
+  end
+  -- Grille de graines espacees : ellipses irregulieres, pas un damier.
+  for cy = 3, map.Height - 4, 6 do
+    for cx = 3, map.Width - 4, 6 do
+      if map.Rand:Next(100) < 65 then
+        local px, py = cx + map.Rand:Next(-1, 2), cy + map.Rand:Next(-1, 2)
+        local rx, ry = map.Rand:Next(2, 4), map.Rand:Next(2, 4)
+        for y = py - ry, py + ry do
+          for x = px - rx, px + rx do
+            local dx, dy = (x - px) / rx, (y - py) / ry
+            if dx * dx + dy * dy <= 1 and libre(x, y) then
+              if map.Rand:Next(100) < 90 then
+                map:TrySetTile(RogueElements.Loc(x, y), RogueEssence.Dungeon.Tile('lost_wood_grass'))
+              end
+            end
+          end
+        end
       end
     end
   end

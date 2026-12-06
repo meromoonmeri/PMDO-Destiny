@@ -1,4 +1,4 @@
-"""Tests du lot floral : donnees et PNG natifs, pas execution graphique PMDO."""
+"""Tests du lot floral historique conserve : donnees et PNG natifs, pas execution graphique PMDO."""
 from pathlib import Path
 import json,re,sys,struct,io
 from PIL import Image
@@ -32,7 +32,7 @@ def main():
      comparisons+=1
  assert comparisons==count
  for part,kind in enumerate(('wall','secondary','floor')):
-  tiles=json.loads((ROOT/f'game/Data/AutoTile/lost_wood_{kind}.json').read_text())['Object']['Tiles'];assert len(tiles)==48
+  tiles=json.loads((ROOT/f'art/source/bois_perdus_sous_bois/avant/AutoTile/lost_wood_{kind}.json').read_text())['Object']['Tiles'];assert len(tiles)==48
   for j,code in enumerate(M):
    if code<0:continue
    row=tiles[f'Tilex{code:02X}'];assert row
@@ -54,6 +54,6 @@ def main():
    assert 'Tiny Woods.ogg' in text and 'DestinyLostWoodLesson' in text
  s=(ROOT/'game/Data/Script/destiny/mapgen_lost_wood.lua').read_text()
  assert 'LostWoodPierresV3' not in s and 'coucheGalets' not in s
- assert "AnimLayer('Lucioles')" in s and "ObjAnimData('LostWoodLucioles'" in s and 'LostWoodSentiers' in s
+ assert "AnimLayer('Lucioles')" in s and "ObjAnimData('LostWoodLucioles'" in s and "AutoTile('lost_wood_sentiers')" in s
  print(f'PASS : {count} cellules natives comparees pixel a pixel, 47 raccords x3 matieres, phases 25/15 ticks, 8 etages sans ruines, lucioles et lecons referencees. Pas un test moteur.')
 if __name__=='__main__':main()
