@@ -44,10 +44,10 @@ def export(src,out,templates):
     layers=[{'Frames':[{'Sheet':BANK,'TexLoc':{'X':x+vi*18,'Y':y}}],'FrameLength':999}]
     for layer in sorted(set(a[0] for a in anim)):
      phases=[];duration=None
-     for ai,(li,fi,du,p) in enumerate(anim):
+     for index_animation,(li,fi,du,p) in enumerate(anim):
       if li!=layer:continue
       duration=du
-      if (x+vi*18,y+(ai+1)*8) in positions:phases.append({'Sheet':BANK,'TexLoc':{'X':x+vi*18,'Y':y+(ai+1)*8}})
+      if (x+vi*18,y+(index_animation+1)*8) in positions:phases.append({'Sheet':BANK,'TexLoc':{'X':x+vi*18,'Y':y+(index_animation+1)*8}})
      if phases:layers.append({'Frames':phases,'FrameLength':duration})
     row.append(layers);n+=1
    assert row,(kind,code)
