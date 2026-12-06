@@ -4,7 +4,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "a5a88758216e75fa3a972e852afab6a9068bc3f676213083bacf7dd27c058816"
+    "sha256": "5b6212f065998e7990eea4083802ed2731adac7c063f1188f396e24435bcd0ee"
   },
   {
     "path": "Kingambit_Mecanisme_normal_Sol.dir",
@@ -25,7 +25,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "1f26cc32ca6c48abb2545e9c69b1280837093705db6d1d1e37ec652c19cfe9b5"
+    "sha256": "72dcad0380cd7e2215b6a62d337bb70e47e55942b4f9f9837b176354a63db49b"
   },
   {
     "path": "Kingambit_Mecanisme_fire_Sol.dir",
@@ -46,7 +46,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "f2aabe6817224737893a7878020facf389b677c388388d426e6d727a46ca09c6"
+    "sha256": "178481cfd1887d28941bbf67bc72a74237224e2ff9718068c7467d1658c80b7f"
   },
   {
     "path": "Kingambit_Mecanisme_water_Sol.dir",
@@ -67,7 +67,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "c2907bf66f5f05cf2e4543c827dffe40a46d5f92e49d2254f46306ef46d2266c"
+    "sha256": "5c9ecd212ef9df90b257294c6919bb5b82dca407b3a9c99b6941c840bf3f0d8b"
   },
   {
     "path": "Kingambit_Mecanisme_grass_Sol.dir",
@@ -88,7 +88,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "b816992541d6ebd6ecfcc4aa2d953efe709fc4c76eec272ebc7d338cc3f552b1"
+    "sha256": "da71271bc338f3fb81f6877a4c2e4d64022c042c0b68853a33821796eed6ce2d"
   },
   {
     "path": "Kingambit_Mecanisme_electric_Sol.dir",
@@ -109,7 +109,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "39e43bc3cb41e909bacea2dbd72355ee5776be730899fd6ae6da73313773dbe0"
+    "sha256": "3ae8edffdfaf63fa27e03f7a8dd6ddeed041c0664b170e34b0ea194974b17098"
   },
   {
     "path": "Kingambit_Mecanisme_ice_Sol.dir",
@@ -130,7 +130,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "ffbc2d49772cf6fcafed9953145bc763f111f7d947d8864069732d4f95dbade1"
+    "sha256": "b5acbd20fe1fadda71eb5190d1f9cd22f8ecc3950259482ad4eb3d58bc8d6942"
   },
   {
     "path": "Kingambit_Mecanisme_fighting_Sol.dir",
@@ -151,7 +151,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "9e1b9d6af85f9f0039a05ac83a009a55a07f8cc6875202bc5dc74148c0deb8bc"
+    "sha256": "b8d84e3ad8dff6e64b19bcba84c2af66da3f96a1dfa6f7274d301484eb6b364b"
   },
   {
     "path": "Kingambit_Mecanisme_poison_Sol.dir",
@@ -172,7 +172,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "bae44a445059dd38409ba0c2c8cad26ceaa436f3b98dfc200f118b2996df3f34"
+    "sha256": "bc5bd77787f6cd432fe93d0bbf0ddad7a68f704e86412d06c41fb0c6d93e44a6"
   },
   {
     "path": "Kingambit_Mecanisme_ground_Sol.dir",
@@ -193,7 +193,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "ed75a4748011a9d785b54d5aba9bc9e3339e16763d2630c7ea69169556340219"
+    "sha256": "0bfd83d75be7d53d68e717bcc6e7568f838b9ace6334ef92fa76fa49a0364d2d"
   },
   {
     "path": "Kingambit_Mecanisme_flying_Sol.dir",
@@ -214,7 +214,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "d1bd94fbd0c3d3577cfd0e67f41b3b6f446efbc2d4b209d72baa99a33f4f2747"
+    "sha256": "cbe6ef6147295ab70c588df6a17031cad506a2493fb6171740162d16e4cb26b8"
   },
   {
     "path": "Kingambit_Mecanisme_psychic_Sol.dir",
@@ -235,7 +235,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "dd225e47b4a3d6eb2fa1839b8d91baf656021eba5004000a5532e6569e4866ce"
+    "sha256": "bbe925d48310fa31777931e66f397e66e1ce3a414b52c1f4934cfdac54385bbd"
   },
   {
     "path": "Kingambit_Mecanisme_bug_Sol.dir",
@@ -256,7 +256,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "ede088710824862d752af38a0aba215f28c8d0eada4c68cbf25fa91049511c70"
+    "sha256": "fbf201bc967e2c4cb47f940d3d54bd1ff8c43a4cd2acaaa1bf7890ac63ece585"
   },
   {
     "path": "Kingambit_Mecanisme_rock_Sol.dir",
@@ -277,7 +277,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "fa07d8d583d77534fcea10c6761943b17677d4e800e1300f0aaf2163dcbbe1c4"
+    "sha256": "3bb98b7ad187331ede9aa2f835ca235459847e211259567d4c3e5a862a0689f4"
   },
   {
     "path": "Kingambit_Mecanisme_ghost_Sol.dir",
@@ -298,7 +298,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "5924c894e665e1ddb00850a28d1153cefd1f8507405d96b902e638f08ebe7a8d"
+    "sha256": "d402d7cc5c441eea4150ff70aead1eacce4cff5c26d10e75bbb03243938909ae"
   },
   {
     "path": "Kingambit_Mecanisme_dragon_Sol.dir",
@@ -319,7 +319,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "051451b4e8b349c5dea52f2144c5867dca8e21e4a7cf6a1e915fb51ebc9b9cb0"
+    "sha256": "b363d9123e2af2eab2f0a9ebed7be7baf85266cf9017f28bb7bf6e784c599f9a"
   },
   {
     "path": "Kingambit_Mecanisme_dark_Sol.dir",
@@ -340,7 +340,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "47a190bbdfa2ab3c26b3cc71dab4e5ee8766cb1dec91aab58d0a312d1d0c64c7"
+    "sha256": "23caa10b4fae3ffd7a3a6ed91b03e530f8b6e750155b15d961b8282552ad0629"
   },
   {
     "path": "Kingambit_Mecanisme_steel_Sol.dir",
@@ -361,7 +361,7 @@
     "width": 384,
     "height": 288,
     "frames": 16,
-    "sha256": "d02c5bea8f7db95f976e88a92b1094b15d87f22bda1b588c601e98084a55d536"
+    "sha256": "1912dc07bf585af32aca2be2ce2326b2b88169ca8d7e0c694de6b093e0b4e43d"
   },
   {
     "path": "Kingambit_Mecanisme_fairy_Sol.dir",

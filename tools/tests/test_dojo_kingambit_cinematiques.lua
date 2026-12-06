@@ -1,4 +1,4 @@
--- Test d'ordre et de repli, sans émuler le rendu (contrôlé séparément dans PMDO).
+-- Test d’ordre et de repli sur doublures, sans validation visuelle native.
 local M=require 'destiny.dojo_kingambit_cinematiques'
 local P=require 'destiny.dojo_kingambit_plans'
 local types=require 'destiny.dojo_kingambit_types'
@@ -29,8 +29,8 @@ end,IdleAction=3},
   Data={Gender={Unknown=2}}}
 GAME={CutsceneMode=function(_,v)_DATA.Save.CutsceneMode=v end,
   WaitFrames=function(_,n)assert(n>0 and _DATA.Save.CutsceneMode)end,
-  FadeOut=function(_,blanc,t)assert(not blanc and t==26);noir=true;signe('noir')end,
-  FadeIn=function(_,t)assert(t==12 or t==0);noir=false;signe('rallume')end}
+  FadeOut=function()error('Aucun fondu écran supplémentaire autorisé')end,
+  FadeIn=function()error('Aucun fondu écran supplémentaire autorisé')end}
 SOUND={GetCurrentSong=function()return son end,FadeOutBGM=function(_,t)assert(t==26);son=''end,
   PlayBattleSE=function(_,s)assert(not noir);signe(s)end,
   PlayBGM=function(_,s,b)assert(not b and raccord==1 and s=='Boss Battle!.ogg');son=s;signe('musique-boss')end}
@@ -38,16 +38,18 @@ UI={ResetSpeaker=function()voix,visage=nil,nil end, SetSpeaker=function(_,n,_,e,
     voix,visage=n,e;if noir then assert(n=='???' and e=='' and f==-1)end
   end,SetSpeakerLoc=function(_,x,y)assert(x==256 and y==132)end,SetSpeakerEmotion=function(_,e,rev)assert(e=='Normal' and rev)end,
   WaitShowDialogue=function(_,s)
-    if noir then
-      assert(voix=='???' and visage=='' and s==voie.noir and son=='');signe('anonyme')
-      if malade=='voix' then error('Dialogue injecté en panne') end
+    assert(not noir and voix==voie.chef and visage=='altaria' and entree==1 and son=='')
+    if s==voie.accueil then
+      if malade=='voix' then error('Accueil injecté en panne') end
+      signe('accueil')
     else
-      assert(voix==voie.chef and visage=='altaria' and s==voie.replique and entree==1)
+      assert(s==voie.replique)
       if malade=='portrait' then error('Portrait injecté en panne') end
-      signe('portrait')
+      signe('défi')
     end
   end}
-DUNGEON={PlayVFXAnim=function(_,e,l)assert(noir and l==5);signe('signaux')end,
+
+DUNGEON={PlayVFXAnim=function(_,e,l)assert(not noir and l==5);signe('signaux')end,
   CharSetEmote=function()end,CharTurnToChar=function(_,c,h)c.CharDir=4 end,
   CharSetAction=function()end,CharEndAnim=function()end}
 TASK={BranchCoroutine=function(_,f)return f end,JoinCoroutines=function(_,tt)tt[1]()end}
@@ -64,16 +66,22 @@ local function run(k,panne)
   map.Element=k;map.Music='Marowak Dojo.ogg'
   hook(nil,nil,{}, {Type=k,Pose=6})
   assert(entree==1 and raccord==1 and son=='Boss Battle!.ogg' and map.Music==son and not noir and not _DATA.Save.CutsceneMode)
+  local lumiere='signaux|'..table.concat(voie.sons,'|')..'|'
+  local fin='précombat|musique-boss'
   if not panne then
     assert(#rapport==0)
-    assert(table.concat(seq,'|')=='noir|anonyme|signaux|rallume|'..table.concat(voie.sons,'|')..'|entrée|portrait|précombat|musique-boss')
+    assert(table.concat(seq,'|')==lumiere..'entrée|accueil|défi|'..fin)
+  elseif panne=='banque' then
+    assert(#rapport==1)
+    assert(table.concat(seq,'|')=='entrée|'..fin)
   elseif panne=='portrait' then
     assert(#rapport==1)
-    assert(table.concat(seq,'|')=='noir|anonyme|signaux|rallume|'..table.concat(voie.sons,'|')..'|entrée|précombat|musique-boss')
+    assert(table.concat(seq,'|')==lumiere..'entrée|accueil|'..fin)
   else
     assert(#rapport==1)
-    assert(table.concat(seq,'|')=='noir|anonyme|rallume|entrée|précombat|musique-boss')
+    assert(table.concat(seq,'|')==lumiere..'entrée|'..fin)
   end
+
 end
 for _,t in ipairs(types) do run(t[1]) end
 run('dragon','banque')
@@ -82,4 +90,4 @@ run('fire','portrait')
 scene.ActiveTeam.Players.Count=1;run('normal')
 for _,c in ipairs({{}, {User=hero}}) do hook(nil,nil,c,{Type='notype'}) end
 assert(entree==1 and raccord==1)
-print('PASS Cinématiques Lua — 18 introductions, noir indépendant du dialogue, 3 accents, portrait, caméra restaurée, duel direct et musique boss ; solo et trois pannes récupérées.')
+print('PASS Cinématiques Lua — 18 entrées continues sans fondu écran, 3 accents, accueil visible et défi, caméra restaurée, duel direct et musique boss ; solo et trois pannes récupérées.')

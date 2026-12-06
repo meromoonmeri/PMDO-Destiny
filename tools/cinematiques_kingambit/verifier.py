@@ -29,16 +29,16 @@ def main():
     args=p.parse_args();q=args.lot;s=args.base;j=args.pmdo
     source=q/'tools/cinematiques_kingambit'; reg=read(source/'Banques.json');p=read(source/'Plans.json')
     assert len(reg)==len(set(x['sha256'] for x in reg))==54
-    assert len(p)==len(set(z['signe'] for z in p.values()))==len(set(z['noir'] for z in p.values()))==18
+    assert len(p)==len(set(z['signe'] for z in p.values()))==len(set(z['accueil'] for z in p.values()))==18
     sons={x.stem for x in (j/'Content/Sound/Battle').glob('*.ogg')}
     assert {'EVT_Chest_Click','_UNK_DUN_Clank','EVT_EP_Pitfall_Reveal','EVT_EP_Pitfall_Fall','EVT_EP_Pitfall_Land'}<=sons
-    assert max(len(z['noir']) for z in p.values())<150
+    assert max(len(z['accueil']) for z in p.values())<150
     if q.resolve()!=s.resolve():
         assert not any((q/'game/Data'/x).exists() for x in ('Ground','Map','Zone'))
     planslua=(q/'game/Data/Script/destiny/dojo_kingambit_plans.lua').read_text()
     for i,(k,z) in enumerate(p.items()):
         assert set(z['sons'])<=sons,(k,z['sons'])
-        assert z['noir'] in planslua and z['replique'] in planslua and z['chef'] in planslua
+        assert z['accueil'] in planslua and z['replique'] in planslua and z['chef'] in planslua
         assert sorted(z['ordre'])==[1,2,3]
         m=read(s/'game/Data/Map'/f'dojo_kingambit_dedales_{k}.rsmap')['Object']
         ev=m['MapEffect']['OnMapStarts']

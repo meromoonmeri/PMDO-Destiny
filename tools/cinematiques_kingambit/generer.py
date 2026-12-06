@@ -128,17 +128,19 @@ def signe(im, x, y, style, f, strength, col, side):
 def faisceaux(plan):
     col=hex_rgb(plan['teinte']); col_ref=tuple((i*3+13)//4 for i in col)
     # La caméra reste dans les bornes de la salle 15×11 ; le voile couvre tous ses cadrages.
-    mask=np.clip(19*((X-180)**2/185**2+(Y-128)**2/135**2),0,40)
+    mask=np.clip(6*((X-180)**2/185**2+(Y-128)**2/135**2),0,12)
     hero=np.exp(-(((X-180)/42)**2+((Y-195)/36)**2))
     for f in range(BOSS_FRAMES):
         release=ease((f-11)/4)
-        alpha= (235 + mask - hero * (28+min(4,f)*10))*(1-release)
+        # Entrée/sortie transparentes, teinte de fond limitée à 36/255.
+        arrivee=ease(f/3)
+        alpha=(24 + mask - hero*12)*arrivee*(1-release)
         light=Image.new('RGBA',(BW,BH))
         for j,spot in enumerate(plan['ordre']):
             k=f-(3+3*j)
             if k<0:continue
             x,y=POINTS[spot-1]; p=ease((k+1)/3); falloff=np.exp(-(((X-x)/(17+min(12,k)))**2+((Y-y)/(14+min(7,k)))**2))
-            alpha-=falloff*195*p*(1-release)
+            alpha-=falloff*28*p*(1-release)
             signe(light,x,y,plan['signe'],k,p*(1-release),col,spot)
             if k<4:
                 dl=ImageDraw.Draw(light);dl.point((x+12,y+12+k),fill=(*col_ref,int(155*p*(1-release))))
@@ -222,7 +224,7 @@ def main():
         for f,name in enumerate(('Sol','Rebord')):
             banks.append(sheet(root/'Particle'/f'Kingambit_Mecanisme_{k}_{name}.dir',[r[f] for r in plans],6))
         def q(s):return json.dumps(s,ensure_ascii=False)
-        lua += [f"  {k} = {{", f"    chef={q(plan['chef'])}, titre={q(plan['titre'])}, noir={q(plan['noir'])}, replique={q(plan['replique'])},",
+        lua += [f"  {k} = {{", f"    chef={q(plan['chef'])}, titre={q(plan['titre'])}, accueil={q(plan['accueil'])}, replique={q(plan['replique'])},",
                 '    ordre={'+','.join(map(str,plan['ordre']))+'}, sons={'+','.join(map(q,plan['sons']))+'},','  },']
     lua+=['}','']
     out=a.out/'game/Data/Script/destiny/dojo_kingambit_plans.lua';out.parent.mkdir(parents=True,exist_ok=True);out.write_text('\n'.join(lua),encoding='utf-8')

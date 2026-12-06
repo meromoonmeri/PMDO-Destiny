@@ -1,11 +1,10 @@
 -- Finales : zéro changement au plateau, à la troupe et à BeginBattleEvent.
--- Seuls le cadre, le noir, la parole et les signaux précèdent le spectacle existant.
+-- Entrée continue : arène visible, signaux locaux, troupe puis défi du maître.
 local plans = require 'destiny.dojo_kingambit_plans'
 local M = {}
-local FONDU, NOIR = 26, 32
+local FONDU_MUSIQUE = 26
 -- Piste déjà présente dans Destiny ; démarre au raccord, jamais sur l’approche.
 local MUSIQUE_DUEL = 'Boss Battle!.ogg'
-local SOURCES = {{180,92},{132,116},{228,116}}
 local VOLANTES = {
   charizard=true,altaria=true,swablu=true,gastly=true,haunter=true,shuppet=true,
   glalie=true,metang=true,beldum=true,beedrill=true,
@@ -37,6 +36,8 @@ local function portrait(chef,plan)
   UI:SetSpeaker(plan.chef,true,forme.Species,forme.Form,forme.Skin,forme.Gender)
   UI:SetSpeakerLoc(256,132)
   UI:SetSpeakerEmotion('Normal',true)
+  UI:WaitShowDialogue(plan.accueil)
+  GAME:WaitFrames(20)
   UI:WaitShowDialogue(plan.replique)
   UI:ResetSpeaker()
 end
@@ -60,39 +61,30 @@ local function lumieres(plan, id, scene, map, etat, lancer)
     Color(255,255,255,255),true,RogueElements.Loc(0,0),96,0,0,false,false)
   etat.voile=voile
   DUNGEON:PlayVFXAnim(voile,c.DrawLayer.Top)
-  lancer()
-  -- Le voile commence pendant le fondu. Chaque marche est de 3 poses × 6 ticks.
-  GAME:FadeIn(12)
-  etat.noir=false
-  GAME:WaitFrames(6)
-  for i, idx in ipairs(plan.ordre) do
+  -- 96 ticks, sans fondu écran ni oscillation de caméra : les motifs
+  -- annoncent les entrées, mais le sol et le duo restent visibles.
+  GAME:WaitFrames(18)
+  for i=1,3 do
     detonner(plan,i)
-    local x=SOURCES[idx][1]
-    cadre(map,scene,180+math.floor((x-180)/4),127,18)
+    GAME:WaitFrames(18)
   end
-  cadre(map,scene,180,128,18)
-  GAME:WaitFrames(8) -- inclut la dernière pose transparente du voile
+  -- Les accents sont terminés avant le whoosh propre à la troupe.
+  lancer()
+  GAME:WaitFrames(24) -- les premiers gestes restent visibles pendant la dissipation
+
 end
 
-local function voilette(scene, map, plan, args, etat, lancer)
+local function mise_en_place(scene, map, plan, args, etat, lancer)
   local equipe=scene.ActiveTeam.Players
   local leader=scene.FocusedCharacter
   local second
   for i=0,equipe.Count-1 do
     if equipe[i] ~= leader and not equipe[i].Dead then second=equipe[i];break end
   end
-  GAME:WaitFrames(16) -- une vue d'ensemble avant l'extinction
-  SOUND:FadeOutBGM(FONDU)
-  etat.silence=true;etat.noir=true
-  GAME:FadeOut(false,FONDU)
-  -- On recadre dans le noir, pas de saut de caméra au rallumage.
-  map.ViewCenter=RogueElements.Loc(180,128)
-  GAME:WaitFrames(NOIR)
-  UI:ResetSpeaker()
-  UI:SetSpeaker('???',true,'',-1,'',RogueEssence.Data.Gender.Unknown)
-  UI:WaitShowDialogue(plan.noir)
-  UI:ResetSpeaker()
-  GAME:WaitFrames(20)
+  GAME:WaitFrames(16) -- laisser découvrir la salle après l’arrivée native
+  SOUND:FadeOutBGM(FONDU_MUSIQUE)
+  -- Panoramique visible et doux ; aucun noir supplémentaire ni voix anonyme.
+  cadre(map,scene,180,128,30)
   lumieres(plan,args.Type,scene,map,etat,lancer)
   TASK:JoinCoroutines({etat.entree})
   -- Regard et réaction décalés. Aucun déplacement de case, même en solo.
@@ -144,7 +136,7 @@ function M.Avec(apparition, woosh)
       local ch=scene.ActiveTeam.Players[i]
       poses[#poses+1]={acteur=ch,dir=ch.CharDir}
     end
-    local etat={noir=false,silence=false}
+    local etat={}
     local function apparition_sure()
       local ok,err=pcall(apparition,owner,char,context,args)
       if not ok then
@@ -153,20 +145,16 @@ function M.Avec(apparition, woosh)
       end
     end
     local function lancer()
-      -- Recouvrement avec le 3e signal, sans modifier l'animation d'entrée.
-      local attente=({fire=32,water=34,flying=44,dragon=48,psychic=44})[args.Type] or args.Pose*4
-      etat.entree=TASK:BranchCoroutine(function()
-        GAME:WaitFrames(math.max(18,62-attente))
-        apparition_sure()
-      end)
+      -- Le whoosh d’entrée répond aux trois accents au lieu de les couvrir.
+      -- Chaque troupe conserve son anticipation et ses révélations décalées.
+      etat.entree=TASK:BranchCoroutine(apparition_sure)
     end
     GAME:CutsceneMode(true)
-    local ok,err=pcall(voilette,scene,map,plan,args,etat,lancer)
+    local ok,err=pcall(mise_en_place,scene,map,plan,args,etat,lancer)
     if not ok then
       PrintInfo('[Destiny] Lumières du dojo : '..tostring(err))
       if etat.voile then etat.voile:EndAnim() end
     end
-    if etat.noir then pcall(function() GAME:FadeIn(0) end) end
     UI:ResetSpeaker()
     -- Même en l'absence d'un asset, les combattants masqués à -11 sont
     -- toujours restitués par le script d'apparition. Ne jamais le jouer deux fois.
