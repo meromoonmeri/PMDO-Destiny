@@ -9,7 +9,9 @@ sys.path.insert(0, str(R / 'tools'))
 from render_ground_moteur import Planches
 from PIL import Image, ImageChops
 
-m = json.loads((R / 'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['bassins']
+manifest = json.loads((R / 'tools/reverie_polish_manifest.json').read_text())['retouches_metano']
+m = manifest['bassins']
+gap_obstacles = manifest['raccord_cascade_maison_sud']['obstacles']
 rows = {tuple(r['cellule']): r for r in m['cellules']}
 assert len(rows) == 339
 assert [len(v['pistes']) for v in m['deplacements']] == [76, 21, 21]
@@ -156,6 +158,9 @@ for name, rec in m['obstacles'].items():
         if old == 1:
             assert (x, y) not in occupied
             assert not any(f.get('Sheet') for layer in layers[1:] for tr in layer['Tiles'][x][y].get('Layers', []) for f in tr.get('Frames', [])), (name, x, y)
+        before[x][y]['Tags'] = old
+    for x, y, old in gap_obstacles[name]['tags_avant']:
+        assert before[x][y]['Tags'] == 1
         before[x][y]['Tags'] = old
     restored = json.dumps(before, ensure_ascii=False, separators=(',', ':')).encode()
     assert hashlib.sha256(raw[:oa] + restored + raw[oz:la] + raw[lz:]).hexdigest() == rec['sha256_hors_calques_avant']

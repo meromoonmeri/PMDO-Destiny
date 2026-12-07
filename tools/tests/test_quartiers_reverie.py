@@ -16,7 +16,7 @@ PASSAGE_ETANG={(147,272),(148,272)}|{(x,y) for x in range(178,188) for y in rang
 # fente falaise est du Café (160..184,170) et poche eau cascade (146,249) refermées.
 AUDIT_CLEAR={(49,202),(155,263),(155,264),(156,265),(156,266),(157,267)}
 AUDIT_BLOCK_CLIFF={(x,170) for x in range(160,185)}
-AUDIT_BLOCK_BASIN={(x,255) for x in range(32,48)}|{(x,256) for x in range(33,47)}|{(x,257) for x in range(34,46)}|{(x,258) for x in range(36,44)}|{(x,259) for x in range(38,42)}
+AUDIT_BLOCK_BASIN={(x,254) for x in range(32,48)}|{(x,255) for x in range(32,48)}|{(x,256) for x in range(33,47)}|{(x,257) for x in range(34,46)}|{(x,258) for x in range(36,44)}|{(x,259) for x in range(38,42)}
 TENT_BELLOSSOM_OBS=(
  {(x,139) for x in range(151,160)}|{(x,140) for x in range(150,161)}
  |{(x,141) for x in (*range(150,155),*range(156,161))}

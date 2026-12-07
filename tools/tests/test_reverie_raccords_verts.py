@@ -14,6 +14,7 @@ part = meta['raccords_verts_ville']
 lac_cases = {tuple(row['cellule']) for row in meta['grand_lac_berges']['cellules']}
 anim_avant = {tuple(row['cellule']): row['avant'] for row in meta['animation_metano_rivieres']['cellules']}
 lisiere_cases = {tuple(row['cellule']) for row in meta['lisieres_naturelles']['cellules']}
+gap_cases = {tuple(row['cellule']) for row in meta['raccord_cascade_maison_sud']['cellules']}
 size, bank = read_tilesheet(R/'game/Content/Tile'/(part['banque']+'.tile'))
 atlas = Image.open(R/'art/reverie/tilesheets'/(part['banque']+'.png')).convert('RGBA')
 assert size == 8 and len(bank) == part['nombre_tuiles'] == 2550
@@ -43,7 +44,7 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
-                if (restore and (i, x, y) in rows) or (i, x, y) in lac_cases or (i, x, y) in lisiere_cases:
+                if (restore and (i, x, y) in rows) or (i, x, y) in lac_cases or (i, x, y) in lisiere_cases or (i, x, y) in gap_cases:
                     cell = {}
                 elif (i, x, y) in anim_avant:
                     cell = anim_avant[(i,x,y)]

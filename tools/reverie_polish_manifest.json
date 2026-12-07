@@ -248,65 +248,65 @@
       90707,
       11420,
       10596,
-      4910,
+      4958,
       1222,
       0,
       25916,
       3176,
       2457,
       0,
-      7990
+      7984
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "6d3fb8f74c2074dcbf01c8693b2e0f3880dac5b29bee74671259ef03afe7a0f3",
-        "octets": 31631711,
-        "sha256_hors_calques": "a34b6b327ce45b35ec346f584ed4a510004728399151f3ce993d71888fdec336"
+        "sha256": "f9c01b54f4b8b72c416ac0d7c4ebd4055af0fcc343ad682221dd2111b22891d3",
+        "octets": 31641704,
+        "sha256_hors_calques": "ec6b9f4b165dafda1c7c5d80ca5ca9d8538a7f9203a882baac5b4be59e0805b3"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "a678f47772185d688e9afaef7db30e72d6774f0b3c2b1324e63e82a969b41fee",
-        "octets": 31631715,
-        "sha256_hors_calques": "e803179e9acbb6e58738e206607eaab20c960f882c86dff74a918313a173a0ed"
+        "sha256": "b3ae48949d26245c0441c99b6ea9e5236f3ef136a86bea3ff08695b2a0fa0562",
+        "octets": 31641708,
+        "sha256_hors_calques": "f747964ec14df649d1935824e7df31cd4b177216cc625f9a1ba2c3f405c0f2a6"
       },
       "reverie_centre": {
-        "sha256": "b63078767b4927c921e53b07495f779d3064bb51363682e62c12265040fd83a7",
-        "octets": 31626032,
+        "sha256": "c82a5c35f6ef1a09034162a19bd0fc78b3a5a1deac46815beaabe4d270ebb532",
+        "octets": 31636025,
         "sha256_hors_calques": "973438fe604f12edd8794ae391699473478e69b7af9d2c15928408c9bb03a76e"
       },
       "reverie_centre_Dev": {
-        "sha256": "4ac50264fd594f2c7fb63cf4ef2d82a984b3ae932692e2f7df71321fa8751d87",
-        "octets": 31626036,
+        "sha256": "f50ff618c086166787282c8bc4826b75da6a42d4a77bc31c96580a8fe99a34a8",
+        "octets": 31636029,
         "sha256_hors_calques": "720b3ddaf6f60a208609ca97850e8d022db6db17d93365ab560c3b466b7d2085"
       },
       "reverie_nord": {
-        "sha256": "b22c0e606810d9093f1a232ef4103be2d7a243dc6f7152842d814476e7c2a63f",
-        "octets": 31626030,
+        "sha256": "8b371676e98a88f56b74d936dd749cf8e04a98f77427534611e089093889a029",
+        "octets": 31636023,
         "sha256_hors_calques": "a7d5c847fd267bb9c78e67ca12afdf713baf8d40ba8afb33eb03fcc3d244a44b"
       },
       "reverie_nord_Dev": {
-        "sha256": "5059b455814976542570f732bac146bd7b3a00c9b6d18e9a591233a9c1ba713b",
-        "octets": 31626034,
+        "sha256": "a2c6fd201c4b1b6a8aa3417fe65685c0214e9fb061834bab1d618998489764f8",
+        "octets": 31636027,
         "sha256_hors_calques": "f9889e11058134f4315ad913e7e64bb1b12c9bb96c1e4e617d400bbbbf5b6b6c"
       },
       "reverie_etang": {
-        "sha256": "cf1633bd45207f258c729a3198984ab589c38736acff7e9d50e67d9b62484cc8",
-        "octets": 31598088,
+        "sha256": "3f1d6723161195edae104eddcf3d57b8c492a140e48c3fff77bd84abce4974ca",
+        "octets": 31608081,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "1faf6ea5c6b21d89cddba167fb826a99fe8f3c8df39b308caa0534a0f95e84f5",
-        "octets": 31598092,
+        "sha256": "2aaa99c18b64e02e0abc01e855ccce18147e4214233552fa3a19492050aec281",
+        "octets": 31608085,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "950336a3f43dc8d849b57bbdda82fcda78b915f3f79f0b6a44c493bb04a5a672",
-        "octets": 31603763,
-        "sha256_hors_calques": "4bcdde963a842ddf123d97434eb736c5618e3d7d5c3c2e89ae0ac8582ba40243"
+        "sha256": "13b83d79f02b23cd42484bf9cf92b7b8cc0134349c6241801123f7a137f7fce7",
+        "octets": 31613756,
+        "sha256_hors_calques": "db9d9e599044a87dc769f134080a324678305a43e0274aed5c248ef02a40b212"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "52d41d6169dff6c2097caf069810c2c653344c0d586f10777a646cf814d73774",
-        "octets": 31603767,
-        "sha256_hors_calques": "ee000b5b8f21999206ca19c30ff2ea14e6f42950e339198443b3cc082764e968"
+        "sha256": "1c6f2be45bfbbd235248dd12d610f2e13ed49fd07e2458e2e1d6f365f621afda",
+        "octets": 31613760,
+        "sha256_hors_calques": "44147c1f94a44c7ff6045b183f8e275d16483790a188fd070d52fad0fd078ba3"
       }
     },
     "cases_modifiees": [
@@ -10418,6 +10418,16 @@
       [
         3,
         32,
+        254
+      ],
+      [
+        3,
+        32,
+        255
+      ],
+      [
+        3,
+        32,
         276
       ],
       [
@@ -10529,6 +10539,16 @@
         3,
         33,
         155
+      ],
+      [
+        3,
+        33,
+        254
+      ],
+      [
+        3,
+        33,
+        255
       ],
       [
         3,
@@ -10658,6 +10678,16 @@
       [
         3,
         34,
+        254
+      ],
+      [
+        3,
+        34,
+        255
+      ],
+      [
+        3,
+        34,
         276
       ],
       [
@@ -10769,6 +10799,16 @@
         3,
         35,
         172
+      ],
+      [
+        3,
+        35,
+        254
+      ],
+      [
+        3,
+        35,
+        255
       ],
       [
         3,
@@ -10888,6 +10928,16 @@
       [
         3,
         36,
+        254
+      ],
+      [
+        3,
+        36,
+        255
+      ],
+      [
+        3,
+        36,
         258
       ],
       [
@@ -10983,6 +11033,16 @@
       [
         3,
         37,
+        254
+      ],
+      [
+        3,
+        37,
+        255
+      ],
+      [
+        3,
+        37,
         258
       ],
       [
@@ -11069,6 +11129,16 @@
         3,
         38,
         172
+      ],
+      [
+        3,
+        38,
+        254
+      ],
+      [
+        3,
+        38,
+        255
       ],
       [
         3,
@@ -11204,6 +11274,16 @@
         3,
         39,
         172
+      ],
+      [
+        3,
+        39,
+        254
+      ],
+      [
+        3,
+        39,
+        255
       ],
       [
         3,
@@ -11373,6 +11453,16 @@
       [
         3,
         40,
+        254
+      ],
+      [
+        3,
+        40,
+        255
+      ],
+      [
+        3,
+        40,
         259
       ],
       [
@@ -11523,6 +11613,16 @@
       [
         3,
         41,
+        254
+      ],
+      [
+        3,
+        41,
+        255
+      ],
+      [
+        3,
+        41,
         259
       ],
       [
@@ -11643,6 +11743,16 @@
       [
         3,
         42,
+        254
+      ],
+      [
+        3,
+        42,
+        255
+      ],
+      [
+        3,
+        42,
         258
       ],
       [
@@ -11749,6 +11859,16 @@
         3,
         43,
         112
+      ],
+      [
+        3,
+        43,
+        254
+      ],
+      [
+        3,
+        43,
+        255
       ],
       [
         3,
@@ -11878,6 +11998,16 @@
       [
         3,
         44,
+        254
+      ],
+      [
+        3,
+        44,
+        255
+      ],
+      [
+        3,
+        44,
         257
       ],
       [
@@ -11964,6 +12094,16 @@
         3,
         45,
         112
+      ],
+      [
+        3,
+        45,
+        254
+      ],
+      [
+        3,
+        45,
+        255
       ],
       [
         3,
@@ -12089,6 +12229,16 @@
         3,
         46,
         163
+      ],
+      [
+        3,
+        46,
+        254
+      ],
+      [
+        3,
+        46,
+        255
       ],
       [
         3,
@@ -12239,6 +12389,16 @@
         3,
         47,
         160
+      ],
+      [
+        3,
+        47,
+        254
+      ],
+      [
+        3,
+        47,
+        255
       ],
       [
         3,
@@ -38503,11 +38663,6 @@
       [
         10,
         33,
-        254
-      ],
-      [
-        10,
-        33,
         256
       ],
       [
@@ -39013,11 +39168,6 @@
       [
         10,
         35,
-        255
-      ],
-      [
-        10,
-        35,
         276
       ],
       [
@@ -39419,11 +39569,6 @@
         10,
         36,
         248
-      ],
-      [
-        10,
-        36,
-        254
       ],
       [
         10,
@@ -39994,11 +40139,6 @@
         10,
         39,
         238
-      ],
-      [
-        10,
-        39,
-        255
       ],
       [
         10,
@@ -41083,11 +41223,6 @@
       [
         10,
         43,
-        255
-      ],
-      [
-        10,
-        43,
         258
       ],
       [
@@ -41334,11 +41469,6 @@
         10,
         44,
         237
-      ],
-      [
-        10,
-        44,
-        254
       ],
       [
         10,
@@ -71541,7 +71671,7 @@
         357
       ]
     ],
-    "sha256_cases_hors_zones": "fe6c43a3419f4e4ac02d3aaa07de59e41075d955079b3d4e667f97c1df3d9974",
+    "sha256_cases_hors_zones": "e1b7f4727bbb2a12411ea298aa6e7d213cfb46171d2355204c6605ffb6883c4b",
     "couture_sud": {
       "cases": [
         {
@@ -323484,10 +323614,10 @@
     "lisieres_naturelles": {
       "description": "Lisières d’herbe claire reliées aux berges et aux chemins ; teintes, textures et largeur inspirées de Métano et de la passe déjà approuvée sur le grand lac.",
       "banque": "Destiny_Reverie_Lisieres_Naturelles",
-      "nombre_cases": 7315,
-      "nombre_pixels": 198519,
+      "nombre_cases": 7309,
+      "nombre_pixels": 198510,
       "nombre_tuiles": 5006,
-      "cases_rives": 2757,
+      "cases_rives": 2751,
       "cases_chemins": 4638,
       "cases_communes": 80,
       "cellules": [
@@ -340079,18 +340209,6 @@
           "cellule": [
             10,
             33,
-            254
-          ],
-          "tuile": [
-            3,
-            18
-          ],
-          "masque_bits": "0000040800000000"
-        },
-        {
-          "cellule": [
-            10,
-            33,
             256
           ],
           "tuile": [
@@ -341303,18 +341421,6 @@
           "cellule": [
             10,
             35,
-            255
-          ],
-          "tuile": [
-            58,
-            0
-          ],
-          "masque_bits": "0000000000000080"
-        },
-        {
-          "cellule": [
-            10,
-            35,
             276
           ],
           "tuile": [
@@ -342282,18 +342388,6 @@
             20
           ],
           "masque_bits": "0000010002030000"
-        },
-        {
-          "cellule": [
-            10,
-            36,
-            254
-          ],
-          "tuile": [
-            3,
-            18
-          ],
-          "masque_bits": "0000040800000000"
         },
         {
           "cellule": [
@@ -343662,18 +343756,6 @@
             7
           ],
           "masque_bits": "00808080c0c08080"
-        },
-        {
-          "cellule": [
-            10,
-            39,
-            255
-          ],
-          "tuile": [
-            58,
-            0
-          ],
-          "masque_bits": "0000000000000080"
         },
         {
           "cellule": [
@@ -346271,18 +346353,6 @@
           "cellule": [
             10,
             43,
-            255
-          ],
-          "tuile": [
-            58,
-            0
-          ],
-          "masque_bits": "0000000000000080"
-        },
-        {
-          "cellule": [
-            10,
-            43,
             258
           ],
           "tuile": [
@@ -346878,18 +346948,6 @@
             24
           ],
           "masque_bits": "000000020e1f1f0f"
-        },
-        {
-          "cellule": [
-            10,
-            44,
-            254
-          ],
-          "tuile": [
-            3,
-            18
-          ],
-          "masque_bits": "0000040800000000"
         },
         {
           "cellule": [
@@ -411272,6 +411330,1094 @@
           "masque_bits": "0000000000013fff"
         }
       ]
+    },
+    "raccord_cascade_maison_sud": {
+      "description": "Remonter d’une case le bord animé du bassin sud derrière la maison isolée, sans modifier les pistes sources ni l’écume ; couvrir l’ancien rebord par la première piste d’eau originale.",
+      "cellules": [
+        {
+          "cellule": [
+            3,
+            32,
+            254
+          ],
+          "source": [
+            2,
+            32,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            32,
+            255
+          ],
+          "source": [
+            2,
+            32,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            33,
+            254
+          ],
+          "source": [
+            2,
+            33,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            33,
+            255
+          ],
+          "source": [
+            2,
+            33,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            34,
+            254
+          ],
+          "source": [
+            2,
+            34,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            34,
+            255
+          ],
+          "source": [
+            2,
+            34,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            35,
+            254
+          ],
+          "source": [
+            2,
+            35,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            35,
+            255
+          ],
+          "source": [
+            2,
+            35,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            36,
+            254
+          ],
+          "source": [
+            2,
+            36,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            36,
+            255
+          ],
+          "source": [
+            2,
+            36,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            37,
+            254
+          ],
+          "source": [
+            2,
+            37,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            37,
+            255
+          ],
+          "source": [
+            2,
+            37,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            38,
+            254
+          ],
+          "source": [
+            2,
+            38,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            38,
+            255
+          ],
+          "source": [
+            2,
+            38,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            39,
+            254
+          ],
+          "source": [
+            2,
+            39,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            39,
+            255
+          ],
+          "source": [
+            2,
+            39,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            40,
+            254
+          ],
+          "source": [
+            2,
+            40,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            40,
+            255
+          ],
+          "source": [
+            2,
+            40,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            41,
+            254
+          ],
+          "source": [
+            2,
+            41,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            41,
+            255
+          ],
+          "source": [
+            2,
+            41,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            42,
+            254
+          ],
+          "source": [
+            2,
+            42,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            42,
+            255
+          ],
+          "source": [
+            2,
+            42,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            43,
+            254
+          ],
+          "source": [
+            2,
+            43,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            43,
+            255
+          ],
+          "source": [
+            2,
+            43,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            44,
+            254
+          ],
+          "source": [
+            2,
+            44,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            44,
+            255
+          ],
+          "source": [
+            2,
+            44,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            45,
+            254
+          ],
+          "source": [
+            2,
+            45,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            45,
+            255
+          ],
+          "source": [
+            2,
+            45,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            46,
+            254
+          ],
+          "source": [
+            2,
+            46,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            46,
+            255
+          ],
+          "source": [
+            2,
+            46,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            47,
+            254
+          ],
+          "source": [
+            2,
+            47,
+            255
+          ],
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            47,
+            255
+          ],
+          "source": [
+            2,
+            47,
+            255
+          ],
+          "indices": [
+            0
+          ]
+        }
+      ],
+      "masques_verts_retires": [
+        {
+          "cellule": [
+            10,
+            33,
+            254
+          ],
+          "ancien_masque": {
+            "cellule": [
+              10,
+              33,
+              254
+            ],
+            "tuile": [
+              3,
+              18
+            ],
+            "masque_bits": "0000040800000000"
+          },
+          "ancienne_piste": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 3,
+                      "Y": 18
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            36,
+            254
+          ],
+          "ancien_masque": {
+            "cellule": [
+              10,
+              36,
+              254
+            ],
+            "tuile": [
+              3,
+              18
+            ],
+            "masque_bits": "0000040800000000"
+          },
+          "ancienne_piste": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 3,
+                      "Y": 18
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            44,
+            254
+          ],
+          "ancien_masque": {
+            "cellule": [
+              10,
+              44,
+              254
+            ],
+            "tuile": [
+              3,
+              18
+            ],
+            "masque_bits": "0000040800000000"
+          },
+          "ancienne_piste": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 3,
+                      "Y": 18
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            35,
+            255
+          ],
+          "ancien_masque": {
+            "cellule": [
+              10,
+              35,
+              255
+            ],
+            "tuile": [
+              58,
+              0
+            ],
+            "masque_bits": "0000000000000080"
+          },
+          "ancienne_piste": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 58,
+                      "Y": 0
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            39,
+            255
+          ],
+          "ancien_masque": {
+            "cellule": [
+              10,
+              39,
+              255
+            ],
+            "tuile": [
+              58,
+              0
+            ],
+            "masque_bits": "0000000000000080"
+          },
+          "ancienne_piste": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 58,
+                      "Y": 0
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            43,
+            255
+          ],
+          "ancien_masque": {
+            "cellule": [
+              10,
+              43,
+              255
+            ],
+            "tuile": [
+              58,
+              0
+            ],
+            "masque_bits": "0000000000000080"
+          },
+          "ancienne_piste": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 58,
+                      "Y": 0
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        }
+      ],
+      "pistes_ajoutees": 48,
+      "obstacles": {
+        "WaterfallVillageCapital": {
+          "tags_avant": [
+            [
+              32,
+              254,
+              0
+            ],
+            [
+              33,
+              254,
+              0
+            ],
+            [
+              34,
+              254,
+              0
+            ],
+            [
+              35,
+              254,
+              0
+            ],
+            [
+              36,
+              254,
+              0
+            ],
+            [
+              37,
+              254,
+              0
+            ],
+            [
+              38,
+              254,
+              0
+            ],
+            [
+              39,
+              254,
+              0
+            ],
+            [
+              40,
+              254,
+              0
+            ],
+            [
+              41,
+              254,
+              0
+            ],
+            [
+              42,
+              254,
+              0
+            ],
+            [
+              43,
+              254,
+              0
+            ],
+            [
+              44,
+              254,
+              0
+            ],
+            [
+              45,
+              254,
+              0
+            ],
+            [
+              46,
+              254,
+              0
+            ],
+            [
+              47,
+              254,
+              0
+            ]
+          ]
+        },
+        "WaterfallVillageCapital_Dev": {
+          "tags_avant": [
+            [
+              32,
+              254,
+              0
+            ],
+            [
+              33,
+              254,
+              0
+            ],
+            [
+              34,
+              254,
+              0
+            ],
+            [
+              35,
+              254,
+              0
+            ],
+            [
+              36,
+              254,
+              0
+            ],
+            [
+              37,
+              254,
+              0
+            ],
+            [
+              38,
+              254,
+              0
+            ],
+            [
+              39,
+              254,
+              0
+            ],
+            [
+              40,
+              254,
+              0
+            ],
+            [
+              41,
+              254,
+              0
+            ],
+            [
+              42,
+              254,
+              0
+            ],
+            [
+              43,
+              254,
+              0
+            ],
+            [
+              44,
+              254,
+              0
+            ],
+            [
+              45,
+              254,
+              0
+            ],
+            [
+              46,
+              254,
+              0
+            ],
+            [
+              47,
+              254,
+              0
+            ]
+          ]
+        },
+        "reverie_centre": {
+          "tags_avant": []
+        },
+        "reverie_centre_Dev": {
+          "tags_avant": []
+        },
+        "reverie_nord": {
+          "tags_avant": []
+        },
+        "reverie_nord_Dev": {
+          "tags_avant": []
+        },
+        "reverie_etang": {
+          "tags_avant": []
+        },
+        "reverie_etang_Dev": {
+          "tags_avant": []
+        },
+        "reverie_residentiel": {
+          "tags_avant": [
+            [
+              32,
+              254,
+              0
+            ],
+            [
+              33,
+              254,
+              0
+            ],
+            [
+              34,
+              254,
+              0
+            ],
+            [
+              35,
+              254,
+              0
+            ],
+            [
+              36,
+              254,
+              0
+            ],
+            [
+              37,
+              254,
+              0
+            ],
+            [
+              38,
+              254,
+              0
+            ],
+            [
+              39,
+              254,
+              0
+            ],
+            [
+              40,
+              254,
+              0
+            ],
+            [
+              41,
+              254,
+              0
+            ],
+            [
+              42,
+              254,
+              0
+            ],
+            [
+              43,
+              254,
+              0
+            ],
+            [
+              44,
+              254,
+              0
+            ],
+            [
+              45,
+              254,
+              0
+            ],
+            [
+              46,
+              254,
+              0
+            ],
+            [
+              47,
+              254,
+              0
+            ]
+          ]
+        },
+        "reverie_residentiel_Dev": {
+          "tags_avant": [
+            [
+              32,
+              254,
+              0
+            ],
+            [
+              33,
+              254,
+              0
+            ],
+            [
+              34,
+              254,
+              0
+            ],
+            [
+              35,
+              254,
+              0
+            ],
+            [
+              36,
+              254,
+              0
+            ],
+            [
+              37,
+              254,
+              0
+            ],
+            [
+              38,
+              254,
+              0
+            ],
+            [
+              39,
+              254,
+              0
+            ],
+            [
+              40,
+              254,
+              0
+            ],
+            [
+              41,
+              254,
+              0
+            ],
+            [
+              42,
+              254,
+              0
+            ],
+            [
+              43,
+              254,
+              0
+            ],
+            [
+              44,
+              254,
+              0
+            ],
+            [
+              45,
+              254,
+              0
+            ],
+            [
+              46,
+              254,
+              0
+            ],
+            [
+              47,
+              254,
+              0
+            ]
+          ]
+        }
+      }
     }
   }
 }

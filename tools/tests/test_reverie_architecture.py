@@ -27,7 +27,7 @@ assert seq==lot['retouches_metano']['pistes'] and sum(avant)==177423
 assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']
 assert seq[1]==lot['recadrage_sud']['pistes'][1]
 assert seq[2]==lot['recadrage_sud']['pistes'][2]+len(lot['retouches_metano']['cascade_boutique']['cellules'])+lot['retouches_metano']['bassins']['delta_pistes'][2]
-assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])+lot['retouches_metano']['raccords_verts_ville']['nombre_cases']
+assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])+lot['retouches_metano']['raccords_verts_ville']['nombre_cases']+lot['retouches_metano']['raccord_cascade_maison_sud']['pistes_ajoutees']
 delta=lot['retouches_metano']['fleurs_masquees']['delta_pistes']
 assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])+delta[4]
 assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
