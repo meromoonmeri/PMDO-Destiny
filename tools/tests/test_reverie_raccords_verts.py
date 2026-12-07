@@ -9,7 +9,9 @@ sys.path.insert(0, str(R / 'tools'))
 from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 
-part = json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['raccords_verts_ville']
+meta = json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']
+part = meta['raccords_verts_ville']
+lac_cases = {tuple(row['cellule']) for row in meta['grand_lac_berges']['cellules']}
 size, bank = read_tilesheet(R/'game/Content/Tile'/(part['banque']+'.tile'))
 atlas = Image.open(R/'art/reverie/tilesheets'/(part['banque']+'.png')).convert('RGBA')
 assert size == 8 and len(bank) == part['nombre_tuiles'] == 2550
@@ -39,7 +41,7 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
-                if restore and (i, x, y) in rows:
+                if (restore and (i, x, y) in rows) or (i, x, y) in lac_cases:
                     cell = {}
                 h.update(json.dumps(cell, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode())
                 h.update(b'\n')
@@ -64,6 +66,9 @@ for key, row in rows.items():
     for upper in layers[4:]:
         for track in upper['Tiles'][x][y].get('Layers', []):
             for frame in track.get('Frames', []):
+                if frame['Sheet'] == meta['grand_lac_berges']['banque']:
+                    assert (10, x, y) in lac_cases
+                    continue  # Surcouche de gazon vérifiée par son propre test.
                 tile = get_tile(frame)
                 if tile:
                     assert all(tile.getpixel((p%8, p//8))[3] == 0 for p in mask), (key, frame['Sheet'])
