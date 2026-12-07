@@ -5,6 +5,7 @@ from collections import deque
 import gzip,hashlib,json
 RANGS=372
 R=Path(__file__).resolve().parents[2];ref=R/'tools/reverie_reference_0.4.19';game=R/'payload'
+bassins=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['bassins']['obstacles']
 def read(root,name):return gzip.decompress((root/(name+'.rsground.gz')).read_bytes())
 def part(data,key,end):
  a=data.index(('"'+key+'":').encode())+len(key)+3;b=data.index(end,a);return json.loads(data[a:b])
@@ -23,6 +24,12 @@ TENT_BELLOSSOM_OBS=(
  |{(149,143),(150,143),(160,143),(161,143)}
 )
 for suffix in ('','_Dev'):
+ ajouts={(x,y) for x,y,old in bassins['WaterfallVillageCapital'+suffix]['tags_avant'] if old==0}
+ retraits={(x,y) for x,y,old in bassins['WaterfallVillageCapital'+suffix]['tags_avant'] if old==1}
+ assert len(ajouts)==103 and len(retraits)==31
+ for name in ('reverie_centre','reverie_nord'):
+  assert ajouts=={(x,y) for x,y,old in bassins[name+suffix]['tags_avant'] if old==0}
+  assert retraits=={(x,y) for x,y,old in bassins[name+suffix]['tags_avant'] if old==1}
  oc=grid(read(ref,'reverie_centre'+suffix));on=grid(read(ref,'reverie_nord'+suffix));c=grid(read(game,'reverie_centre'+suffix));n=grid(read(game,'reverie_nord'+suffix));global_=grid(read(game,'WaterfallVillageCapital'+suffix));changed=0
  for x in range(200):
   for y in range(RANGS-1):
@@ -30,6 +37,12 @@ for suffix in ('','_Dev'):
    if (x,y) in {(96,154),(96,155)}|AUDIT_BLOCK_CLIFF|TENT_BELLOSSOM_OBS:
     # Panneau déplacé (96,154..155), falaise est du Café (160..184,170) et tente Joliflor (44 cases) bloqués.
     assert expected==0 and c[x][y]['Tags']==n[x][y]['Tags']==global_[x][y]['Tags']==1
+   elif (x,y) in ajouts:
+    # Nouveaux bassins et arbre intérieur replacé : cases auparavant libres.
+    assert expected==0 and c[x][y]['Tags']==n[x][y]['Tags']==global_[x][y]['Tags']==1
+   elif (x,y) in retraits:
+    # Les anciennes empreintes vides des objets déplacés sont rendues praticables.
+    assert expected==1 and c[x][y]['Tags']==n[x][y]['Tags']==global_[x][y]['Tags']==0
    elif (x,y) in AUDIT_CLEAR:
     assert expected==1 and c[x][y]['Tags']==n[x][y]['Tags']==global_[x][y]['Tags']==0
    elif (x,y) in AUDIT_BLOCK_BASIN:

@@ -24,7 +24,7 @@ assert water==784 and durations=={10:704,6:80},(water,durations)
 # Interdire toute dérive de calque hors Base (aplats statiques composés) et Objects (arbres).
 avant,apres=lot['pistes']['avant'],lot['pistes']['apres']
 assert seq==lot['retouches_metano']['pistes'] and sum(avant)==177423
-assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']
+assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']+lot['retouches_metano']['bassins']['delta_pistes'][0]
 assert seq[1]==lot['recadrage_sud']['pistes'][1]
 assert seq[2]==lot['recadrage_sud']['pistes'][2]+len(lot['retouches_metano']['cascade_boutique']['cellules'])
 assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])
