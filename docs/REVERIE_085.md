@@ -9,7 +9,7 @@
 - Sous-bois : ajout discret de buissons, jeunes pousses et fleurs animées dans quelques espaces entre les arbres, sans modification des collisions.
 - Décors : correction de fragments et de fleurs masquées ; retrait du stand de Joliflor pour permettre son repositionnement, sans supprimer sa boutique ni ses ressources.
 
-Les dix variantes des cartes de ville sont synchronisées. **152 vérifications automatisées ont réussi en local.** Les corrections visuelles n'ont pas été intégralement parcourues en jeu ; le raccord d'eau du pont ouest reste à améliorer. Les ressources issues de Métano sont documentées dans le dépôt, mais leurs droits de redistribution ne sont pas encore vérifiés.
+Les dix variantes des cartes de ville sont synchronisées. **152 vérifications automatisées ont réussi en local.** Les corrections visuelles n'ont pas été intégralement parcourues en jeu ; le raccord d'eau du pont ouest reste à améliorer. Les ressources de référence utilisées pour Réverie sont créditées à PMU, selon Kaori ; leurs droits de redistribution restent à vérifier.
 
 ## Installation Windows — si les archives de cette version sont publiées
 
