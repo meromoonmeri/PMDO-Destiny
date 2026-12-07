@@ -7,7 +7,10 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 part=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['lisieres_naturelles'];_,bank=read_tilesheet(R/'game/Content/Tile'/f"{part['banque']}.tile");atlas=Image.open(R/'art/reverie/tilesheets'/f"{part['banque']}.png").convert('RGBA');assert len(bank)==part['nombre_tuiles']==5101
-obj=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];layers=obj['Layers'];rows=part['cellules'];assert len(rows)==part['nombre_cases']==7284
+obj=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];layers=obj['Layers'];
+for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['comparaison_eau_metano']['cellules_avant']:
+ i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
+rows=part['cellules'];assert len(rows)==part['nombre_cases']==7284
 # Vérifier les lisières dans l'état précédant la nouvelle rive arrondie.
 for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['eau_canonique']['cellules_avant']:
  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
