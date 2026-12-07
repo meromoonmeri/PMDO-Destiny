@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Retouches localisées, synchronisation des 10 cartes, garde-fous de gameplay."""
+from pathlib import Path
+import collections,copy,gzip,hashlib,json,struct,sys
+R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
+from lib_tiles import read_tilesheet
+m=json.loads((R/'tools/reverie_polish_manifest.json').read_text(encoding='utf-8'))['retouches_metano']
+changes={tuple(c) for c in m['cases_modifiees']}
+arr=json.loads((R/m['arrondis']['manifeste']).read_text(encoding='utf-8'))
+arr_cases={tuple(row['cellule']) for row in arr['cellules']}
+assert len(arr_cases)==m['arrondis']['nombre_cases']==170
+old_cases={(1,x,y) for i,x,y in changes if i==1} | {(0,x,326) for x in range(28,33)} | {(0,x,81) for x in range(176,186)}
+rive_cases={tuple(row['cellule']) for row in m['rive_detail']['cellules']}
+assert rive_cases=={(3,35,149),(3,35,150)}
+cascade_cases={tuple(row['cellule']) for row in m['cascade_boutique']['cellules']}
+assert len(cascade_cases)==48
+arbres_cases={tuple(row['cellule']) for row in m['arbres_interieurs']['cellules']}
+assert arbres_cases=={(6,53,104),(6,63,334)}
+fleurs_cases={tuple(row['cellule']) for row in m['fleurs']['cellules']}
+assert fleurs_cases=={(7,54,105),(7,54,106),(7,54,107),(6,86,88),(6,34,334)}
+buches_cases={tuple(row['cellule']) for row in m['fragment_buches']['cellules']}
+assert buches_cases=={(4,x,y) for x in range(100,103) for y in range(366,368)}
+assert len(old_cases)==61 and changes==old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases
+assert sum(i==1 for i,x,y in changes)==46
+assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1)
+common=None
+for name,meta in m['cartes'].items():
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes())
+ assert len(raw)==meta['octets'] and hashlib.sha256(raw).hexdigest()==meta['sha256']
+ a=raw.index(b'"Layers":')+len(b'"Layers":');z=raw.index(b',"AssetName":',a)
+ assert hashlib.sha256(raw[:a]+raw[z:]).hexdigest()==meta['sha256_hors_calques'],name
+ if common is None:common=raw[a:z]
+ else:assert common==raw[a:z],name
+assert common is not None
+layers=json.loads(common);assert len(layers)==11
+h=hashlib.sha256()
+for i,l in enumerate(layers):
+ for x,col in enumerate(l['Tiles']):
+  for y,cell in enumerate(col):
+   if (i,x,y) not in changes:
+    h.update(json.dumps(cell,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode());h.update(b'\n')
+assert h.hexdigest()==m['sha256_cases_hors_zones']
+tsize,bank=read_tilesheet(R/'game/Content/Tile'/f"{m['banque']}.tile")
+assert tsize==8 and len(bank)==m['cellules_banque']
+for i,x,y in changes:
+ if i!=1:continue
+ cell=layers[i]['Tiles'][x][y]
+ assert len(cell['Layers'])==1 and len(cell['Layers'][0]['Frames'])==1
+ f=cell['Layers'][0]['Frames'][0];loc=f['TexLoc'];assert f['Sheet']==m['banque'] and (loc['X'],loc['Y']) in bank
+# Cinq références de sable remplacées sans altérer les autres pistes ou données.
+_,sand=read_tilesheet(R/'game/Content/Tile/Reverie_Geo_02_Chemins_sable.tile')
+assert sand[259,39].getextrema()[3]==(255,255)
+for row in m['couture_sud']['cases']+m['couture_est']['cases']:
+ i,x,y=row['cellule'];cell=copy.deepcopy(layers[i]['Tiles'][x][y])
+ if (i,x,y) in arr_cases:cell['Layers'].pop()
+ f=cell['Layers'][-1]['Frames'][0]
+ assert f['Sheet']=='Reverie_Geo_02_Chemins_sable' and f['TexLoc']=={'X':259,'Y':39}
+ old=copy.deepcopy(cell);old['Layers'][-1]['Frames'][0]['TexLoc']={'X':row['texloc_avant'][0],'Y':row['texloc_avant'][1]}
+ assert hashlib.sha256(json.dumps(old,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()==row['sha256_cellule_avant']
+# Les fragments au pied de l'escalier sont transparents ; l'herbe native reste dessous.
+for x,y in [(770,1370),(772,1371),(838,1370),(839,1371)]:
+ cell=layers[1]['Tiles'][x//8][y//8];f=cell['Layers'][0]['Frames'][0];loc=f['TexLoc'];im=bank[loc['X'],loc['Y']]
+ assert im.getpixel((x%8,y%8))[3]==0,(x,y)
+print('PASS : 10 cartes, 46 cellules d’escalier et 15 cellules de coutures 170 superpositions et 2 masques de rive, autres cellules et métadonnées préservées, bouts au pied transparents.')

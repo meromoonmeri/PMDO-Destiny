@@ -36,11 +36,11 @@ def md5(path: Path) -> str:
 # Empreintes de livraison : comparer la table de décompression et le manifeste du lot.
 lot = json.loads((ROOT / 'tools/reverie_polish_manifest.json').read_text(encoding='utf-8'))
 for nom in ('WaterfallVillageCapital', 'WaterfallVillageCapital_Dev'):
-    attendu = lot['recadrage_sud']['cartes'][nom]
+    attendu = lot['retouches_metano']['cartes'][nom]
     assert unpack_payload.PAYLOADS[f'payload/{nom}.rsground.gz'] == (
         f'game/Data/Ground/{nom}.rsground', attendu['sha256'], attendu['octets'],
     )
-attendu = lot['recadrage_sud']['cartes']['WaterfallVillageCapital']
+attendu = lot['retouches_metano']['cartes']['WaterfallVillageCapital']
 assert set(unpack_payload.PAYLOADS) == {
     'payload/WaterfallVillageCapital.rsground.gz', 'payload/WaterfallVillageCapital_Dev.rsground.gz',
     'payload/reverie_centre.rsground.gz', 'payload/reverie_nord.rsground.gz',
@@ -83,7 +83,7 @@ with MAP.open('rb') as f:
         mm.close()
 
 assert lot['banque']['nom'] in sheets
-assert len(sheets - {lot['banque']['nom']}) == 28 and {'Reverie_Corrections_Audit', 'Reverie_Raccords_Eau_050', 'Reverie_Herbe_Vagues_051', 'Reverie_Rives_Sable_051', 'Reverie_Berges_053', 'Reverie_Animation_Berge_056', 'Reverie_Animation_Eaux_056', 'Reverie_Fond_Transparences_056', 'Reverie_Ondulations_Rochers_056', 'Reverie_Raccord_Chemin30_056', 'Reverie_Raccord_Escalier_056', 'Reverie_Raccord_Etang_056', 'Reverie_Rochers_Eau_056', 'Reverie_Tente_Bellossom'} <= sheets, sorted(sheets)
+assert len(sheets - {lot['banque']['nom']}) == 31 and {'Destiny_Reverie_Chemins_Arrondis','Destiny_Reverie_Rive_Details'} <= sheets and lot['retouches_metano']['banque'] in sheets and {'Reverie_Corrections_Audit', 'Reverie_Raccords_Eau_050', 'Reverie_Herbe_Vagues_051', 'Reverie_Rives_Sable_051', 'Reverie_Berges_053', 'Reverie_Animation_Berge_056', 'Reverie_Animation_Eaux_056', 'Reverie_Fond_Transparences_056', 'Reverie_Ondulations_Rochers_056', 'Reverie_Raccord_Chemin30_056', 'Reverie_Raccord_Escalier_056', 'Reverie_Raccord_Etang_056', 'Reverie_Rochers_Eau_056', 'Reverie_Tente_Bellossom'} <= sheets, sorted(sheets)
 assert {'Reverie_Geo_14_Paysages_composites', 'Reverie_Geo_12_Eaux_frames', 'Reverie_Geo_11_Cascades_frames'} <= sheets
 for sheet in sheets:
     assert (GAME / 'Content/Tile' / f'{sheet}.tile').is_file() or (

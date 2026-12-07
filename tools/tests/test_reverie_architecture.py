@@ -20,10 +20,19 @@ with dev.open('rb') as f:
      if subset:
       assert all(not fr['Sheet'] or fr in subset for fr in anim['Frames']);assert len(anim['Frames'])==4 and anim['FrameLength'] in (6,10);water+=1;durations[anim['FrameLength']]=durations.get(anim['FrameLength'],0)+1
 assert names==['Base','Cliffs','River','Layer 4','Objects Under','Objects Under Anim','Objects','Objects Anim','Objects Over','Objects Over Anim','Fringe']
-assert water==736 and durations=={10:704,6:32},(water,durations)
+assert water==784 and durations=={10:704,6:80},(water,durations)
 # Interdire toute dérive de calque hors Base (aplats statiques composés) et Objects (arbres).
 avant,apres=lot['pistes']['avant'],lot['pistes']['apres']
-assert seq==lot['recadrage_sud']['pistes'] and sum(avant)==177423
+assert seq==lot['retouches_metano']['pistes'] and sum(avant)==177423
+assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']
+assert seq[1]==lot['recadrage_sud']['pistes'][1]
+assert seq[2]==lot['recadrage_sud']['pistes'][2]+len(lot['retouches_metano']['cascade_boutique']['cellules'])
+assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])
+assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])
+assert seq[5]==lot['recadrage_sud']['pistes'][5]
+assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])
+assert seq[7]==lot['recadrage_sud']['pistes'][7]+3
+assert seq[8:]==lot['recadrage_sud']['pistes'][8:]
 assert [i for i,(a,b) in enumerate(zip(avant,apres)) if a!=b]==[0,6]
 assert avant[0]-apres[0]==sum(z['pistes_statiques_regroupees'] for z in lot['chemins'])
 assert apres[6]-avant[6]==76*len(lot['arbres'])-sum(a['cellules_rognées'] for a in lot['arbres'])
