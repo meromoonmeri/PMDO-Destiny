@@ -26,7 +26,7 @@ TENT_BELLOSSOM_OBS=(
 for suffix in ('','_Dev'):
  ajouts={(x,y) for x,y,old in bassins['WaterfallVillageCapital'+suffix]['tags_avant'] if old==0}
  retraits={(x,y) for x,y,old in bassins['WaterfallVillageCapital'+suffix]['tags_avant'] if old==1}
- assert len(ajouts)==103 and len(retraits)==31
+ assert len(ajouts)==95 and len(retraits)==31
  for name in ('reverie_centre','reverie_nord'):
   assert ajouts=={(x,y) for x,y,old in bassins[name+suffix]['tags_avant'] if old==0}
   assert retraits=={(x,y) for x,y,old in bassins[name+suffix]['tags_avant'] if old==1}

@@ -6,17 +6,14 @@ import copy, gzip, hashlib, json, sys
 
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / 'tools'))
-from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 from PIL import Image, ImageChops
 
 m = json.loads((R / 'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['bassins']
 rows = {tuple(r['cellule']): r for r in m['cellules']}
-assert len(rows) == 376
+assert len(rows) == 339
 assert [len(v['pistes']) for v in m['deplacements']] == [76, 21, 21]
-assert m['delta_pistes'][1:] == [0] * 10
-size, bank = read_tilesheet(R / 'game/Content/Tile' / (m['banque'] + '.tile'))
-assert size == 8 and len(bank) == m['delta_pistes'][0] == 145
+assert m['delta_pistes'] == [0, 0, 140, 0, 0, 0, 0, 0, 0, 0, 0]
 
 with gzip.open(R / 'payload/WaterfallVillageCapital.rsground.gz', 'rb') as f:
     obj = json.loads(f.read().decode('utf-8-sig'))['Object']
@@ -44,14 +41,20 @@ for move in m['deplacements']:
                     continue
                 assert not any(f.get('Sheet') for f in t.get('Frames', [])), (move['nom'], i, x, y)
 
-water_cells = set()
+water_cells = set(); copied = 0
 for pond in m['bassins']:
+    assert len(pond['cellules']) == 54
     for row in pond['cellules']:
-        key = tuple(row['cellule']); coord = tuple(row['tuile'])
-        im = bank[coord]
-        assert im.getchannel('A').getbbox()
-        water_cells.add(key[1:])
-        expected[key]['Layers'].append({'Frames': [{'Sheet': m['banque'], 'TexLoc': {'X': coord[0], 'Y': coord[1]}}], 'FrameLength': 60})
+        key = tuple(row['cellule']); i, sx, sy = row['source']
+        assert i == 2 and 32 <= sx < 48 and 255 <= sy < 260
+        tracks = copy.deepcopy(layers[i]['Tiles'][sx][sy].get('Layers', []))
+        assert tracks
+        assert all(t['FrameLength'] in (10, 60) and len(t['Frames']) in (1, 4) for t in tracks)
+        copied += len(tracks); water_cells.add(key[1:])
+        if not expected[key].get('Layers'):
+            expected[key] = {'AutoTileset': '', 'Associates': [], 'Layers': [], 'NeighborCode': -1}
+        expected[key]['Layers'].extend(tracks)
+assert copied == 140
 for (i, x, y), row in rows.items():
     actual = layers[i]['Tiles'][x][y]
     assert actual == expected[i, x, y], (i, x, y)
@@ -62,10 +65,7 @@ for (i, x, y), row in rows.items():
 # Les sept images d'écume préexistantes conservent leur cadence et recouvrent
 # bien l'eau ; le bassin est sous l'animation et ne la remplace pas.
 for pond in m['bassins']:
-    px, py, w, h = pond['zone_pixels']; water = Image.new('RGBA', (w, h))
-    for row in pond['cellules']:
-        _, x, y = row['cellule']; u, v = row['tuile']
-        water.alpha_composite(bank[u, v], (x*8-px, y*8-py))
+    px, py, w, h = pond['zone_pixels']
     for phase in range(7):
         foam = Image.new('RGBA', (w, h)); tracks = 0
         for i in (6, 7):
@@ -84,8 +84,19 @@ for pond in m['bassins']:
                         if tile:
                             foam.alpha_composite(tile, (x*8-px, y*8-py))
                         tracks += 1
-        overlap = ImageChops.multiply(foam.getchannel('A'), water.getchannel('A')).histogram()
-        assert tracks and sum(overlap[1:]) > 1000, (pond['nom'], phase)
+        for waterphase in range(4):
+            water = Image.new('RGBA', (w, h))
+            for row in pond['cellules']:
+                _, x, y = row['cellule']; i, sx, sy = row['source']
+                for track in layers[i]['Tiles'][sx][sy].get('Layers', []):
+                    frames = track['Frames']; frame = frames[waterphase % len(frames)]; pos = frame['TexLoc']
+                    tile = Planches.tuile(frame['Sheet'], pos['X'], pos['Y'])
+                    if tile:
+                        water.alpha_composite(tile, (x*8-px, y*8-py))
+            pxs = list(water.getdata())
+            blue = Image.new('L', water.size); blue.putdata([a if b > r+10 and g > r+10 and b > 90 else 0 for r,g,b,a in pxs])
+            overlap = ImageChops.multiply(foam.getchannel('A'), blue).histogram()
+            assert tracks and sum(overlap[1:]) > 500, (pond['nom'], phase, waterphase, sum(overlap[1:]))
 
 
 occupied = set(water_cells)
@@ -155,4 +166,4 @@ for name, rec in m['obstacles'].items():
                 assert old not in mapping or mapping[old] == new, (name, width, old)
                 mapping[old] = new
 
-print('PASS : 2 bassins, 118 pistes d’objets déplacées intactes, eau bloquée, 10 variantes et connexité 8/16/24 px.')
+print('PASS : 140 pistes natives inchangées, écume 7 phases et rive 4 phases, 10 variantes et connexité 8/16/24 px.')
