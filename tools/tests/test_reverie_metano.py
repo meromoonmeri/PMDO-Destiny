@@ -34,7 +34,9 @@ lisieres_cases={tuple(row['cellule']) for row in m['lisieres_naturelles']['cellu
 assert len(lisieres_cases)==7309
 interstice_cases={tuple(row['cellule']) for row in m['raccord_cascade_maison_sud']['cellules']}
 assert len(interstice_cases)==32
-assert len(old_cases)==61 and changes==old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases
+ecume_cases={tuple(row) for row in m['ecume_sud_abaissee']['cellules_modifiees']}
+assert len(ecume_cases)==92
+assert len(old_cases)==61 and changes==old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases
 assert sum(i==1 for i,x,y in changes)==46
 assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1)
 common=None
