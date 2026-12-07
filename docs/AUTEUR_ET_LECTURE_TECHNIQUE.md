@@ -6,7 +6,7 @@
 
 Le projet doit être lu en distinguant le travail de son auteur, les composants du moteur, les ressources tierces et les opérations techniques utilisées pour réaliser, convertir ou intégrer des contenus. Un nom de compte d’exécution ou un en-tête de fichier ne remplace pas cette attribution.
 
-Les crédits précis restent dans [CREDITS.md](../CREDITS.md) et les notices de ressources. En particulier, **Kaori / PMU** est un crédit partagé pour le mobilier concerné : PMU ne doit pas être assimilé à Kaori, et le travail d’autres contributeurs n’est pas réattribué par cette notice.
+Les crédits du projet figurent dans [CREDITS.md](../CREDITS.md). En particulier, **Kaori / PMU** est un crédit partagé pour le mobilier concerné.
 
 ## Lire le contenu avant les étiquettes techniques
 
@@ -44,23 +44,6 @@ base/                           données et ressources PMDO de base
 
 Voir aussi [ARCHITECTURE.md](ARCHITECTURE.md). Cette organisation sépare les responsabilités ; les préfixes, noms de modules et identifiants restent ceux attendus par le jeu. Il n’est pas nécessaire de les changer pour copier la présentation d’un autre projet PMDO.
 
-## « Généré » : préciser l’opération
+## Lecture des fichiers techniques
 
-Un fichier peut être produit par un éditeur, sérialisé depuis des données ou exporté par un script. **Ce fait ne suffit pas à conclure que ses idées, ses dialogues ou ses sources ont été créés par une IA.**
-
-Exemple vérifiable : `tools/cinematiques_kingambit/generer.py` lit `Plans.json` et recopie les champs `chef`, `titre`, `noir`, `replique`, `ordre` et `sons` dans `dojo_kingambit_plans.lua`. L’en-tête « Généré par… » décrit cette production du fichier Lua ; il ne détermine pas l’auteur des plans d’entrée. Le même programme réalise également des opérations graphiques, à distinguer de cette sérialisation textuelle.
-
-Il faut donc séparer :
-
-- la conception et le choix d’une scène ;
-- l’écriture ou la réalisation de ses éléments ;
-- la conversion des données vers le format chargé ;
-- l’exécution d’un outil, l’intégration et les corrections techniques.
-
-Lorsqu’une notice identifie réellement une ressource générée par IA, cette information reste applicable à **cette ressource et cette opération**. Elle ne s’étend pas automatiquement à la scène, à toutes ses sources ou à l’ensemble de Destiny. Réciproquement, une attribution humaine du projet n’efface pas les apports tiers ou l’assistance effectivement documentée.
-
-## Examen du dépôt
-
-Pour comprendre une contribution, suivre la chaîne source → module → carte ou événement, puis consulter les versions et les crédits à leur périmètre exact. Le compte qui publie un commit ou exécute un export n’est pas, à lui seul, la preuve de l’auteur intellectuel du contenu transporté.
-
-Cette notice a été rédigée avec une assistance documentaire pour clarifier l’attribution et le fonctionnement des fichiers. Elle ne réécrit ni les sources, ni les crédits spécifiques, ni l’historique de développement.
+Un fichier produit par un éditeur ou exporté par un script décrit une opération technique ; son en-tête ne détermine pas l’auteur de son contenu. Les références techniques et les licences des ressources et composants sont conservées dans leurs notices respectives.
