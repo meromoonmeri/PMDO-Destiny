@@ -9,7 +9,8 @@ changes={tuple(c) for c in m['cases_modifiees']}
 arr=json.loads((R/m['arrondis']['manifeste']).read_text(encoding='utf-8'))
 arr_cases={tuple(row['cellule']) for row in arr['cellules']}
 assert len(arr_cases)==m['arrondis']['nombre_cases']==170
-old_cases={(1,x,y) for i,x,y in changes if i==1} | {(0,x,326) for x in range(28,33)} | {(0,x,81) for x in range(176,186)}
+sud_cases={tuple(row['cellule']) for row in m['retouches_habitat_sud']['cellules_avant']}
+old_cases={(1,x,y) for i,x,y in changes if i==1 and (i,x,y) not in sud_cases} | {(0,x,326) for x in range(28,33)} | {(0,x,81) for x in range(176,186)}
 rive_cases={tuple(row['cellule']) for row in m['rive_detail']['cellules']}
 assert rive_cases=={(3,35,149),(3,35,150)}
 cascade_cases={tuple(row['cellule']) for row in m['cascade_boutique']['cellules']}
@@ -44,9 +45,9 @@ trace_cases={tuple(row['cellule']) for row in m['traces_sable_metano']['cellules
 assert len(m['traces_sable_metano']['cellules'])==152
 tente_cases={tuple(row['cellule']) for row in m['retrait_tente_bellossom']['cellules_avant']}
 assert len(tente_cases)==110
-assert len(old_cases)==61 and changes==tente_cases|old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases|suite_cases|nord_cases|trace_cases
-assert sum(i==1 for i,x,y in changes)==46
-assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1)
+assert len(old_cases)==61 and changes==sud_cases|tente_cases|old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases|suite_cases|nord_cases|trace_cases
+assert sum(i==1 for i,x,y in changes)==48
+assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1 and (i,x,y) not in sud_cases)
 common=None
 for name,meta in m['cartes'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes())
@@ -67,7 +68,7 @@ assert h.hexdigest()==m['sha256_cases_hors_zones']
 tsize,bank=read_tilesheet(R/'game/Content/Tile'/f"{m['banque']}.tile")
 assert tsize==8 and len(bank)==m['cellules_banque']
 for i,x,y in changes:
- if i!=1:continue
+ if i!=1 or (i,x,y) in sud_cases:continue
  cell=layers[i]['Tiles'][x][y]
  assert len(cell['Layers'])==1 and len(cell['Layers'][0]['Frames'])==1
  f=cell['Layers'][0]['Frames'][0];loc=f['TexLoc'];assert f['Sheet']==m['banque'] and (loc['X'],loc['Y']) in bank

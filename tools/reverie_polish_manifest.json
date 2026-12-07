@@ -245,10 +245,10 @@
       ]
     },
     "pistes": [
-      90707,
-      11420,
+      90705,
+      11418,
       10604,
-      5281,
+      5292,
       1222,
       0,
       25806,
@@ -259,53 +259,53 @@
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "6318fdaf9c2ae5e2c1901c3f6ead2b010b2fd31960be8691924305e135681925",
-        "octets": 31670452,
+        "sha256": "c18b35242b118af0a12dc64387575067b3116a07b8933cc5d8da2dccd947c13b",
+        "octets": 31671631,
         "sha256_hors_calques": "e15ee5ed3d42280f8e8db4032a56b9f1ad752680ea540d5e1be0f0f4739acd32"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "9135f9ed3b1b63524631c9d3099f9c761115ca4c8dc0281ad42cb05c1d4b37a0",
-        "octets": 31670456,
+        "sha256": "252cb832de73c36d9873934cbb9e1d4ae9fb0a2beb3a90376fe8d16b440238e0",
+        "octets": 31671635,
         "sha256_hors_calques": "6d13d5b538e06fc21917cf95ad8bc8c8800d5122e43ed19977315592ab622646"
       },
       "reverie_centre": {
-        "sha256": "2877ff2c1ec9a221c69b47be2bcffac6fa08bc544e49fac3a6a45668b7b80e45",
-        "octets": 31664773,
+        "sha256": "faed7e6ef11e896cd67a23e991a4ee70dbf9c134ad0d400e8f8b2a259ca9ccee",
+        "octets": 31665952,
         "sha256_hors_calques": "5a096a35dec277c840a358cae1b9c325e7efabe32fccc01dab3279ef7379219f"
       },
       "reverie_centre_Dev": {
-        "sha256": "e53f01f7505bf0d150e31f7c9843da36800d37d03a2089da5d6860558edb9b77",
-        "octets": 31664777,
+        "sha256": "bd61aca782ba7cf24e03e3440ea7cacfc0e8b2739ab098715f79ddb80f9c0d74",
+        "octets": 31665956,
         "sha256_hors_calques": "83d1c51a9222a8074c8242d9a0932caae0584ea8475f5f06a56b60c0582401fd"
       },
       "reverie_nord": {
-        "sha256": "6d6bbf322e57a2604dd089f2a1554cfc67937012a113ee879ab225254f8360a4",
-        "octets": 31664771,
+        "sha256": "43e807fc6579624e2bf72b6413ffbb5197daa2c33f72066b5ce78ef21b7046c8",
+        "octets": 31665950,
         "sha256_hors_calques": "c4fd517e01a96a3cf69d90fd40d75fcfd95a9e713857b5475a0eccafdc8741d8"
       },
       "reverie_nord_Dev": {
-        "sha256": "ceef9b5ff7d130ce729bdc77111cbc38b2c9341abe5076cafa68103568dae64c",
-        "octets": 31664775,
+        "sha256": "db91f95a6540cc530f75892fb0e92eafc7c9e24f2435804744022dc9f09aec72",
+        "octets": 31665954,
         "sha256_hors_calques": "d66cce20633cc0c4eec2b141809a8df8f3e3edf49b587b17c31c3968ae613b6f"
       },
       "reverie_etang": {
-        "sha256": "f6ab012f89193844e00712b85c08c4b2221cbf50ad734aa7a88979b28844357b",
-        "octets": 31636829,
+        "sha256": "e9d4def1c9429710630c1a81186adcf71ac830bd4c7051e8f32124338fc7eb2e",
+        "octets": 31638008,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "726cd2d87c6203a3d2816b380831a5abafcaca6c8043f3ff540784c19323a07f",
-        "octets": 31636833,
+        "sha256": "46277562aadfd14359c7df3a639b00a6a537ab9be82cfc07f2e9a0c7da8e70ca",
+        "octets": 31638012,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "40ddbb62be5ef0723a6a96fdf5f79f25b74658ab9670a54a37873bf4fe64c52f",
-        "octets": 31642504,
+        "sha256": "88dbbb905493e4260cfa303d353c0467d88fdbad4f3bc9411ece9d44d6e2261a",
+        "octets": 31643683,
         "sha256_hors_calques": "db9d9e599044a87dc769f134080a324678305a43e0274aed5c248ef02a40b212"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "103ad2b8526412e9516ea81b7e894c14df09c0448b719a834766c437fb2a9aba",
-        "octets": 31642508,
+        "sha256": "2eabcc53b7551c435eafa8265d94284f45ddded65d83b87951cbc668a37128d8",
+        "octets": 31643687,
         "sha256_hors_calques": "44147c1f94a44c7ff6045b183f8e275d16483790a188fd070d52fad0fd078ba3"
       }
     },
@@ -869,6 +869,16 @@
         0,
         155,
         93
+      ],
+      [
+        0,
+        169,
+        348
+      ],
+      [
+        0,
+        171,
+        348
       ],
       [
         0,
@@ -1459,6 +1469,16 @@
         1,
         108,
         170
+      ],
+      [
+        1,
+        168,
+        348
+      ],
+      [
+        1,
+        170,
+        348
       ],
       [
         2,
@@ -20647,6 +20667,21 @@
       ],
       [
         3,
+        97,
+        304
+      ],
+      [
+        3,
+        97,
+        305
+      ],
+      [
+        3,
+        97,
+        306
+      ],
+      [
+        3,
         98,
         86
       ],
@@ -20694,6 +20729,21 @@
         3,
         98,
         303
+      ],
+      [
+        3,
+        98,
+        304
+      ],
+      [
+        3,
+        98,
+        305
+      ],
+      [
+        3,
+        98,
+        306
       ],
       [
         3,
@@ -20784,6 +20834,16 @@
         3,
         99,
         302
+      ],
+      [
+        3,
+        99,
+        304
+      ],
+      [
+        3,
+        99,
+        305
       ],
       [
         3,
@@ -73886,7 +73946,7 @@
         357
       ]
     ],
-    "sha256_cases_hors_zones": "465ad88f429b425be651b12048a5f6317714ab03bc7a2723706e9f323e88ab13",
+    "sha256_cases_hors_zones": "8c11410d91ff28482f0fec1317c29e7029ddf839b28245d44c7163845c520cf7",
     "couture_sud": {
       "cases": [
         {
@@ -435863,6 +435923,535 @@
         "reverie_etang_Dev": "0135f74e172c9332c59784f2159d1ffc51840ba8fe43da51c2d27a2c1f3f98a0",
         "reverie_residentiel": "c1b8b7f909419b284d4f7606ae3e6da24705291ad33f7a16d55f315c5f4489af",
         "reverie_residentiel_Dev": "c797ce9eed1b38cd286a64870b894b75a359d65b7b6e335bb2cdf8baf08c42e7"
+      }
+    },
+    "retouches_habitat_sud": {
+      "banque": "Destiny_Reverie_Retouches_Residentiel",
+      "description": "Herbe locale sans motif tronqué et retrait de quatre pistes de falaise isolées ; décors, rivière et collisions inchangés.",
+      "source_sol_px": [
+        742,
+        2392,
+        22,
+        21
+      ],
+      "destination_sol_px": [
+        782,
+        2432,
+        22,
+        21
+      ],
+      "extrait": "art/source/reverie_raccords_metano/residentiel_sud/sol_herbe_donneur.png",
+      "sha256_extrait": "e995bba483d53a9d1d7aa2f500a45a8d1e9559a25891d7e5eef50573c7e9066c",
+      "pixels_corriges": 315,
+      "nombre_tuiles": 11,
+      "cellules": [
+        {
+          "cellule": [
+            3,
+            97,
+            304
+          ],
+          "tuile": [
+            0,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            97,
+            305
+          ],
+          "tuile": [
+            1,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            97,
+            306
+          ],
+          "tuile": [
+            2,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            98,
+            304
+          ],
+          "tuile": [
+            3,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            98,
+            305
+          ],
+          "tuile": [
+            4,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            98,
+            306
+          ],
+          "tuile": [
+            5,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            99,
+            304
+          ],
+          "tuile": [
+            6,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            99,
+            305
+          ],
+          "tuile": [
+            7,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            99,
+            306
+          ],
+          "tuile": [
+            8,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            100,
+            304
+          ],
+          "tuile": [
+            9,
+            0
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            100,
+            305
+          ],
+          "tuile": [
+            10,
+            0
+          ]
+        }
+      ],
+      "pistes_retires": [
+        {
+          "cellule": [
+            0,
+            169,
+            348
+          ],
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Reverie_Geo_07_Terrains_mixtes",
+                "TexLoc": {
+                  "X": 400,
+                  "Y": 55
+                }
+              }
+            ],
+            "FrameLength": 60
+          }
+        },
+        {
+          "cellule": [
+            0,
+            171,
+            348
+          ],
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Reverie_Geo_07_Terrains_mixtes",
+                "TexLoc": {
+                  "X": 402,
+                  "Y": 55
+                }
+              }
+            ],
+            "FrameLength": 60
+          }
+        },
+        {
+          "cellule": [
+            1,
+            168,
+            348
+          ],
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Reverie_Geo_05_Falaises",
+                "TexLoc": {
+                  "X": 235,
+                  "Y": 54
+                }
+              }
+            ],
+            "FrameLength": 60
+          }
+        },
+        {
+          "cellule": [
+            1,
+            170,
+            348
+          ],
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Reverie_Geo_05_Falaises",
+                "TexLoc": {
+                  "X": 237,
+                  "Y": 54
+                }
+              }
+            ],
+            "FrameLength": 60
+          }
+        }
+      ],
+      "cellules_avant": [
+        {
+          "cellule": [
+            0,
+            169,
+            348
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_01_Sol_herbe",
+                    "TexLoc": {
+                      "X": 31,
+                      "Y": 205
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              },
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_08_Batiments_objets",
+                    "TexLoc": {
+                      "X": 132,
+                      "Y": 22
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              },
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_07_Terrains_mixtes",
+                    "TexLoc": {
+                      "X": 400,
+                      "Y": 55
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            0,
+            171,
+            348
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_01_Sol_herbe",
+                    "TexLoc": {
+                      "X": 31,
+                      "Y": 205
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              },
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_07_Terrains_mixtes",
+                    "TexLoc": {
+                      "X": 402,
+                      "Y": 55
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            1,
+            168,
+            348
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_08_Batiments_objets",
+                    "TexLoc": {
+                      "X": 131,
+                      "Y": 22
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              },
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_05_Falaises",
+                    "TexLoc": {
+                      "X": 235,
+                      "Y": 54
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            1,
+            170,
+            348
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_05_Falaises",
+                    "TexLoc": {
+                      "X": 237,
+                      "Y": 54
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            97,
+            304
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            97,
+            305
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            97,
+            306
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            98,
+            304
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            98,
+            305
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            98,
+            306
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            99,
+            304
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            99,
+            305
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            99,
+            306
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 20,
+                      "Y": 27
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            100,
+            304
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 35,
+                      "Y": 27
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            100,
+            305
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 60,
+                      "Y": 26
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        }
+      ],
+      "sha256_cartes_avant": {
+        "WaterfallVillageCapital": "6318fdaf9c2ae5e2c1901c3f6ead2b010b2fd31960be8691924305e135681925",
+        "WaterfallVillageCapital_Dev": "9135f9ed3b1b63524631c9d3099f9c761115ca4c8dc0281ad42cb05c1d4b37a0",
+        "reverie_centre": "2877ff2c1ec9a221c69b47be2bcffac6fa08bc544e49fac3a6a45668b7b80e45",
+        "reverie_centre_Dev": "e53f01f7505bf0d150e31f7c9843da36800d37d03a2089da5d6860558edb9b77",
+        "reverie_nord": "6d6bbf322e57a2604dd089f2a1554cfc67937012a113ee879ab225254f8360a4",
+        "reverie_nord_Dev": "ceef9b5ff7d130ce729bdc77111cbc38b2c9341abe5076cafa68103568dae64c",
+        "reverie_etang": "f6ab012f89193844e00712b85c08c4b2221cbf50ad734aa7a88979b28844357b",
+        "reverie_etang_Dev": "726cd2d87c6203a3d2816b380831a5abafcaca6c8043f3ff540784c19323a07f",
+        "reverie_residentiel": "40ddbb62be5ef0723a6a96fdf5f79f25b74658ab9670a54a37873bf4fe64c52f",
+        "reverie_residentiel_Dev": "103ad2b8526412e9516ea81b7e894c14df09c0448b719a834766c437fb2a9aba"
       }
     }
   }

@@ -19,6 +19,7 @@ nord_avant = {tuple(row['cellule']): row['contenu'] for row in meta['courbes_car
 suite_avant = {tuple(row['cellule']): row['contenu'] for row in meta['suite_chemins_naturels']['cellules_avant']}
 gap_cases = {tuple(row['cellule']) for row in meta['raccord_cascade_maison_sud']['cellules']}
 ecume_avant = {tuple(row['cellule']):row['contenu'] for row in meta['ecume_sud_abaissee']['cellules_avant']}
+sud_avant = {tuple(row['cellule']):row['contenu'] for row in meta['retouches_habitat_sud']['cellules_avant']}
 tente_avant = {tuple(row['cellule']):row['contenu'] for row in meta['retrait_tente_bellossom']['cellules_avant']}
 size, bank = read_tilesheet(R/'game/Content/Tile'/(part['banque']+'.tile'))
 atlas = Image.open(R/'art/reverie/tilesheets'/(part['banque']+'.png')).convert('RGBA')
@@ -49,6 +50,8 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
+                if (i, x, y) in sud_avant:
+                    cell = sud_avant[(i,x,y)]
                 if (i, x, y) in tente_avant:
                     cell = tente_avant[(i,x,y)]
                 if (i, x, y) in traces_avant:
@@ -75,7 +78,7 @@ pixels_total = 0
 for key, row in rows.items():
     i, x, y = key
     assert i == 3 and 0 < x < 199 and 0 < y < 371
-    cell = suite_avant.get(key, nord_avant.get(key, traces_avant.get(key, layers[i]['Tiles'][x][y])))
+    cell = suite_avant.get(key, nord_avant.get(key, traces_avant.get(key, sud_avant.get(key, layers[i]['Tiles'][x][y]))))
     assert cell == {'AutoTileset': '', 'Associates': [], 'Layers': [{'Frames': [{'Sheet': part['banque'], 'TexLoc': {'X': row['tuile'][0], 'Y': row['tuile'][1]}}], 'FrameLength': 60}], 'NeighborCode': -1}
     patch = bank[tuple(row['tuile'])]
     mask = [p for p in range(64) if patch.getpixel((p%8, p//8))[3]]

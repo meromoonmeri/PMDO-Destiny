@@ -21,13 +21,13 @@ with dev.open('rb') as f:
       assert all(not fr['Sheet'] or fr in subset for fr in anim['Frames']);assert len(anim['Frames'])==4 and anim['FrameLength'] in (6,10);water+=1;durations[anim['FrameLength']]=durations.get(anim['FrameLength'],0)+1
 assert names==['Base','Cliffs','River','Layer 4','Objects Under','Objects Under Anim','Objects','Objects Anim','Objects Over','Objects Over Anim','Fringe']
 assert water==792 and durations=={10:712,6:80},(water,durations)
-# Interdire toute dérive de calque hors Base (aplats statiques composés) et Objects (arbres).
+# Comptes des calques : chaque retrait et ajout local est identifié dans les passes documentées.
 avant,apres=lot['pistes']['avant'],lot['pistes']['apres']
 assert seq==lot['retouches_metano']['pistes'] and sum(avant)==177423
-assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']
-assert seq[1]==lot['recadrage_sud']['pistes'][1]
+assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']-2
+assert seq[1]==lot['recadrage_sud']['pistes'][1]-2
 assert seq[2]==lot['recadrage_sud']['pistes'][2]+len(lot['retouches_metano']['cascade_boutique']['cellules'])+lot['retouches_metano']['bassins']['delta_pistes'][2]+lot['retouches_metano']['ecume_sud_abaissee']['pistes_cascade_prolongees']
-assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])+lot['retouches_metano']['raccords_verts_ville']['nombre_cases']+lot['retouches_metano']['raccord_cascade_maison_sud']['pistes_ajoutees']+len(lot['retouches_metano']['suite_chemins_naturels']['cellules'])+len(lot['retouches_metano']['courbes_carrefour_nord']['cellules'])+len(lot['retouches_metano']['traces_sable_metano']['cellules'])
+assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])+lot['retouches_metano']['raccords_verts_ville']['nombre_cases']+lot['retouches_metano']['raccord_cascade_maison_sud']['pistes_ajoutees']+len(lot['retouches_metano']['suite_chemins_naturels']['cellules'])+len(lot['retouches_metano']['courbes_carrefour_nord']['cellules'])+len(lot['retouches_metano']['traces_sable_metano']['cellules'])+len(lot['retouches_metano']['retouches_habitat_sud']['cellules'])
 delta=lot['retouches_metano']['fleurs_masquees']['delta_pistes']
 assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])+delta[4]
 assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
