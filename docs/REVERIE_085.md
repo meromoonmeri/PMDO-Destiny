@@ -1,5 +1,7 @@
 # Pokémon Mystery Dungeon: Destiny 0.8.5 — Finitions de Réverie
 
+**Destiny est un projet de Kaori.**
+
 ## Nouveautés et corrections
 
 - Réverie : reprise de plusieurs chemins, carrefours, transitions entre sable et gazon, berges et bassins de cascades.
