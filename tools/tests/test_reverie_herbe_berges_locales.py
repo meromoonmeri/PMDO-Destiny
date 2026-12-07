@@ -19,6 +19,8 @@ def grass(p):
 greens={(216,224,88),(224,224,112),(184,192,80),(200,216,80),(216,224,80)}
 for name,sha in m['sha256_cartes_avant'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['couture_capture_eau']['cellules_avant']:
+  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
  for rec in m['placements']:
   i,x,y=rec['cellule'];assert i==3;cell=layers[i]['Tiles'][x][y];old=original[i,x,y];expected=copy.deepcopy(old) if old else {'AutoTileset':'','Associates':[],'Layers':[],'NeighborCode':-1};expected['Layers'].append(rec['piste']);assert cell==expected
   f=rec['piste']['Frames'][0];p=bank[f['TexLoc']['X'],f['TexLoc']['Y']];points=set(rec['pixels']);assert points=={k for k,v in enumerate(p.getdata()) if v[3]}

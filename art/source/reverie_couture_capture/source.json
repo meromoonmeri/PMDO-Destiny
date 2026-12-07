@@ -1,0 +1,23 @@
+{
+  "projet": "Halcyon",
+  "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
+  "banques": [
+    "Metano_Town_River_Animation_1",
+    "Metano_Town_River_Animation_2",
+    "Metano_Town_River_Animation_3",
+    "Metano_Town_River_Animation_4"
+  ],
+  "origine_pixels_atlas": [
+    1104,
+    241
+  ],
+  "taille_pixels": [
+    40,
+    64
+  ],
+  "origine_carte": [
+    1160,
+    1024
+  ],
+  "licence": "Droits non vérifiés"
+}
