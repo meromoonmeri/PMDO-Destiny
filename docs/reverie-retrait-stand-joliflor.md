@@ -1,0 +1,7 @@
+# Retrait du stand de Joliflor
+
+Le décor de la tente a été retiré des onze calques des dix variantes de la carte, sans supprimer la planche `Reverie_Tente_Bellossom.tile`, qui reste utilisable pour un futur placement. Les 44 cases de collision du pied de la tente ont été remises dans l'état précédant son installation sur les cartes du centre et la carte globale. Les autres secteurs conservent leurs obstacles de frontière.
+
+Le comptoir invisible n'est plus installé et, s'il subsiste dans une sauvegarde, il est supprimé à l'initialisation ou au chargement. Joliflor et son assortiment restent disponibles : elle apparaît encore à son ancien emplacement (1236, 1144) dans le quartier central, sans tente ni comptoir. Son emplacement de création par défaut se trouve dans `habitants_par_quartier` et dans l'appel `habitant_du_quartier` des deux scripts `WaterfallVillageCapital{,_Dev}/init.lua` ; l'ajuster si le nouveau stand impose un poste différent. Les sauvegardes existantes peuvent conserver une position de PNJ dans le quartier.
+
+L'inspection du résidentiel sud a révélé une tache d'herbe rose tronquée près de la maison orange (environ 784, 2432 pixels). Elle reste à reprendre : les essais de raccord examinés n'étaient pas satisfaisants et n'ont pas été intégrés. Les arbres, le pont et les habitations n'ont pas été déplacés lors de ce retrait. Une vérification en jeu reste nécessaire, en particulier au chargement d'une ancienne sauvegarde.

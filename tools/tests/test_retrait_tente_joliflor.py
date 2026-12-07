@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Retrait réversible : décor et collisions seulement, PNJ et boutique conservés."""
+from pathlib import Path
+import gzip,hashlib,json
+R=Path(__file__).resolve().parents[2]
+m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['retrait_tente_bellossom']
+old={tuple(z['cellule']):z['contenu'] for z in m['cellules_avant']};assert len(old)==m['pistes_retires']==110
+T=[tuple(t) for t in m['obstacles_retablis']];assert len(T)==44
+assert (R/'game/Content/Tile/Reverie_Tente_Bellossom.tile').is_file()
+for name,sha in m['sha256_cartes_avant'].items():
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ for l in layers:
+  for col in l['Tiles']:
+   for cell in col:
+    for tr in cell.get('Layers',[]):
+     assert all(f['Sheet']!='Reverie_Tente_Bellossom' for f in tr.get('Frames',[]))
+ for (i,x,y),prior in old.items():
+  keep=[tr for tr in prior['Layers'] if not any(f['Sheet']=='Reverie_Tente_Bellossom' for f in tr.get('Frames',[]))]
+  current=layers[i]['Tiles'][x][y];assert current.get('Layers',[])==keep
+  if keep:
+   rest=dict(prior);rest['Layers']=keep;assert current==rest
+  else:assert current=={}
+  layers[i]['Tiles'][x][y]=prior
+ raw=raw[:a]+json.dumps(layers,ensure_ascii=False,separators=(',',':')).encode()+raw[b:]
+ a=raw.index(b'"obstacles":')+12;b=raw.index(b',"rand":',a);obstacles=json.loads(raw[a:b]);clear=name.startswith(('WaterfallVillageCapital','reverie_centre','reverie_nord'))
+ for x,y in T:
+  assert obstacles[x][y]['Tags']==(0 if clear else 1)
+  if clear:obstacles[x][y]['Tags']=1
+ raw=raw[:a]+json.dumps(obstacles,ensure_ascii=False,separators=(',',':')).encode()+raw[b:]
+ assert hashlib.sha256(raw).hexdigest()==sha,name
+scripts=[(R/f'game/Data/Script/destiny/ground/WaterfallVillageCapital{s}/init.lua').read_text() for s in ('','_Dev')];assert scripts[0]==scripts[1];s=scripts[0]
+assert "nom = 'ComptoirBellossom'" not in s
+assert "if map:FindObject('ComptoirBellossom') then GROUND:RemoveObject('ComptoirBellossom') end" in s
+assert "habitant_du_quartier(map, 'Bellossom_Boutique', 'bellossom'" in s
+assert "function ville.Bellossom_Boutique_Action" in s and "ouvrir_boutique(personnage, 'bellossom', assortiments_bellossom" in s
+for item in ('gummi_green','gummi_royal','berry_sitrus','seed_warp'):assert item in s
+print('PASS : retrait réversible des 110 pistes et 44 cases du stand ; dix cartes, sauvegardes, PNJ et assortiment préservés.')

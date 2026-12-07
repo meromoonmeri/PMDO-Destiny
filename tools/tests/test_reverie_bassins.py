@@ -162,6 +162,11 @@ for name, rec in m['obstacles'].items():
     for x, y, old in gap_obstacles[name]['tags_avant']:
         assert before[x][y]['Tags'] == 1
         before[x][y]['Tags'] = old
+    # Rejouer l'empreinte de la tente pour le témoin historique des bassins.
+    if name.startswith(('reverie_centre', 'reverie_nord', 'WaterfallVillageCapital')):
+        for x, y in json.loads((R / 'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['retrait_tente_bellossom']['obstacles_retablis']:
+            assert before[x][y]['Tags'] == 0
+            before[x][y]['Tags'] = 1
     restored = json.dumps(before, ensure_ascii=False, separators=(',', ':')).encode()
     assert hashlib.sha256(raw[:oa] + restored + raw[oz:la] + raw[lz:]).hexdigest() == rec['sha256_hors_calques_avant']
     for x, y in water_cells:

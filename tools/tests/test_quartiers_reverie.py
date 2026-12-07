@@ -34,8 +34,8 @@ for suffix in ('','_Dev'):
  for x in range(200):
   for y in range(RANGS-1):
    expected=min(oc[x][y]['Tags'],on[x][y]['Tags'])
-   if (x,y) in {(96,154),(96,155)}|AUDIT_BLOCK_CLIFF|TENT_BELLOSSOM_OBS:
-    # Panneau déplacé (96,154..155), falaise est du Café (160..184,170) et tente Joliflor (44 cases) bloqués.
+   if (x,y) in {(96,154),(96,155)}|AUDIT_BLOCK_CLIFF:
+    # Panneau déplacé (96,154..155), falaise est du Café (160..184,170) bloqués.
     assert expected==0 and c[x][y]['Tags']==n[x][y]['Tags']==global_[x][y]['Tags']==1
    elif (x,y) in ajouts:
     # Nouveaux bassins et arbre intérieur replacé : cases auparavant libres.

@@ -31,7 +31,7 @@ assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['ri
 delta=lot['retouches_metano']['fleurs_masquees']['delta_pistes']
 assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])+delta[4]
 assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
-assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]
+assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]-lot['retouches_metano']['retrait_tente_bellossom']['pistes_retires']
 assert seq[7]==lot['recadrage_sud']['pistes'][7]+3+delta[7]
 assert seq[8:10]==lot['recadrage_sud']['pistes'][8:10]
 assert seq[10]==lot['recadrage_sud']['pistes'][10]+lot['retouches_metano']['grand_lac_berges']['nombre_cases']+lot['retouches_metano']['lisieres_naturelles']['nombre_cases']

@@ -42,7 +42,9 @@ nord_cases={tuple(row['cellule']) for row in m['courbes_carrefour_nord']['cellul
 assert len(m['courbes_carrefour_nord']['cellules'])==112
 trace_cases={tuple(row['cellule']) for row in m['traces_sable_metano']['cellules_avant']}
 assert len(m['traces_sable_metano']['cellules'])==152
-assert len(old_cases)==61 and changes==old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases|suite_cases|nord_cases|trace_cases
+tente_cases={tuple(row['cellule']) for row in m['retrait_tente_bellossom']['cellules_avant']}
+assert len(tente_cases)==110
+assert len(old_cases)==61 and changes==tente_cases|old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases|suite_cases|nord_cases|trace_cases
 assert sum(i==1 for i,x,y in changes)==46
 assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1)
 common=None

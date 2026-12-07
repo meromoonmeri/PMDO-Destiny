@@ -910,7 +910,7 @@ events = {}
 fgv1.Enter({AssetName='fgv1_fin_grotte_vasques'})
 assert(events[#events][1] == 'end_day' and not actors.Kabutops_Boss)
 
--- 4. Réverie post-sauvetage : CelebrationNilo (accueil des habitants, Léo/Lyra/Nilo, cadeau gummi_royal), Nilo_Shinx + tente Bellossom
+-- 4. Réverie post-sauvetage : CelebrationNilo (accueil des habitants, Léo/Lyra/Nilo, cadeau gummi_royal), Nilo_Shinx + boutique Bellossom sans stand
 local ville = assert(loadfile(root .. '/game/Data/Script/destiny/ground/WaterfallVillageCapital/init.lua'))()
 local centre = {
   AssetName='reverie_centre', characters={}, objects={},
@@ -929,9 +929,14 @@ centre.characters.NewObject_14 = make_actor('NewObject_14', 857, 1179, 'tyranita
 centre.characters.NewObject_16 = make_actor('NewObject_16', 827, 1178, 'charizard')
 SV.Destiny = {AlerteShinx='termine', CelebrationNilo='en_attente', GrotteVerdoyanteBossVaincu=true, RetourAccompli=true, JourneeVille=1, VisiteVille='terminee', PlacementHabitantsReverie={reverie_centre=true}, PassageQuartier={x=1552, y=1600, px=1524, py=1600, dir='Down'}}
 events = {}
+-- Migration : une sauvegarde ancienne peut contenir le comptoir invisible.
+centre.objects.ComptoirBellossom = {EntName='ComptoirBellossom'}
+local ancien_remove_object = GROUND.RemoveObject
+GROUND.RemoveObject = function(_, n) centre.objects[n] = nil; ev('remove_object', n) end
 ville.Init(centre)
+GROUND.RemoveObject = ancien_remove_object
 local ax0, ay0 = actors.NewObject_4.Position.X, actors.NewObject_4.Position.Y
-assert(actors.Bellossom_Boutique and centre.objects.ComptoirBellossom, 'Bellossom_Boutique ou ComptoirBellossom manquant')
+assert(actors.Bellossom_Boutique and not centre.objects.ComptoirBellossom, 'Joliflor doit rester sans comptoir')
 ville.Enter(centre)
 local saw_gift, saw_rescue_bgm, saw_town_bgm, saw_villagers_congrats, saw_leo = false, false, false, false, false
 for _, e in ipairs(events) do

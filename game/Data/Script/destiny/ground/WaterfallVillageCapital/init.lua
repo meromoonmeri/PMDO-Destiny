@@ -587,11 +587,12 @@ local comptoirs = {
   {nom = 'ComptoirAlakazam', marchand = 'NewObject_4', x = 352, y = 1120, w = 32, h = 16, poste_x = 360, poste_y = 1100},
   {nom = 'ComptoirKangourex', marchand = 'Kangourex', x = 928, y = 952, w = 40, h = 16, poste_x = 940, poste_y = 930},
   {nom = 'ComptoirForgeTinkaton', marchand = 'NewObject_24', x = 1080, y = 1008, w = 64, h = 16, poste_x = 1104, poste_y = 992},
-  {nom = 'ComptoirBellossom', marchand = 'Bellossom_Boutique', x = 1228, y = 1152, w = 32, h = 16, poste_x = 1236, poste_y = 1144},
 }
 
 local function installer_comptoirs(map)
   if map == nil then return end
+  -- Retirer aussi le comptoir des anciennes sauvegardes.
+  if map:FindObject('ComptoirBellossom') then GROUND:RemoveObject('ComptoirBellossom') end
   for _, comptoir_def in ipairs(comptoirs) do
     if not objet_dans_quartier(map, comptoir_def.x + comptoir_def.w/2, comptoir_def.y + comptoir_def.h/2) then
       if map:FindObject(comptoir_def.nom) then GROUND:RemoveObject(comptoir_def.nom) end
@@ -2333,7 +2334,7 @@ function ville.Bellossom_Boutique_Action(personnage, activator)
   local alerte = SV and SV.Destiny and SV.Destiny.AlerteShinx == 'a_secourir'
   ouvrir_boutique(personnage, 'bellossom', assortiments_bellossom, 2,
     alerte and 'Faites provision avant de partir vers la Fosse Cascade.'
-      or 'Bienvenue sous ma tente fleurie ! Mes gelées, baies et graines aromatiques vous donneront du cœur à l’aventure.')
+      or 'Bienvenue ! Mes gelées, baies et graines aromatiques vous donneront du cœur à l’aventure.')
   terminer_dialogue(personnage, 'Bellossom_Boutique')
 end
 
