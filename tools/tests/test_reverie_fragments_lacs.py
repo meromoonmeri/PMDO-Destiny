@@ -10,7 +10,9 @@ m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_me
 _,bank=read_tilesheet(R/'game/Content/Tile'/f"{m['banque']}.tile");assert len(bank)==m['nombre_tuiles_banque']==13
 atlas=Image.open(R/'art/reverie/tilesheets'/f"{m['banque']}.png").convert('RGBA');original=None
 for name,sha in m['sha256_cartes_avant'].items():
- raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['reflets_eau']['cellules_avant']:
+  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu'];
  for key,row in rows.items():
   i,x,y=key;cell=copy.deepcopy(layers[i]['Tiles'][x][y]);u,v=row['tuile'];assert cell['Layers'].pop()=={'Frames':[{'Sheet':m['banque'],'TexLoc':{'X':u,'Y':v}}],'FrameLength':60};assert cell==before[key];assert bank[u,v].tobytes()==atlas.crop((u*8,v*8,u*8+8,v*8+8)).tobytes()
   actual={(x*8+px,y*8+py) for py in range(8) for px in range(8) if bank[u,v].getpixel((px,py))[3]};assert actual=={(X,Y) for X,Y in points if X//8==x and Y//8==y}

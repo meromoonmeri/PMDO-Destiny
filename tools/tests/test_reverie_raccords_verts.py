@@ -19,6 +19,7 @@ nord_avant = {tuple(row['cellule']): row['contenu'] for row in meta['courbes_car
 suite_avant = {tuple(row['cellule']): row['contenu'] for row in meta['suite_chemins_naturels']['cellules_avant']}
 gap_cases = {tuple(row['cellule']) for row in meta['raccord_cascade_maison_sud']['cellules']}
 ecume_avant = {tuple(row['cellule']):row['contenu'] for row in meta['ecume_sud_abaissee']['cellules_avant']}
+reflets_avant = {tuple(row['cellule']):row['contenu'] for row in meta['reflets_eau']['cellules_avant']}
 fragments_avant = {tuple(row['cellule']):row['contenu'] for row in meta['fragments_lacs']['cellules_avant']}
 sud_avant = {tuple(row['cellule']):row['contenu'] for row in meta['retouches_habitat_sud']['cellules_avant']}
 tente_avant = {tuple(row['cellule']):row['contenu'] for row in meta['retrait_tente_bellossom']['cellules_avant']}
@@ -51,6 +52,8 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
+                if (i, x, y) in reflets_avant:
+                    cell = reflets_avant[(i,x,y)]
                 if (i, x, y) in fragments_avant:
                     cell = fragments_avant[(i,x,y)]
                 if (i, x, y) in sud_avant:
@@ -81,7 +84,7 @@ pixels_total = 0
 for key, row in rows.items():
     i, x, y = key
     assert i == 3 and 0 < x < 199 and 0 < y < 371
-    cell = suite_avant.get(key, nord_avant.get(key, traces_avant.get(key, sud_avant.get(key, fragments_avant.get(key, layers[i]['Tiles'][x][y])))))
+    cell = suite_avant.get(key, nord_avant.get(key, traces_avant.get(key, sud_avant.get(key, fragments_avant.get(key, reflets_avant.get(key, layers[i]['Tiles'][x][y]))))))
     assert cell == {'AutoTileset': '', 'Associates': [], 'Layers': [{'Frames': [{'Sheet': part['banque'], 'TexLoc': {'X': row['tuile'][0], 'Y': row['tuile'][1]}}], 'FrameLength': 60}], 'NeighborCode': -1}
     patch = bank[tuple(row['tuile'])]
     mask = [p for p in range(64) if patch.getpixel((p%8, p//8))[3]]

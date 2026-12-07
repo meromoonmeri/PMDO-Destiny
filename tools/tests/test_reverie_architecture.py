@@ -27,12 +27,12 @@ assert seq==lot['retouches_metano']['pistes'] and sum(avant)==177423
 assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrondis']['nombre_cases']-2
 assert seq[1]==lot['recadrage_sud']['pistes'][1]-2
 assert seq[2]==lot['recadrage_sud']['pistes'][2]+len(lot['retouches_metano']['cascade_boutique']['cellules'])+lot['retouches_metano']['bassins']['delta_pistes'][2]+lot['retouches_metano']['ecume_sud_abaissee']['pistes_cascade_prolongees']
-assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])+lot['retouches_metano']['raccords_verts_ville']['nombre_cases']+lot['retouches_metano']['raccord_cascade_maison_sud']['pistes_ajoutees']+len(lot['retouches_metano']['suite_chemins_naturels']['cellules'])+len(lot['retouches_metano']['courbes_carrefour_nord']['cellules'])+len(lot['retouches_metano']['traces_sable_metano']['cellules'])+len(lot['retouches_metano']['retouches_habitat_sud']['cellules'])+len(lot['retouches_metano']['fragments_lacs']['cellules'])
+assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])+lot['retouches_metano']['raccords_verts_ville']['nombre_cases']+lot['retouches_metano']['raccord_cascade_maison_sud']['pistes_ajoutees']+len(lot['retouches_metano']['suite_chemins_naturels']['cellules'])+len(lot['retouches_metano']['courbes_carrefour_nord']['cellules'])+len(lot['retouches_metano']['traces_sable_metano']['cellules'])+len(lot['retouches_metano']['retouches_habitat_sud']['cellules'])+len(lot['retouches_metano']['fragments_lacs']['cellules'])+sum(1 for row in lot['retouches_metano']['reflets_eau']['pistes'] if row['cellule'][0]==3)
 delta=lot['retouches_metano']['fleurs_masquees']['delta_pistes']
 assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])+delta[4]
 assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
 assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]-lot['retouches_metano']['retrait_tente_bellossom']['pistes_retires']-1
-assert seq[7]==lot['recadrage_sud']['pistes'][7]+3+delta[7]-1
+assert seq[7]==lot['recadrage_sud']['pistes'][7]+3+delta[7]-1+sum(1 for row in lot['retouches_metano']['reflets_eau']['pistes'] if row['cellule'][0]==7)
 assert seq[8:10]==lot['recadrage_sud']['pistes'][8:10]
 assert seq[10]==lot['recadrage_sud']['pistes'][10]+lot['retouches_metano']['grand_lac_berges']['nombre_cases']+lot['retouches_metano']['lisieres_naturelles']['nombre_cases']
 assert [i for i,(a,b) in enumerate(zip(avant,apres)) if a!=b]==[0,6]
