@@ -7,3 +7,9 @@ Les 1 747 pixels visibles des retouches proviennent du calque de sol natif de M�
 Les fragments sont masqués et placés sur le calque 3, sous les décors et les personnages. Les pixels des lisières du calque supérieur qui auraient recouvert ces retouches ont été découpés, sans ajouter de pixels sur ce calque. Les arbres, objets, ponts, eau, animations, escalier, entités et obstacles n'ont pas été déplacés ni modifiés. Les dix variantes partagent les mêmes calques.
 
 `tools/tests/test_reverie_suite_chemins.py` vérifie la correspondance avec les extraits de référence, la restauration des anciennes pistes, le découpage des lisières et l'absence de recouvrement des autres éléments dans toutes leurs images. Les tests existants continuent à contrôler les lisières, l'escalier et les métadonnées des dix cartes. Un contrôle automatisé ou un rendu statique ne remplace pas une visite interactive en jeu et ne garantit pas l'absence de tout défaut visuel.
+
+## Reprise du carrefour nord et cas similaires
+
+Après retour sur le premier rendu, le carrefour nord a été repris sur une zone plus large : la pointe d'herbe rectiligne s'intègre désormais dans une courbe native continue. Deux situations comparables ont aussi été revues au carrefour est et près d'une maison. Cette passe ajoute 112 cases de calque 3 (4 122 pixels) ; les lisières superposées sont découpées aux seuls pixels de la nouvelle courbe. Les nouvelles pistes restent sous les personnages et tous les décors sont protégés image par image.
+
+Le test `test_reverie_courbes_carrefour_nord.py` vérifie les extraits Métano, les anciennes pistes, les lisières et l'absence de recouvrement des décors animés. Les contrats précédents sont rejoués après reconstitution de leur état historique, afin que cette reprise ne masque pas une régression. Les dix cartes gardent les mêmes obstacles et événements. La revue en jeu reste nécessaire pour valider le rendu en mouvement.
