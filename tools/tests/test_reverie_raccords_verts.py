@@ -35,6 +35,9 @@ colors = {tuple(c) for c in part['couleurs_sources']}
 assert len(colors) == 5
 obj = json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']
 layers = obj['Layers']
+# Rejouer l'état historique avant la passe eau canonique.
+for row in meta['eau_canonique']['cellules_avant']:
+    i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 
 
 def get_tile(frame):

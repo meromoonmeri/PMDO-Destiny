@@ -1,0 +1,17 @@
+{
+  "origine": "Rive arrondie du bassin résidentiel de Réverie, quatre phases de la carte actuelle",
+  "rectangle_source_px": [
+    1125,
+    2172,
+    1173,
+    2192
+  ],
+  "rectangle_destination_px": [
+    1136,
+    1092,
+    1184,
+    1112
+  ],
+  "cadence": 10,
+  "modification": "translation sans mise à l’échelle, masque limité à la transition eau-gazon"
+}

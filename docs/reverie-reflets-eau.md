@@ -1,5 +1,7 @@
 # Réverie — reflets animés sur l'eau calme
 
+> Note historique : cette passe a été reprise et supersédée en partie. Voir `reverie-eau-canonique.md` pour la synchronisation des phases et les 55 motifs ajoutés conservés.
+
 Les grands lacs, bras de rivière, bassins et deux petites sources reçoivent 94 motifs de scintillement espacés, en complément des animations de l'eau et des cascades déjà présentes. L'eau calme reste volontairement calme entre les reflets : animer chaque pixel rendrait le résultat artificiel. Les cascades et leur écume existantes ne sont pas remplacées.
 
 Chaque motif utilise quatre phases à 10 frames par phase, avec des décalages entre motifs. La planche `Destiny_Reverie_Reflets_Eau.tile` découpe un motif de `Metano_Town_River_Sparkles.tile` (Palikadude/Halcyon, commit `da6c2130d641507447e6386a5e47a296e8cb4c71`) ; seul son fond bleu opaque est rendu transparent, pour conserver les couleurs de Réverie. Référence et transformation sont décrites dans `art/source/reverie_reflets_metano/source.json`. Les droits de la source n'ont pas été vérifiés.

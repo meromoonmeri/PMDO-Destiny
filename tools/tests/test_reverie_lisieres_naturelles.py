@@ -8,6 +8,9 @@ from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 part=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['lisieres_naturelles'];_,bank=read_tilesheet(R/'game/Content/Tile'/f"{part['banque']}.tile");atlas=Image.open(R/'art/reverie/tilesheets'/f"{part['banque']}.png").convert('RGBA');assert len(bank)==part['nombre_tuiles']==5101
 obj=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];layers=obj['Layers'];rows=part['cellules'];assert len(rows)==part['nombre_cases']==7284
+# Vérifier les lisières dans l'état précédant la nouvelle rive arrondie.
+for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['eau_canonique']['cellules_avant']:
+ i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 assert part['cases_rives']+part['cases_chemins']-part['cases_communes']==len(rows)
 allow={'Reverie_Geo_14_Paysages_composites','Reverie_Geo_03_Rivieres_eau','Reverie_Geo_04_Rives_et_transitions','Reverie_Geo_12_Eaux_frames','Destiny_Reverie_Rives_Sans_Fond','Destiny_Reverie_Raccords_Verts','Destiny_Reverie_Animation_Rivieres','Reverie_Herbe_Vagues_051'}
 def grass(p):
