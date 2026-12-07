@@ -18,6 +18,16 @@ assert m['delta_pistes'] == [0, 0, 140, 0, 0, 0, 0, 0, 0, 0, 0]
 with gzip.open(R / 'payload/WaterfallVillageCapital.rsground.gz', 'rb') as f:
     obj = json.loads(f.read().decode('utf-8-sig'))['Object']
 layers = obj['Layers']
+rec = m['raccord_herbe']; mapping = {}
+for ref in rec['references']:
+    f = ref['origine']; q = f['TexLoc']; mapping[(f['Sheet'], q['X'], q['Y'])] = ref['tuile']
+def raccord(track):
+    track = copy.deepcopy(track)
+    for f in track['Frames']:
+        q = f['TexLoc']; key = (f['Sheet'], q['X'], q['Y'])
+        if key in mapping:
+            x, y = mapping[key]; f['Sheet'] = rec['banque']; f['TexLoc'] = {'X': x, 'Y': y}
+    return track
 expected = {key: copy.deepcopy(row['avant']) for key, row in rows.items()}
 # Retirer seulement les pistes des trois objets, sans toucher aux écumes sous l'arbre.
 for move in m['deplacements']:
@@ -47,7 +57,7 @@ for pond in m['bassins']:
     for row in pond['cellules']:
         key = tuple(row['cellule']); i, sx, sy = row['source']
         assert i == 2 and 32 <= sx < 48 and 255 <= sy < 260
-        tracks = copy.deepcopy(layers[i]['Tiles'][sx][sy].get('Layers', []))
+        tracks = [raccord(t) for t in layers[i]['Tiles'][sx][sy].get('Layers', [])]
         assert tracks
         assert all(t['FrameLength'] in (10, 60) and len(t['Frames']) in (1, 4) for t in tracks)
         copied += len(tracks); water_cells.add(key[1:])
@@ -88,8 +98,8 @@ for pond in m['bassins']:
             water = Image.new('RGBA', (w, h))
             for row in pond['cellules']:
                 _, x, y = row['cellule']; i, sx, sy = row['source']
-                for track in layers[i]['Tiles'][sx][sy].get('Layers', []):
-                    frames = track['Frames']; frame = frames[waterphase % len(frames)]; pos = frame['TexLoc']
+                for original in layers[i]['Tiles'][sx][sy].get('Layers', []):
+                    track = raccord(original); frames = track['Frames']; frame = frames[waterphase % len(frames)]; pos = frame['TexLoc']
                     tile = Planches.tuile(frame['Sheet'], pos['X'], pos['Y'])
                     if tile:
                         water.alpha_composite(tile, (x*8-px, y*8-py))
@@ -166,4 +176,4 @@ for name, rec in m['obstacles'].items():
                 assert old not in mapping or mapping[old] == new, (name, width, old)
                 mapping[old] = new
 
-print('PASS : 140 pistes natives inchangées, écume 7 phases et rive 4 phases, 10 variantes et connexité 8/16/24 px.')
+print('PASS : 140 pistes natives, transparence de fond appliquée, écume 7 phases et rive 4 phases, 10 variantes et connexité 8/16/24 px.')

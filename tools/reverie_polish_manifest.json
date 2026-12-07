@@ -259,53 +259,53 @@
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "a37fe8bdaf9794ddeeed27c0121dbc438d85ee9b5a458b99e4787852550440a3",
-        "octets": 29418315,
+        "sha256": "145028e27c4f4f48be5a638f1657824f880048ef826c86c101ad64cfd32941ad",
+        "octets": 29418343,
         "sha256_hors_calques": "a34b6b327ce45b35ec346f584ed4a510004728399151f3ce993d71888fdec336"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "28aec15a72bcea433860daa7a6503e1940da3f1c83f24087083b072e02a2ecfc",
-        "octets": 29418319,
+        "sha256": "7e82259bf445366ea5605dc3f2eace530bc141bb63086f9b8aec30de60683a37",
+        "octets": 29418347,
         "sha256_hors_calques": "e803179e9acbb6e58738e206607eaab20c960f882c86dff74a918313a173a0ed"
       },
       "reverie_centre": {
-        "sha256": "8a099a33932821bac17879e37068281366c62aa0167278dfac55477d5690d86a",
-        "octets": 29412636,
+        "sha256": "270512bff645a840ff94322231707be15d1a5faf601efc15fb92b43986ff61a7",
+        "octets": 29412664,
         "sha256_hors_calques": "973438fe604f12edd8794ae391699473478e69b7af9d2c15928408c9bb03a76e"
       },
       "reverie_centre_Dev": {
-        "sha256": "7b6ac67221d2f9c2888868496994873705537a72d5fa4ac5a5df2e43a13c6faf",
-        "octets": 29412640,
+        "sha256": "3b04c9ec6ecab0f1c2085bf1896afa5490ee9f6d867e50e4699d0d4d8f6b3762",
+        "octets": 29412668,
         "sha256_hors_calques": "720b3ddaf6f60a208609ca97850e8d022db6db17d93365ab560c3b466b7d2085"
       },
       "reverie_nord": {
-        "sha256": "34c6672cb9b8e5fdaf5669ab48e82a492482a2ccf7b14091784874b8e17d8621",
-        "octets": 29412634,
+        "sha256": "464003142c285b5987900810ed55cec80349dc4de66f6c0a4c4481904b28d131",
+        "octets": 29412662,
         "sha256_hors_calques": "a7d5c847fd267bb9c78e67ca12afdf713baf8d40ba8afb33eb03fcc3d244a44b"
       },
       "reverie_nord_Dev": {
-        "sha256": "ba80a4718e6f9f74cc2f6a632450ba98e1da846ec9f7e8683cf38a1149eb4743",
-        "octets": 29412638,
+        "sha256": "3b78ea4e488ebdebf30f1d9b8228dafc392e69d0b6a65146e2b4c9c7d0176d02",
+        "octets": 29412666,
         "sha256_hors_calques": "f9889e11058134f4315ad913e7e64bb1b12c9bb96c1e4e617d400bbbbf5b6b6c"
       },
       "reverie_etang": {
-        "sha256": "9848f1fae8b74aed76791706ea496a02b4114bbeccfaed30b980b388ddc7b6d5",
-        "octets": 29384692,
+        "sha256": "0241cc8f70df47f5612cc0975c5d756ef2b2a190caa7a366fd95a0d05681b452",
+        "octets": 29384720,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "6d22b9be5362fb4254e4e38aec39dfe7ff528d6c1d2cbf0c828294c7ff4c471a",
-        "octets": 29384696,
+        "sha256": "cb00b774caa1fe60b5d59e244dc92c36824b9dbfc028e4da65b613a34cffabf7",
+        "octets": 29384724,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "e0dd1942abc3b613ff4e0862241bcab7330134ce1aeb59841c0484227a65b48f",
-        "octets": 29390367,
+        "sha256": "96eddac05baa5a2ca5a79497e8754244c32aab6b6337753bdf736a5b26f09d1e",
+        "octets": 29390395,
         "sha256_hors_calques": "4bcdde963a842ddf123d97434eb736c5618e3d7d5c3c2e89ae0ac8582ba40243"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "ce7a553fc4a29f5e274fd6f8d5b4696700d270002c52e6ec1500b898a1dea121",
-        "octets": 29390371,
+        "sha256": "d6e63ce70f77650d32cad619b554d42c260c359408d401b74ce85241bdd72234",
+        "octets": 29390399,
         "sha256_hors_calques": "ee000b5b8f21999206ca19c30ff2ea14e6f42950e339198443b3cc082764e968"
       }
     },
@@ -20810,7 +20810,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "0fbe4dc80c5d904d6c9defa2d549857c0eb441bdf7ee8f37518759ea5dcb9d0c"
+          "sha256_apres": "675e24d6e0bb67bb2888c114bd19f443188785866f696fa5202bb79f4bbc9fd7"
         },
         {
           "cellule": [
@@ -20828,7 +20828,7 @@
             31
           ],
           "avant": {},
-          "sha256_apres": "25b81487f8c061293262030f1329cffe71e6e9f700b0fac292d8870d339739db"
+          "sha256_apres": "0ba3f4ff6e024f62d6b7a8d13d99630501241a4f18065ce7e7f68da271e80993"
         },
         {
           "cellule": [
@@ -20855,7 +20855,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "9215d9eaff5c96c9ee600c724d5c5f6fe2e6d50b6113a3e98367e7000d547382"
+          "sha256_apres": "d5b02d18ea1414d852951a7b1f81710118c9ca7e09c67363c32ed0cfdf51947c"
         },
         {
           "cellule": [
@@ -20864,7 +20864,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "5a8e56b6f934203a7e6d8c959bc2ed95ee8b90e06a79e56340ab02c360234f83"
+          "sha256_apres": "2d903c96d467fff6df045bbb3198224aa8054401715430bee18fcef4247eb7ed"
         },
         {
           "cellule": [
@@ -20882,7 +20882,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "436a111ac0582d8ef679505586622e7639e2f62d8060073240d9281886c97cf2"
+          "sha256_apres": "47e9bc7d604773738212ec4e7415e9a1c19225adc33ca366ea37074cdd8529e7"
         },
         {
           "cellule": [
@@ -20918,7 +20918,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "425db6f84c6854283151f7d1398e1bad8edb9be23fe9f8addd8ec3bd9cbb53cf"
+          "sha256_apres": "3e38b0cde86c43719af98d30a579089cce840ac1f42a5c0cb4f2b11b7d8e28a5"
         },
         {
           "cellule": [
@@ -20954,7 +20954,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "c5b3647cc96f3b1ce8e18dc1f78f41473666ac9f78b7176fb9a053067c68ffdf"
+          "sha256_apres": "766d896d6929464894f001c62d503f6221fd5fd0818fb976db1fe52e515f7485"
         },
         {
           "cellule": [
@@ -20999,7 +20999,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "8282af9602f1af204ff8bd0d2e16bd9664b02dd72b3f09110c7968c42a5c09f5"
+          "sha256_apres": "90b9c4d820ea34859d7c6eff98edcdb6403b5e18e77442853acce84172a0b401"
         },
         {
           "cellule": [
@@ -21008,7 +21008,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "a00f14ca5e8e31051af54f61762e832334ab00d8cedf3d22ee02c029462baccb"
+          "sha256_apres": "d7799227a88f23f1e3c7d3d91fb878db9a5e99b8f21e5ad58159611f357e5c3f"
         },
         {
           "cellule": [
@@ -21044,7 +21044,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "332312a968a14756a95e7be6ec82ff8d2e492fe32161de2149af4ed4e1bfc29a"
+          "sha256_apres": "ca0e26f28bd859d9916bfaf3a55304cadccc8263cd8c497868089afd34667201"
         },
         {
           "cellule": [
@@ -21089,7 +21089,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "47eebb74a6b8ca676ec26b3eace33f1022920a9879f284d680dd3956b007cb05"
+          "sha256_apres": "a6373fc966d305cd73d2c6092213e83556d996cb17ac0ab301e56247ec1f72fe"
         },
         {
           "cellule": [
@@ -21134,7 +21134,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "1fa76de826c565205dda6941120b31bfe1ad69acac1b859ed199bf6b9e15a9e2"
+          "sha256_apres": "94f065c09f92e2b0034c3e626baa2c2c77145618e8502ddd35d28e32dc8d9b27"
         },
         {
           "cellule": [
@@ -21170,7 +21170,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "9fc0ce5ecb53ea09890fbc0f1f812c046b695c5b6bc51f3b11811a603e598d28"
+          "sha256_apres": "6c22be9fbaadb995830cc4bb12b575bb34a5cb922118eb34131b38e740cc6683"
         },
         {
           "cellule": [
@@ -21179,7 +21179,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "62c846d1ef9ce2c5ab6b96089e187b3d6cde2a45761ee05eeab7a5e791d47a64"
+          "sha256_apres": "80250b3503339f5fbf36925ca9f989e00b98c3fe37fffb8fe826ce3006e3189e"
         },
         {
           "cellule": [
@@ -21206,7 +21206,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "97b5ed7caf48d10097f36dd9133a17f4d8a6c0a76f19a1233f2be2a24999fffc"
+          "sha256_apres": "25f394d32d539408a3aed3527aaf90bab720bca1c6bbe34d3e0ea3d6f8f0a05a"
         },
         {
           "cellule": [
@@ -21233,7 +21233,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "8d96fffe02865a65f72f669a6a90ff27da354bcc4fbbf0d91275a9b872ed7825"
+          "sha256_apres": "d11c930da4390956d7e4340f95e8f74a71784756981a28c9e13b0453ddaa1c67"
         },
         {
           "cellule": [
@@ -21260,7 +21260,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "1114653dbe0c6fd5f07a9690e722252ab9b0c382232527c1863fb07a652f7cc4"
+          "sha256_apres": "fc3d0692f25da5226c1715ad96d14a3ebf34a663f31228a71b8fc881d7907a47"
         },
         {
           "cellule": [
@@ -21278,7 +21278,7 @@
             31
           ],
           "avant": {},
-          "sha256_apres": "9f3f1192f49c0d6f56f751b20a25aeaeef33cbcdcc366212f11dc5f99ab622f6"
+          "sha256_apres": "b23bc27dc176a6e61f5d5fb8cbd71f506a271a8233044a14759e940b87e29404"
         },
         {
           "cellule": [
@@ -21287,7 +21287,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "744192f2c2e2e3e513ca8e4a886d0172b10b3efb1344e1c659ce14d637c88d9b"
+          "sha256_apres": "99eb10f7e7f51e2f43c25d74a50f6b86191337530786aeb9f2453b56328619a2"
         },
         {
           "cellule": [
@@ -21296,7 +21296,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "0fbe4dc80c5d904d6c9defa2d549857c0eb441bdf7ee8f37518759ea5dcb9d0c"
+          "sha256_apres": "675e24d6e0bb67bb2888c114bd19f443188785866f696fa5202bb79f4bbc9fd7"
         },
         {
           "cellule": [
@@ -21314,7 +21314,7 @@
             31
           ],
           "avant": {},
-          "sha256_apres": "25b81487f8c061293262030f1329cffe71e6e9f700b0fac292d8870d339739db"
+          "sha256_apres": "0ba3f4ff6e024f62d6b7a8d13d99630501241a4f18065ce7e7f68da271e80993"
         },
         {
           "cellule": [
@@ -21341,7 +21341,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "9215d9eaff5c96c9ee600c724d5c5f6fe2e6d50b6113a3e98367e7000d547382"
+          "sha256_apres": "d5b02d18ea1414d852951a7b1f81710118c9ca7e09c67363c32ed0cfdf51947c"
         },
         {
           "cellule": [
@@ -21350,7 +21350,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "5a8e56b6f934203a7e6d8c959bc2ed95ee8b90e06a79e56340ab02c360234f83"
+          "sha256_apres": "2d903c96d467fff6df045bbb3198224aa8054401715430bee18fcef4247eb7ed"
         },
         {
           "cellule": [
@@ -21368,7 +21368,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "436a111ac0582d8ef679505586622e7639e2f62d8060073240d9281886c97cf2"
+          "sha256_apres": "47e9bc7d604773738212ec4e7415e9a1c19225adc33ca366ea37074cdd8529e7"
         },
         {
           "cellule": [
@@ -21422,7 +21422,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "425db6f84c6854283151f7d1398e1bad8edb9be23fe9f8addd8ec3bd9cbb53cf"
+          "sha256_apres": "3e38b0cde86c43719af98d30a579089cce840ac1f42a5c0cb4f2b11b7d8e28a5"
         },
         {
           "cellule": [
@@ -21476,7 +21476,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "c5b3647cc96f3b1ce8e18dc1f78f41473666ac9f78b7176fb9a053067c68ffdf"
+          "sha256_apres": "766d896d6929464894f001c62d503f6221fd5fd0818fb976db1fe52e515f7485"
         },
         {
           "cellule": [
@@ -21539,7 +21539,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "8282af9602f1af204ff8bd0d2e16bd9664b02dd72b3f09110c7968c42a5c09f5"
+          "sha256_apres": "90b9c4d820ea34859d7c6eff98edcdb6403b5e18e77442853acce84172a0b401"
         },
         {
           "cellule": [
@@ -21566,7 +21566,7 @@
             ],
             "NeighborCode": -1
           },
-          "sha256_apres": "ca44c121a77caf79b9d9891a2c1e7b5869552fd2405f871cc2b56738b6a1e5c5"
+          "sha256_apres": "8d25bb76ebcfb14cd0937056edda5397a06b23b375cb7688e594fe7bcf2c05a1"
         },
         {
           "cellule": [
@@ -21602,7 +21602,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "332312a968a14756a95e7be6ec82ff8d2e492fe32161de2149af4ed4e1bfc29a"
+          "sha256_apres": "ca0e26f28bd859d9916bfaf3a55304cadccc8263cd8c497868089afd34667201"
         },
         {
           "cellule": [
@@ -21665,7 +21665,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "47eebb74a6b8ca676ec26b3eace33f1022920a9879f284d680dd3956b007cb05"
+          "sha256_apres": "a6373fc966d305cd73d2c6092213e83556d996cb17ac0ab301e56247ec1f72fe"
         },
         {
           "cellule": [
@@ -21728,7 +21728,7 @@
             34
           ],
           "avant": {},
-          "sha256_apres": "1fa76de826c565205dda6941120b31bfe1ad69acac1b859ed199bf6b9e15a9e2"
+          "sha256_apres": "94f065c09f92e2b0034c3e626baa2c2c77145618e8502ddd35d28e32dc8d9b27"
         },
         {
           "cellule": [
@@ -21782,7 +21782,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "9fc0ce5ecb53ea09890fbc0f1f812c046b695c5b6bc51f3b11811a603e598d28"
+          "sha256_apres": "6c22be9fbaadb995830cc4bb12b575bb34a5cb922118eb34131b38e740cc6683"
         },
         {
           "cellule": [
@@ -21809,7 +21809,7 @@
             ],
             "NeighborCode": -1
           },
-          "sha256_apres": "b18722373784dc3557cc5a74031c4796d3fd1a119718992752254833c780d10b"
+          "sha256_apres": "f6929c82ec3bbcbbf038590a9bb33216c152c87aa750ec6f8f7856abd96e8a1f"
         },
         {
           "cellule": [
@@ -21836,7 +21836,7 @@
             33
           ],
           "avant": {},
-          "sha256_apres": "97b5ed7caf48d10097f36dd9133a17f4d8a6c0a76f19a1233f2be2a24999fffc"
+          "sha256_apres": "25f394d32d539408a3aed3527aaf90bab720bca1c6bbe34d3e0ea3d6f8f0a05a"
         },
         {
           "cellule": [
@@ -21863,7 +21863,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "8d96fffe02865a65f72f669a6a90ff27da354bcc4fbbf0d91275a9b872ed7825"
+          "sha256_apres": "d11c930da4390956d7e4340f95e8f74a71784756981a28c9e13b0453ddaa1c67"
         },
         {
           "cellule": [
@@ -21890,7 +21890,7 @@
             32
           ],
           "avant": {},
-          "sha256_apres": "1114653dbe0c6fd5f07a9690e722252ab9b0c382232527c1863fb07a652f7cc4"
+          "sha256_apres": "fc3d0692f25da5226c1715ad96d14a3ebf34a663f31228a71b8fc881d7907a47"
         },
         {
           "cellule": [
@@ -21908,7 +21908,7 @@
             31
           ],
           "avant": {},
-          "sha256_apres": "9f3f1192f49c0d6f56f751b20a25aeaeef33cbcdcc366212f11dc5f99ab622f6"
+          "sha256_apres": "b23bc27dc176a6e61f5d5fb8cbd71f506a271a8233044a14759e940b87e29404"
         },
         {
           "cellule": [
@@ -21917,7 +21917,7 @@
             30
           ],
           "avant": {},
-          "sha256_apres": "744192f2c2e2e3e513ca8e4a886d0172b10b3efb1344e1c659ce14d637c88d9b"
+          "sha256_apres": "99eb10f7e7f51e2f43c25d74a50f6b86191337530786aeb9f2453b56328619a2"
         },
         {
           "cellule": [
@@ -31716,7 +31716,2883 @@
           "sha256_hors_calques_avant": "ee000b5b8f21999206ca19c30ff2ea14e6f42950e339198443b3cc082764e968"
         }
       },
-      "source": "WaterfallVillageCapital couche River, cases x=32..47, y=255..259 : pistes copiées sans modification ni changement d’échelle."
+      "source": "WaterfallVillageCapital couche River, cases x=32..47, y=255..259 : pistes copiées sans modification ni changement d’échelle.",
+      "raccord_herbe": {
+        "description": "Suppression par transparence des cinq couleurs de fond d’herbe importées, laissant apparaître le sol natif sous les rives sans toucher aux pixels d’eau, aux autres calques ou aux cadences.",
+        "banque": "Destiny_Reverie_Rives_Sans_Fond",
+        "couleurs_effacees": [
+          [
+            184,
+            192,
+            80
+          ],
+          [
+            200,
+            216,
+            80
+          ],
+          [
+            216,
+            224,
+            80
+          ],
+          [
+            216,
+            224,
+            88
+          ],
+          [
+            224,
+            224,
+            112
+          ]
+        ],
+        "references": [
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_03_Rivieres_eau",
+              "TexLoc": {
+                "X": 191,
+                "Y": 43
+              }
+            },
+            "tuile": [
+              0,
+              0
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_03_Rivieres_eau",
+              "TexLoc": {
+                "X": 192,
+                "Y": 44
+              }
+            },
+            "tuile": [
+              1,
+              0
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_03_Rivieres_eau",
+              "TexLoc": {
+                "X": 213,
+                "Y": 44
+              }
+            },
+            "tuile": [
+              2,
+              0
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_03_Rivieres_eau",
+              "TexLoc": {
+                "X": 214,
+                "Y": 43
+              }
+            },
+            "tuile": [
+              3,
+              0
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 39,
+                "Y": 77
+              }
+            },
+            "tuile": [
+              4,
+              0
+            ],
+            "pixels_transparents": [
+              7
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 47,
+                "Y": 77
+              }
+            },
+            "tuile": [
+              5,
+              0
+            ],
+            "pixels_transparents": [
+              7
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 51,
+                "Y": 77
+              }
+            },
+            "tuile": [
+              6,
+              0
+            ],
+            "pixels_transparents": [
+              7
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 94,
+                "Y": 44
+              }
+            },
+            "tuile": [
+              7,
+              0
+            ],
+            "pixels_transparents": [
+              0,
+              1,
+              8,
+              9,
+              10,
+              11,
+              16,
+              17,
+              18,
+              19,
+              20,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 95,
+                "Y": 44
+              }
+            },
+            "tuile": [
+              8,
+              0
+            ],
+            "pixels_transparents": [
+              32,
+              33,
+              40,
+              41,
+              42,
+              43,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 96,
+                "Y": 45
+              }
+            },
+            "tuile": [
+              9,
+              0
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 97,
+                "Y": 45
+              }
+            },
+            "tuile": [
+              10,
+              0
+            ],
+            "pixels_transparents": [
+              24,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              43,
+              48,
+              49,
+              50,
+              51,
+              52,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 98,
+                "Y": 46
+              }
+            },
+            "tuile": [
+              11,
+              0
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 99,
+                "Y": 46
+              }
+            },
+            "tuile": [
+              12,
+              0
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              19,
+              20,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 108,
+                "Y": 46
+              }
+            },
+            "tuile": [
+              13,
+              0
+            ],
+            "pixels_transparents": [
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 109,
+                "Y": 46
+              }
+            },
+            "tuile": [
+              14,
+              0
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 110,
+                "Y": 45
+              }
+            },
+            "tuile": [
+              15,
+              0
+            ],
+            "pixels_transparents": [
+              31,
+              37,
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              51,
+              52,
+              53,
+              54,
+              55,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 111,
+                "Y": 45
+              }
+            },
+            "tuile": [
+              0,
+              1
+            ],
+            "pixels_transparents": [
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 112,
+                "Y": 44
+              }
+            },
+            "tuile": [
+              1,
+              1
+            ],
+            "pixels_transparents": [
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_04_Rives_et_transitions",
+              "TexLoc": {
+                "X": 113,
+                "Y": 44
+              }
+            },
+            "tuile": [
+              2,
+              1
+            ],
+            "pixels_transparents": [
+              6,
+              7,
+              12,
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 2,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              3,
+              1
+            ],
+            "pixels_transparents": [
+              6,
+              7,
+              12,
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 3,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              4,
+              1
+            ],
+            "pixels_transparents": [
+              6,
+              7,
+              12,
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 4,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              5,
+              1
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              19,
+              20,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 4,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              6,
+              1
+            ],
+            "pixels_transparents": [
+              6,
+              7,
+              12,
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 5,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              7,
+              1
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              19,
+              20,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 6,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              8,
+              1
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              19,
+              20,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 13,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              9,
+              1
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 14,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              10,
+              1
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 15,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              11,
+              1
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 19,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              12,
+              1
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 27,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              13,
+              1
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 28,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              14,
+              1
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 29,
+                "Y": 151
+              }
+            },
+            "tuile": [
+              15,
+              1
+            ],
+            "pixels_transparents": [
+              47,
+              53,
+              54,
+              55,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 60,
+                "Y": 148
+              }
+            },
+            "tuile": [
+              0,
+              2
+            ],
+            "pixels_transparents": [
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 61,
+                "Y": 148
+              }
+            },
+            "tuile": [
+              1,
+              2
+            ],
+            "pixels_transparents": [
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 62,
+                "Y": 148
+              }
+            },
+            "tuile": [
+              2,
+              2
+            ],
+            "pixels_transparents": [
+              13,
+              14,
+              15,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 63,
+                "Y": 148
+              }
+            },
+            "tuile": [
+              3,
+              2
+            ],
+            "pixels_transparents": [
+              7
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 77,
+                "Y": 158
+              }
+            },
+            "tuile": [
+              4,
+              2
+            ],
+            "pixels_transparents": [
+              7
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 78,
+                "Y": 158
+              }
+            },
+            "tuile": [
+              5,
+              2
+            ],
+            "pixels_transparents": [
+              7
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 179,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              6,
+              2
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 180,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              7,
+              2
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 189,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              8,
+              2
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 190,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              9,
+              2
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 191,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              10,
+              2
+            ],
+            "pixels_transparents": [
+              40,
+              48,
+              49,
+              50,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 208,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              11,
+              2
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 209,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              12,
+              2
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 210,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              13,
+              2
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 217,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              14,
+              2
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 224,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              15,
+              2
+            ],
+            "pixels_transparents": [
+              31,
+              37,
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              51,
+              52,
+              53,
+              54,
+              55,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 225,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              0,
+              3
+            ],
+            "pixels_transparents": [
+              24,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              43,
+              48,
+              49,
+              50,
+              51,
+              52,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 225,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              1,
+              3
+            ],
+            "pixels_transparents": [
+              31,
+              37,
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              51,
+              52,
+              53,
+              54,
+              55,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 226,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              2,
+              3
+            ],
+            "pixels_transparents": [
+              24,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              43,
+              48,
+              49,
+              50,
+              51,
+              52,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 226,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              3,
+              3
+            ],
+            "pixels_transparents": [
+              31,
+              37,
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              51,
+              52,
+              53,
+              54,
+              55,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 227,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              4,
+              3
+            ],
+            "pixels_transparents": [
+              24,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              43,
+              48,
+              49,
+              50,
+              51,
+              52,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 236,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              5,
+              3
+            ],
+            "pixels_transparents": [
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 237,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              6,
+              3
+            ],
+            "pixels_transparents": [
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 238,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              7,
+              3
+            ],
+            "pixels_transparents": [
+              14,
+              15,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 242,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              8,
+              3
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 243,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              9,
+              3
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 244,
+                "Y": 149
+              }
+            },
+            "tuile": [
+              10,
+              3
+            ],
+            "pixels_transparents": [
+              8,
+              9,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 245,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              11,
+              3
+            ],
+            "pixels_transparents": [
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 246,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              12,
+              3
+            ],
+            "pixels_transparents": [
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          {
+            "origine": {
+              "Sheet": "Reverie_Geo_12_Eaux_frames",
+              "TexLoc": {
+                "X": 247,
+                "Y": 150
+              }
+            },
+            "tuile": [
+              13,
+              3
+            ],
+            "pixels_transparents": [
+              38,
+              39,
+              44,
+              45,
+              46,
+              47,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          }
+        ],
+        "cellules": [
+          [
+            2,
+            7,
+            30
+          ],
+          [
+            2,
+            8,
+            31
+          ],
+          [
+            2,
+            9,
+            32
+          ],
+          [
+            2,
+            10,
+            30
+          ],
+          [
+            2,
+            10,
+            32
+          ],
+          [
+            2,
+            11,
+            33
+          ],
+          [
+            2,
+            12,
+            33
+          ],
+          [
+            2,
+            13,
+            34
+          ],
+          [
+            2,
+            14,
+            30
+          ],
+          [
+            2,
+            14,
+            34
+          ],
+          [
+            2,
+            15,
+            34
+          ],
+          [
+            2,
+            16,
+            34
+          ],
+          [
+            2,
+            17,
+            33
+          ],
+          [
+            2,
+            18,
+            30
+          ],
+          [
+            2,
+            18,
+            33
+          ],
+          [
+            2,
+            19,
+            32
+          ],
+          [
+            2,
+            20,
+            32
+          ],
+          [
+            2,
+            21,
+            31
+          ],
+          [
+            2,
+            22,
+            30
+          ],
+          [
+            2,
+            154,
+            30
+          ],
+          [
+            2,
+            155,
+            31
+          ],
+          [
+            2,
+            156,
+            32
+          ],
+          [
+            2,
+            157,
+            30
+          ],
+          [
+            2,
+            157,
+            32
+          ],
+          [
+            2,
+            158,
+            33
+          ],
+          [
+            2,
+            159,
+            33
+          ],
+          [
+            2,
+            160,
+            34
+          ],
+          [
+            2,
+            161,
+            30
+          ],
+          [
+            2,
+            161,
+            34
+          ],
+          [
+            2,
+            162,
+            34
+          ],
+          [
+            2,
+            163,
+            34
+          ],
+          [
+            2,
+            164,
+            33
+          ],
+          [
+            2,
+            165,
+            30
+          ],
+          [
+            2,
+            165,
+            33
+          ],
+          [
+            2,
+            166,
+            32
+          ],
+          [
+            2,
+            167,
+            32
+          ],
+          [
+            2,
+            168,
+            31
+          ],
+          [
+            2,
+            169,
+            30
+          ]
+        ],
+        "pixels_cle_chaque_reference": 1719,
+        "references_frames_remplacees": 140
+      }
     }
   }
 }
