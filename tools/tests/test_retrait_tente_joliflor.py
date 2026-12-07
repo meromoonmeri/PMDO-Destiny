@@ -5,6 +5,7 @@ import gzip,hashlib,json
 R=Path(__file__).resolve().parents[2]
 meta=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']
 m=meta['retrait_tente_bellossom']
+fragments_avant={tuple(z['cellule']):z['contenu'] for z in meta['fragments_lacs']['cellules_avant']}
 sud_avant={tuple(z['cellule']):z['contenu'] for z in meta['retouches_habitat_sud']['cellules_avant']}
 old={tuple(z['cellule']):z['contenu'] for z in m['cellules_avant']};assert len(old)==m['pistes_retires']==110
 T=[tuple(t) for t in m['obstacles_retablis']];assert len(T)==44
@@ -16,6 +17,7 @@ for name,sha in m['sha256_cartes_avant'].items():
    for cell in col:
     for tr in cell.get('Layers',[]):
      assert all(f['Sheet']!='Reverie_Tente_Bellossom' for f in tr.get('Frames',[]))
+ for (i,x,y),prior in fragments_avant.items():layers[i]['Tiles'][x][y]=prior
  for (i,x,y),prior in sud_avant.items():layers[i]['Tiles'][x][y]=prior
  for (i,x,y),prior in old.items():
   keep=[tr for tr in prior['Layers'] if not any(f['Sheet']=='Reverie_Tente_Bellossom' for f in tr.get('Frames',[]))]

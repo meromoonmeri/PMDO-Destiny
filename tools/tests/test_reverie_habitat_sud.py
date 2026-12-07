@@ -6,11 +6,13 @@ import copy,gzip,hashlib,json,sys
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
-m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['retouches_habitat_sud']
+meta=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']
+m=meta['retouches_habitat_sud']
+fragments_avant={tuple(z['cellule']):z['contenu'] for z in meta['fragments_lacs']['cellules_avant']}
 before={tuple(row['cellule']):row['contenu'] for row in m['cellules_avant']};rows={tuple(row['cellule']):row for row in m['cellules']};removed={tuple(row['cellule']):row['piste'] for row in m['pistes_retires']}
 assert len(rows)==11 and len(removed)==4 and len(before)==15
 assert set(removed)=={(0,169,348),(0,171,348),(1,168,348),(1,170,348)}
-_,bank=read_tilesheet(R/'game/Content/Tile'/f"{m['banque']}.tile");assert len(bank)==m['nombre_tuiles']==11
+_,bank=read_tilesheet(R/'game/Content/Tile'/f"{m['banque']}.tile");assert m['nombre_tuiles']==11 and len(bank)==meta['fragments_lacs']['nombre_tuiles_banque']==13
 atlas=Image.open(R/'art/reverie/tilesheets'/f"{m['banque']}.png").convert('RGBA');p=R/m['extrait'];assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256_extrait'];source=Image.open(p).convert('RGBA');assert source.size==(22,21)
 ref=None
 for name,sha in m['sha256_cartes_avant'].items():
@@ -24,6 +26,7 @@ for name,sha in m['sha256_cartes_avant'].items():
   i,x,y=key;old=copy.deepcopy(before[key]);assert old['Layers'].count(track)==1;old['Layers'].remove(track);actual=layers[i]['Tiles'][x][y]
   assert actual==old if old['Layers'] else actual=={}
  if name=='WaterfallVillageCapital':ref=copy.deepcopy(layers)
+ for (i,x,y),old in fragments_avant.items():layers[i]['Tiles'][x][y]=old
  for (i,x,y),old in before.items():layers[i]['Tiles'][x][y]=old
  restored=raw[:a]+json.dumps(layers,ensure_ascii=False,separators=(',',':')).encode()+raw[b:]
  assert hashlib.sha256(restored).hexdigest()==sha,name
