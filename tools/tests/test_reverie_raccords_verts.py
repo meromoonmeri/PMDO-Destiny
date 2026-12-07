@@ -12,6 +12,8 @@ from render_ground_moteur import Planches
 meta = json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']
 part = meta['raccords_verts_ville']
 lac_cases = {tuple(row['cellule']) for row in meta['grand_lac_berges']['cellules']}
+anim_avant = {tuple(row['cellule']): row['avant'] for row in meta['animation_metano_rivieres']['cellules']}
+lisiere_cases = {tuple(row['cellule']) for row in meta['lisieres_naturelles']['cellules']}
 size, bank = read_tilesheet(R/'game/Content/Tile'/(part['banque']+'.tile'))
 atlas = Image.open(R/'art/reverie/tilesheets'/(part['banque']+'.png')).convert('RGBA')
 assert size == 8 and len(bank) == part['nombre_tuiles'] == 2550
@@ -41,8 +43,10 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
-                if (restore and (i, x, y) in rows) or (i, x, y) in lac_cases:
+                if (restore and (i, x, y) in rows) or (i, x, y) in lac_cases or (i, x, y) in lisiere_cases:
                     cell = {}
+                elif (i, x, y) in anim_avant:
+                    cell = anim_avant[(i,x,y)]
                 h.update(json.dumps(cell, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode())
                 h.update(b'\n')
     return h.hexdigest()
@@ -66,9 +70,9 @@ for key, row in rows.items():
     for upper in layers[4:]:
         for track in upper['Tiles'][x][y].get('Layers', []):
             for frame in track.get('Frames', []):
-                if frame['Sheet'] == meta['grand_lac_berges']['banque']:
-                    assert (10, x, y) in lac_cases
-                    continue  # Surcouche de gazon vérifiée par son propre test.
+                if frame['Sheet'] in (meta['grand_lac_berges']['banque'], meta['lisieres_naturelles']['banque']):
+                    assert (10, x, y) in lac_cases|lisiere_cases
+                    continue  # Surcouches de gazon vérifiées par leurs propres tests.
                 tile = get_tile(frame)
                 if tile:
                     assert all(tile.getpixel((p%8, p//8))[3] == 0 for p in mask), (key, frame['Sheet'])

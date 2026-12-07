@@ -34,7 +34,7 @@ assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
 assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]
 assert seq[7]==lot['recadrage_sud']['pistes'][7]+3+delta[7]
 assert seq[8:10]==lot['recadrage_sud']['pistes'][8:10]
-assert seq[10]==lot['recadrage_sud']['pistes'][10]+lot['retouches_metano']['grand_lac_berges']['nombre_cases']
+assert seq[10]==lot['recadrage_sud']['pistes'][10]+lot['retouches_metano']['grand_lac_berges']['nombre_cases']+lot['retouches_metano']['lisieres_naturelles']['nombre_cases']
 assert [i for i,(a,b) in enumerate(zip(avant,apres)) if a!=b]==[0,6]
 assert avant[0]-apres[0]==sum(z['pistes_statiques_regroupees'] for z in lot['chemins'])
 assert apres[6]-avant[6]==76*len(lot['arbres'])-sum(a['cellules_rognées'] for a in lot['arbres'])
