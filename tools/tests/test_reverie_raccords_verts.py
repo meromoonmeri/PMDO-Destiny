@@ -13,7 +13,8 @@ meta = json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouch
 part = meta['raccords_verts_ville']
 lac_cases = {tuple(row['cellule']) for row in meta['grand_lac_berges']['cellules']}
 anim_avant = {tuple(row['cellule']): row['avant'] for row in meta['animation_metano_rivieres']['cellules']}
-lisiere_cases = {tuple(row['cellule']) for row in meta['lisieres_naturelles']['cellules']}
+lisiere_cases = {tuple(row['cellule']) for row in meta['lisieres_naturelles']['cellules']} | {tuple(row['cellule']) for row in meta['suite_chemins_naturels']['lisieres_retires']}
+suite_avant = {tuple(row['cellule']): row['contenu'] for row in meta['suite_chemins_naturels']['cellules_avant']}
 gap_cases = {tuple(row['cellule']) for row in meta['raccord_cascade_maison_sud']['cellules']}
 ecume_avant = {tuple(row['cellule']):row['contenu'] for row in meta['ecume_sud_abaissee']['cellules_avant']}
 size, bank = read_tilesheet(R/'game/Content/Tile'/(part['banque']+'.tile'))
@@ -45,6 +46,8 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
+                if (i, x, y) in suite_avant:
+                    cell = suite_avant[(i,x,y)]
                 if (i, x, y) in ecume_avant:
                     cell = ecume_avant[(i,x,y)]
                 if (restore and (i, x, y) in rows) or (i, x, y) in lac_cases or (i, x, y) in lisiere_cases or (i, x, y) in gap_cases:
@@ -63,7 +66,7 @@ pixels_total = 0
 for key, row in rows.items():
     i, x, y = key
     assert i == 3 and 0 < x < 199 and 0 < y < 371
-    cell = layers[i]['Tiles'][x][y]
+    cell = suite_avant.get(key, layers[i]['Tiles'][x][y])
     assert cell == {'AutoTileset': '', 'Associates': [], 'Layers': [{'Frames': [{'Sheet': part['banque'], 'TexLoc': {'X': row['tuile'][0], 'Y': row['tuile'][1]}}], 'FrameLength': 60}], 'NeighborCode': -1}
     patch = bank[tuple(row['tuile'])]
     mask = [p for p in range(64) if patch.getpixel((p%8, p//8))[3]]

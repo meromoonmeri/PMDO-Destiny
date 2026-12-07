@@ -19,7 +19,7 @@ from unpack_payload import PAYLOADS
 # Le payload de Réverie laisse 160 AutoTile explicites dans « Objects Under ».
 # Les coordonnées, autres calques et données de la carte restent intacts.
 _, ORIGINAL_SHA256, ORIGINAL_SIZE = PAYLOADS['payload/WaterfallVillageCapital.rsground.gz']
-COMPACT_SHA256 = '0a0e68ed0801472d24e778ca65aac47bd12499bf63239aaa2015ab7fad98abc1'
+COMPACT_SHA256 = '87086d7e4fc474d842deebf905bc344ef51f09cca9d19310a5542732e1a09988'
 EMPTY_TILE = b'{"AutoTileset":"","Associates":[],"Layers":[],"NeighborCode":-1}'
 EMPTY_COUNT = 160
 

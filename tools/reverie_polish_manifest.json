@@ -248,64 +248,64 @@
       90707,
       11420,
       10604,
-      4958,
+      5017,
       1222,
       0,
       25916,
       3176,
       2457,
       0,
-      7984
+      7980
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "dc1c8a049e0a7f26a5fd6e6c5c80fb9544a3770cd07f04a8930c43d78e1fa479",
-        "octets": 31644477,
+        "sha256": "80a10d76a28e3552cb128c8f09990b40fcacea63551ac59d5e6e7412289608db",
+        "octets": 31651729,
         "sha256_hors_calques": "ec6b9f4b165dafda1c7c5d80ca5ca9d8538a7f9203a882baac5b4be59e0805b3"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "eef6a7b9e45e2970d539b2e832d0ad9499f9cb6fe792ceb28f4b278e2f724a2d",
-        "octets": 31644481,
+        "sha256": "f40353eb80324991165d4a7591c30213119d40d35d29d8aed73b13f9a08b836b",
+        "octets": 31651733,
         "sha256_hors_calques": "f747964ec14df649d1935824e7df31cd4b177216cc625f9a1ba2c3f405c0f2a6"
       },
       "reverie_centre": {
-        "sha256": "dd3f82b7a9d12e643bca40e3f6a3b14370c790da689fb23d2d07fcd84a0d8779",
-        "octets": 31638798,
+        "sha256": "20836b1b619218c375c34212f534aa8872178329ec54f33a440a6a801209c17a",
+        "octets": 31646050,
         "sha256_hors_calques": "973438fe604f12edd8794ae391699473478e69b7af9d2c15928408c9bb03a76e"
       },
       "reverie_centre_Dev": {
-        "sha256": "f53aa45672d36e18eb536798503b92b0955ae585bc80fa2c70bafb5027922b2a",
-        "octets": 31638802,
+        "sha256": "1118a662ecce6228e49598bc73bd3580666de87961859f499dd387540f963150",
+        "octets": 31646054,
         "sha256_hors_calques": "720b3ddaf6f60a208609ca97850e8d022db6db17d93365ab560c3b466b7d2085"
       },
       "reverie_nord": {
-        "sha256": "e16beed7f010d2035f018a9ed29541457166263ed2691e0124c318eccaaf3900",
-        "octets": 31638796,
+        "sha256": "acd0d6d8cd493766b2811745f2c4b5ca0aa95a58c7d58d8f1dd6fcfab5d9a9bb",
+        "octets": 31646048,
         "sha256_hors_calques": "a7d5c847fd267bb9c78e67ca12afdf713baf8d40ba8afb33eb03fcc3d244a44b"
       },
       "reverie_nord_Dev": {
-        "sha256": "27f9d302de9cfcd09a2ddfa13fa50a6cc6b9b5bc1de6820123743b43ba79d211",
-        "octets": 31638800,
+        "sha256": "d7c52c636f2592cb567c7aaa28d64ee0a8f41cfb820d831a2ad2b5654c0a20a7",
+        "octets": 31646052,
         "sha256_hors_calques": "f9889e11058134f4315ad913e7e64bb1b12c9bb96c1e4e617d400bbbbf5b6b6c"
       },
       "reverie_etang": {
-        "sha256": "d1759bbdbcd5c900cc444325bc067657d28778bf131ad155872e39cc6697b6cd",
-        "octets": 31610854,
+        "sha256": "a92437bcf65f3f743831dcedfdcb8ae02c2414ef0baa62ae14881286073e02a0",
+        "octets": 31618106,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "d2a4aac3a378f9eb627d3e08f330cdab284f6818b35dd0d5b4a85564d27681db",
-        "octets": 31610858,
+        "sha256": "7f8ec8674307ce1d4b65c37be5e875dc086dfb9a2d84823f14490031278862c1",
+        "octets": 31618110,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "f55d7db52934792fbc3f9cd31428f4cbef58bf30566a2a16d9d7536b0d99e9af",
-        "octets": 31616529,
+        "sha256": "8fee04d227f773b8abb1e3380c4184c488a2ead7475d7fa9bec3857ff7ca0a10",
+        "octets": 31623781,
         "sha256_hors_calques": "db9d9e599044a87dc769f134080a324678305a43e0274aed5c248ef02a40b212"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "31708daeb0c8e6ad874272a1dec397e8aa3d890b804c1c69cf8e480009791f37",
-        "octets": 31616533,
+        "sha256": "bdf4cf8f99cc8d506ac45f01fb04043e19e34379c94e3d1a6baafba573048c8a",
+        "octets": 31623785,
         "sha256_hors_calques": "44147c1f94a44c7ff6045b183f8e275d16483790a188fd070d52fad0fd078ba3"
       }
     },
@@ -6928,6 +6928,16 @@
       [
         3,
         12,
+        286
+      ],
+      [
+        3,
+        12,
+        287
+      ],
+      [
+        3,
+        12,
         293
       ],
       [
@@ -7139,6 +7149,26 @@
         3,
         13,
         201
+      ],
+      [
+        3,
+        13,
+        285
+      ],
+      [
+        3,
+        13,
+        286
+      ],
+      [
+        3,
+        13,
+        287
+      ],
+      [
+        3,
+        13,
+        288
       ],
       [
         3,
@@ -7434,6 +7464,16 @@
         3,
         14,
         201
+      ],
+      [
+        3,
+        14,
+        285
+      ],
+      [
+        3,
+        14,
+        286
       ],
       [
         3,
@@ -7688,6 +7728,16 @@
       [
         3,
         15,
+        100
+      ],
+      [
+        3,
+        15,
+        101
+      ],
+      [
+        3,
+        15,
         132
       ],
       [
@@ -7764,6 +7814,11 @@
         3,
         15,
         201
+      ],
+      [
+        3,
+        15,
+        284
       ],
       [
         3,
@@ -8003,6 +8058,26 @@
       [
         3,
         16,
+        100
+      ],
+      [
+        3,
+        16,
+        101
+      ],
+      [
+        3,
+        16,
+        102
+      ],
+      [
+        3,
+        16,
+        103
+      ],
+      [
+        3,
+        16,
         134
       ],
       [
@@ -8029,6 +8104,16 @@
         3,
         16,
         201
+      ],
+      [
+        3,
+        16,
+        284
+      ],
+      [
+        3,
+        16,
+        285
       ],
       [
         3,
@@ -8234,6 +8319,16 @@
         3,
         17,
         101
+      ],
+      [
+        3,
+        17,
+        102
+      ],
+      [
+        3,
+        17,
+        103
       ],
       [
         3,
@@ -8454,6 +8549,11 @@
         3,
         18,
         101
+      ],
+      [
+        3,
+        18,
+        103
       ],
       [
         3,
@@ -14748,6 +14848,11 @@
       [
         3,
         66,
+        281
+      ],
+      [
+        3,
+        66,
         282
       ],
       [
@@ -14848,6 +14953,21 @@
       [
         3,
         67,
+        281
+      ],
+      [
+        3,
+        67,
+        282
+      ],
+      [
+        3,
+        67,
+        283
+      ],
+      [
+        3,
+        67,
         287
       ],
       [
@@ -14919,6 +15039,21 @@
         3,
         68,
         274
+      ],
+      [
+        3,
+        68,
+        281
+      ],
+      [
+        3,
+        68,
+        282
+      ],
+      [
+        3,
+        68,
+        283
       ],
       [
         3,
@@ -23538,6 +23673,16 @@
       [
         3,
         136,
+        276
+      ],
+      [
+        3,
+        136,
+        277
+      ],
+      [
+        3,
+        136,
         288
       ],
       [
@@ -23613,6 +23758,26 @@
       [
         3,
         137,
+        275
+      ],
+      [
+        3,
+        137,
+        276
+      ],
+      [
+        3,
+        137,
+        277
+      ],
+      [
+        3,
+        137,
+        278
+      ],
+      [
+        3,
+        137,
         325
       ],
       [
@@ -23679,6 +23844,11 @@
         3,
         138,
         277
+      ],
+      [
+        3,
+        138,
+        278
       ],
       [
         3,
@@ -72131,7 +72301,7 @@
         357
       ]
     ],
-    "sha256_cases_hors_zones": "8c87748074d0d32393dd1f7bff254732d4efd494ed9959324c9e80c6fdb2f67e",
+    "sha256_cases_hors_zones": "a0311fc5d9825136661315c53460ac711d78ce8fda916bc88d97baeaf3e7eda5",
     "couture_sud": {
       "cases": [
         {
@@ -324074,11 +324244,11 @@
     "lisieres_naturelles": {
       "description": "Lisières d’herbe claire reliées aux berges et aux chemins ; teintes, textures et largeur inspirées de Métano et de la passe déjà approuvée sur le grand lac.",
       "banque": "Destiny_Reverie_Lisieres_Naturelles",
-      "nombre_cases": 7309,
-      "nombre_pixels": 198510,
-      "nombre_tuiles": 5006,
+      "nombre_cases": 7305,
+      "nombre_pixels": 198044,
+      "nombre_tuiles": 5027,
       "cases_rives": 2751,
-      "cases_chemins": 4638,
+      "cases_chemins": 4634,
       "cases_communes": 80,
       "cellules": [
         {
@@ -331216,10 +331386,10 @@
             287
           ],
           "tuile": [
-            56,
-            7
+            28,
+            78
           ],
-          "masque_bits": "f8f8f8fcfc808000"
+          "masque_bits": "8080000000000000"
         },
         {
           "cellule": [
@@ -331228,10 +331398,10 @@
             288
           ],
           "tuile": [
-            54,
-            5
+            29,
+            78
           ],
-          "masque_bits": "fef0f0f0f0f0f8f8"
+          "masque_bits": "fef0f0f0f0f0e080"
         },
         {
           "cellule": [
@@ -332173,25 +332343,13 @@
           "cellule": [
             10,
             15,
-            285
-          ],
-          "tuile": [
-            60,
-            8
-          ],
-          "masque_bits": "f000000000000000"
-        },
-        {
-          "cellule": [
-            10,
-            15,
             286
           ],
           "tuile": [
-            61,
-            8
+            30,
+            78
           ],
-          "masque_bits": "f0f0f0f0f8f8f8f8"
+          "masque_bits": "8080800080000010"
         },
         {
           "cellule": [
@@ -332200,10 +332358,10 @@
             287
           ],
           "tuile": [
-            62,
-            8
+            31,
+            78
           ],
-          "masque_bits": "fffffffffffffff0"
+          "masque_bits": "f7c9000380800080"
         },
         {
           "cellule": [
@@ -332977,25 +333135,13 @@
           "cellule": [
             10,
             16,
-            285
-          ],
-          "tuile": [
-            51,
-            9
-          ],
-          "masque_bits": "0303030000000000"
-        },
-        {
-          "cellule": [
-            10,
-            16,
             286
           ],
           "tuile": [
-            52,
-            9
+            32,
+            78
           ],
-          "masque_bits": "1fffffffffffffff"
+          "masque_bits": "19f9fff8fbe2e4e2"
         },
         {
           "cellule": [
@@ -333004,10 +333150,10 @@
             287
           ],
           "tuile": [
-            53,
-            9
+            33,
+            78
           ],
-          "masque_bits": "0001010303070707"
+          "masque_bits": "0001010202060000"
         },
         {
           "cellule": [
@@ -333400,10 +333546,10 @@
             100
           ],
           "tuile": [
-            17,
-            10
+            14,
+            78
           ],
-          "masque_bits": "fcfcfcfcfefefefe"
+          "masque_bits": "2cc0f0f0fcfefefe"
         },
         {
           "cellule": [
@@ -333412,10 +333558,10 @@
             101
           ],
           "tuile": [
-            18,
-            10
+            15,
+            78
           ],
-          "masque_bits": "0cfcfcfcfcfcfcfc"
+          "masque_bits": "0000000020f864ec"
         },
         {
           "cellule": [
@@ -333664,10 +333810,10 @@
             285
           ],
           "tuile": [
-            35,
-            10
+            34,
+            78
           ],
-          "masque_bits": "fefef8f800000000"
+          "masque_bits": "fefcf8f800000000"
         },
         {
           "cellule": [
@@ -334120,10 +334266,10 @@
             100
           ],
           "tuile": [
-            59,
-            10
+            16,
+            78
           ],
-          "masque_bits": "f3f3f3f3f3f3f3f3"
+          "masque_bits": "b0c3d3f3f3f3f3f3"
         },
         {
           "cellule": [
@@ -334132,10 +334278,10 @@
             101
           ],
           "tuile": [
-            60,
-            10
+            17,
+            78
           ],
-          "masque_bits": "707ffffffffffff3"
+          "masque_bits": "0000c010609e6d32"
         },
         {
           "cellule": [
@@ -334660,10 +334806,10 @@
             100
           ],
           "tuile": [
-            33,
-            11
+            18,
+            78
           ],
-          "masque_bits": "07070707ffffffff"
+          "masque_bits": "03010107ffffffff"
         },
         {
           "cellule": [
@@ -334672,10 +334818,10 @@
             101
           ],
           "tuile": [
-            34,
-            11
+            19,
+            78
           ],
-          "masque_bits": "0000070f0f0f0f07"
+          "masque_bits": "0000000c00000100"
         },
         {
           "cellule": [
@@ -356053,25 +356199,13 @@
           "cellule": [
             10,
             66,
-            282
-          ],
-          "tuile": [
-            39,
-            31
-          ],
-          "masque_bits": "ffe0c00000000000"
-        },
-        {
-          "cellule": [
-            10,
-            66,
             283
           ],
           "tuile": [
-            40,
-            31
+            20,
+            78
           ],
-          "masque_bits": "206070787cfeffff"
+          "masque_bits": "206070787c020100"
         },
         {
           "cellule": [
@@ -390076,10 +390210,10 @@
             275
           ],
           "tuile": [
-            48,
-            61
+            21,
+            78
           ],
-          "masque_bits": "f8f8f8f8f8fdfefc"
+          "masque_bits": "08a0800000000000"
         },
         {
           "cellule": [
@@ -390088,22 +390222,10 @@
             276
           ],
           "tuile": [
-            49,
-            61
+            22,
+            78
           ],
-          "masque_bits": "f0f0fcf8f8f8f8f8"
-        },
-        {
-          "cellule": [
-            10,
-            138,
-            277
-          ],
-          "tuile": [
-            36,
-            6
-          ],
-          "masque_bits": "0000f0f0f0f0f0f0"
+          "masque_bits": "80c0180098702060"
         },
         {
           "cellule": [
@@ -390484,10 +390606,10 @@
             275
           ],
           "tuile": [
-            0,
-            62
+            23,
+            78
           ],
-          "masque_bits": "01010101e1f9ffff"
+          "masque_bits": "00010000e0f8fcfe"
         },
         {
           "cellule": [
@@ -390496,10 +390618,10 @@
             276
           ],
           "tuile": [
-            1,
-            62
+            24,
+            78
           ],
-          "masque_bits": "0303010101010101"
+          "masque_bits": "0203000001000100"
         },
         {
           "cellule": [
@@ -390508,10 +390630,10 @@
             277
           ],
           "tuile": [
-            2,
-            62
+            25,
+            78
           ],
-          "masque_bits": "feffffffff7f0f03"
+          "masque_bits": "0000600080700000"
         },
         {
           "cellule": [
@@ -390520,10 +390642,10 @@
             278
           ],
           "tuile": [
-            3,
-            62
+            26,
+            78
           ],
-          "masque_bits": "f0f0f0f0f0f0f0fc"
+          "masque_bits": "f0f0108000000000"
         },
         {
           "cellule": [
@@ -390892,10 +391014,10 @@
             277
           ],
           "tuile": [
-            23,
-            62
+            27,
+            78
           ],
-          "masque_bits": "0303030100000000"
+          "masque_bits": "0303030000000000"
         },
         {
           "cellule": [
@@ -418306,6 +418428,2664 @@
           }
         }
       ]
+    },
+    "suite_chemins_naturels": {
+      "banque": "Destiny_Reverie_Chemins_Naturels",
+      "description": "Quatre coins de chemins adoucis par fragments natifs Métano découpés avec couture discrète ; aucun objet, eau, escalier ou collision modifié.",
+      "source": "Palikadude/Halcyon",
+      "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
+      "sha256_carte_source": "4feeb2809876b580cb840ba6e1c985ed4e25a947193162073225a54150eed47f",
+      "sha256_banque_source": "ee17ebd268f05bd71e337e1ac5773426d8038b9df169c4cb4344fe656a9a6409",
+      "regions": [
+        {
+          "nom": "Nord - carrefour",
+          "code": "N2",
+          "destination_px": [
+            112,
+            792,
+            48,
+            48
+          ],
+          "source_metano_px": [
+            1072,
+            843,
+            48,
+            48
+          ],
+          "extrait": "art/source/reverie_raccords_metano/suite_chemins/N2_source.png",
+          "sha256_extrait": "bbc1459a1f64f498f7aefd4b4000b7a80fa872529af7315cbadc8515636a81c2",
+          "cases": 15
+        },
+        {
+          "nom": "Sud - maison de pierre",
+          "code": "S1",
+          "destination_px": [
+            512,
+            2232,
+            48,
+            48
+          ],
+          "source_metano_px": [
+            457,
+            481,
+            48,
+            48
+          ],
+          "extrait": "art/source/reverie_raccords_metano/suite_chemins/S1_source.png",
+          "sha256_extrait": "7dd7131445157851a6299cfe5f017a853bfc06618787a0cdcba6bba006718e36",
+          "cases": 9
+        },
+        {
+          "nom": "Sud - chemin du lac",
+          "code": "S2",
+          "destination_px": [
+            1080,
+            2184,
+            48,
+            48
+          ],
+          "source_metano_px": [
+            639,
+            538,
+            48,
+            48
+          ],
+          "extrait": "art/source/reverie_raccords_metano/suite_chemins/S2_source.png",
+          "sha256_extrait": "239da09bb5885ba499800007ebc49a2517463b06039b3d01bb7f46329e350268",
+          "cases": 16
+        },
+        {
+          "nom": "Sud - bifurcation",
+          "code": "S4",
+          "destination_px": [
+            96,
+            2264,
+            48,
+            48
+          ],
+          "source_metano_px": [
+            1048,
+            1189,
+            48,
+            48
+          ],
+          "extrait": "art/source/reverie_raccords_metano/suite_chemins/S4_source.png",
+          "sha256_extrait": "bcf9905e715d0120a13d56b8fd351a8cf848a1dd079b5fd20ddc69b4bdb2c5b5",
+          "cases": 19
+        }
+      ],
+      "cellules": [
+        {
+          "cellule": [
+            3,
+            15,
+            100
+          ],
+          "tuile": [
+            0,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1080,
+            851
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            101
+          ],
+          "tuile": [
+            1,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1080,
+            859
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            100
+          ],
+          "tuile": [
+            2,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1088,
+            851
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            101
+          ],
+          "tuile": [
+            3,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1088,
+            859
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            102
+          ],
+          "tuile": [
+            4,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1088,
+            867
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            103
+          ],
+          "tuile": [
+            5,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1088,
+            875
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            100
+          ],
+          "tuile": [
+            6,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1096,
+            851
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            101
+          ],
+          "tuile": [
+            7,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1096,
+            859
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            102
+          ],
+          "tuile": [
+            8,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1096,
+            867
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            103
+          ],
+          "tuile": [
+            9,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1096,
+            875
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            18,
+            100
+          ],
+          "tuile": [
+            10,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1104,
+            851
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            18,
+            101
+          ],
+          "tuile": [
+            11,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1104,
+            859
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            18,
+            103
+          ],
+          "tuile": [
+            12,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1104,
+            875
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            19,
+            100
+          ],
+          "tuile": [
+            13,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1112,
+            851
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            19,
+            101
+          ],
+          "tuile": [
+            14,
+            0
+          ],
+          "region": "N2",
+          "source_px": [
+            1112,
+            859
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            66,
+            281
+          ],
+          "tuile": [
+            15,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            473,
+            497
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            66,
+            282
+          ],
+          "tuile": [
+            16,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            473,
+            505
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            66,
+            283
+          ],
+          "tuile": [
+            17,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            473,
+            513
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            67,
+            281
+          ],
+          "tuile": [
+            18,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            481,
+            497
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            67,
+            282
+          ],
+          "tuile": [
+            19,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            481,
+            505
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            67,
+            283
+          ],
+          "tuile": [
+            20,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            481,
+            513
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            68,
+            281
+          ],
+          "tuile": [
+            21,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            489,
+            497
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            68,
+            282
+          ],
+          "tuile": [
+            22,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            489,
+            505
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            68,
+            283
+          ],
+          "tuile": [
+            22,
+            0
+          ],
+          "region": "S1",
+          "source_px": [
+            489,
+            513
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            136,
+            276
+          ],
+          "tuile": [
+            23,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            647,
+            562
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            136,
+            277
+          ],
+          "tuile": [
+            24,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            647,
+            570
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            275
+          ],
+          "tuile": [
+            25,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            655,
+            554
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            276
+          ],
+          "tuile": [
+            26,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            655,
+            562
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            277
+          ],
+          "tuile": [
+            27,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            655,
+            570
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            278
+          ],
+          "tuile": [
+            28,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            655,
+            578
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            275
+          ],
+          "tuile": [
+            29,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            663,
+            554
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            276
+          ],
+          "tuile": [
+            30,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            663,
+            562
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            277
+          ],
+          "tuile": [
+            31,
+            0
+          ],
+          "region": "S2",
+          "source_px": [
+            663,
+            570
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            278
+          ],
+          "tuile": [
+            0,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            663,
+            578
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            275
+          ],
+          "tuile": [
+            1,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            671,
+            554
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            276
+          ],
+          "tuile": [
+            2,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            671,
+            562
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            277
+          ],
+          "tuile": [
+            3,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            671,
+            570
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            278
+          ],
+          "tuile": [
+            4,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            671,
+            578
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            140,
+            276
+          ],
+          "tuile": [
+            5,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            679,
+            562
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            140,
+            277
+          ],
+          "tuile": [
+            6,
+            1
+          ],
+          "region": "S2",
+          "source_px": [
+            679,
+            570
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            12,
+            286
+          ],
+          "tuile": [
+            7,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1048,
+            1213
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            12,
+            287
+          ],
+          "tuile": [
+            8,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1048,
+            1221
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            285
+          ],
+          "tuile": [
+            9,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1056,
+            1205
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            286
+          ],
+          "tuile": [
+            10,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1056,
+            1213
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            287
+          ],
+          "tuile": [
+            11,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1056,
+            1221
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            288
+          ],
+          "tuile": [
+            12,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1056,
+            1229
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            285
+          ],
+          "tuile": [
+            13,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1064,
+            1205
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            286
+          ],
+          "tuile": [
+            14,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1064,
+            1213
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            287
+          ],
+          "tuile": [
+            15,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1064,
+            1221
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            288
+          ],
+          "tuile": [
+            16,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1064,
+            1229
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            284
+          ],
+          "tuile": [
+            17,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1072,
+            1197
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            285
+          ],
+          "tuile": [
+            18,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1072,
+            1205
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            286
+          ],
+          "tuile": [
+            19,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1072,
+            1213
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            287
+          ],
+          "tuile": [
+            20,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1072,
+            1221
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            284
+          ],
+          "tuile": [
+            21,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1080,
+            1197
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            285
+          ],
+          "tuile": [
+            22,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1080,
+            1205
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            286
+          ],
+          "tuile": [
+            23,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1080,
+            1213
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            287
+          ],
+          "tuile": [
+            24,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1080,
+            1221
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            285
+          ],
+          "tuile": [
+            25,
+            1
+          ],
+          "region": "S4",
+          "source_px": [
+            1088,
+            1205
+          ]
+        }
+      ],
+      "tuiles_uniques": 58,
+      "cellules_avant": [
+        {
+          "cellule": [
+            3,
+            12,
+            286
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            12,
+            287
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            285
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            286
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            287
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            13,
+            288
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            285
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            286
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            287
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 16,
+                      "Y": 7
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            14,
+            288
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 17,
+                      "Y": 7
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            100
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            101
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            284
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            285
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 20,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            286
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 21,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            15,
+            287
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 36,
+                      "Y": 7
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            100
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            101
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            102
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            103
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            284
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            285
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            286
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 58,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            16,
+            287
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 59,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            100
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 22,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            101
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 23,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            102
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            103
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            17,
+            285
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 27,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            18,
+            100
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 46,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            18,
+            101
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 47,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            18,
+            103
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            19,
+            100
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 7,
+                      "Y": 11
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            19,
+            101
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 8,
+                      "Y": 11
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            66,
+            281
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            66,
+            282
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 20,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            66,
+            283
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 31,
+                      "Y": 19
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            67,
+            281
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            67,
+            282
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            67,
+            283
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            68,
+            281
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            68,
+            282
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            68,
+            283
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            136,
+            276
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            136,
+            277
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            275
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            276
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            277
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            137,
+            278
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            275
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 7,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            276
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 8,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            277
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 47,
+                      "Y": 7
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            138,
+            278
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            275
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 13,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            276
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 14,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            277
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 59,
+                      "Y": 7
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            139,
+            278
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 15,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            140,
+            276
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 25,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            140,
+            277
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Raccords_Verts",
+                    "TexLoc": {
+                      "X": 26,
+                      "Y": 32
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            14,
+            287
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 56,
+                      "Y": 7
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            14,
+            288
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 54,
+                      "Y": 5
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            15,
+            285
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 60,
+                      "Y": 8
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            15,
+            286
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 61,
+                      "Y": 8
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            15,
+            287
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 62,
+                      "Y": 8
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            16,
+            285
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 51,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            16,
+            286
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 52,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            16,
+            287
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 53,
+                      "Y": 9
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            17,
+            100
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 17,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            17,
+            101
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 18,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            17,
+            285
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 35,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            18,
+            100
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 59,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            18,
+            101
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 60,
+                      "Y": 10
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            19,
+            100
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 33,
+                      "Y": 11
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            19,
+            101
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 34,
+                      "Y": 11
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            66,
+            282
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 39,
+                      "Y": 31
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            66,
+            283
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 40,
+                      "Y": 31
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            138,
+            275
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 48,
+                      "Y": 61
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            138,
+            276
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 49,
+                      "Y": 61
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            138,
+            277
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 36,
+                      "Y": 6
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            139,
+            275
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 0,
+                      "Y": 62
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            139,
+            276
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 1,
+                      "Y": 62
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            139,
+            277
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 2,
+                      "Y": 62
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            139,
+            278
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 3,
+                      "Y": 62
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            10,
+            140,
+            277
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Destiny_Reverie_Lisieres_Naturelles",
+                    "TexLoc": {
+                      "X": 23,
+                      "Y": 62
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        }
+      ],
+      "lisieres_retires": [
+        {
+          "cellule": [
+            10,
+            66,
+            282
+          ],
+          "tuile": [
+            39,
+            31
+          ],
+          "masque_bits": "ffe0c00000000000"
+        },
+        {
+          "cellule": [
+            10,
+            138,
+            277
+          ],
+          "tuile": [
+            36,
+            6
+          ],
+          "masque_bits": "0000f0f0f0f0f0f0"
+        },
+        {
+          "cellule": [
+            10,
+            15,
+            285
+          ],
+          "tuile": [
+            60,
+            8
+          ],
+          "masque_bits": "f000000000000000"
+        },
+        {
+          "cellule": [
+            10,
+            16,
+            285
+          ],
+          "tuile": [
+            51,
+            9
+          ],
+          "masque_bits": "0303030000000000"
+        }
+      ],
+      "pixels_lisiere_retires": 466
     }
   }
 }
