@@ -12,6 +12,8 @@ T=[tuple(t) for t in m['obstacles_retablis']];assert len(T)==44
 assert (R/'game/Content/Tile/Reverie_Tente_Bellossom.tile').is_file()
 for name,sha in m['sha256_cartes_avant'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['chemins_restants']['cellules_avant']:
+  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
  for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['couture_capture_eau']['cellules_avant']:
   i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
  for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['herbe_berges_locales']['cellules_avant']:

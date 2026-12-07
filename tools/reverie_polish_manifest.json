@@ -248,10 +248,10 @@
       90705,
       11418,
       10604,
-      6515,
+      6523,
       1222,
       0,
-      25805,
+      25807,
       3283,
       2457,
       15,
@@ -259,53 +259,53 @@
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "0ee408cbbb820a6295a58331fdd369169b2173355cd6ed0c2976a323b83b0e06",
-        "octets": 31973323,
+        "sha256": "781fe50a9778f3605e05a479c922f964dd69961c0854cf28c78df3a367944bfb",
+        "octets": 31974791,
         "sha256_hors_calques": "e15ee5ed3d42280f8e8db4032a56b9f1ad752680ea540d5e1be0f0f4739acd32"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "09fadc0be665cf1d9d461c4286ccea662382e1c21cc503211036cff6808e4afc",
-        "octets": 31973327,
+        "sha256": "5e812f415590545a2f978d5dc915e90d8c254c0ef30fdb1455c6368e9df4c623",
+        "octets": 31974795,
         "sha256_hors_calques": "6d13d5b538e06fc21917cf95ad8bc8c8800d5122e43ed19977315592ab622646"
       },
       "reverie_centre": {
-        "sha256": "40f3ce3432d2baf1324375b7d3ac79d2ec72217c09f81951ed8cce096fe3048b",
-        "octets": 31967644,
+        "sha256": "ce057263ad637bfadeb003fd35a946f82cd1c776b13ff89732c3cb75a74e713f",
+        "octets": 31969112,
         "sha256_hors_calques": "5a096a35dec277c840a358cae1b9c325e7efabe32fccc01dab3279ef7379219f"
       },
       "reverie_centre_Dev": {
-        "sha256": "37532aeb4ab12d9dba43a9623469601131842fc9ff64607233df51a0fd58e3d6",
-        "octets": 31967648,
+        "sha256": "19073371ee3a5a1c6e50b3b6d00ad6afbfa0e7ea492d727202cfe51022c9a524",
+        "octets": 31969116,
         "sha256_hors_calques": "83d1c51a9222a8074c8242d9a0932caae0584ea8475f5f06a56b60c0582401fd"
       },
       "reverie_nord": {
-        "sha256": "99eb03dac68bbd9359b369688d9484f9b854f592be7b4aca0aba63f681bbcdab",
-        "octets": 31967642,
+        "sha256": "9bb92c8d3441ef3e9ec40113573c3898a04c44279a4bb53e27041afefe86d807",
+        "octets": 31969110,
         "sha256_hors_calques": "c4fd517e01a96a3cf69d90fd40d75fcfd95a9e713857b5475a0eccafdc8741d8"
       },
       "reverie_nord_Dev": {
-        "sha256": "9e785693cdd53d4bfcfea760c2297871c852e508769d9195acaecdce16eb5dce",
-        "octets": 31967646,
+        "sha256": "08d26089339818db804e54c2dd594017fcbb9a1fb9d24b0557163bfadd2e6e91",
+        "octets": 31969114,
         "sha256_hors_calques": "d66cce20633cc0c4eec2b141809a8df8f3e3edf49b587b17c31c3968ae613b6f"
       },
       "reverie_etang": {
-        "sha256": "68c03d2aa732edcaae9f6ba8c1f7828d55c8885c0a93bde5d8146f8c1bab1bd8",
-        "octets": 31939700,
+        "sha256": "f268c4a6d97031a263d229cee6a50afb573ee6d4d3b56644c94cc55af20d339c",
+        "octets": 31941168,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "49bae8e8aa7b7f70bfab610115d33c5fa9debaa551303315b8002be2e502bddc",
-        "octets": 31939704,
+        "sha256": "9006bf60a2c4bf2362fd2b1e51eb49dd8096ad9623a1958e710f1376b17f9514",
+        "octets": 31941172,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "f4c5be05162ae863dbe86e03ac8ba76f8df71b3805c99e1fa425441736d73d44",
-        "octets": 31945375,
+        "sha256": "335ab1b2747e7e7da58f1396dd7f52bd9c50f40ea56ad7b3899e36369bc2bab6",
+        "octets": 31946843,
         "sha256_hors_calques": "db9d9e599044a87dc769f134080a324678305a43e0274aed5c248ef02a40b212"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "29dd9aee23419ae37deb8ffc1495a60332b6def9d42d4c6b52efb99a3e313df3",
-        "octets": 31945379,
+        "sha256": "0100c6d347171533db6d1acd80635c1e6309ca54521016b11ce03f0ca7c1db34",
+        "octets": 31946847,
         "sha256_hors_calques": "44147c1f94a44c7ff6045b183f8e275d16483790a188fd070d52fad0fd078ba3"
       }
     },
@@ -23378,6 +23378,21 @@
       [
         3,
         85,
+        342
+      ],
+      [
+        3,
+        85,
+        343
+      ],
+      [
+        3,
+        85,
+        344
+      ],
+      [
+        3,
+        85,
         357
       ],
       [
@@ -23572,6 +23587,16 @@
       ],
       [
         3,
+        86,
+        343
+      ],
+      [
+        3,
+        86,
+        344
+      ],
+      [
+        3,
         87,
         69
       ],
@@ -23694,6 +23719,21 @@
         3,
         87,
         306
+      ],
+      [
+        3,
+        87,
+        342
+      ],
+      [
+        3,
+        87,
+        343
+      ],
+      [
+        3,
+        87,
+        344
       ],
       [
         3,
@@ -41274,6 +41314,16 @@
         6,
         166,
         41
+      ],
+      [
+        6,
+        182,
+        56
+      ],
+      [
+        6,
+        183,
+        56
       ],
       [
         6,
@@ -84261,7 +84311,7 @@
         357
       ]
     ],
-    "sha256_cases_hors_zones": "3a8c6d6873192885f6b0f48addeaa12b94a9a8ded27da97a0f3101a0ed1ba9cf",
+    "sha256_cases_hors_zones": "dac61c050067019edb0f04fc3bae812483fbf5d49ef945521517f8b529c0ae6f",
     "couture_sud": {
       "cases": [
         {
@@ -580830,6 +580880,613 @@
         "reverie_etang_Dev": "6f3d2a53527db64a62dc2201ef10ca42e8d73197b22cd3bf1d6ae6579e0a2c6f",
         "reverie_residentiel": "c80330d8fc11a3f1453466bf611cdc853a478502f6bf87627fef1dc7f8a65f1d",
         "reverie_residentiel_Dev": "04ae084695b7388d1dbfeeec17a4a3e15b4543196c1f07f9839e189316eb7cf2"
+      }
+    },
+    "chemins_restants": {
+      "banque": "Destiny_Reverie_Chemins_Restants",
+      "source": "Palikadude/Halcyon",
+      "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
+      "sha256_carte_source": "4feeb2809876b580cb840ba6e1c985ed4e25a947193162073225a54150eed47f",
+      "sha256_banque_source": "ee17ebd268f05bd71e337e1ac5773426d8038b9df169c4cb4344fe656a9a6409",
+      "nombre_cases": 10,
+      "nombre_pixels": 213,
+      "nombre_tuiles": 10,
+      "regions": [
+        {
+          "nom": "palier_est",
+          "destination_px": [
+            1432,
+            424
+          ],
+          "source_metano_px": [
+            704,
+            248
+          ],
+          "extrait": "art/source/reverie_chemins_restants/palier_est.png",
+          "sha256_extrait": "f4ed2c3978100b835c53f5059be8b6ce2459d768b2e5f4ba8f315d2914ca72e7",
+          "nombre_cases": 2,
+          "nombre_pixels": 106
+        },
+        {
+          "nom": "pont_sud",
+          "destination_px": [
+            664,
+            2720
+          ],
+          "source_metano_px": [
+            209,
+            236
+          ],
+          "extrait": "art/source/reverie_chemins_restants/pont_sud.png",
+          "sha256_extrait": "d987cd5337b736646c71033ecb6bcf9d5dd71be81a8bb11bab3d2c03fc6e1ecd",
+          "nombre_cases": 8,
+          "nombre_pixels": 107
+        }
+      ],
+      "placements": [
+        {
+          "cellule": [
+            6,
+            182,
+            56
+          ],
+          "region": "palier_est",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 0,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            62
+          ]
+        },
+        {
+          "cellule": [
+            6,
+            183,
+            56
+          ],
+          "region": "palier_est",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 1,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            40,
+            41,
+            42,
+            45,
+            46,
+            49,
+            51
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            85,
+            342
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 2,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            43,
+            44,
+            45,
+            50,
+            51,
+            52,
+            53,
+            56,
+            57,
+            58,
+            60,
+            61,
+            62
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            85,
+            343
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 3,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            34,
+            35,
+            36,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            85,
+            344
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 4,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            2,
+            5
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            86,
+            343
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 5,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            16,
+            23,
+            32,
+            33,
+            41,
+            48,
+            56,
+            58,
+            63
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            86,
+            344
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 6,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            7
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            87,
+            342
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 7,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            87,
+            343
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 8,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            10,
+            16,
+            18,
+            19,
+            26,
+            32,
+            33,
+            34,
+            35,
+            40,
+            41,
+            42,
+            43,
+            48,
+            49,
+            50,
+            51,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        {
+          "cellule": [
+            3,
+            87,
+            344
+          ],
+          "region": "pont_sud",
+          "piste": {
+            "Frames": [
+              {
+                "Sheet": "Destiny_Reverie_Chemins_Restants",
+                "TexLoc": {
+                  "X": 9,
+                  "Y": 0
+                }
+              }
+            ],
+            "FrameLength": 60
+          },
+          "pixels": [
+            1
+          ]
+        }
+      ],
+      "cellules_avant": [
+        {
+          "cellule": [
+            6,
+            182,
+            56
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_14_Paysages_composites",
+                    "TexLoc": {
+                      "X": 133,
+                      "Y": 49
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            6,
+            183,
+            56
+          ],
+          "contenu": {
+            "AutoTileset": "",
+            "Associates": [],
+            "Layers": [
+              {
+                "Frames": [
+                  {
+                    "Sheet": "Reverie_Geo_14_Paysages_composites",
+                    "TexLoc": {
+                      "X": 134,
+                      "Y": 49
+                    }
+                  }
+                ],
+                "FrameLength": 60
+              }
+            ],
+            "NeighborCode": -1
+          }
+        },
+        {
+          "cellule": [
+            3,
+            85,
+            342
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            85,
+            343
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            85,
+            344
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            86,
+            343
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            86,
+            344
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            87,
+            342
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            87,
+            343
+          ],
+          "contenu": {}
+        },
+        {
+          "cellule": [
+            3,
+            87,
+            344
+          ],
+          "contenu": {}
+        }
+      ],
+      "sha256_cartes_avant": {
+        "WaterfallVillageCapital": "0ee408cbbb820a6295a58331fdd369169b2173355cd6ed0c2976a323b83b0e06",
+        "WaterfallVillageCapital_Dev": "09fadc0be665cf1d9d461c4286ccea662382e1c21cc503211036cff6808e4afc",
+        "reverie_centre": "40f3ce3432d2baf1324375b7d3ac79d2ec72217c09f81951ed8cce096fe3048b",
+        "reverie_centre_Dev": "37532aeb4ab12d9dba43a9623469601131842fc9ff64607233df51a0fd58e3d6",
+        "reverie_nord": "99eb03dac68bbd9359b369688d9484f9b854f592be7b4aca0aba63f681bbcdab",
+        "reverie_nord_Dev": "9e785693cdd53d4bfcfea760c2297871c852e508769d9195acaecdce16eb5dce",
+        "reverie_etang": "68c03d2aa732edcaae9f6ba8c1f7828d55c8885c0a93bde5d8146f8c1bab1bd8",
+        "reverie_etang_Dev": "49bae8e8aa7b7f70bfab610115d33c5fa9debaa551303315b8002be2e502bddc",
+        "reverie_residentiel": "f4c5be05162ae863dbe86e03ac8ba76f8df71b3805c99e1fa425441736d73d44",
+        "reverie_residentiel_Dev": "29dd9aee23419ae37deb8ffc1495a60332b6def9d42d4c6b52efb99a3e313df3"
       }
     }
   }

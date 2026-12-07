@@ -35,6 +35,8 @@ colors = {tuple(c) for c in part['couleurs_sources']}
 assert len(colors) == 5
 obj = json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']
 layers = obj['Layers']
+for row in meta['chemins_restants']['cellules_avant']:
+ i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 for row in meta['couture_capture_eau']['cellules_avant']:
  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 for row in meta['herbe_berges_locales']['cellules_avant']:
