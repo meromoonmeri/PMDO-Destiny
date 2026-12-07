@@ -6,8 +6,10 @@ import copy,gzip,hashlib,json,sys
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
-m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano'];part=m['courbes_carrefour_nord'];name=part['banque'];_,bank=read_tilesheet(R/'game/Content/Tile'/f'{name}.tile');atlas=Image.open(R/'art/reverie/tilesheets'/f'{name}.png').convert('RGBA');assert len(bank)==part['nombre_tuiles_banque']==170
+m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano'];part=m['courbes_carrefour_nord'];name=part['banque'];_,bank=read_tilesheet(R/'game/Content/Tile'/f'{name}.tile');atlas=Image.open(R/'art/reverie/tilesheets'/f'{name}.png').convert('RGBA');assert part['nombre_tuiles_banque']==170 and len(bank)==m['traces_sable_metano']['nombre_tuiles_banque']==308
 layers=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']['Layers']
+for row in m['traces_sable_metano']['cellules_avant']:
+ i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 before={tuple(z['cellule']):z['contenu'] for z in part['cellules_avant']};regions={z['code']:z for z in part['regions']};sources={}
 for code,r in regions.items():
  p=R/r['extrait'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256_extrait'];sources[code]=Image.open(p).convert('RGBA');assert sources[code].size==tuple(r['destination_px'][2:])

@@ -13,7 +13,8 @@ meta = json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouch
 part = meta['raccords_verts_ville']
 lac_cases = {tuple(row['cellule']) for row in meta['grand_lac_berges']['cellules']}
 anim_avant = {tuple(row['cellule']): row['avant'] for row in meta['animation_metano_rivieres']['cellules']}
-lisiere_cases = {tuple(row['cellule']) for row in meta['lisieres_naturelles']['cellules']} | {tuple(row['cellule']) for row in meta['suite_chemins_naturels']['lisieres_retires']} | {tuple(row['cellule']) for row in meta['courbes_carrefour_nord']['lisieres_retires']}
+lisiere_cases = {tuple(row['cellule']) for row in meta['lisieres_naturelles']['cellules']} | {tuple(row['cellule']) for row in meta['suite_chemins_naturels']['lisieres_retires']} | {tuple(row['cellule']) for row in meta['courbes_carrefour_nord']['lisieres_retires']} | {tuple(row['cellule']) for row in meta['traces_sable_metano']['lisieres_retires']}
+traces_avant = {tuple(row['cellule']): row['contenu'] for row in meta['traces_sable_metano']['cellules_avant']}
 nord_avant = {tuple(row['cellule']): row['contenu'] for row in meta['courbes_carrefour_nord']['cellules_avant']}
 suite_avant = {tuple(row['cellule']): row['contenu'] for row in meta['suite_chemins_naturels']['cellules_avant']}
 gap_cases = {tuple(row['cellule']) for row in meta['raccord_cascade_maison_sud']['cellules']}
@@ -47,6 +48,8 @@ def digest_cells(indices, restore=False):
     for i in indices:
         for x, col in enumerate(layers[i]['Tiles']):
             for y, cell in enumerate(col):
+                if (i, x, y) in traces_avant:
+                    cell = traces_avant[(i,x,y)]
                 if (i, x, y) in nord_avant:
                     cell = nord_avant[(i,x,y)]
                 if (i, x, y) in suite_avant:
@@ -69,7 +72,7 @@ pixels_total = 0
 for key, row in rows.items():
     i, x, y = key
     assert i == 3 and 0 < x < 199 and 0 < y < 371
-    cell = suite_avant.get(key, nord_avant.get(key, layers[i]['Tiles'][x][y]))
+    cell = suite_avant.get(key, nord_avant.get(key, traces_avant.get(key, layers[i]['Tiles'][x][y])))
     assert cell == {'AutoTileset': '', 'Associates': [], 'Layers': [{'Frames': [{'Sheet': part['banque'], 'TexLoc': {'X': row['tuile'][0], 'Y': row['tuile'][1]}}], 'FrameLength': 60}], 'NeighborCode': -1}
     patch = bank[tuple(row['tuile'])]
     mask = [p for p in range(64) if patch.getpixel((p%8, p//8))[3]]
