@@ -20,7 +20,9 @@ fleurs_cases={tuple(row['cellule']) for row in m['fleurs']['cellules']}
 assert fleurs_cases=={(7,54,105),(7,54,106),(7,54,107),(6,86,88),(6,34,334)}
 buches_cases={tuple(row['cellule']) for row in m['fragment_buches']['cellules']}
 assert buches_cases=={(4,x,y) for x in range(100,103) for y in range(366,368)}
-assert len(old_cases)==61 and changes==old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases
+fleurs_masquees={tuple(row['cellule']) for row in m['fleurs_masquees']['cellules']}
+assert len(fleurs_masquees)==128
+assert len(old_cases)==61 and changes==old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees
 assert sum(i==1 for i,x,y in changes)==46
 assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1)
 common=None

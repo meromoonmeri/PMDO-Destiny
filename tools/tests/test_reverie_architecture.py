@@ -28,10 +28,11 @@ assert seq[0]==lot['recadrage_sud']['pistes'][0]+lot['retouches_metano']['arrond
 assert seq[1]==lot['recadrage_sud']['pistes'][1]
 assert seq[2]==lot['recadrage_sud']['pistes'][2]+len(lot['retouches_metano']['cascade_boutique']['cellules'])
 assert seq[3]==lot['recadrage_sud']['pistes'][3]+len(lot['retouches_metano']['rive_detail']['cellules'])
-assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])
-assert seq[5]==lot['recadrage_sud']['pistes'][5]
-assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])
-assert seq[7]==lot['recadrage_sud']['pistes'][7]+3
+delta=lot['retouches_metano']['fleurs_masquees']['delta_pistes']
+assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])+delta[4]
+assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
+assert seq[6]==lot['recadrage_sud']['pistes'][6]+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]
+assert seq[7]==lot['recadrage_sud']['pistes'][7]+3+delta[7]
 assert seq[8:]==lot['recadrage_sud']['pistes'][8:]
 assert [i for i,(a,b) in enumerate(zip(avant,apres)) if a!=b]==[0,6]
 assert avant[0]-apres[0]==sum(z['pistes_statiques_regroupees'] for z in lot['chemins'])

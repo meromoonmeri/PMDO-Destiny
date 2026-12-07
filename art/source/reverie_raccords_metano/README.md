@@ -13,3 +13,5 @@ Source de référence : dépôt [Palikadude/Halcyon](https://github.com/Palikadu
 Les aperçus sont des rendus statiques, pas un test en jeu. L'audit visuel exhaustif des autres chemins et intersections n'est pas terminé ; la détection par pixels repère certaines coupures, pas tous les défauts possibles. Vérifier l’état Git et les droits avant toute diffusion.
 
 - **Compléments visuels** : deux fleurs et deux arbres intérieurs corrigés, une cascade synchronisée, et un fragment de bûches tronqué retiré au sud. Les arbres en bord de carte sont conservés.
+
+- **Superpositions de fleurs** : huit fleurs animées déplacées de quelques cases pour ne plus être masquées ; sept spécimens presque entièrement cachés retirés. Les pistes de décor non florales, obstacles et événements restent inchangés ; voir `fleurs_masquees` dans le manifeste.
