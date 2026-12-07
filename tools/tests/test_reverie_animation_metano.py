@@ -10,6 +10,8 @@ m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_me
 ref=json.loads((R/'art/source/reverie_animation_metano/source.json').read_text());source=Image.open(R/'art/source/reverie_animation_metano/phases_extraites.png').convert('RGBA');atlas=Image.open(R/'art/reverie/tilesheets'/f"{m['banque']}.png").convert('RGBA');_,bank=read_tilesheet(R/'game/Content/Tile'/f"{m['banque']}.tile")
 assert ref['commit']=='da6c2130d641507447e6386a5e47a296e8cb4c71';assert ref['colonnes']==32;assert len(ref['coordonnees'])==m['references_uniques']==422;assert source.tobytes()==atlas.tobytes();assert len(bank)==m['tuiles']==1688
 obj=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];layers=obj['Layers'];
+for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['sous_bois_naturel']['cellules_avant']:
+ i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['chemins_restants']['cellules_avant']:
  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['couture_capture_eau']['cellules_avant']:

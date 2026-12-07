@@ -1,0 +1,892 @@
+{
+  "source": "Palikadude/Halcyon",
+  "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
+  "droits": "Non vérifiés",
+  "sha256_planches": {
+    "Metano_Town_Animated": "3c94bfee6efe412b70d9222743f5ef8a114abc1cdd1c1614167fb79170c95c23",
+    "Metano_Town_Animation_Tileset": "51ee6afbd9da3747e060bf9c1f3dd3d9305853fbcb7cbf582b51b6fbea81e8d0",
+    "Metano_Town_Objects": "3ef3fb3e33df245f7ef483d8e219f2e3cbbf8878395552703644fc2019e4992a"
+  },
+  "extraits": [
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        145,
+        163
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        127,
+        159
+      ],
+      "extrait": [
+        0,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        145,
+        164
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        127,
+        160
+      ],
+      "extrait": [
+        1,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        145,
+        165
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        127,
+        161
+      ],
+      "extrait": [
+        2,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        146,
+        163
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        128,
+        159
+      ],
+      "extrait": [
+        3,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        146,
+        164
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        128,
+        160
+      ],
+      "extrait": [
+        4,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        146,
+        165
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        128,
+        161
+      ],
+      "extrait": [
+        5,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        147,
+        163
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        129,
+        159
+      ],
+      "extrait": [
+        6,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        147,
+        164
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        129,
+        160
+      ],
+      "extrait": [
+        7,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        147,
+        165
+      ],
+      "planche_metano": "Metano_Town_Objects",
+      "coord_metano": [
+        129,
+        161
+      ],
+      "extrait": [
+        8,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        182,
+        60
+      ],
+      "planche_metano": "Metano_Town_Animated",
+      "coord_metano": [
+        108,
+        0
+      ],
+      "extrait": [
+        9,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        182,
+        61
+      ],
+      "planche_metano": "Metano_Town_Animated",
+      "coord_metano": [
+        108,
+        1
+      ],
+      "extrait": [
+        10,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        183,
+        60
+      ],
+      "planche_metano": "Metano_Town_Animated",
+      "coord_metano": [
+        109,
+        0
+      ],
+      "extrait": [
+        11,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_08_Batiments_objets",
+      "coord_locale": [
+        183,
+        61
+      ],
+      "planche_metano": "Metano_Town_Animated",
+      "coord_metano": [
+        109,
+        1
+      ],
+      "extrait": [
+        12,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        0,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        1,
+        5
+      ],
+      "extrait": [
+        13,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        0,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        1,
+        6
+      ],
+      "extrait": [
+        14,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        0,
+        8
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        1,
+        13
+      ],
+      "extrait": [
+        15,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        0,
+        9
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        1,
+        14
+      ],
+      "extrait": [
+        16,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        0,
+        10
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        1,
+        15
+      ],
+      "extrait": [
+        17,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        1,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        2,
+        5
+      ],
+      "extrait": [
+        18,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        1,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        2,
+        6
+      ],
+      "extrait": [
+        19,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        1,
+        8
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        2,
+        13
+      ],
+      "extrait": [
+        20,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        1,
+        9
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        2,
+        14
+      ],
+      "extrait": [
+        21,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        1,
+        10
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        2,
+        15
+      ],
+      "extrait": [
+        22,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        2,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        3,
+        5
+      ],
+      "extrait": [
+        23,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        2,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        3,
+        6
+      ],
+      "extrait": [
+        24,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        2,
+        8
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        3,
+        13
+      ],
+      "extrait": [
+        25,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        2,
+        9
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        3,
+        14
+      ],
+      "extrait": [
+        26,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        2,
+        10
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        3,
+        15
+      ],
+      "extrait": [
+        27,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        5,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        6,
+        5
+      ],
+      "extrait": [
+        28,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        5,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        6,
+        6
+      ],
+      "extrait": [
+        29,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        5,
+        8
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        6,
+        13
+      ],
+      "extrait": [
+        30,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        5,
+        9
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        6,
+        14
+      ],
+      "extrait": [
+        31,
+        0
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        5,
+        10
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        6,
+        15
+      ],
+      "extrait": [
+        0,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        6,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        7,
+        5
+      ],
+      "extrait": [
+        1,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        6,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        7,
+        6
+      ],
+      "extrait": [
+        2,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        6,
+        8
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        7,
+        13
+      ],
+      "extrait": [
+        3,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        6,
+        9
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        7,
+        14
+      ],
+      "extrait": [
+        4,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        6,
+        10
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        7,
+        15
+      ],
+      "extrait": [
+        5,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        7,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        8,
+        5
+      ],
+      "extrait": [
+        6,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        7,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        8,
+        6
+      ],
+      "extrait": [
+        7,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        7,
+        8
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        8,
+        13
+      ],
+      "extrait": [
+        8,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        7,
+        9
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        8,
+        14
+      ],
+      "extrait": [
+        9,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        7,
+        10
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        8,
+        15
+      ],
+      "extrait": [
+        10,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        10,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        11,
+        5
+      ],
+      "extrait": [
+        11,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        10,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        11,
+        6
+      ],
+      "extrait": [
+        12,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        11,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        12,
+        5
+      ],
+      "extrait": [
+        13,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        11,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        12,
+        6
+      ],
+      "extrait": [
+        14,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        12,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        13,
+        5
+      ],
+      "extrait": [
+        15,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        12,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        13,
+        6
+      ],
+      "extrait": [
+        16,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        17,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        18,
+        5
+      ],
+      "extrait": [
+        17,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        17,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        18,
+        6
+      ],
+      "extrait": [
+        18,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        18,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        19,
+        5
+      ],
+      "extrait": [
+        19,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        18,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        19,
+        6
+      ],
+      "extrait": [
+        20,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        19,
+        0
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        20,
+        5
+      ],
+      "extrait": [
+        21,
+        1
+      ]
+    },
+    {
+      "planche_locale": "Reverie_Geo_13_Objets_frames",
+      "coord_locale": [
+        19,
+        1
+      ],
+      "planche_metano": "Metano_Town_Animation_Tileset",
+      "coord_metano": [
+        20,
+        6
+      ],
+      "extrait": [
+        22,
+        1
+      ]
+    }
+  ]
+}

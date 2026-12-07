@@ -27,5 +27,5 @@ def render_cell(obj,x,y,k):
     if im:canvas.alpha_composite(im)
  return canvas.tobytes()
 assert all(render_cell(o,34,334,k)==render_cell(old,34,334,k) for k in range(5))
-found=inventaire(o);assert len(found)==92 and not [r for r in found if r['manquantes']]
-print('PASS : 92 motifs floraux animés complets (3 familles), fleur blanche restaurée et fragment masqué retiré.')
+found=inventaire(o);assert len(found)==97 and not [r for r in found if r['manquantes']]
+print('PASS : 97 motifs floraux animés complets (3 familles), fleur blanche restaurée et fragment masqué retiré.')

@@ -16,6 +16,8 @@ for name,r in regions.items():
 oldcells={tuple(r['cellule']):r['contenu'] for r in m['cellules_avant']}
 for name,sha in m['sha256_cartes_avant'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ for row in json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['sous_bois_naturel']['cellules_avant']:
+  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
  for rec in m['placements']:
   i,x,y=rec['cellule'];old=oldcells[i,x,y];cell=layers[i]['Tiles'][x][y];expected=copy.deepcopy(old) if old else {'AutoTileset':'','Associates':[],'Layers':[],'NeighborCode':-1};expected['Layers'].append(rec['piste']);assert cell==expected
   track=rec['piste'];assert len(track['Frames'])==1 and track['FrameLength']==60;f=track['Frames'][0];q=f['TexLoc'];im=bank[q['X'],q['Y']];assert im.tobytes()==atlas.crop((8*q['X'],8*q['Y'],8*q['X']+8,8*q['Y']+8)).tobytes();assert set(rec['pixels'])=={k for k,v in enumerate(im.getdata()) if v[3]}
