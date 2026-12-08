@@ -35,7 +35,7 @@ colors = {tuple(c) for c in part['couleurs_sources']}
 assert len(colors) == 5
 obj = json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']
 layers = obj['Layers']
-sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers);import reverie_cafe_tapis as _ct;_ct.annuler(layers)
+sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers);import reverie_pont_nord as _pn,reverie_cafe_tapis as _ct;_pn.annuler(layers);_ct.annuler(layers)
 # Rejouer l'état historique avant les arbres et les falaises.
 for rec in json.loads(gzip.decompress((R/'tools/reverie_arbres_bord.json.gz').read_bytes()))['cellules']:
  i,x,y=rec['cellule'];layers[i]['Tiles'][x][y]=rec['avant']

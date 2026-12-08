@@ -18,6 +18,6 @@ for nom,ancien in info['sha256_cartes_avant'].items():
  assert all(len(tapis(T[x][y]))==1 for x,y in attendu)
  # coin supérieur droit : tuile de frange (489,9) reprise là où (489,8) n'existe pas
  assert tapis(T[C.X1][C.Y0+1])==[{'X':489,'Y':9}],nom
- C.annuler(L,data);restored=raw[:a]+json.dumps(L,ensure_ascii=False,separators=(',',':')).encode()+raw[b:]
+ import reverie_pont_nord as _pn;_pn.annuler(L);C.annuler(L,data);restored=raw[:a]+json.dumps(L,ensure_ascii=False,separators=(',',':')).encode()+raw[b:]
  assert hashlib.sha256(restored).hexdigest()==ancien,nom
 print('PASS : tapis du café complet 6×3, devant les piliers, dix cartes restaurables.')

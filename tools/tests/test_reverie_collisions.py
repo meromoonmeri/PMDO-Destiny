@@ -15,7 +15,7 @@ for nom,ancien in info['sha256_cartes_avant'].items():
  assert all(obs[x][y]['Tags']==1 for x,y in carte['bloquer']) and all(obs[x][y]['Tags']==0 for x,y in carte['liberer']),nom
  C.annuler(obs,nom,data);restored=raw[:a]+json.dumps(obs,separators=(',',':'),ensure_ascii=False).encode('utf-8')+raw[a+len(s[:e].encode('utf-8')):]
  # la passe du tapis du café (calque 6) est postérieure : on la défait aussi avant de comparer
- import reverie_cafe_tapis as _ct
- la=restored.index(b'"Layers":')+9;lb=restored.index(b',"AssetName":',la);Ly=json.loads(restored[la:lb]);_ct.annuler(Ly);restored=restored[:la]+json.dumps(Ly,ensure_ascii=False,separators=(',',':')).encode()+restored[lb:]
+ import reverie_cafe_tapis as _ct,reverie_pont_nord as _pn
+ la=restored.index(b'"Layers":')+9;lb=restored.index(b',"AssetName":',la);Ly=json.loads(restored[la:lb]);_pn.annuler(Ly);_ct.annuler(Ly);restored=restored[:la]+json.dumps(Ly,ensure_ascii=False,separators=(',',':')).encode()+restored[lb:]
  assert hashlib.sha256(restored).hexdigest()==ancien,nom
 print('PASS : collisions Réverie conformes (10 cartes), restauration exacte.')
