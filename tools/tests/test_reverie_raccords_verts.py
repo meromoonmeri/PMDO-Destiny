@@ -35,6 +35,9 @@ colors = {tuple(c) for c in part['couleurs_sources']}
 assert len(colors) == 5
 obj = json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']
 layers = obj['Layers']
+# Rejouer l'état historique avant l'harmonisation des falaises.
+for rec in json.loads(gzip.decompress((R/'tools/reverie_falaises_sud.json.gz').read_bytes()))['cellules']:
+ i,x,y=rec['cellule'];layers[i]['Tiles'][x][y]=rec['avant']
 for row in meta['sous_bois_naturel']['cellules_avant']:
  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
 for row in meta['chemins_restants']['cellules_avant']:

@@ -23,6 +23,8 @@ for rec in m['placements']:
   q=f['TexLoc'];assert (f['Sheet'],q['X'],q['Y']) in refs
 for name,sha in m['sha256_cartes_avant'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);obj=json.loads(raw.decode('utf-8-sig'))['Object']
+ for _rec in json.loads(gzip.decompress((R/'tools/reverie_falaises_sud.json.gz').read_bytes()))['cellules']:
+  _i,_x,_y=_rec['cellule'];layers[_i]['Tiles'][_x][_y]=_rec['avant']
  for rec in m['placements']:
   i,x,y=rec['cellule'];si,sx,sy=rec['source'];assert i==si and i in (6,7);track=rec['piste'];assert layers[si]['Tiles'][sx][sy].get('Layers',[]).count(track)==1
   previous=old[i,x,y];expected=copy.deepcopy(previous) if previous else {'AutoTileset':'','Associates':[],'Layers':[],'NeighborCode':-1};expected['Layers'].append(track);assert layers[i]['Tiles'][x][y]==expected
