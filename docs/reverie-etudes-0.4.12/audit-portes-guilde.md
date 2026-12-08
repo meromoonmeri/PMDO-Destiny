@@ -3,10 +3,10 @@
 ## Demandes confirmées
 
 - L’intérieur nouvellement généré avec les textures Ledian doit être relié au **grand dojo au nord-est**, anciennement raccordé au dojo Kingambit.
-- Les banques Ledian déjà présentes peuvent être utilisées. L’utilisateur déclare en être le créateur et confirme son autorisation. Leur égalité avec les fichiers présents dans Halcyon ne démontre pas que Halcyon en est l’auteur.
+- Les banques Ledian déjà présentes peuvent être utilisées. L’utilisateur déclare en être le créateur et confirme son autorisation. Leur égalité avec les fichiers présents dans la référence ne démontre pas que la référence en est l’auteur.
 - Retirer les accès attribués à Arcanine et à la supposée maison de l’équipe, sans effacer leurs extérieurs. La maison citrouille nord est l’auberge.
 - Utiliser les ouvertures encadrées dans les images 5 à 7 pour situer les entrées ; ne pas attribuer arbitrairement un intérieur à une structure non identifiée.
-- Retirer du projet actif les intérieurs de guilde appartenant à Halcyon ; conserver les sauvegardes historiques et la 0.4.11 intactes.
+- Retirer du projet actif les intérieurs de guilde appartenant à la référence ; conserver les sauvegardes historiques et la 0.4.11 intactes.
 
 ## Ce qui est fait localement
 
@@ -14,7 +14,7 @@ Une sauvegarde ciblée des ressources d’origine, contrôlée par CRC et SHA-25
 
 Les trois images annotées ont été recalées sur le rendu 11 couches d’origine : 1 875, 1 253 et 828 points concordants respectivement. Résultat détaillé dans `travail-corrections-reverie/calage-images.json`. Les coordonnées sont indicatives, sujettes à l’arrondi et à vérification en jeu.
 
-Une proposition de dojo se trouve dans `Dojo-Reverie-proposition.png` et dans `Reverie-entrees-et-dojo-proposition.html`. La carte expérimentale `dojo_reverie.rsground` et son script se trouvent dans `travail-corrections-reverie/proposition/`. Ils ne sont ni intégrés à la zone, ni publiés. Le générateur assemble directement les banques autorisées et ne lit pas la carte Halcyon `ledian_dojo`. La forme des planches préassemblées reste toutefois reconnaissable : elle n’est pas présentée comme une création graphique entièrement originale. Les tapis et torches sont disposés différemment ; le personnage et les dialogues du dojo Kingambit actuel sont conservés dans la proposition. Le rendu PNG ne montre pas les personnages ni l’animation.
+Une proposition de dojo se trouve dans `Dojo-Reverie-proposition.png` et dans `Reverie-entrees-et-dojo-proposition.html`. La carte expérimentale `dojo_reverie.rsground` et son script se trouvent dans `travail-corrections-reverie/proposition/`. Ils ne sont ni intégrés à la zone, ni publiés. Le générateur assemble directement les banques autorisées et ne lit pas la carte de référence `ledian_dojo`. La forme des planches préassemblées reste toutefois reconnaissable : elle n’est pas présentée comme une création graphique entièrement originale. Les tapis et torches sont disposés différemment ; le personnage et les dialogues du dojo Kingambit actuel sont conservés dans la proposition. Le rendu PNG ne montre pas les personnages ni l’animation.
 
 Tests statiques : 2 432 références de frames présentes dans les banques, 42 cases animées, syntaxe Lua vérifiée, dimensions et objets dans les limites, cheminement approximatif 16 × 16 entre départ, partenaire, personnage et sortie. Ces vérifications ne remplacent pas l’ouverture, le rendu, l’interaction et les tests de sauvegarde dans PMDO 0.8.12.
 
@@ -38,9 +38,9 @@ Un contrôle des cases de collision de la carte 0.4.11 montre que de nombreuses 
 
 Les autres portes annotées sans correspondance confirmée ne reçoivent pas de destination inventée. Les associations existantes des tentes, en particulier l’ancienne liaison vers `reverie_inn` et celle vers le dojo Ledian, demandent une décision explicite avant toute réaffectation.
 
-## Retrait des intérieurs Halcyon : précautions
+## Retrait des intérieurs de référence : précautions
 
-`guild_storage_room.rsground` est identique à la carte de Halcyon ; `guild_heros_room.rsground` utilise des banques `Guild_Heros_Room_*` identiques à celles de Halcyon. Les deux sont présents dans la liste `GroundMaps` de `town02_waterfallvillage` aux indices 13 et 14 ; les scripts qui y correspondent et l’accès attribué à la maison de l’équipe sont également à traiter.
+`guild_storage_room.rsground` est identique à la carte de la référence ; `guild_heros_room.rsground` utilise des banques `Guild_Heros_Room_*` identiques à celles de la référence. Les deux sont présents dans la liste `GroundMaps` de `town02_waterfallvillage` aux indices 13 et 14 ; les scripts qui y correspondent et l’accès attribué à la maison de l’équipe sont également à traiter.
 
 La suppression brutale de ces deux entrées déplacerait les indices suivants et pourrait affecter des sauvegardes ou les destinations enregistrées. Prévoir une migration ou un mécanisme de récupération testé, en particulier pour les joueurs sauvegardés dans une carte retirée ; ne pas prétendre qu’une simple suppression dans le tableau est compatible. La 0.4.11 historique et les sauvegardes d’audit doivent rester inchangées.
 

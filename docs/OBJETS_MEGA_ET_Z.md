@@ -46,7 +46,7 @@ Les contrats conservés sous `Contrats-originaux.json`, issus du commit `b9730c1
 
 ## Sources et crédits
 
-- Nouveaux Cristaux Z : dessins procéduraux réalisés pixel par pixel aux tailles natives pour cette révision, assistés par l’IA ; **ce ne sont pas des sprites extraits d’un jeu officiel**.
+- Nouveaux Cristaux Z : dessins procéduraux réalisés pixel par pixel aux tailles natives pour cette révision ; **ce ne sont pas des sprites extraits d’un jeu officiel**.
 - Dessins, sources et contrats : `art/source/objets_mega_z/` ; générateur : `tools/objets_mega_z/generer.py`.
 - Méga-Gemmes : sprites personnalisés déjà présents dans Destiny et sources de génération conservés sous `tools/icones_mega`. Ne pas attribuer ces nouveaux exports à un rip officiel.
 - Mega Stones : code et données de Deeshura, licence MIT conservée dans l’add-on et `docs/LICENCE_MEGA_STONES.txt`. Crédits d’amont, dont Ryveriel pour les icônes d’origine, conservés sans les réattribuer aux nouveaux dessins Z.

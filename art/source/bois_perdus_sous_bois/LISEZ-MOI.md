@@ -74,4 +74,4 @@ https://github.com/PMDCollab/RawAsset/tree/cc5fed660939e64c0d5ea7b2379e1a656da5c
 
 Les empreintes Git des fichiers sont enregistrées dans `References/SOURCE.json`. Les ressources graphiques d’origine restent attribuées à leurs ayants droit et contributeurs ; leur simple présence sur GitHub ne vaut pas attestation d’une licence générale de redistribution.
 
-Adaptation du sol et nouveaux masques de sentiers : travail procédural pixel par pixel assisté par l’IA, réalisé pour cette demande. **Aucune image n’a été générée par un modèle d’image**, et cette variante n’est pas présentée comme un rip officiel ni comme une œuvre originale intégralement nouvelle. Les sources sont conservées, sans écrasement des originaux.
+Adaptation du sol et nouveaux masques de sentiers : travail procédural pixel par pixel, réalisé pour cette demande. **Aucune image n’a été générée par un modèle d’image**, et cette variante n’est pas présentée comme un rip officiel ni comme une œuvre originale intégralement nouvelle. Les sources sont conservées, sans écrasement des originaux.

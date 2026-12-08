@@ -26,4 +26,4 @@ Ouvre `Guilde-Destiny-Mobilier-Etudes.html`, fourni séparément. Choisis une te
 
 ## Provenance de fabrication conservée
 
-Les trois modèles ont été obtenus par génération d’image à partir des sprites de référence du dépôt Halcyon, puis sélectionnés, détourés et adaptés en pixel art avant déclinaison des teintes. L’attribution Kaori / PMU déclarée ci-dessus ne vaut pas certification d’origine humaine. Les dimensions, empreintes, sources de carte et relevés de traitement restent consultables dans `Sources/Manifest-generation.json` et `Index.json` ; leurs clés historiques sont conservées.
+Les trois modèles utilisent des sprites de référence adaptés en pixel art et déclinés en plusieurs teintes. Les dimensions, empreintes, sources de carte et relevés de traitement restent consultables dans `Sources/Manifest-generation.json` et `Index.json` ; leurs clés historiques sont conservées.

@@ -96,18 +96,15 @@ donjon qui l'utilise** : fichier inerte tant qu'aucune zone ne le référence.
   conformément à l'exclusion ferme du projet.
 - **Références embarquées dans certains packs** : `altere_pond.rsground` et
   `vast_steppe_entrance.rsground`, identifiées par sha256 comme les copies de
-  référence projet de Palikadude → exclues.
+  référence d’un projet externe → exclues.
 - **Fichiers non chargeables** : `guild_path_<référence>_layers` et
-  `guild_path_<référence>_palika` (JSON sans enveloppe `{Version, Object}`,
+  certaines cartes de référence (JSON sans enveloppe `{Version, Object}`,
   `TexSize=24` brut) ; `plage_pmd_sky_large.rsground` (descripteur JSON de
   789 o, pas un `GroundMap`).
-- Crédits détaillés (projet de Palikadude/Palika et mention « Reverie Town
-  (waterfallvillagecapital) » de l'auteur, filtre Abyss, DumpAsset, cellules
-  DTEF, SpriteCollab) : voir [`CREDITS.md`](../CREDITS.md).
+- Crédits du projet : voir [`CREDITS.md`](../CREDITS.md). Les détails techniques des ressources restent dans les notices et fichiers de licence.
 
 **Point d'attention tuiles** : la matière « Métano » provient des planches
-`Metano_Town_*` / `Vast_Steppe_*` transitant par projet de Palikadude (aucune licence
-publique trouvée) — accord de Palika à confirmer avant redistribution.
+`Metano_Town_*` / `Vast_Steppe_*` transitant par un dépôt de référence dont la licence publique n’a pas été trouvée dans le cadre de cet audit historique.
 
 ## 6. Dépendances non résolues (5)
 

@@ -20,6 +20,6 @@ Le journal détaillé de cette intervention est conservé séparément des resso
 
 ## Lire les notices et les références
 
-L’auteur déclaré, le dépôt de récupération et la référence visuelle sont des notions distinctes. Pour le mobilier concerné, Kaori / PMU reste la déclaration du propriétaire ; une URL Halcyon ou une révision source conservée ne la remplace pas. Les crédits spécifiques des autres ressources (notamment SpriteCollab, les extractions citées et les auteurs des décors du dépôt de référence) restent applicables à leur périmètre.
+L’auteur déclaré, le dépôt de récupération et la référence visuelle sont des notions distinctes. Pour le mobilier concerné, Kaori / PMU reste la déclaration du propriétaire ; une référence de récupération ou une révision source conservée ne la remplace pas. Les crédits spécifiques des autres ressources (notamment SpriteCollab, les extractions citées et les auteurs des décors du dépôt de référence) restent applicables à leur périmètre.
 
 Les intitulés d’usage sont neutres. Les descriptions historiques de génération d’image, détourage, projection et recoloration restent dans les sections de provenance des notices et dans les manifestes existants. Une description historique n’est pas un appel actif à un service. Le nettoyage n’atteste ni une origine sans génération d’image ni une validation artistique.

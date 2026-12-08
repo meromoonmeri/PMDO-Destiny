@@ -10,4 +10,4 @@ Ouvre **`../Guilde-Destiny-Bourgeons-PMD.html`** : le plan et le gros plan du se
 
 ## Provenance du motif
 
-Le motif de l’œuf ailé rubis est référencé dans la notice antérieure sous le nom Halcyon. Ce localisateur historique n’est ni une dépendance au logiciel ni une nouvelle attribution ; les références de la carte de Grodoudou et de la banque PMU ci-dessus sont conservées.
+Le motif de l’œuf ailé rubis est référencé dans la notice antérieure sous un ancien nom. Ce localisateur historique n’est ni une dépendance au logiciel ni une nouvelle attribution ; les références de la carte de Grodoudou et de la banque PMU ci-dessus sont conservées.

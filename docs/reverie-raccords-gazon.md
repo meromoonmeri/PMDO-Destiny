@@ -10,4 +10,4 @@ La banque `Destiny_Reverie_Raccords_Verts.tile` contient 2 550 masques dédupliq
 - `tools/tests/test_reverie_metano.py` vérifie les dix variantes et l'absence de modifications hors des zones déclarées.
 - Reconstruire les cartes et l'index par `python3 tools/unpack_payload.py`, puis lancer `tools/run_full_validation.py` avec les dépendances du projet.
 
-Un rendu statique et les tests ne remplacent pas une visite interactive dans le jeu, et les ressources d'inspiration Métano/Halcyon utilisées antérieurement doivent être vérifiées avant redistribution.
+Un rendu statique et les tests ne remplacent pas une visite interactive dans le jeu, et les ressources d'inspiration Métano utilisées antérieurement doivent être vérifiées avant redistribution.

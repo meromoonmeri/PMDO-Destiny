@@ -68,7 +68,7 @@ Un aperçu de variation de palette a été préparé à partir de l'image fourni
 ### Entrées, guildes, tableaux et découpage
 
 - L'audit a repéré des seuils noirs potentiellement inaccessibles à cause des collisions. Les retraits de la liaison d'Arcanine et du faux marqueur de maison d'équipe sont demandés mais **pas appliqués**.
-- Le retrait des intérieurs de guilde appartenant à Halcyon reste à appliquer après analyse des références et des sauvegardes : certaines ressources sont aussi utilisées ailleurs.
+- Le retrait des intérieurs de guilde appartenant à la référence reste à appliquer après analyse des références et des sauvegardes : certaines ressources sont aussi utilisées ailleurs.
 - Les deux emplacements des tableaux sont repérés ; leur attribution individuelle entre quêtes et gazette n'est pas confirmée. Renouvellement quotidien et filtrage des donjons débloqués ne sont pas encore opérationnels.
 - E2 est prévu pour une sélection des donjons, avec indicateurs d'histoire et de missions ; E1 reste indéterminée. Les changements de cartes, les débords de décor et les liaisons doivent encore être implémentés et testés.
 

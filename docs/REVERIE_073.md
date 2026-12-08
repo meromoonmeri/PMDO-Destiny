@@ -1,6 +1,6 @@
 # Réverie — mise à jour 0.7.3
 
-Base : branche `wip/reverie-integration-kingambit-cafe` (refonte de la **Fosse Cascade** / **Fosse Cascade Fond**, remplacement du boss par **Kabutops**, correction de l'arène `.rsmap` et de l'écran noir au duel, et nouvelle cinématique d'apparition inspirée d'*Halcyon*).
+Base : branche `wip/reverie-integration-kingambit-cafe` (refonte de la **Fosse Cascade** / **Fosse Cascade Fond**, remplacement du boss par **Kabutops**, correction de l'arène `.rsmap` et de l'écran noir au duel, et nouvelle cinématique d'apparition inspirée de la référence).
 
 ## Renommage affiché : Fosse Cascade & Fosse Cascade Fond
 
@@ -15,7 +15,7 @@ Base : branche `wip/reverie-integration-kingambit-cafe` (refonte de la **Fosse C
 ## Nouveau boss : Kabutops & cinématique d'apparition (*Searing Crucible*)
 
 * **Kabutops (`kabutops`, Niv. 14).** Remplace Carchacrok comme seigneur de la **Fosse Cascade Fond** (`Roche`/`Eau`, talent `Armurbaston`, `PV 162/162`, `Aqua-Jet`, `Tranche`, `Tir de Boue`, `Groz'Yeux`, posté en `(10, 8)` face à l'équipe entrant en `(10, 11)`). Le PNJ citadin Sillage à Réverie Town demeure inchangé.
-* **Mise en scène inspirée de *Searing Crucible* (*Halcyon*) et du *PMD Cutscene Guide*.** Boss pré-instancié masqué (`GROUND:Hide`), coupure nette de la musique sur la première secousse souterraine (`SOUND:StopBGM`), bouillonnement des vasques (`Bubbles_Blue`, `Wave_Circle_Blue`) et recul synchronisé du groupe en gardant le regard vers le haut (`AnimateInDirection`), voix invisible hors-champ sans portrait (`\uE040`), montée de tension sur `Rising Fear.ogg`, éruption d'un geyser (`EVT_CH05_Waterfall_Cave_Geyser`, `Water_Column_Ranger`, `Water_Spout_Splash`) révélant Kabutops (`GROUND:Unhide`, saut `Hop` et coup de faux `Swing` / `Slash_Ranger`), puis fondu musical propre de `30` frames vers `Boss Battle 2.ogg`.
+* **Mise en scène inspirée de *Searing Crucible* (*la référence*) et du *PMD Cutscene Guide*.** Boss pré-instancié masqué (`GROUND:Hide`), coupure nette de la musique sur la première secousse souterraine (`SOUND:StopBGM`), bouillonnement des vasques (`Bubbles_Blue`, `Wave_Circle_Blue`) et recul synchronisé du groupe en gardant le regard vers le haut (`AnimateInDirection`), voix invisible hors-champ sans portrait (`\uE040`), montée de tension sur `Rising Fear.ogg`, éruption d'un geyser (`EVT_CH05_Waterfall_Cave_Geyser`, `Water_Column_Ranger`, `Water_Spout_Splash`) révélant Kabutops (`GROUND:Unhide`, saut `Hop` et coup de faux `Swing` / `Slash_Ranger`), puis fondu musical propre de `30` frames vers `Boss Battle 2.ogg`.
 
 ## Vérifications
 

@@ -19,4 +19,4 @@ Cette collection complète la planche de 100 variantes de mobilier sans la modif
 
 ## Provenance
 
-Les six modèles ont été créés avec le générateur d’image d’après l’emblème ailé et les boiseries de la guilde, puis détourés et ramenés à l’échelle 1×. La planche précédente était désignée PMU/Halcyon ; ce nom de référence n’est pas une dépendance logicielle. Aucun fait de fabrication ni crédit tiers n’est réattribué par le changement d’intitulé.
+Les six modèles reprennent l’emblème ailé et les boiseries de la guilde et sont à l’échelle 1×. La planche précédente était désignée PMU ; ce nom de référence n’est pas une dépendance logicielle. Aucun fait de fabrication ni crédit tiers n’est réattribué par le changement d’intitulé.

@@ -12,7 +12,7 @@ La comparaison porte sur les quatre fichiers natifs `Metano_Town_River_Animation
 - 169 masques de teinte ont été rognés sur 927 pixels de vagues natives qu'ils auraient masquées ; le reste de chaque masque est inchangé. Les tuiles d'animation elles-mêmes ne sont pas recolorées.
 - Seules des différences de pixels d'eau ou d'écume blanche à alpha inchangé ont été retenues. Les pistes candidates dont le remplacement toucherait aussi la transparence ou des pixels non reconnus comme de l'eau n'ont pas été remplacées automatiquement. Les pistes durablement cachées et les autres animations sans correspondance sûre ont également été laissées en place.
 
-L'extrait natif provient de Palikadude/Halcyon, commit `da6c2130d641507447e6386a5e47a296e8cb4c71` ; les droits de cette source ne sont pas vérifiés. Les cellules d'origine et les empreintes avant modification sont conservées au manifeste.
+L'extrait natif provient du dépôt de référence, commit `da6c2130d641507447e6386a5e47a296e8cb4c71` ; les droits de cette source ne sont pas vérifiés. Les cellules d'origine et les empreintes avant modification sont conservées au manifeste.
 
 `tools/tests/test_reverie_comparaison_metano.py` vérifie l'identité des quatre phases, l'absence de modification hors eau/écume pour les pixels remplacés, les pixels libérés des masques et la restauration exacte des dix cartes. Ces contrôles et les aperçus sont des rendus hors moteur : ils ne remplacent pas un parcours en jeu. L'angle en T près du pont ouest reste anguleux et n'a pas été refait dans cette passe.
 

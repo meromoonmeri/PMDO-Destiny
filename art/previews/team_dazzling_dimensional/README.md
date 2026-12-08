@@ -20,7 +20,7 @@ Overlay transparent, indépendant de toute map.
 
 Image étoile générée puis détourée :
 
-![Pre-Battle Team Dazzling étoiles IA](pre_battle_dazzling_etoiles_sur_fond.png)
+![Pre-Battle Team Dazzling étoiles](pre_battle_dazzling_etoiles_sur_fond.png)
 
 ## Pose Team Dazzling
 

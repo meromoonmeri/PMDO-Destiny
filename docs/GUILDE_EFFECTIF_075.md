@@ -3,7 +3,7 @@
 Le nom `GUILDE_EFFECTIF_075.md` vient du chantier d’origine. Ces changements font partie de la [mise à jour 0.7.4](REVERIE_074.md), pas d’une version séparée.
 
 **État intégré : dix convives au réfectoire, chacun avec un vrai `Eat`.**
-L’émote de miettes, reprise d’Halcyon (`Data/Emote/eating.json` +
+L’émote de miettes, reprise de la référence (`Data/Emote/eating.json` +
 `Content/Particle/Emote_Eating.dir`), s’ajoute au mouvement du corps.
 Les explications du premier lot d’émotes et des planches source sont conservées
 ci-dessous ; elles ne décrivent pas toutes l’état final des ressources natives.
@@ -16,7 +16,7 @@ L'asset était déjà là, mais orphelin :
 
 | Élément | État avant | État après |
 |---|---|---|
-| `game/Content/Particle/Emote_Eating.dir` | présent (352 o, PNG 192×32, 6 images 32×32), identique à Halcyon | inchangé (aucune retouche d'image) |
+| `game/Content/Particle/Emote_Eating.dir` | présent (352 o, PNG 192×32, 6 images 32×32), identique à la référence | inchangé (aucune retouche d'image) |
 | `game/Data/Emote/eating.json` | **absent** | créé |
 | `game/Data/Emote/index.idx` | **absent** (aucune émote du mod) | créé, une seule clé ajoutée |
 | scripts appelant `'eating'` | aucun | `guilde_effectif.lua` |
@@ -44,7 +44,7 @@ Conséquence de l'état initial : un `GROUND:CharSetEmote(pnj, 'eating', 0)` aur
 }
 ```
 
-Valeurs reprises **à l'identique** d'Halcyon : `FrameTime 3` (cadence), `LocHeight 10`
+Valeurs reprises **à l'identique** de la référence : `FrameTime 3` (cadence), `LocHeight 10`
 (l'émote flotte 10 px au-dessus du centre du personnage), `AnimDir 0` (vers le bas),
 `StartFrame`/`EndFrame` à −1 (les 6 images). Seule la `Version` suit le moteur de
 Destiny (`0.8.12.0`, comme les autres fichiers du dépôt).
@@ -57,7 +57,7 @@ risque : `DataManager.GetIndex` compose l'index du mod par-dessus celui de base
 remplacée. Le test le vérifie en relisant les neuf clés de `base/Data/Emote/index.idx`.
 
 L'émote dure **18 images par bouchée** (6 images × `FrameTime 3`).
-`cycles 0` = boucle infinie : c'est l'usage d'Halcyon dans sa salle à manger.
+`cycles 0` = boucle infinie : c'est l'usage de la référence dans sa salle à manger.
 
 ## 3. L'effectif (`game/Data/Script/destiny/guilde_effectif.lua`)
 
@@ -103,7 +103,7 @@ direction / vie quotidienne / explorateurs / recrues, et `TEAM_STAR` =
 
 ## 4. Mélofée : la pose « façon Audino »
 
-Dans Halcyon, la « pose spéciale » d'Audino n'est **pas** une émote : c'est la pose
+Dans la référence, la « pose spéciale » d'Audino n'est **pas** une émote : c'est la pose
 générique des PNJ de guilde, obtenue par une action figée —
 
 ```lua
@@ -167,7 +167,7 @@ TASK:BranchCoroutine(function() guilde_effectif.Repas(nil, 120) end)
 ```
 
 Aucun son de repas n'est branché : `base/Content/Sound` ne contient **aucun**
-SoundEffect de type « Dinner Eating » (Halcyon, si). La règle « un seul SFX à la
+SoundEffect de type « Dinner Eating » (la référence, si). La règle « un seul SFX à la
 fois » du guide reste donc respectée par défaut ; si le SE est ajouté plus tard,
 c'est `SOUND:LoopSE('Dinner Eating')` puis `SOUND:StopSE('Dinner Eating')` autour
 du `Repas`.
@@ -234,7 +234,7 @@ Ce que l'aperçu a confirmé, données en main :
 
 - l'émote `eating` ne devient visible qu'à partir de son image 4 (les trois
   premières ne sont qu'une étincelle de 1 px) : elle est discrète à l'écran, c'est
-  bien l'asset d'Halcyon ;
+  bien l'asset de la référence ;
 - les hauteurs diffèrent d'une émote à l'autre (`eating` 10, `happy` 16,
   `notice`/`glowing` 4) : la donnée de chaque émote est respectée ;
 - l'animation de corps `Eat` n'existe que pour **Noctali, Draby et Capumain** dans
@@ -259,7 +259,7 @@ Format écrit, celui du moteur (`DirSheet.Load`) :
 
 ### Pourquoi une émote et pas une charsheet comme `Audino_Bed`
 
-Dans Halcyon, la « pose spéciale » d'Audino est portée par une **charsheet dédiée**
+Dans la référence, la « pose spéciale » d'Audino est portée par une **charsheet dédiée**
 (`Audino_Bed`), parce qu'Audino y est *allongée dans un lit* : la planche elle-même
 est redessinée. Ici, ce n'est pas transposable de façon sûre :
 
@@ -465,7 +465,7 @@ cause :
 
 - `Wake` — `Sleep` (l'image de sommeil réellement dessinée), la même inclinée d'un
   pixel, puis l'`Idle` : dormir, bouger, se lever ;
-- `Pose` — l'`Idle` tenu sur une image de 30 ticks, exactement ce que fait Halcyon
+- `Pose` — l'`Idle` tenu sur une image de 30 ticks, exactement ce que fait la référence
   pour ses PNJ de guilde : une pose figée, pas une animation.
 
 Chaque animation porte sa source et, si elle est fabriquée, sa recette dans

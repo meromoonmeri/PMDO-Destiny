@@ -12,7 +12,7 @@ Référence de rythme : le [secours de Cotovol et l’arrivée d’Électhor](ht
 
 ## Réverie : reprendre les raccords, pas refaire la ville
 
-Référence visuelle : [la carte native `metano_town.rsground` de Halcyon](https://github.com/Palikadude/Halcyon/blob/da6c2130d641507447e6386a5e47a296e8cb4c71/Data/Ground/metano_town.rsground) (Palikadude, commit `da6c2130`). Le sable et l’herbe se rejoignent avec quelques pixels de transition ; les sentiers conservent un noyau lisible dans les virages et au pied des marches. Le lot utilise uniquement les ressources Réverie déjà présentes et un atlas de retouches, pas d’import supplémentaire de Halcyon.
+Référence visuelle (commit `da6c2130`). Le sable et l’herbe se rejoignent avec quelques pixels de transition ; les sentiers conservent un noyau lisible dans les virages et au pied des marches. Le lot utilise uniquement les ressources Réverie déjà présentes et un atlas de retouches, pas d’import supplémentaire de la référence.
 
 - Les retouches `.tile` des versions `0.5.1` à `0.5.6` déjà en place sont conservées. Le lot « vert foncé + 14 segments », mentionné mais non livré dans `REVERIE_074.md`, n’a pas été fusionné. Le générateur réutilise l’identifiant d’herbe `(39,218)` relevé dans cette note et traite les quatre raccords vérifiés sur la carte actuelle.
 - Chemin de la terrasse du Café et virage, raccord au pied de l’escalier est du Dojo, deux coutures de teinte à l’ouest. Les bordures du sable sont progressives, sans changer les sols que le moteur autorise à traverser.

@@ -7,7 +7,7 @@
 1. Kabutops reconnaît son erreur, se souvient des vasques paisibles et s’excuse auprès de Nilo et du duo. Après le retrait des quatre Kabuto, il dit au revoir à Nilo, puis s’enfouit à son tour.
 2. Nilo descend. Lyra remonte le passage et s’arrête sur le même axe, à 32 px de Nilo : « J’ai entendu du bruit. Que s’est-il passé ? » Nilo raconte l’accusation et le sauvetage. Le héros, soulagé, propose de reprendre le chemin du sud.
 3. Lyra confirme le retour à Réverie Town. Les quatre acteurs s’engagent dans le coude sud à l’écran. Un fondu noir termine la scène.
-4. PMDO affiche le vrai bilan d’expédition « La dernière sortie », comme dans le déroulé de Halcyon : **journal, validation, retour en ville**. Aucun faux journal ni jingle doublé. L’événement d’accueil existant reçoit l’équipe à Réverie Town.
+4. PMDO affiche le vrai bilan d’expédition « La dernière sortie », comme dans le déroulé de la référence : **journal, validation, retour en ville**. Aucun faux journal ni jingle doublé. L’événement d’accueil existant reçoit l’équipe à Réverie Town.
 
 ## Vérification
 
@@ -35,6 +35,6 @@
 
 ## Push
 
-**Effectué et vérifié :** la [branche WIP sur GitHub](https://github.com/meromoonmeri/PMDO-Destiny/tree/wip/reverie-integration-kingambit-cafe) pointe sur `37e6b5cdcfb46a064239c7c6983ef4840d27d408`. Le [journal du push](Preuves/Publication.txt) confirme le passage de `37138a7` à ce SHA sans forcer. 
+**Effectué et vérifié :** la [branche WIP sur GitHub](https://github.com/meromoonmeri/PMDO-Destiny/tree/wip/reverie-integration-kingambit-cafe) pointe sur `37e6b5cdcfb46a064239c7c6983ef4840d27d408`. Le [journal du push](Preuves/Publication.txt) confirme le passage de `37138a7` à ce SHA sans forcer.
 
 **Préversion Windows publiée :** [v0.7.6](https://github.com/meromoonmeri/PMDO-Destiny/releases/tag/v0.7.6), tag sur ce même SHA. Le [build vérifié](https://github.com/meromoonmeri/PMDO-Destiny/actions/runs/44891174901) est réussi ; le ZIP complet et le delta 0.7.5 → 0.7.6 ont passé le contrôle des SHA-256 et des CRC après téléchargement. [Preuve de publication](Preuves/Release-v0.7.6.json). La chronique des habitants ne fait pas partie de cette version.

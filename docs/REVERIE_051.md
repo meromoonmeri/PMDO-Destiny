@@ -9,4 +9,4 @@
 
 ## Limites
 
-La conversion de l’ensemble des objets et animations PMU n’est pas achevée ; aucune animation PMU d’objet n’est validée dans ce lot. Il reste à identifier les objets complets, cadres, cadences, collisions et droits de redistribution. Les quêtes façon Halcyon et la décomposition sémantique des calques ne sont pas complètes. Le jeu, les sauvegardes réelles et l’éditeur n’ont pas été vérifiés manuellement ; les contrôles sont des simulations et tests statiques, en plus de la CI si elle réussit. Sauvegarder ses parties avant mise à jour.
+La conversion de l’ensemble des objets et animations PMU n’est pas achevée ; aucune animation PMU d’objet n’est validée dans ce lot. Il reste à identifier les objets complets, cadres, cadences, collisions et droits de redistribution. Les quêtes inspirées de la référence et la décomposition sémantique des calques ne sont pas complètes. Le jeu, les sauvegardes réelles et l’éditeur n’ont pas été vérifiés manuellement ; les contrôles sont des simulations et tests statiques, en plus de la CI si elle réussit. Sauvegarder ses parties avant mise à jour.

@@ -28,9 +28,9 @@ page : si elle est interrompue avant, elle peut être revue. Les leçons déjà
 vues ne sont pas répétées lors d'un nouvel aller et ne s'affichent pas au
 retour. `LostWoodTutorialDone` est conservé comme indicateur de complétion.
 
-Le principe étage par étage est inspiré du tutoriel du projet de Palikadude,
+Le principe étage par étage est inspiré du tutoriel du projet de référence,
 étudié au commit `da6c2130d641507447e6386a5e47a296e8cb4c71` :
-[`Data/Zone/beginner_lesson.json` et son script d'événement](https://github.com/Palikadude/%48alcyon/tree/da6c2130d641507447e6386a5e47a296e8cb4c71/Data).
+le fichier `Data/Zone/beginner_lesson.json` et son script d'événement.
 Les formulations françaises de Destiny sont originales ; aucun texte anglais
 n'est présenté comme une traduction officielle ou comme du contenu libre.
 
@@ -51,12 +51,12 @@ et exécuté avant l'ouverture du stockage. La carte doit être chargée dans la
 quête Destiny pour que le service soit actif ; le fichier visuel seul, hors
 quête, ne suffit pas.
 
-### Dépôt, retrait et argent (comme le rocher Kangourex d'Halcyon)
+### Dépôt, retrait et argent (comme le rocher Kangourex de la référence)
 
 L'interaction appelle `destiny.statue_kangourex.OuvrirStockage()`, qui délègue au
 menu de stockage de PMDO (`COMMON.ShowTeamStorageMenu`) : **Entreposer des
 objets**, **Prendre les objets**, **Tout entreposer** et **Argent**. Le menu
-boucle jusqu'à « Annuler », comme chez Halcyon. Deux chemins peuvent ouvrir ce
+boucle jusqu'à « Annuler », comme chez la référence. Deux chemins peuvent ouvrir ce
 stockage — le script de carte (qui joue d'abord la réplique du partenaire) et le
 service `StatueKangourex` (pour les statues posées sans script) — et un drapeau
 partagé (`deja_ouvert`) garantit qu'une seule ouverture a lieu par interaction.
