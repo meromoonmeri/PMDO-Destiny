@@ -106,7 +106,6 @@ https://github.com/Buwwet Buwwet: code contributions
 https://github.com/DoubleTrio Trio~: code contributions
 Discord:touhou_project TouhouProject: code contributions 
 Alexander Groeger: code contributions 
-https://twitter.com/_palika_ Palika: script contributions
 https://github.com/Parakoopa Parakoopa: tiles dtef parsing
 Discord:mistressnebula MistressNebula: code contributions and item design
 https://github.com/Deeshura Deeshura: item design
