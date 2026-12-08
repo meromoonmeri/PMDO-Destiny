@@ -4,7 +4,7 @@
 
 **Destiny est un projet de Kaori**, qui déclare son travail créatif comme une création humaine. Les crédits du moteur et des ressources tierces restent distincts et sont conservés dans [CREDITS.md](CREDITS.md).
 
-Les mentions « généré », les scripts de conversion et les comptes d’exécution ne suffisent pas à attribuer les idées ou les contenus à une IA. La [notice auteur et lecture technique](docs/AUTEUR_ET_LECTURE_TECHNIQUE.md) explique les points d’entrée des cinématiques, les données sources et les sorties produites par programme, sans effacer l’assistance ou les apports tiers effectivement documentés.
+La [notice auteur et lecture technique](docs/AUTEUR_ET_LECTURE_TECHNIQUE.md) présente les points d’entrée des cinématiques, les données sources et les sorties produites par programme.
 
 
 Base autonome du fangame **Pokémon Mystery Dungeon: Destiny**, construite avec le moteur open source **PMDO 0.8.13**, fusionné avec les adaptations Destiny. Le numéro du moteur est distinct de celui du jeu.

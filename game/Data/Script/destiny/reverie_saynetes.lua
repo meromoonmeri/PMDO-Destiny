@@ -110,7 +110,7 @@ local function jouer(scene, acte, declencheur, case_libre)
     end
   end)
 
-  -- Le registre n'est écrit qu'après cette sortie. Ni verrou, ni IA
+  -- Le registre n'est écrit qu'après cette sortie. Ni verrou, ni routine
   -- coupée, ni caméra arrachée au joueur si l'événement n'a pu se jouer.
   UI:ResetSpeaker()
   if mobile ~= nil then

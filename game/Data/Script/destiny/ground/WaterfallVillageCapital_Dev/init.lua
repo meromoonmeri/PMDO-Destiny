@@ -42,7 +42,7 @@ local function reinitialiser_ambiance()
 end
 
 -- Services extérieurs : ils restent à leur comptoir ou devant leur bâtiment,
--- sans IA de déambulation, donc dans leur idle par défaut.
+-- sans routine de déambulation, donc dans leur idle par défaut.
 local marchands_fixes = {
   Kecleon = true,          -- boutique verte
   Kecleon_Violet = true,   -- boutique violette
@@ -136,7 +136,7 @@ end
 
 -- Tout habitant abordé se tourne vers le joueur avant la première boîte.
 -- Les marchands et les duos en discussion reprennent ensuite leur
--- orientation normale ; les promeneurs sont rendus à leur IA.
+-- orientation normale ; les promeneurs sont rendus à leur routine.
 local function commencer_dialogue(personnage, activator)
   local joueur = CH('PLAYER') or activator
   tourner_vers(personnage, joueur)
@@ -862,7 +862,7 @@ local function activer_vie_ville()
     if acteur ~= nil and depart ~= nil then
       if est_fixe(nom) then
         -- Marchands à leur comptoir et duos en discussion : aucune zone de
-        -- marche, IA coupée, idle par défaut et orientation de repos.
+        -- marche, routine coupée, idle par défaut et orientation de repos.
         figer_habitant(nom, acteur)
       else
         local rayons_locaux = {
@@ -999,7 +999,7 @@ function ville.Visite(map)
   end
   -- Les passants visibles conservent un idle discret pendant les plans de
   -- découverte ; les acteurs de l'échange, les services et Lyra ne sont
-  -- pas touchés. Aucune IA de marche n'est activée pendant la cinématique.
+  -- pas touchés. Aucune routine de marche n'est activée pendant la cinématique.
   local fond_anime = {}
   local exclus_fond = {
     PLAYER=true, Teammate1=true, Kecleon=true, Kecleon_Violet=true,
@@ -1309,7 +1309,7 @@ function ville.Visite(map)
   GAME:MoveCamera(832, 1208, 50, false)
   local temoins = temoins_de_la_visite(map, hero, partenaire, alakazam)
   -- Le cri fait entrer les passants dans la scène ; arrêter leur idle avant
-  -- leurs réactions, sans toucher à leur IA ni à leurs positions.
+  -- leurs réactions, sans toucher à leur routine ni à leurs positions.
   arreter_fond()
   -- Laisser le thème de ville se terminer avant le cri, sans remplacer brutalement un morceau.
   SOUND:FadeOutBGM(45)
