@@ -8,9 +8,9 @@ Deux émotes sont dessinées ici, image par image, au format du moteur
   Emote_Pose_Infirmiere   calot d'infirmière sur la tête  (4 images, FrameTime 12)
 
 `Emote_Pose_Infirmiere` est la « pose spéciale » de Mélofée, à la manière
-d'Audino dans Halcyon : une émote dont la `LocHeight` est réglée bas pour que le
+d'Audino : une émote dont la `LocHeight` est réglée bas pour que le
 calot se pose sur la tête du personnage au lieu de flotter au-dessus. Le corps,
-lui, prend la pose de service (`PoseGroundAction`), exactement comme Halcyon.
+lui, prend la pose de service (`PoseGroundAction`), comme dans la référence.
 
 Les données (`game/Data/Emote/*.json`) et l'index sont réécrits dans la foulée,
 toujours en conservant l'émote `eating` et les neuf émotes de base.
@@ -280,7 +280,7 @@ def main() -> None:
         ('pose_infirmiere', donnee_emote(
             'Nurse Cap', "Calot d'infirmière", 'Emote_Pose_Infirmiere', 12, 6,
             "Pose de service de Mélofée : calot posé sur la tête (LocHeight 6), "
-            "à la manière de la pose d'Audino dans Halcyon.")),
+            "à la manière de la pose d'Audino.")),
     ])
 
     print('game/Content/Particle/Emote_Reveil.dir')

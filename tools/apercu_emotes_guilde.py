@@ -257,7 +257,7 @@ GABARIT = """<!doctype html>
   </div>
   <p class="sous" style="margin:0 0 10px">
     Les trois premières images de l'émote ne montrent qu'une étincelle de 1 px : c'est
-    l'asset d'origine, copié d'Halcyon. Les miettes n'apparaissent qu'aux images 4 à 6 —
+    la ressource de référence. Les miettes n'apparaissent qu'aux images 4 à 6 —
     l'émote est donc discrète à l'écran, comme dans le jeu.
   </p>
 </header>
@@ -288,7 +288,7 @@ GABARIT = """<!doctype html>
   l'émote joue — c'est exactement le repli du code (<code>GetReferencedAnimIndex</code>). Même logique
   pour <code>Pose</code> : Mélofée n'a pas de pose dédiée dans ces planches, son état de repos
   affiche donc son attente, et le code retombe sur <code>Pose</code> puis <code>Idle</code> en jeu.<br><br>
-  <b>Crédits.</b> Émotes et logique : mod Destiny (émote <code>eating</code> calquée sur Halcyon).
+  <b>Crédits.</b> Émotes et logique : mod Destiny.
   Sprites et animations de corps : <b>PMDCollab / SpriteCollab</b>, licence CC BY-NC-SA —
   aperçu local, usage non commercial.
 </section>

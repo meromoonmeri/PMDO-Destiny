@@ -567,7 +567,7 @@ function personality_test.Quiz()
   -- création du héros (niveau 5, talent choisi)
   local mon_id = RogueEssence.Dungeon.MonsterID(starter.espece, starter.forme, 'normal', genre)
   -- "none" est le rang initial de Destiny (StartParams.xml) ; "unranked"
-  -- est un identifiant de projet de Palikadude absent des données de cette Quest.
+  -- est un identifiant absent des données de cette Quest.
   _DATA.Save.ActiveTeam:SetRank("none")
   _DATA.Save.ActiveTeam.Money = 0
   _DATA.Save.NoSwitching = true
