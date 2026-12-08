@@ -33,9 +33,9 @@ assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fr
 assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
 assert seq[6]==lot['retouches_metano']['arbres_bord_complets']['delta_pistes']+lot['recadrage_sud']['pistes'][6]+sum(1 for row in lot['retouches_metano']['sous_bois_naturel']['placements'] if row['cellule'][0]==6)+sum(1 for row in lot['retouches_metano']['chemins_restants']['placements'] if row['cellule'][0]==6)+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]-lot['retouches_metano']['retrait_tente_bellossom']['pistes_retires']-1
 assert seq[7]==lot['recadrage_sud']['pistes'][7]+sum(1 for row in lot['retouches_metano']['sous_bois_naturel']['placements'] if row['cellule'][0]==7)+3+delta[7]-1+sum(1 for row in lot['retouches_metano']['reflets_eau']['pistes'] if row['cellule'][0]==7)-sum(1 for row in lot['retouches_metano']['eau_canonique']['reflets_ajoutes_retires'] if row[0]==7)
-assert seq[8]==lot['recadrage_sud']['pistes'][8]
-assert seq[9]==lot['recadrage_sud']['pistes'][9]+len(lot['retouches_metano']['eau_canonique']['rive_maison_rose']['placements'])
-assert seq[10]==lot['recadrage_sud']['pistes'][10]+lot['retouches_metano']['grand_lac_berges']['nombre_cases']+lot['retouches_metano']['lisieres_naturelles']['nombre_cases']
+assert seq[8]==lot['recadrage_sud']['pistes'][8]+lot['retouches_metano']['calques_devant_personnages']['vers_calque_8']
+assert seq[9]==lot['recadrage_sud']['pistes'][9]+lot['retouches_metano']['calques_devant_personnages']['vers_calque_9']+len(lot['retouches_metano']['eau_canonique']['rive_maison_rose']['placements'])
+assert seq[10]==0==lot['retouches_metano']['calques_devant_personnages']['calque_fringe_apres']
 assert [i for i,(a,b) in enumerate(zip(avant,apres)) if a!=b]==[0,6]
 assert avant[0]-apres[0]==sum(z['pistes_statiques_regroupees'] for z in lot['chemins'])
 assert apres[6]-avant[6]==76*len(lot['arbres'])-sum(a['cellules_rognées'] for a in lot['arbres'])

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Retrait réversible : décor et collisions seulement, PNJ et boutique conservés."""
 from pathlib import Path
-import gzip,hashlib,json
+import gzip,hashlib,json,sys
 R=Path(__file__).resolve().parents[2]
 meta=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']
 m=meta['retrait_tente_bellossom']
@@ -12,6 +12,7 @@ T=[tuple(t) for t in m['obstacles_retablis']];assert len(T)==44
 assert (R/'game/Content/Tile/Reverie_Tente_Bellossom.tile').is_file()
 for name,sha in m['sha256_cartes_avant'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers)
  for _tree in json.loads(gzip.decompress((R/'tools/reverie_arbres_bord.json.gz').read_bytes()))['cellules']:
   _i,_x,_y=_tree['cellule'];layers[_i]['Tiles'][_x][_y]=_tree['avant']
  for _rec in json.loads(gzip.decompress((R/'tools/reverie_falaises_sud.json.gz').read_bytes()))['cellules']:

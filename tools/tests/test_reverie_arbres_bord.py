@@ -28,7 +28,7 @@ for rec in p['cellules']:
   return other
  assert nontree(rec['avant'],ox,oy)==nontree(rec['apres'],nx,ny)
 for name,sha in p['sha256_cartes_avant'].items():
- raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);obj=json.loads(raw.decode('utf-8-sig'))['Object']
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);import reverie_fringe_calques as _fr;_fr.annuler(layers);obj=json.loads(raw.decode('utf-8-sig'))['Object']
  for ox,oy,nx,ny in p['placements']:
   for dx,dy in stamp:
    x,y=nx+dx,ny+dy

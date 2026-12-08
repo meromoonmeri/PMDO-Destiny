@@ -8,7 +8,7 @@ from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 meta=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['grand_lac_berges']
 _,bank=read_tilesheet(R/'game/Content/Tile'/f"{meta['banque']}.tile");atlas=Image.open(R/'art/reverie/tilesheets'/f"{meta['banque']}.png").convert('RGBA');assert len(bank)==meta['nombre_tuiles']==496
-obj=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];layers=obj['Layers'];rows=meta['cellules'];assert len(rows)==meta['nombre_cases']==675
+obj=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];layers=obj['Layers'];rows=meta['cellules'];assert len(rows)==meta['nombre_cases']==675;sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers)
 allowed={'Reverie_Geo_14_Paysages_composites','Reverie_Geo_03_Rivieres_eau','Reverie_Geo_04_Rives_et_transitions','Reverie_Geo_12_Eaux_frames','Destiny_Reverie_Rives_Sans_Fond','Destiny_Reverie_Raccords_Verts'}
 def grass(p):
  r,g,b,a=p;return a==255 and 170<=r<=230 and 190<=g<=235 and g>=r-16 and 40<=b<=125

@@ -7,7 +7,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano'];part=m['suite_chemins_naturels'];name=part['banque'];_,bank=read_tilesheet(R/'game/Content/Tile'/f'{name}.tile');atlas=Image.open(R/'art/reverie/tilesheets'/f'{name}.png').convert('RGBA');assert part['tuiles_uniques']==58 and m['courbes_carrefour_nord']['nombre_tuiles_banque']==170 and len(bank)==m['traces_sable_metano']['nombre_tuiles_banque']==308
-layers=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']['Layers']
+layers=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']['Layers'];sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers)
 # Reconstituer les états successifs pour préserver le contrat historique.
 for row in m['traces_sable_metano']['cellules_avant']:
  i,x,y=row['cellule'];layers[i]['Tiles'][x][y]=row['contenu']
