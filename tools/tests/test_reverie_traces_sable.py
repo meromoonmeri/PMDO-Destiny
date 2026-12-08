@@ -7,7 +7,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from lib_tiles import read_tilesheet
 from render_ground_moteur import Planches
 m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano'];part=m['traces_sable_metano'];name=part['banque'];_,bank=read_tilesheet(R/'game/Content/Tile'/f'{name}.tile');atlas=Image.open(R/'art/reverie/tilesheets'/f'{name}.png').convert('RGBA');assert len(bank)==part['nombre_tuiles_banque']==308
-layers=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']['Layers'];sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers)
+layers=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object']['Layers'];sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers);import reverie_cafe_tapis as _ct;_ct.annuler(layers)
 before={tuple(z['cellule']):z['contenu'] for z in part['cellules_avant']};regions={z['code']:z for z in part['regions']};sources={}
 for code,r in regions.items():
  p=R/r['extrait'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256_extrait'];sources[code]=Image.open(p).convert('RGBA');assert sources[code].size==tuple(r['destination_px'][2:])

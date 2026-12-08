@@ -20,16 +20,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAYLOADS = {
-    'payload/reverie_centre.rsground.gz': ('game/Data/Ground/reverie_centre.rsground', '61882f469f1923e1f63cd0e8a2cce4152687d22e98c30e7a1ccf7b80e44d2676', 32055902),
-    'payload/reverie_nord.rsground.gz': ('game/Data/Ground/reverie_nord.rsground', '2994f0dde05d7ca85a1cd5f2297dc59ba31255b62dfeae27f83e4fabec47a4e2', 32055900),
-    'payload/WaterfallVillageCapital.rsground.gz': ('game/Data/Ground/WaterfallVillageCapital.rsground', 'f7543253cb15abb89d0e6bd48a5d03cb2b9fc35748a1e9133950cf73baace242', 32061581),
-    'payload/reverie_residentiel.rsground.gz': ('game/Data/Ground/reverie_residentiel.rsground', '77e77a3e95f7a5767dcb3bf8f6a3d7999e51ad5e8a69579daa1914602c9bd97f', 32033633),
-    'payload/reverie_etang.rsground.gz': ('game/Data/Ground/reverie_etang.rsground', 'b60cd9c92703b7c998151ddf9f0e1af39cb79ce8e8121cad0b228a0f7726c1a4', 32027958),
-    'payload/reverie_centre_Dev.rsground.gz': ('game/Data/Ground/reverie_centre_Dev.rsground', '9f31d93044b90f480cf2aeb5728f20c65650f51e36044ba33268b52cc92cd302', 32055906),
-    'payload/reverie_nord_Dev.rsground.gz': ('game/Data/Ground/reverie_nord_Dev.rsground', '2528aeffd3979119841832f1a9789b1d787c63271e112aefaec07f676244f07c', 32055904),
-    'payload/WaterfallVillageCapital_Dev.rsground.gz': ('game/Data/Ground/WaterfallVillageCapital_Dev.rsground', '1bfca686b3577c07e5948ed122ccb421d4699c616e8e9696516dc8c2e3a314f3', 32061585),
-    'payload/reverie_residentiel_Dev.rsground.gz': ('game/Data/Ground/reverie_residentiel_Dev.rsground', 'c70cea89bccb11992afaaf5c154de8fa4a80cd007006669a6605bd455e3e3a23', 32033637),
-    'payload/reverie_etang_Dev.rsground.gz': ('game/Data/Ground/reverie_etang_Dev.rsground', '1b27f7989646ff138da47f587d40b98ed58d4cf3ab156340578bc603b803af27', 32027962),
+    'payload/reverie_centre.rsground.gz': ('game/Data/Ground/reverie_centre.rsground', '090d07c1c6ff4f9bff6c6f0af00b15a2ed2b861ac16e9d6c986ce038d84edae1', 32056367),
+    'payload/reverie_nord.rsground.gz': ('game/Data/Ground/reverie_nord.rsground', '8646258655b7ade51e9e64335dbde565b52e6c49b8d8e10fddad5926901aca55', 32056365),
+    'payload/WaterfallVillageCapital.rsground.gz': ('game/Data/Ground/WaterfallVillageCapital.rsground', '5ae3aecad131022cc04e78c414d38c673dc58e29562f74d0fc5acf156f95bc26', 32062046),
+    'payload/reverie_residentiel.rsground.gz': ('game/Data/Ground/reverie_residentiel.rsground', 'f60ba0ef0e06a9ccd41beb7825bbd85f676e5a83e2e8b6e875785369d4c04bcb', 32034098),
+    'payload/reverie_etang.rsground.gz': ('game/Data/Ground/reverie_etang.rsground', '912e2e6d1c269833b5ac9b269c05677241c3037b9e34aa92e1128258b3b3c559', 32028423),
+    'payload/reverie_centre_Dev.rsground.gz': ('game/Data/Ground/reverie_centre_Dev.rsground', '465519982f7e9b225f4e50ec28ac7c9d8cffe8b3c1d7d885b48d9c80eabc34f0', 32056371),
+    'payload/reverie_nord_Dev.rsground.gz': ('game/Data/Ground/reverie_nord_Dev.rsground', '1cc9979aaf079f517e94d62aa1e1cf49fd6f1ecf89ce7b8d2f99d9f82822305d', 32056369),
+    'payload/WaterfallVillageCapital_Dev.rsground.gz': ('game/Data/Ground/WaterfallVillageCapital_Dev.rsground', '149bd9c9adf7258edf68db60dd3839d932c494dfe9fd63c946dbcff84e3a230a', 32062050),
+    'payload/reverie_residentiel_Dev.rsground.gz': ('game/Data/Ground/reverie_residentiel_Dev.rsground', '5a9f43ae82b83f712c7111f491643aef7ca0fb7eb7b96fbe0e8919ba0c1244ec', 32034102),
+    'payload/reverie_etang_Dev.rsground.gz': ('game/Data/Ground/reverie_etang_Dev.rsground', 'c153a99964fdd3654ff9cb4675786efc2377c18be2e3a217aa4a3e9de7255cef', 32028427),
 }
 TILE_INDEX = 'game/Content/Tile/index.idx'
 BUILD_TILE_INDEX = 'tools/build_tile_index.py'

@@ -251,7 +251,7 @@
       6523,
       1222,
       0,
-      25884,
+      25885,
       3343,
       10409,
       22,
@@ -259,53 +259,53 @@
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "f7543253cb15abb89d0e6bd48a5d03cb2b9fc35748a1e9133950cf73baace242",
-        "octets": 32061581,
+        "sha256": "5ae3aecad131022cc04e78c414d38c673dc58e29562f74d0fc5acf156f95bc26",
+        "octets": 32062046,
         "sha256_hors_calques": "e15ee5ed3d42280f8e8db4032a56b9f1ad752680ea540d5e1be0f0f4739acd32"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "1bfca686b3577c07e5948ed122ccb421d4699c616e8e9696516dc8c2e3a314f3",
-        "octets": 32061585,
+        "sha256": "149bd9c9adf7258edf68db60dd3839d932c494dfe9fd63c946dbcff84e3a230a",
+        "octets": 32062050,
         "sha256_hors_calques": "6d13d5b538e06fc21917cf95ad8bc8c8800d5122e43ed19977315592ab622646"
       },
       "reverie_centre": {
-        "sha256": "61882f469f1923e1f63cd0e8a2cce4152687d22e98c30e7a1ccf7b80e44d2676",
-        "octets": 32055902,
+        "sha256": "090d07c1c6ff4f9bff6c6f0af00b15a2ed2b861ac16e9d6c986ce038d84edae1",
+        "octets": 32056367,
         "sha256_hors_calques": "5a096a35dec277c840a358cae1b9c325e7efabe32fccc01dab3279ef7379219f"
       },
       "reverie_centre_Dev": {
-        "sha256": "9f31d93044b90f480cf2aeb5728f20c65650f51e36044ba33268b52cc92cd302",
-        "octets": 32055906,
+        "sha256": "465519982f7e9b225f4e50ec28ac7c9d8cffe8b3c1d7d885b48d9c80eabc34f0",
+        "octets": 32056371,
         "sha256_hors_calques": "83d1c51a9222a8074c8242d9a0932caae0584ea8475f5f06a56b60c0582401fd"
       },
       "reverie_nord": {
-        "sha256": "2994f0dde05d7ca85a1cd5f2297dc59ba31255b62dfeae27f83e4fabec47a4e2",
-        "octets": 32055900,
+        "sha256": "8646258655b7ade51e9e64335dbde565b52e6c49b8d8e10fddad5926901aca55",
+        "octets": 32056365,
         "sha256_hors_calques": "c4fd517e01a96a3cf69d90fd40d75fcfd95a9e713857b5475a0eccafdc8741d8"
       },
       "reverie_nord_Dev": {
-        "sha256": "2528aeffd3979119841832f1a9789b1d787c63271e112aefaec07f676244f07c",
-        "octets": 32055904,
+        "sha256": "1cc9979aaf079f517e94d62aa1e1cf49fd6f1ecf89ce7b8d2f99d9f82822305d",
+        "octets": 32056369,
         "sha256_hors_calques": "d66cce20633cc0c4eec2b141809a8df8f3e3edf49b587b17c31c3968ae613b6f"
       },
       "reverie_etang": {
-        "sha256": "b60cd9c92703b7c998151ddf9f0e1af39cb79ce8e8121cad0b228a0f7726c1a4",
-        "octets": 32027958,
+        "sha256": "912e2e6d1c269833b5ac9b269c05677241c3037b9e34aa92e1128258b3b3c559",
+        "octets": 32028423,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "1b27f7989646ff138da47f587d40b98ed58d4cf3ab156340578bc603b803af27",
-        "octets": 32027962,
+        "sha256": "c153a99964fdd3654ff9cb4675786efc2377c18be2e3a217aa4a3e9de7255cef",
+        "octets": 32028427,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "77e77a3e95f7a5767dcb3bf8f6a3d7999e51ad5e8a69579daa1914602c9bd97f",
-        "octets": 32033633,
+        "sha256": "f60ba0ef0e06a9ccd41beb7825bbd85f676e5a83e2e8b6e875785369d4c04bcb",
+        "octets": 32034098,
         "sha256_hors_calques": "db9d9e599044a87dc769f134080a324678305a43e0274aed5c248ef02a40b212"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "c70cea89bccb11992afaaf5c154de8fa4a80cd007006669a6605bd455e3e3a23",
-        "octets": 32033637,
+        "sha256": "5a9f43ae82b83f712c7111f491643aef7ca0fb7eb7b96fbe0e8919ba0c1244ec",
+        "octets": 32034102,
         "sha256_hors_calques": "44147c1f94a44c7ff6045b183f8e275d16483790a188fd070d52fad0fd078ba3"
       }
     },
@@ -46772,6 +46772,46 @@
       ],
       [
         6,
+        131,
+        169
+      ],
+      [
+        6,
+        131,
+        170
+      ],
+      [
+        6,
+        131,
+        171
+      ],
+      [
+        6,
+        131,
+        172
+      ],
+      [
+        6,
+        132,
+        169
+      ],
+      [
+        6,
+        132,
+        170
+      ],
+      [
+        6,
+        132,
+        171
+      ],
+      [
+        6,
+        132,
+        172
+      ],
+      [
+        6,
         132,
         346
       ],
@@ -46784,6 +46824,26 @@
         6,
         132,
         348
+      ],
+      [
+        6,
+        133,
+        169
+      ],
+      [
+        6,
+        133,
+        170
+      ],
+      [
+        6,
+        133,
+        171
+      ],
+      [
+        6,
+        133,
+        172
       ],
       [
         6,
@@ -46813,6 +46873,26 @@
       [
         6,
         134,
+        169
+      ],
+      [
+        6,
+        134,
+        170
+      ],
+      [
+        6,
+        134,
+        171
+      ],
+      [
+        6,
+        134,
+        172
+      ],
+      [
+        6,
+        134,
         227
       ],
       [
@@ -46834,6 +46914,46 @@
         6,
         134,
         348
+      ],
+      [
+        6,
+        135,
+        169
+      ],
+      [
+        6,
+        135,
+        170
+      ],
+      [
+        6,
+        135,
+        171
+      ],
+      [
+        6,
+        135,
+        172
+      ],
+      [
+        6,
+        136,
+        169
+      ],
+      [
+        6,
+        136,
+        170
+      ],
+      [
+        6,
+        136,
+        171
+      ],
+      [
+        6,
+        136,
+        172
       ],
       [
         6,
@@ -131541,7 +131661,7 @@
         357
       ]
     ],
-    "sha256_cases_hors_zones": "20ec7ade83d67caa9465940bde8c6ca680c1dc4bad1b4125b101acdb9af90d49",
+    "sha256_cases_hors_zones": "885d4ba23bf17eed3bbc27488b59b86201747879c1e750c0b4d65593c5451594",
     "couture_sud": {
       "cases": [
         {
@@ -634138,6 +634258,23 @@
         "reverie_residentiel_Dev": "d300daeaf6fcbb51612ce6d8f6871c33b04299bfef3c9904b1932dd6063fa431"
       },
       "reference": "Metano_Town (PMU)"
+    },
+    "tapis_cafe": {
+      "manifeste": "tools/reverie_cafe_tapis.json.gz",
+      "cases": 24,
+      "sha256_cartes_avant": {
+        "WaterfallVillageCapital": "f7543253cb15abb89d0e6bd48a5d03cb2b9fc35748a1e9133950cf73baace242",
+        "WaterfallVillageCapital_Dev": "1bfca686b3577c07e5948ed122ccb421d4699c616e8e9696516dc8c2e3a314f3",
+        "reverie_centre": "61882f469f1923e1f63cd0e8a2cce4152687d22e98c30e7a1ccf7b80e44d2676",
+        "reverie_centre_Dev": "9f31d93044b90f480cf2aeb5728f20c65650f51e36044ba33268b52cc92cd302",
+        "reverie_nord": "2994f0dde05d7ca85a1cd5f2297dc59ba31255b62dfeae27f83e4fabec47a4e2",
+        "reverie_nord_Dev": "2528aeffd3979119841832f1a9789b1d787c63271e112aefaec07f676244f07c",
+        "reverie_etang": "b60cd9c92703b7c998151ddf9f0e1af39cb79ce8e8121cad0b228a0f7726c1a4",
+        "reverie_etang_Dev": "1b27f7989646ff138da47f587d40b98ed58d4cf3ab156340578bc603b803af27",
+        "reverie_residentiel": "77e77a3e95f7a5767dcb3bf8f6a3d7999e51ad5e8a69579daa1914602c9bd97f",
+        "reverie_residentiel_Dev": "c70cea89bccb11992afaaf5c154de8fa4a80cd007006669a6605bd455e3e3a23"
+      },
+      "decalage_lignes": 1
     }
   }
 }
