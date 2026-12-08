@@ -6,10 +6,10 @@ import collections,copy,gzip,hashlib,json,sys
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from render_ground_moteur import Planches
 from lib_tiles import read_tilesheet
-m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['sous_bois_naturel'];assert m['nombre_elements']==12 and m['nombre_cases']==87
-assert len(m['placements'])==len(m['cellules_avant'])==87
-objects=collections.Counter((r['nom'],tuple(r['origine_px'])) for r in m['placements']);assert len(objects)==12
-assert collections.Counter(k[0] for k in objects)=={'buisson':4,'pousse':3,'blanches':3,'fleurs':2}
+m=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['sous_bois_naturel'];assert m['nombre_elements']==16 and m['nombre_cases']==112
+assert len(m['placements'])==len(m['cellules_avant'])==112
+objects=collections.Counter((r['nom'],tuple(r['origine_px'])) for r in m['placements']);assert len(objects)==16
+assert collections.Counter(k[0] for k in objects)=={'buisson':4,'pousse':4,'blanches':4,'fleurs':4}
 old={tuple(r['cellule']):r['contenu'] for r in m['cellules_avant']}
 source=R/m['preuve_metano'];proof=json.loads((source/'source.json').read_text());assert proof['commit']=='da6c2130d641507447e6386a5e47a296e8cb4c71'
 atlas=Image.open(source/'tuiles_metano.png').convert('RGBA');refs={};banks={}
@@ -41,4 +41,4 @@ for name,sha in m['sha256_cartes_avant'].items():
     r,g,blue,alpha=ground.getpixel((k%8,k//8));assert alpha==255 and 170<=r<=230 and g>=185 and g>=r-16 and blue<130,(name,x,y,k,(r,g,blue,alpha))
   layers[i]['Tiles'][x][y]=previous
  restored=raw[:a]+json.dumps(layers,ensure_ascii=False,separators=(',',':')).encode()+raw[b:];assert hashlib.sha256(restored).hexdigest()==sha,name
-print('PASS : 12 ornements natifs sans obstacle modifié, animations conservées, dix cartes réversibles.')
+print('PASS : 16 ornements natifs sans obstacle modifié, animations conservées, dix cartes réversibles.')

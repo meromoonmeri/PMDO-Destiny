@@ -27,5 +27,17 @@ def render_cell(obj,x,y,k):
     if im:canvas.alpha_composite(im)
  return canvas.tobytes()
 assert all(render_cell(o,34,334,k)==render_cell(old,34,334,k) for k in range(5))
-found=inventaire(o);assert len(found)==97 and not [r for r in found if r['manquantes']]
-print('PASS : 97 motifs floraux animés complets (3 familles), fleur blanche restaurée et fragment masqué retiré.')
+found=inventaire(o);assert len(found)==100 and not [r for r in found if r['manquantes']]
+# Les trois nouvelles compositions sont complètes, localisées et réversibles.
+added={('colorée',187,113),('colorée',30,365),('blanche3',160,365)}
+assert added <= {(r['motif'],*r['origine']) for r in found}
+previous=copy.deepcopy(o)
+meta=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['sous_bois_naturel']
+new_origins={(1496,904),(240,2920),(1280,2920)}
+cells={tuple(r['cellule']) for r in meta['placements'] if tuple(r['origine_px']) in new_origins}
+assert len(cells)==21
+for r in meta['cellules_avant']:
+ if tuple(r['cellule']) in cells:
+  i,x,y=r['cellule'];previous['Layers'][i]['Tiles'][x][y]=r['contenu']
+old_found=inventaire(previous);assert len(old_found)==97 and not [r for r in old_found if r['manquantes']]
+print('PASS : 100 motifs floraux animés complets, dont trois nouveaux motifs réversibles.')
