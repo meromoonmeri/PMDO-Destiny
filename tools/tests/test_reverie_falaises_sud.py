@@ -34,6 +34,8 @@ for r in p['cellules']:
 assert delta==p['delta_pistes']==meta['delta_pistes']
 for name,sha in p['sha256_cartes_avant'].items():
  raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b])
+ for _tree in json.loads(gzip.decompress((R/'tools/reverie_arbres_bord.json.gz').read_bytes()))['cellules']:
+  _i,_x,_y=_tree['cellule'];layers[_i]['Tiles'][_x][_y]=_tree['avant']
  for r in p['cellules']:
   i,x,y=r['cellule'];assert layers[i]['Tiles'][x][y]==r['apres'];layers[i]['Tiles'][x][y]=r['avant']
  restored=raw[:a]+json.dumps(layers,ensure_ascii=False,separators=(',',':')).encode()+raw[b:];assert hashlib.sha256(restored).hexdigest()==sha,name

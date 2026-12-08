@@ -31,7 +31,7 @@ assert seq[3]==lot['recadrage_sud']['pistes'][3]+sum(1 for row in lot['retouches
 delta=lot['retouches_metano']['fleurs_masquees']['delta_pistes']
 assert seq[4]==lot['recadrage_sud']['pistes'][4]-len(lot['retouches_metano']['fragment_buches']['cellules'])+delta[4]
 assert seq[5]==lot['recadrage_sud']['pistes'][5]+delta[5]
-assert seq[6]==lot['recadrage_sud']['pistes'][6]+sum(1 for row in lot['retouches_metano']['sous_bois_naturel']['placements'] if row['cellule'][0]==6)+sum(1 for row in lot['retouches_metano']['chemins_restants']['placements'] if row['cellule'][0]==6)+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]-lot['retouches_metano']['retrait_tente_bellossom']['pistes_retires']-1
+assert seq[6]==lot['retouches_metano']['arbres_bord_complets']['delta_pistes']+lot['recadrage_sud']['pistes'][6]+sum(1 for row in lot['retouches_metano']['sous_bois_naturel']['placements'] if row['cellule'][0]==6)+sum(1 for row in lot['retouches_metano']['chemins_restants']['placements'] if row['cellule'][0]==6)+len(lot['retouches_metano']['arbres_interieurs']['cellules'])+delta[6]-lot['retouches_metano']['retrait_tente_bellossom']['pistes_retires']-1
 assert seq[7]==lot['recadrage_sud']['pistes'][7]+sum(1 for row in lot['retouches_metano']['sous_bois_naturel']['placements'] if row['cellule'][0]==7)+3+delta[7]-1+sum(1 for row in lot['retouches_metano']['reflets_eau']['pistes'] if row['cellule'][0]==7)-sum(1 for row in lot['retouches_metano']['eau_canonique']['reflets_ajoutes_retires'] if row[0]==7)
 assert seq[8]==lot['recadrage_sud']['pistes'][8]
 assert seq[9]==lot['recadrage_sud']['pistes'][9]+len(lot['retouches_metano']['eau_canonique']['rive_maison_rose']['placements'])
