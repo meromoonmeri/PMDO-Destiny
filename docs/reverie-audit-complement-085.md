@@ -18,6 +18,7 @@ Les emplacements sont alignés sur la grille de huit pixels ; les trois bouquets
 ## Points identifiés mais non modifiés
 
 - **Jonction du pont ouest**, vers `(336, 1536)` : la rive forme encore un angle abrupt. Les essais précédents introduisaient des coupures ; aucun collage n'a été intégré faute d'un résultat satisfaisant dans les phases d'animation.
+- **Bassin du bâtiment violet à l’ouest**, vers `(432, 1248)` : l’extrémité droite de l’eau forme un angle presque droit au pied du pont. Repéré sur douze instants du rendu hors moteur ; sa transition doit être arrondie sans recouvrir le pont ni créer une ligne bleue coupée. Aucune retouche intégrée à ce stade.
 - **Eau autour de la maison rose et du canal est** : les raccords semblent cohérents sur les images examinées, mais doivent être vérifiés en mouvement dans le moteur.
 - **Cascade sud-ouest** : le bas de la chute présente une zone bleue uniforme au-dessus de l'écume à la phase examinée. À revoir en animation avant toute retouche : cette image seule ne suffit pas à établir un défaut.
 
