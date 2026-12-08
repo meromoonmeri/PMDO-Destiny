@@ -43,7 +43,7 @@ def labels(free,w,h):
     if z>=0 and free[z] and not result[z]:result[z]=n;q.append(z)
  return result
 for name,record in part['obstacles'].items():
- raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;raw=_rc.sans(raw,name);oa=raw.index(b'"obstacles":')+len(b'"obstacles":');oz=raw.index(b',"rand":',oa);after=json.loads(raw[oa:oz]);before=[[c['Tags'] for c in col] for col in after];changed=record['tags_avant']
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;import reverie_decors_vides as _dv0;raw=_rc.sans(_dv0.sans(raw,name),name);oa=raw.index(b'"obstacles":')+len(b'"obstacles":');oz=raw.index(b',"rand":',oa);after=json.loads(raw[oa:oz]);before=[[c['Tags'] for c in col] for col in after];changed=record['tags_avant']
  assert len(changed)==(16 if name.startswith(('WaterfallVillageCapital','reverie_residentiel')) else 0)
  for x,y,v in changed:assert y==254 and 32<=x<48 and v==0 and after[x][y]['Tags']==1;before[x][y]=v
  assert all(after[x][254]['Tags']==1 for x in range(32,48))

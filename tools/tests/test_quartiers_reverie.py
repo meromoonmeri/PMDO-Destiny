@@ -9,7 +9,7 @@ R=Path(__file__).resolve().parents[2];ref=R/'tools/reverie_reference_0.4.19';gam
 bassins=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['bassins']['obstacles']
 def read(root,name):
  d=gzip.decompress((root/(name+'.rsground.gz')).read_bytes())
- return _rc.sans(d,name) if root==game else d
+ import reverie_decors_vides as _dv0;return _rc.sans(_dv0.sans(d,name),name) if root==game else d
 def part(data,key,end):
  a=data.index(('"'+key+'":').encode())+len(key)+3;b=data.index(end,a);return json.loads(data[a:b])
 def grid(data):return part(data,'obstacles',b',"rand":')

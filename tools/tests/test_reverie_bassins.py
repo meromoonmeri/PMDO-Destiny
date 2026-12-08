@@ -139,7 +139,7 @@ def labels(free, w, h):
 
 
 for name, rec in m['obstacles'].items():
-    raw = gzip.decompress((R / 'payload' / (name + '.rsground.gz')).read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;raw=_rc.sans(raw,name)
+    raw = gzip.decompress((R / 'payload' / (name + '.rsground.gz')).read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;import reverie_decors_vides as _dv0;raw=_rc.sans(_dv0.sans(raw,name),name)
     oa = raw.index(b'"obstacles":') + len(b'"obstacles":'); oz = raw.index(b',"rand":', oa)
     la = raw.index(b'"Layers":') + len(b'"Layers":'); lz = raw.index(b',"AssetName":', la)
     ea = raw.index(b'"Entities":') + len(b'"Entities":')

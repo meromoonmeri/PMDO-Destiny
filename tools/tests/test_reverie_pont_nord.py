@@ -21,7 +21,7 @@ assert all(row[0][3]==255 and row[47][3]==255 for row in unite)
 ombre=banque[(6,0)]
 assert all(ombre.getpixel((x,y))[3]==a for y in range(8) for x,a in enumerate((84,60,34))) and all(ombre.getpixel((x,y))[3]==0 for y in range(8) for x in range(3,8))
 for nom,ancien in info['sha256_cartes_avant'].items():
- raw=gzip.decompress((R/'payload'/f'{nom}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);L=json.loads(raw[a:b]);T=L[C.CALQUE]['Tiles']
+ raw=gzip.decompress((R/'payload'/f'{nom}.rsground.gz').read_bytes());import reverie_decors_vides as _dv;raw=_dv.sans(raw,nom);a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);L=json.loads(raw[a:b]);T=L[C.CALQUE]['Tiles']
  for x in range(C.COL0,C.COL1+1):
   for y in range(C.LIG0,C.LIG1+1):
    fs=[t['Frames'][0] for t in T[x][y]['Layers'] if t['Frames'][0].get('Sheet')==C.BANQUE]

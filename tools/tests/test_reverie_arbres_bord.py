@@ -28,7 +28,7 @@ for rec in p['cellules']:
   return other
  assert nontree(rec['avant'],ox,oy)==nontree(rec['apres'],nx,ny)
 for name,sha in p['sha256_cartes_avant'].items():
- raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;raw=_rc.sans(raw,name);a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);import reverie_fringe_calques as _fr;_fr.annuler(layers);import reverie_pont_nord as _pn,reverie_cafe_tapis as _ct;_pn.annuler(layers);_ct.annuler(layers);obj=json.loads(raw.decode('utf-8-sig'))['Object']
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc,reverie_decors_vides as _dv;raw=_rc.sans(_dv.sans(raw,name),name);a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);import reverie_fringe_calques as _fr;_fr.annuler(layers);import reverie_pont_nord as _pn,reverie_decors_vides as _dv,reverie_cafe_tapis as _ct;_dv.annuler(layers);_pn.annuler(layers);_ct.annuler(layers);obj=json.loads(raw.decode('utf-8-sig'))['Object']
  for ox,oy,nx,ny in p['placements']:
   for dx,dy in stamp:
    x,y=nx+dx,ny+dy

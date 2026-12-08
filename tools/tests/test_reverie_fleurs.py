@@ -6,7 +6,7 @@ from PIL import Image
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'tools'))
 from audit_reverie_fleurs import inventaire
 from render_ground_moteur import Planches
-o=json.loads(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()).decode('utf-8-sig'))['Object'];rows=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['fleurs']['cellules'];assert len(rows)==5
+sys.path.insert(0,str(R/'tools'));import reverie_decors_vides as _dv;o=json.loads(_dv.sans(gzip.decompress((R/'payload/WaterfallVillageCapital.rsground.gz').read_bytes()),'WaterfallVillageCapital').decode('utf-8-sig'))['Object'];rows=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['fleurs']['cellules'];assert len(rows)==5
 old=copy.deepcopy(o)
 for row in rows:
  i,x,y=row['cellule'];cell=old['Layers'][i]['Tiles'][x][y];op=row['operation']
