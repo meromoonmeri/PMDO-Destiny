@@ -29,4 +29,4 @@ Les scripts existants de `Sources/` sont conservés. Les chemins d'entrée, rév
 
 ## Référence et attribution
 
-Le dépôt Halcyon et sa révision épinglée restent des localisateurs techniques de récupération dans `Index.json` et les sources. Un dépôt de récupération ne suffit pas, à lui seul, à établir l’auteur d’une ressource. La déclaration ciblée Kaori / PMU ci-dessus n’altère ni les fichiers ni les crédits légitimes des ressources tierces distinctes.
+Le dépôt de référence et sa révision épinglée restent des localisateurs techniques de récupération dans `Index.json` et les sources. Un dépôt de récupération ne suffit pas, à lui seul, à établir l’auteur d’une ressource. La déclaration ciblée Kaori / PMU ci-dessus n’altère ni les fichiers ni les crédits légitimes des ressources tierces distinctes.

@@ -6,7 +6,7 @@
 
 Nymphali effectue un tour complet sur lui-même : le script fait défiler les huit orientations du personnage, puis rétablit l'orientation de départ. Une couronne féerique rose et lilas apparaît pendant le tour. Ensuite, trois cœurs étoilés tombent successivement sur chaque cible touchée et produisent des explosions roses et des étincelles. Les cibles sont traitées successivement par le moteur ; ce n'est pas une pluie simultanée plein écran.
 
-Les sources de couronne, cœur étoilé et explosion ont été générées par IA. Les 24 poses de l'aura et les 38 poses de chute/explosion sont recomposées par déplacement, redimensionnement, fondu et particules ; ce ne sont pas des dessins indépendants pour chaque pose. Le visuel aura/pluie est identique dans les huit directions ; la rotation utilise les huit vues natives du lanceur. Les trois chutes par cible sont visuelles : un seul calcul de dégâts par cible.
+Les sources de couronne, cœur étoilé et explosion ont été générées. Les 24 poses de l'aura et les 38 poses de chute/explosion sont recomposées par déplacement, redimensionnement, fondu et particules; ce ne sont pas des dessins indépendants pour chaque pose. Le visuel aura/pluie est identique dans les huit directions; la rotation utilise les huit vues natives du lanceur. Les trois chutes par cible sont visuelles: un seul calcul de dégâts par cible.
 
 ## Test
 

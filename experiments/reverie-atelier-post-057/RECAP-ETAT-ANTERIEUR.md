@@ -40,7 +40,7 @@
 
 - Candidats locaux : maison d’équipe sur la falaise depuis la carte PMU historique `s1506` et six maisons de Réverie (`s1142` à `s1146`, `s1373`). Identifiants et éléments essentiels préservés, migrations et accès contrôlés sur doublures ; aucune validation des collisions fines, des déplacements ou d’une vraie sauvegarde.
 - Nuit, continuité jour/nuit de la maison d’équipe, hutte aquatique, auberge et poste restent à réaliser ou raccorder correctement.
-- Proposition de Draco nageur devant la pierre : aperçu animé seulement. Il n’est pas installé dans le jeu et l’effet de nage exact d’Halcyon n’est pas confirmé.
+- Proposition de Draco nageur devant la pierre: aperçu animé seulement. Il n’est pas installé dans le jeu et l’effet de nage exact de la référence n’est pas confirmé.
 
 ### Deux sections de Réverie
 

@@ -2,7 +2,7 @@
 
 ## Ce qui a été créé
 
-- Deux séquences distinctes, charge et impact : 18 poses chacune, 8 directions, en deux calques. Chaque pose est dessinée par le script `Sources/turbo-frame-par-frame.py` à partir de paramètres temporels et directionnels. Ce n'est **pas** une génération IA indépendante pour chaque image ; c'est du pixel art produit par algorithme image par image. Les effets au sol gardent la perspective horizontale.
+- Deux séquences distinctes, charge et impact: 18 poses chacune, 8 directions, en deux calques. Chaque pose est dessinée par le script `Sources/turbo-frame-par-frame.py` à partir de paramètres temporels et directionnels. Ce n'est **pas** une génération indépendante pour chaque image; c'est du pixel art produit par algorithme image par image. Les effets au sol gardent la perspective horizontale.
 - Fiche expérimentale `breakneck_blitz-test-only.json` produite à partir de la fiche d'origine et de mécanismes natifs PMDO : `DashAction`, arrêt à l'ennemi et au mur, effets de charge/impact et bruitages, portée provisoire de deux cases. La puissance fixe 100 sert au test ; elle ne reproduit pas la puissance Z variable des jeux officiels.
 - Test dans une copie PMDO/Destiny isolée : le script affecte la capacité puis appelle `ProcessUseSkill` ; le moteur exécute le déplacement, la détection de l'ennemi, l'application des dégâts et la dépense d'un PP. Le banc place la cible en attente et la replace/régénère entre les huit essais. Le journal montre les huit résultats `TurnTaken`, des PV réduits de 155 à 104–107 et un PP consommé à chaque fois.
 - `Turbo-v3-8-directions-capacite-native.mp4` : capture réelle en donjon avec son du moteur ; `journal-test-natif.txt` contient les résultats.

@@ -1,6 +1,6 @@
 # Chemins, raccords et nouvelles pistes — audit local
 
-Base v0.5.7 `ee39156a24f350b67e81740478be8505f4ff1a05`. Source Métano : carte de référence de Halcyon au commit `1522c7a8b7a34d70078e11ed605b21d563b0dc51`, rendu conservé dans `chantier-chemins-reverie/metano-reference-sol-falaises.png`.
+Base v0.5.7 `ee39156a24f350b67e81740478be8505f4ff1a05`. Source Métano: carte de référence de la référence au commit `1522c7a8b7a34d70078e11ed605b21d563b0dc51`, rendu conservé dans `chantier-chemins-reverie/metano-reference-sol-falaises.png`.
 
 ## Reprise de la capture 51
 

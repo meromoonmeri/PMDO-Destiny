@@ -42,4 +42,4 @@ Les essais géométriques et les planches de contrôle ne sont pas une reconnais
 - **`Verification-vestiaire.json`** : huit groupes de tests, dont 2 752 comparaisons pixel à pixel et le fonctionnement hors ligne.
 - **`Sources/` et `Tests/`** : construction et recette. `Tests/Banc-jeu.lua` est une fixture réservée au banc : ne pas l’installer dans une partie normale.
 
-Les sprites restent ceux de Destiny et de leurs auteurs, notamment SpriteCollab : voir les [crédits du projet](https://github.com/meromoonmeri/PMDO-Destiny/blob/8f80c6e2c47e681acd334be661d601a59fed2367/CREDITS.md). Les coupes et palettes de ce kit sont propres à l’atelier ; aucun sprite de ruban Halcyon n’a été utilisé.
+Les sprites restent ceux de Destiny et de leurs auteurs, notamment SpriteCollab: voir les [crédits du projet](https://github.com/meromoonmeri/PMDO-Destiny/blob/8f80c6e2c47e681acd334be661d601a59fed2367/CREDITS.md). Les coupes et palettes de ce kit sont propres à l’atelier; aucun sprite de ruban la référence n’a été utilisé.

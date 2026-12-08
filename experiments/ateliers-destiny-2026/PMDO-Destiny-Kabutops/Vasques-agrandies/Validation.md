@@ -13,7 +13,7 @@ La salle haute est identique pixel pour pixel à l’ancienne carte. L’arène 
 ## Références
 
 - [Cotovol au Val Silencieux](https://lparchive.org/Pokmon-Mystery-Dungeon-Red-Rescue-Team/Update%2026/) — en particulier les GIF de l’arrivée, du dialogue avec Cotovol et du déplacement vers Tengalice avant l’apparition d’Électhor. La découverte de l’espace précède la menace.
-- [Searing Crucible, Halcyon](https://github.com/Palikadude/Halcyon/blob/1522c7a8b7a34d70078e11ed605b21d563b0dc51/Data/Script/halcyon/ground/searing_crucible/searing_crucible_ch_5.lua) — lecture de `FirstPreBossScene` : la caméra accompagne la progression, les secousses et la coupure de musique précèdent l’arrivée de Magcargo. Aucun asset ni dialogue de ces scènes n’a été repris.
+- la référence technique — lecture de `FirstPreBossScene`: la caméra accompagne la progression, les secousses et la coupure de musique précèdent l’arrivée de Magcargo. Aucun asset ni dialogue de ces scènes n’a été repris.
 
 ## Vérification locale
 

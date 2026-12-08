@@ -8,7 +8,7 @@ La carte actuelle utilise plusieurs Grounds de quartiers, avec un découpage scr
 
 ## Scène ACT
 
-La scène locale est maintenant placée **après** la marche visible et le fondu de départ de Lyra, du héros et du partenaire. Les positions, orientations et états IA des trois membres de l'équipe ACT sont restaurés. Les variantes ville et Dev ont le même script. Tests sur doublures : ordre marche → fondu → dialogue ACT, interlocuteurs absents/cachés, retours, menu et sauvegarde des positions : PASS. Placement des sprites, rythme et rendu caméra n'ont pas été visionnés dans PMDO ; la surveillance et le rapport sont seulement évoqués, pas implémentés dans le donjon.
+La scène locale est maintenant placée **après** la marche visible et le fondu de départ de Lyra, du héros et du partenaire. Les positions, orientations et états de comportement des trois membres de l'équipe ACT sont restaurés. Les variantes ville et Dev ont le même script. Tests sur doublures: ordre marche → fondu → dialogue ACT, interlocuteurs absents/cachés, retours, menu et sauvegarde des positions: PASS. Placement des sprites, rythme et rendu caméra n'ont pas été visionnés dans PMDO; la surveillance et le rapport sont seulement évoqués, pas implémentés dans le donjon.
 
 ## Intérieurs, retours et musique — prototype local
 

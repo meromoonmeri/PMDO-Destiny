@@ -21,4 +21,4 @@ Les collections de 100 variantes de mobilier et de 33 objets d’origine restent
 
 ## Provenance
 
-La collection de 100 variantes était désignée PMU/Halcyon dans la notice antérieure. Les deux motifs de lianes ont été générés dans l’esprit de Reverie, puis ajustés aux plans ; cette description de fabrication est conservée, sans certification d’origine humaine. Les ressources et crédits source ne sont pas modifiés.
+La collection de 100 variantes était désignée PMU dans la notice antérieure. Les deux motifs de lianes ont été générés dans l’esprit de Reverie, puis ajustés aux plans; cette description de fabrication est conservée, sans certification d’origine humaine. Les ressources et crédits source ne sont pas modifiés.

@@ -1,6 +1,6 @@
 # Audit pixel et raccords — avant la nouvelle passe
 
-Base publiée : v0.5.5, commit `97847f618dd16d99f9475e75b74242c247146631`. Base et 93 banques re-téléchargées et contrôlées par empreintes Git ; les 10 cartes et 93 banques ont été sauvegardées avec CRC ZIP. Références Métano authentifiées à `Palikadude/Halcyon@1522c7a8b7a34d70078e11ed605b21d563b0dc51`.
+Base publiée: v0.5.5, commit `97847f618dd16d99f9475e75b74242c247146631`. Base et 93 banques re-téléchargées et contrôlées par empreintes Git; les 10 cartes et 93 banques ont été sauvegardées avec CRC ZIP. Références Métano authentifiées à `dépôt de référence@1522c7a8b7a34d70078e11ed605b21d563b0dc51`.
 
 Les corrections locales antérieures ont été reconstituées depuis les fichiers du commit exact et leurs scripts, puis contrôlées de nouveau sur les 10 cartes. Leur état cumulé est la base de cette passe ; aucune nouvelle publication n'a eu lieu.
 

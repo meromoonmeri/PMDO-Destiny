@@ -45,4 +45,4 @@ Puis reconstruire Destiny avec la procédure de build du projet (.NET 8 ; `build
 
 ### Crédits
 
-Les sprites restent ceux de [Destiny, crédits des sprites et du moteur](https://github.com/meromoonmeri/PMDO-Destiny/blob/8f80c6e2c47e681acd334be661d601a59fed2367/CREDITS.md) et de leurs auteurs respectifs (dont SpriteCollab). Les masques de ruban et les rampes de teinte sont propres à cet atelier. Aucun sprite de ruban de Halcyon n’a été utilisé.
+Les sprites restent ceux de [Destiny, crédits des sprites et du moteur](https://github.com/meromoonmeri/PMDO-Destiny/blob/8f80c6e2c47e681acd334be661d601a59fed2367/CREDITS.md) et de leurs auteurs respectifs (dont SpriteCollab). Les masques de ruban et les rampes de teinte sont propres à cet atelier. Aucun sprite de ruban de la référence n’a été utilisé.

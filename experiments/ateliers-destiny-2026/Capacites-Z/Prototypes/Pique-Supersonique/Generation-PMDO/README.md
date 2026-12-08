@@ -2,7 +2,7 @@
 
 La capture sonore `Roucarnage-Pique-Supersonique-8-directions-son.mp4` montre une adaptation de la capacité Z générique dans une copie isolée de PMDO/Destiny. Roucarnage est le lanceur de ce banc, pas un porteur exclusif.
 
-Le lanceur décolle avec l'animation native `CharAnimFly`, puis redescend vers l'adversaire grâce à une `DashAction` native de type `DropDown`. Un sillage de vent bleu-blanc accompagne la descente et une onde de choc aérienne apparaît à l'impact. Les images de sillage et de choc ont été générées par IA puis animées en 12 et 28 poses. Sons moteur `DUN_Fly` et `DUN_Sky_Attack`. La cinématique officielle USUL a servi de repère pour le décollage, la descente et les couleurs ; le voyage dans le ciel et l'impact à grande échelle ne sont pas reproduits.
+Le lanceur décolle avec l'animation native `CharAnimFly`, puis redescend vers l'adversaire grâce à une `DashAction` native de type `DropDown`. Un sillage de vent bleu-blanc accompagne la descente et une onde de choc aérienne apparaît à l'impact. Les images de sillage et de choc ont été générées puis animées en 12 et 28 poses. Sons moteur `DUN_Fly` et `DUN_Sky_Attack`. La cinématique officielle USUL a servi de repère pour le décollage, la descente et les couleurs; le voyage dans le ciel et l'impact à grande échelle ne sont pas reproduits.
 
 ## Test et limites
 

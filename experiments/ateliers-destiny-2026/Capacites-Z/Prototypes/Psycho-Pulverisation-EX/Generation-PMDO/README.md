@@ -6,7 +6,7 @@
 
 Une aura de concentration apparaît derrière le lanceur. Des fragments psychiques roses et violets glissent sur l'ensemble de l'écran. Sur chaque cible, un cercle d'énergie grandit puis se contracte, avant d'éclater en rayons et en fragments. Le moteur traite les cibles successivement ; le voile global est uniquement visuel et n'inflige pas de dégâts hors zone.
 
-L'anneau et l'éclat ont été générés par IA puis recomposés en 22 poses de concentration et 36 poses d'impact. L'animation officielle d'Ultra-Soleil et Ultra-Lune consultée sur Poképédia a inspiré les couleurs, la concentration et l'explosion ; cette adaptation PMDO ne reproduit ni le déplacement tridimensionnel, ni le changement de décor de la cinématique. Sons du moteur : `DUN_Confusion`, `DUN_Psybeam` et `DUN_Psycho_Boost`.
+L'anneau et l'éclat ont été générés puis recomposés en 22 poses de concentration et 36 poses d'impact. L'animation officielle d'Ultra-Soleil et Ultra-Lune consultée sur Poképédia a inspiré les couleurs, la concentration et l'explosion; cette adaptation PMDO ne reproduit ni le déplacement tridimensionnel, ni le changement de décor de la cinématique. Sons du moteur: `DUN_Confusion`, `DUN_Psybeam` et `DUN_Psycho_Boost`.
 
 ## Test et limites
 

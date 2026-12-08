@@ -8,7 +8,7 @@
 - Dix variantes de cartes : comparaison des 11 matrices de tuiles ; elles ont le même contenu graphique, couche par couche. **203 425 références d’images** ont été contrôlées par carte, avec leurs coordonnées et durées. Aucune référence invalide ou banque manquante dans cet échantillon de 27 banques utilisées.
 - Toutes les images référencées ont été décodées et les images vides représentées comme transparentes : **13 019 200 pixels de trame**, avec répétitions. Ceci recense les images utilisées, pas toutes les combinaisons de calques dans une partie.
 - La transparence a été contrôlée sur les cycles locaux exacts de chaque cellule en tenant compte des durées et des calques. La comparaison de la phase initiale avec le rendu a réussi. Ce contrôle concerne l’alpha nul des ressources graphiques ; il ne teste pas les personnages, les événements ou les effets moteur.
-- Les terrains visibles (`Base`, `Cliffs`, `River`) ont été comparés, pixel par pixel en phase initiale, à la palette de huit banques Métano authentifiées depuis `Palikadude/Halcyon@1522c7a8b7a34d70078e11ed605b21d563b0dc51`. Une égalité de couleur ne démontre pas que le pixel est au bon endroit.
+- Les terrains visibles (`Base`, `Cliffs`, `River`) ont été comparés, pixel par pixel en phase initiale, à la palette de huit banques Métano authentifiées depuis `dépôt de référence@1522c7a8b7a34d70078e11ed605b21d563b0dc51`. Une égalité de couleur ne démontre pas que le pixel est au bon endroit.
 
 ## Transparences détectées et correction
 

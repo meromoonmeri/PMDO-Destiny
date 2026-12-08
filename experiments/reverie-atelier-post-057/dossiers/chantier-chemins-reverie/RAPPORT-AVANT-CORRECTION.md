@@ -1,6 +1,6 @@
 # Audit avant correction des chemins de Réverie
 
-Base : branche Destiny 0.5.0, commit `a2db214dc89e675347f670f26594df92158fc9d9`. Dix cartes compressées et banques associées ont été récupérées depuis GitHub avec vérification des SHA Git, sauvegarde ZIP CRC vérifiée (`sauvegarde-avant-chemins-0.5.0.zip`, SHA-256 `6d65730d153836b459fc9304e0447d79f9407f58a9cd78fe6a6fb593f0f9f776`). La référence Metano/Halcyon est utilisée uniquement en comparaison, pas comme source graphique pour Réverie.
+Base: branche Destiny 0.5.0, commit `a2db214dc89e675347f670f26594df92158fc9d9`. Dix cartes compressées et banques associées ont été récupérées depuis GitHub avec vérification des SHA Git, sauvegarde ZIP CRC vérifiée (`sauvegarde-avant-chemins-0.5.0.zip`, SHA-256 `6d65730d153836b459fc9304e0447d79f9407f58a9cd78fe6a6fb593f0f9f776`). La référence Métano est utilisée uniquement en comparaison, pas comme source graphique pour Réverie.
 
 ## Zones prioritaires
 

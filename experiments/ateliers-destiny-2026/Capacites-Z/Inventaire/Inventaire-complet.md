@@ -55,7 +55,7 @@
 
 - Les **35 fiches JSON** existent dans `Data/Skill/` ; **0/35** sont marquées `Released: true` (les autres sont `false`). Existence d'une fiche ≠ capacité Z utilisable ou animation présente.
 - Les 35 fiches examinées utilisent `AttackAction`, leurs champs `ActionFX.Sound` et `Data.HitFX.Sound` sont vides. Les dégâts ou autres événements déclarés varient : leur présence ne prouve ni un fonctionnement Z complet ni une animation correcte.
-- `35-capacites-z-et-audit.csv` recense les identifiants, noms anglais, états et données de base. Seize prototypes VFX ont été testés en donjon : Turbo-Charge, Pyro-Explosion, Super Tourbillon, Fulguro-Lance, Laser Cryogénique, Pétalexplosion, Chaos Draconique, Vrille Maximum, Appel des Ombres Éternelles, Cocon Fatal, Apocalypse Gigalithique Pikachute Foudroyante Supernova Originelle Trou Noir des Ombres Combo Hyper-Furie et Éruption Géo-Sismique. Les quinze derniers comportent des éléments générés par IA ; Turbo est procédural. Tous ont été testés dans huit orientations avec cibles placées par script. Pétalexplosion a été testée en aire, Super Tourbillon en ligne traversante et Chaos Draconique en cône, chacun sur trois cibles et un témoin. Appel des Ombres expérimente une paire de mains par cible en aire, avec 0 à 3 cibles et huit orientations ; Cocon Fatal vise une case à deux cases, avec un témoin latéral ; Apocalypse Gigalithique utilise une zone décalée à trois cibles et un témoin arrière. Les règles Z et la fluidité finale restent à valider. Supernova Originelle a été testée avec Mew, trois cibles et un témoin dans chaque orientation ; son Champ Psychique reste à implémenter. La version immersive d’Appel des Ombres a été testée avec Ectoplasma. Trou Noir des Ombres V2 a été testé avec Absol dans une zone centrée de 5 × 5 cases : trois cibles et un témoin par orientation, puis destruction de murs standards et conservation d’un mur extérieur et d’un mur indestructible. Combo Hyper-Furie a été testé avec Mackogneur : impacts abstraits sans mains, une cible adjacente et un témoin par orientation. Éruption Géo-Sismique a été testée avec Carchacrok en zone autour du lanceur, trois cibles et un témoin par orientation. Dix-neuf capacités n’ont pas encore de prototype testé.
+- `35-capacites-z-et-audit.csv` recense les identifiants, noms anglais, états et données de base. Seize prototypes VFX ont été testés en donjon: Turbo-Charge, Pyro-Explosion, Super Tourbillon, Fulguro-Lance, Laser Cryogénique, Pétalexplosion, Chaos Draconique, Vrille Maximum, Appel des Ombres Éternelles, Cocon Fatal, Apocalypse Gigalithique Pikachute Foudroyante Supernova Originelle Trou Noir des Ombres Combo Hyper-Furie et Éruption Géo-Sismique. Les quinze derniers comportent des éléments générés; Turbo est procédural. Tous ont été testés dans huit orientations avec cibles placées par script. Pétalexplosion a été testée en aire, Super Tourbillon en ligne traversante et Chaos Draconique en cône, chacun sur trois cibles et un témoin. Appel des Ombres expérimente une paire de mains par cible en aire, avec 0 à 3 cibles et huit orientations; Cocon Fatal vise une case à deux cases, avec un témoin latéral; Apocalypse Gigalithique utilise une zone décalée à trois cibles et un témoin arrière. Les règles Z et la fluidité finale restent à valider. Supernova Originelle a été testée avec Mew, trois cibles et un témoin dans chaque orientation; son Champ Psychique reste à implémenter. La version immersive d’Appel des Ombres a été testée avec Ectoplasma. Trou Noir des Ombres V2 a été testé avec Absol dans une zone centrée de 5 × 5 cases: trois cibles et un témoin par orientation, puis destruction de murs standards et conservation d’un mur extérieur et d’un mur indestructible. Combo Hyper-Furie a été testé avec Mackogneur: impacts abstraits sans mains, une cible adjacente et un témoin par orientation. Éruption Géo-Sismique a été testée avec Carchacrok en zone autour du lanceur, trois cibles et un témoin par orientation. Dix-neuf capacités n’ont pas encore de prototype testé.
 
 ## Huit directions et production
 
@@ -85,21 +85,21 @@ Neuf pour Un V2 : étoile et rayons issus de la seconde image générée, retenu
 
 ## Mise à jour — Gare au Ronflex V1
 
-24 capacités Z ont un prototype testé en huit orientations ; 11 restent sans prototype testé. Gare au Ronflex combine les textures natives de Giga Impact, de type Normal, avec un impact généré par IA. Huit cibles touchées, huit témoins latéraux indemnes et une charge consommée dans le banc isolé. Vidéo et limites dans `../Prototypes/Gare-au-Ronflex/Generation-PMDO/ETAT.md` ; ce n’est pas une intégration complète.
+24 capacités Z ont un prototype testé en huit orientations; 11 restent sans prototype testé. Gare au Ronflex combine les textures natives de Giga Impact, de type Normal, avec un impact généré. Huit cibles touchées, huit témoins latéraux indemnes et une charge consommée dans le banc isolé. Vidéo et limites dans `../Prototypes/Gare-au-Ronflex/Generation-PMDO/ETAT.md`; ce n’est pas une intégration complète.
 
 
-## Mise à jour — Foudre V4 IA
+## Mise à jour — Foudre V4
 
-Électro-Surf Survolté : sphère générée et animée ; 24 cibles touchées et paralysées, 16 témoins intacts, immunité à la paralysie électrique vérifiée. Giga-Tonnerre : colonne enrichie par une image générée, huit cibles touchées et huit témoins intacts. Les versions précédentes sont conservées. Voir les fichiers `README-V4-IA.md` des deux prototypes pour les limites des bancs.
+Électro-Surf Survolté: sphère générée et animée; 24 cibles touchées et paralysées, 16 témoins intacts, immunité à la paralysie électrique vérifiée. Giga-Tonnerre: colonne enrichie par une image générée, huit cibles touchées et huit témoins intacts. Les versions précédentes sont conservées. Voir les notices de la version V4 des deux prototypes pour les limites des bancs.
 
 
 ## Mise à jour — Fureur des Plumes Spectrales V1
 
-25 capacités Z ont un prototype testé dans huit orientations ; 10 restent sans prototype testé. Fureur des Plumes Spectrales combine les flèches et particules Spectre natives de Tisse Ombre avec un impact IA. Huit cibles touchées, huit témoins indemnes, une charge consommée par test. Envol et volée adaptés ; limites et vidéo dans `../Prototypes/Fureur-des-Plumes-Spectrales/Generation-PMDO/ETAT.md`.
+25 capacités Z ont un prototype testé dans huit orientations; 10 restent sans prototype testé. Fureur des Plumes Spectrales combine les flèches et particules Spectre natives de Tisse Ombre avec un impact. Huit cibles touchées, huit témoins indemnes, une charge consommée par test. Envol et volée adaptés; limites et vidéo dans `../Prototypes/Fureur-des-Plumes-Spectrales/Generation-PMDO/ETAT.md`.
 
 ## Mise à jour — Dark Body Press V1
 
-26 capacités Z ont un prototype testé sur huit orientations ; 9 restent sans prototype testé. Dark Body Press : charge et impact IA, textures Ténèbres natives, ruée avec rémanence ; un mur ordinaire au contact est détruit dans un essai vers la droite, mur latéral et mur incassable conservés. Huit cibles touchées et huit témoins indemnes. Prototype de banc, non intégré ; détails dans `../Prototypes/Dark-Body-Press/Generation-PMDO/ETAT.md`.
+26 capacités Z ont un prototype testé sur huit orientations; 9 restent sans prototype testé. Dark Body Press: charge et impact, textures Ténèbres natives, ruée avec rémanence; un mur ordinaire au contact est détruit dans un essai vers la droite, mur latéral et mur incassable conservés. Huit cibles touchées et huit témoins indemnes. Prototype de banc, non intégré; détails dans `../Prototypes/Dark-Body-Press/Generation-PMDO/ETAT.md`.
 
 ## Mise à jour — Symphonie des Ondines V1
 
@@ -107,11 +107,11 @@ Neuf pour Un V2 : étoile et rayons issus de la seconde image générée, retenu
 
 ## Mise à jour — Hurlement des Roches-Lames V1
 
-28 capacités Z ont un prototype testé sur huit orientations ; 7 restent sans prototype testé. Hurlement des Roches-Lames : lames IA convergentes et textures de Lame de Roc ; 8 cibles touchées, 8 témoins intacts et 4 champs retirés dans des essais séparés. Prototype isolé non intégré ; détails dans `../Prototypes/Hurlement-des-Roches-Lames/Generation-PMDO/ETAT.md`.
+28 capacités Z ont un prototype testé sur huit orientations; 7 restent sans prototype testé. Hurlement des Roches-Lames: lames convergentes et textures de Lame de Roc; 8 cibles touchées, 8 témoins intacts et 4 champs retirés dans des essais séparés. Prototype isolé non intégré; détails dans `../Prototypes/Hurlement-des-Roches-Lames/Generation-PMDO/ETAT.md`.
 
 ## Mise à jour — Patati-Patattrape V1
 
-29 capacités Z ont un prototype testé sur huit orientations ; 6 restent sans prototype testé. Patati-Patattrape : bond, pose de Mimiqui native agrandie, effets Fée natifs et nuage IA ; huit cibles touchées et huit témoins intacts. Le déguisement est une superposition visuelle, non un vrai enveloppement ; prototype non intégré. Détails dans `../Prototypes/Patati-Patattrape/Generation-PMDO/ETAT.md`.
+29 capacités Z ont un prototype testé sur huit orientations; 6 restent sans prototype testé. Patati-Patattrape: bond, pose de Mimiqui native agrandie, effets Fée natifs et nuage; huit cibles touchées et huit témoins intacts. Le déguisement est une superposition visuelle, non un vrai enveloppement; prototype non intégré. Détails dans `../Prototypes/Patati-Patattrape/Generation-PMDO/ETAT.md`.
 
 ## Correction — cinq signatures à refaire
 
@@ -119,7 +119,7 @@ Fureur des Plumes Spectrales, Dark Body Press, Symphonie des Ondines, Hurlement 
 
 ## Reprise PMD — Fureur des Plumes Spectrales V2
 
-La V2 est affichée dans la galerie pour validation artistique : 40 images de préparation, 44 images d’impact, flèches Spectre natives, plume IA pixelisée. Huit cibles touchées et témoins indemnes dans le banc, copie restaurée ; limites dans `../Prototypes/Fureur-des-Plumes-Spectrales/Generation-PMDO/ETAT-V2-PMD.md`. La V2 n’est pas intégrée. Quatre autres versions rejetées restent à refaire. La galerie affiche 25 capacités avec vidéo et 10 à créer ou refaire ; ce décompte ne signifie pas une validation utilisateur.
+La V2 est affichée dans la galerie pour validation artistique: 40 images de préparation, 44 images d’impact, flèches Spectre natives, plume pixelisée. Huit cibles touchées et témoins indemnes dans le banc, copie restaurée; limites dans `../Prototypes/Fureur-des-Plumes-Spectrales/Generation-PMDO/ETAT-V2-PMD.md`. La V2 n’est pas intégrée. Quatre autres versions rejetées restent à refaire. La galerie affiche 25 capacités avec vidéo et 10 à créer ou refaire; ce décompte ne signifie pas une validation utilisateur.
 
 ## Reprise électrique — V5 PMDO
 

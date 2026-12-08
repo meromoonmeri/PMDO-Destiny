@@ -6,7 +6,7 @@
 
 Une pluie toxique violette traverse l'écran ; des gouttes concentrées tombent sur chaque cible, puis des éclaboussures et une nappe violette bouillonnante apparaissent autour d'elle. Les impacts sont recentrés sur les cibles ; ils sont exécutés successivement par le moteur. La pluie globale est purement visuelle et ne transforme pas le terrain, n'empoisonne pas et ne touche pas toutes les créatures affichées. Les trois gouttes par cible sont visuelles : il n'y a qu'un calcul de dégâts.
 
-Les images de goutte et d'éclaboussure ont été générées par IA puis recomposées en 40 poses. La pluie est un overlay transparent animé. L'animation USUL consultée sur Poképédia a servi de repère pour la pluie et la nappe violettes ; ce n'est pas une reproduction exacte de sa cinématique. Sons moteur `DUN_Gastro_Acid` et `DUN_Sludge`.
+Les images de goutte et d'éclaboussure ont été générées puis recomposées en 40 poses. La pluie est un overlay transparent animé. L'animation USUL consultée sur Poképédia a servi de repère pour la pluie et la nappe violettes; ce n'est pas une reproduction exacte de sa cinématique. Sons moteur `DUN_Gastro_Acid` et `DUN_Sludge`.
 
 ## Test et limites
 

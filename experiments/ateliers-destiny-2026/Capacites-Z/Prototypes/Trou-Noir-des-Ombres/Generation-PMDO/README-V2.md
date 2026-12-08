@@ -2,7 +2,7 @@
 
 ## Capture et comportement observé
 
-`Absol-Trou-Noir-V2-5x5-murs-son.mp4` est une capture sonore PMDO dans une copie isolée. Un seul vortex apparaît au niveau d'Absol, s'étend autour de lui, tourne puis disparaît. Le voile plein écran est propre à la capacité. La banque contient 32 poses recomposées à partir de deux sources générées par IA, par redimensionnement, rotation et fondu ; ce ne sont pas 32 dessins indépendants. Le vortex radial a les mêmes images pour les huit directions.
+`Absol-Trou-Noir-V2-5x5-murs-son.mp4` est une capture sonore PMDO dans une copie isolée. Un seul vortex apparaît au niveau d'Absol, s'étend autour de lui, tourne puis disparaît. Le voile plein écran est propre à la capacité. La banque contient 32 poses recomposées à partir de deux sources générées, par redimensionnement, rotation et fondu; ce ne sont pas 32 dessins indépendants. Le vortex radial a les mêmes images pour les huit directions.
 
 Action expérimentale : `AreaAction` Full, rayon 2, donc zone maximale de 5 × 5 cases centrée sur le lanceur. Les tests placent trois ennemis dans la zone et un témoin à distance 3, dans chacune des huit orientations : 24/24 ennemis touchés, 8/8 témoins intacts et PP consommés. Les ennemis et le déclenchement ont été préparés par script, puis l'action et les dégâts sont exécutés par le moteur. Toutes les cases et toutes les configurations d'obstacles n'ont pas été testées.
 

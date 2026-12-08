@@ -31,7 +31,7 @@ Une sauvegarde préalable de 103 ressources de la 0.5.5 a été vérifiée par b
 
 ## Poursuite locale — après la restauration des sources Métano
 
-Source de référence : `Palikadude/Halcyon` au commit `1522c7a8b7a34d70078e11ed605b21d563b0dc51`, carte `metano_town` et banques natives, vérifiées par empreintes Git. La séquence des pierres a été retrouvée dans `Metano_Town_Animation_Tileset` : seules les 27 positions de pixels propres à l’ondulation sont ajoutées au dessin existant, ordre 0–7–7, durée 10. Les traits bleus parasites proviennent d’une berge de la carte originale restée collée à la pierre lors d’une composition.
+Source de référence: `dépôt de référence` au commit `1522c7a8b7a34d70078e11ed605b21d563b0dc51`, carte `metano_town` et banques natives, vérifiées par empreintes Git. La séquence des pierres a été retrouvée dans `Metano_Town_Animation_Tileset`: seules les 27 positions de pixels propres à l’ondulation sont ajoutées au dessin existant, ordre 0–7–7, durée 10. Les traits bleus parasites proviennent d’une berge de la carte originale restée collée à la pierre lors d’une composition.
 
 En complément, 36 autres cellules d’eau statiques, dont la correspondance avec une séquence native était non ambiguë, ont été restaurées dans différents secteurs. Cela ne prouve pas que toutes les animations similaires sont réparées. La recherche globale a recensé de nombreux candidats ambigus, notamment des tuiles d’eau uniforme identiques à plusieurs emplacements natifs ; ils ne sont pas remplacés automatiquement.
 

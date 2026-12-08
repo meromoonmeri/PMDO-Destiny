@@ -30,4 +30,4 @@ Les quatre motifs de lianes sont des créations du générateur d’image inspir
 
 ### Provenance
 
-Silhouettes : banque PMU de la guilde Destiny 0.7.7, dérivée des banques graphiques historiques PMU-Client. Les références précises aux fichiers source sont dans l’index. Tapis et motifs des lianes : créations originales de cette série avec le générateur d’image ; Halcyon et Reverie servent de références visuelles. Les cinq tapis étaient décrits comme inspirés de Halcyon. Le changement de titre n’efface ni ce procédé ni les références précises de l’index.
+Silhouettes: banque PMU de la guilde Destiny 0.7.7, dérivée des banques graphiques historiques PMU-Client. Les références précises aux fichiers source sont dans l’index. Tapis et motifs des lianes: créations originales de cette série avec le générateur d’image; la référence et Reverie servent de références visuelles. Les cinq tapis étaient décrits comme inspirés de la référence. Le changement de titre n’efface ni ce procédé ni les références précises de l’index.

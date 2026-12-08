@@ -7,7 +7,7 @@
 1. Kabutops reconnaît son erreur, se souvient des vasques paisibles et s’excuse auprès de Nilo et du duo. Après le retrait des quatre Kabuto, il dit au revoir à Nilo, puis s’enfouit à son tour.
 2. Nilo descend. Lyra remonte le passage et s’arrête sur le même axe, à 32 px de Nilo : « J’ai entendu du bruit. Que s’est-il passé ? » Nilo raconte l’accusation et le sauvetage. Le héros, soulagé, propose de reprendre le chemin du sud.
 3. Lyra confirme le retour à Réverie Town. Les quatre acteurs s’engagent dans le coude sud à l’écran. Un fondu noir termine la scène.
-4. PMDO affiche le vrai bilan d’expédition « La dernière sortie », comme dans le déroulé de Halcyon : **journal, validation, retour en ville**. Aucun faux journal ni jingle doublé. L’événement d’accueil existant reçoit l’équipe à Réverie Town.
+4. PMDO affiche le vrai bilan d’expédition « La dernière sortie », comme dans le déroulé de la référence: **journal, validation, retour en ville**. Aucun faux journal ni jingle doublé. L’événement d’accueil existant reçoit l’équipe à Réverie Town.
 
 ## Vérification
 

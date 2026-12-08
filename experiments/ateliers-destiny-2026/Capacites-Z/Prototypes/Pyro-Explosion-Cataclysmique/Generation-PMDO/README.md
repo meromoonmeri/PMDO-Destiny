@@ -1,4 +1,4 @@
-# Première étude d'animation IA — Pyro-Explosion
+# Première étude d'animation — Pyro-Explosion
 
 `image-01.png`, `image-02.png`, `image-02b.png`, `image-03.png`, `image-04.png` sont cinq poses produites séparément par le générateur d'images à partir d'une pose de référence issue de l'effet PMDO `Flamethrower_2`. `image-01b.png` est une autre génération non retenue dans cet assemblage. Les `pose-01` à `pose-04` sont les premiers essais de génération, rejetés car le modèle a reproduit le format allongé des planches de référence et ajouté des éléments indésirables.
 
