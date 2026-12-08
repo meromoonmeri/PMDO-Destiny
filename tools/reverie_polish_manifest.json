@@ -227,7 +227,7 @@
   },
   "retouches_metano": {
     "description": "Escalier, coutures de sable et bords arrondis, y compris une transition de rive ; obstacles, événements, animations et pistes existantes conservés.",
-    "source": "Palikadude/Halcyon master da6c2130d641507447e6386a5e47a296e8cb4c71 ; références existantes de Réverie",
+    "source": "dépôt de référence master da6c2130d641507447e6386a5e47a296e8cb4c71 ; références existantes de Réverie",
     "banque": "Destiny_Reverie_Raccords_Naturels",
     "cellules_banque": 83,
     "zones_px": {
@@ -277955,7 +277955,7 @@
     },
     "animation_metano_rivieres": {
       "banque": "Destiny_Reverie_Animation_Rivieres",
-      "provenance": "Palikadude/Halcyon commit da6c2130d641507447e6386a5e47a296e8cb4c71, Metano_Town_River_Animation_1..4",
+      "provenance": "dépôt de référence commit da6c2130d641507447e6386a5e47a296e8cb4c71, Metano_Town_River_Animation_1..4",
       "cadence": 10,
       "cellules": [
         {
@@ -430625,7 +430625,7 @@
     "suite_chemins_naturels": {
       "banque": "Destiny_Reverie_Chemins_Naturels",
       "description": "Quatre coins de chemins adoucis par fragments natifs Métano découpés avec couture discrète ; aucun objet, eau, escalier ou collision modifié.",
-      "source": "Palikadude/Halcyon",
+      "source": "dépôt de référence",
       "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
       "sha256_carte_source": "4feeb2809876b580cb840ba6e1c985ed4e25a947193162073225a54150eed47f",
       "sha256_banque_source": "ee17ebd268f05bd71e337e1ac5773426d8038b9df169c4cb4344fe656a9a6409",
@@ -433283,7 +433283,7 @@
     "courbes_carrefour_nord": {
       "banque": "Destiny_Reverie_Chemins_Naturels",
       "description": "Reprise élargie du carrefour nord et de deux contours comparables, avec courbes et jonctions naturelles.",
-      "source": "Palikadude/Halcyon",
+      "source": "dépôt de référence",
       "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
       "sha256_carte_source": "4feeb2809876b580cb840ba6e1c985ed4e25a947193162073225a54150eed47f",
       "sha256_banque_source": "ee17ebd268f05bd71e337e1ac5773426d8038b9df169c4cb4344fe656a9a6409",
@@ -438054,7 +438054,7 @@
     "traces_sable_metano": {
       "banque": "Destiny_Reverie_Chemins_Naturels",
       "description": "Suppression de traces et raccords rectangulaires avec des éléments natifs Métano.",
-      "source": "Palikadude/Halcyon",
+      "source": "dépôt de référence",
       "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
       "sha256_carte_source": "4feeb2809876b580cb840ba6e1c985ed4e25a947193162073225a54150eed47f",
       "sha256_banque_source": "ee17ebd268f05bd71e337e1ac5773426d8038b9df169c4cb4344fe656a9a6409",
@@ -447504,7 +447504,7 @@
     },
     "reflets_eau": {
       "banque": "Destiny_Reverie_Reflets_Eau",
-      "source": "Palikadude/Halcyon commit da6c2130d641507447e6386a5e47a296e8cb4c71 : Metano_Town_River_Sparkles.tile, fond bleu transparent",
+      "source": "dépôt de référence commit da6c2130d641507447e6386a5e47a296e8cb4c71 : Metano_Town_River_Sparkles.tile, fond bleu transparent",
       "cadence": 10,
       "motifs": [
         [
@@ -544154,7 +544154,7 @@
         "reverie_residentiel": "e714e1661d9ad62f55cf91b7b69213eda9b7fe6094b60ed068ad6f27cc99a706",
         "reverie_residentiel_Dev": "7204b8916e602028ac802d64d0872f4dae1d8ca8b41c989b2e3b258e4937d72f"
       },
-      "source": "Palikadude/Halcyon commit da6c2130d641507447e6386a5e47a296e8cb4c71, Metano_Town_River_Animation_1..4 et Metano_Town_River_Sparkles, droits non vérifiés",
+      "source": "dépôt de référence commit da6c2130d641507447e6386a5e47a296e8cb4c71, Metano_Town_River_Animation_1..4 et Metano_Town_River_Sparkles, droits non vérifiés",
       "rive_maison_rose": {
         "banque": "Destiny_Reverie_Rive_Arrondie",
         "source_px": [
@@ -581319,7 +581319,7 @@
     },
     "chemins_restants": {
       "banque": "Destiny_Reverie_Chemins_Restants",
-      "source": "Palikadude/Halcyon",
+      "source": "dépôt de référence",
       "commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
       "sha256_carte_source": "4feeb2809876b580cb840ba6e1c985ed4e25a947193162073225a54150eed47f",
       "sha256_banque_source": "ee17ebd268f05bd71e337e1ac5773426d8038b9df169c4cb4344fe656a9a6409",
