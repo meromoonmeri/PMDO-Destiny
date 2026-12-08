@@ -22,7 +22,7 @@ for rec in m['placements']:
  for f in rec['piste']['Frames']:
   q=f['TexLoc'];assert (f['Sheet'],q['X'],q['Y']) in refs
 for name,sha in m['sha256_cartes_avant'].items():
- raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);obj=json.loads(raw.decode('utf-8-sig'))['Object']
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;raw=_rc.sans(raw,name);a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);layers=json.loads(raw[a:b]);obj=json.loads(raw.decode('utf-8-sig'))['Object']
  sys.path.insert(0,str(R/'tools'));import reverie_fringe_calques as _fr;_fr.annuler(layers)
  for _tree in json.loads(gzip.decompress((R/'tools/reverie_arbres_bord.json.gz').read_bytes()))['cellules']:
   _i,_x,_y=_tree['cellule'];layers[_i]['Tiles'][_x][_y]=_tree['avant']

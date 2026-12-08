@@ -10,7 +10,7 @@ assert info['vers_calque_8']==data['vers_calque_8']==7952 and info['vers_calque_
 assert m['pistes'][10]==0 and m['pistes'][8]>=7952
 NOMS=['Base','Cliffs','River','Layer 4','Objects Under','Objects Under Anim','Objects','Objects Anim','Objects Over','Objects Over Anim','Fringe']
 for nom,ancien in info['sha256_cartes_avant'].items():
- raw=gzip.decompress((R/'payload'/f'{nom}.rsground.gz').read_bytes());a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);L=json.loads(raw[a:b])
+ raw=gzip.decompress((R/'payload'/f'{nom}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc;raw=_rc.sans(raw,nom);a=raw.index(b'"Layers":')+9;b=raw.index(b',"AssetName":',a);L=json.loads(raw[a:b])
  # même squelette que Metano : onze calques, mêmes noms ; seul Fringe a Layer=4
  assert [l['Name'] for l in L]==NOMS and [l['Layer'] for l in L]==[0]*10+[4],nom
  assert all(not c.get('Layers') for col in L[10]['Tiles'] for c in col),nom

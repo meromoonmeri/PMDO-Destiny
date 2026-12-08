@@ -207,6 +207,7 @@ assert sum(_durs_nord[:_attack['hit']]) == 16
 # 54 tuiles d'eau Reverie_Geo_03/04/12 en L2, mousse/ombre nettoyees en L6, rocher (43,253) en L7,
 # tous les 54 obstacles Tags=1 sous le bassin et bordure est (48..50) libre vers la maison Armulys.
 _wvc = json.loads(MAP.read_text(encoding='utf-8-sig'))['Object']
+sys.path.insert(0, str(ROOT / 'tools')); import reverie_collisions as _rc; _rc.annuler(_wvc['obstacles'], 'WaterfallVillageCapital')  # état avant la passe de collisions
 _l2_tiles = _wvc['Layers'][2]['Tiles']
 _l6_tiles = _wvc['Layers'][6]['Tiles']
 _l7_tiles = _wvc['Layers'][7]['Tiles']

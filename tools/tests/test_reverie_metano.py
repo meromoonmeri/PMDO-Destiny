@@ -62,8 +62,9 @@ assert sum(i==1 for i,x,y in changes)==48+len(falaises_cases)
 assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1 and (i,x,y) not in sud_cases and (i,x,y) not in falaises_cases)
 common=None
 for name,meta in m['cartes'].items():
- raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes())
+ raw=gzip.decompress((R/'payload'/f'{name}.rsground.gz').read_bytes());sys.path.insert(0,str(R/'tools'));import reverie_collisions as _rc
  assert len(raw)==meta['octets'] and hashlib.sha256(raw).hexdigest()==meta['sha256']
+ raw=_rc.sans(raw,name)
  a=raw.index(b'"Layers":')+len(b'"Layers":');z=raw.index(b',"AssetName":',a)
  assert hashlib.sha256(raw[:a]+raw[z:]).hexdigest()==meta['sha256_hors_calques'],name
  if common is None:common=raw[a:z]

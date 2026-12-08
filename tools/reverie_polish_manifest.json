@@ -259,52 +259,52 @@
     ],
     "cartes": {
       "WaterfallVillageCapital": {
-        "sha256": "4b47603b882469c72fa2160be8e363a58428067066d0b330d493541ee5c37216",
+        "sha256": "f7543253cb15abb89d0e6bd48a5d03cb2b9fc35748a1e9133950cf73baace242",
         "octets": 32061581,
         "sha256_hors_calques": "e15ee5ed3d42280f8e8db4032a56b9f1ad752680ea540d5e1be0f0f4739acd32"
       },
       "WaterfallVillageCapital_Dev": {
-        "sha256": "078f0df094c6df7b5dacd679344eefd808dc96f0925928017ef164169ec6f0ba",
+        "sha256": "1bfca686b3577c07e5948ed122ccb421d4699c616e8e9696516dc8c2e3a314f3",
         "octets": 32061585,
         "sha256_hors_calques": "6d13d5b538e06fc21917cf95ad8bc8c8800d5122e43ed19977315592ab622646"
       },
       "reverie_centre": {
-        "sha256": "5ac8fd2042798602bea8bc6b971d4a9277871c4e9155c27698af34bd2ad35e75",
+        "sha256": "61882f469f1923e1f63cd0e8a2cce4152687d22e98c30e7a1ccf7b80e44d2676",
         "octets": 32055902,
         "sha256_hors_calques": "5a096a35dec277c840a358cae1b9c325e7efabe32fccc01dab3279ef7379219f"
       },
       "reverie_centre_Dev": {
-        "sha256": "e783984e5a768c3a8c5c28f29246b8d59519f8e3330bc8c4c3a1b4ee89d61d22",
+        "sha256": "9f31d93044b90f480cf2aeb5728f20c65650f51e36044ba33268b52cc92cd302",
         "octets": 32055906,
         "sha256_hors_calques": "83d1c51a9222a8074c8242d9a0932caae0584ea8475f5f06a56b60c0582401fd"
       },
       "reverie_nord": {
-        "sha256": "3679ff5bb14531f1f5c4476c0072aac695602b61accb5090d1cf4a9065685d5e",
+        "sha256": "2994f0dde05d7ca85a1cd5f2297dc59ba31255b62dfeae27f83e4fabec47a4e2",
         "octets": 32055900,
         "sha256_hors_calques": "c4fd517e01a96a3cf69d90fd40d75fcfd95a9e713857b5475a0eccafdc8741d8"
       },
       "reverie_nord_Dev": {
-        "sha256": "5366e894476128c5b46e15e0a8227ede96da8b6d4b8663ced1f4d3a6df31ba51",
+        "sha256": "2528aeffd3979119841832f1a9789b1d787c63271e112aefaec07f676244f07c",
         "octets": 32055904,
         "sha256_hors_calques": "d66cce20633cc0c4eec2b141809a8df8f3e3edf49b587b17c31c3968ae613b6f"
       },
       "reverie_etang": {
-        "sha256": "f62ed6e61659da7792482e1bbd0ec3de2224231cdb18f5ecf17533228865a0e1",
+        "sha256": "b60cd9c92703b7c998151ddf9f0e1af39cb79ce8e8121cad0b228a0f7726c1a4",
         "octets": 32027958,
         "sha256_hors_calques": "572f3faefac11d7b29698bc1d83ec86ca4816526db7991fc1a9f21dc8d2fd07a"
       },
       "reverie_etang_Dev": {
-        "sha256": "b4a96781423cd6e4529f244deaa5a57b79009895c0a17e4e1798d84d556532bb",
+        "sha256": "1b27f7989646ff138da47f587d40b98ed58d4cf3ab156340578bc603b803af27",
         "octets": 32027962,
         "sha256_hors_calques": "93c53f9ba94dc094aea9e07c564e26397b4ed7c563332644f75268a6bff87fdc"
       },
       "reverie_residentiel": {
-        "sha256": "5ee0f82033a58de135083cd69b0f21a6a1ef7369a48b86bffe25967c2ac43b68",
+        "sha256": "77e77a3e95f7a5767dcb3bf8f6a3d7999e51ad5e8a69579daa1914602c9bd97f",
         "octets": 32033633,
         "sha256_hors_calques": "db9d9e599044a87dc769f134080a324678305a43e0274aed5c248ef02a40b212"
       },
       "reverie_residentiel_Dev": {
-        "sha256": "d300daeaf6fcbb51612ce6d8f6871c33b04299bfef3c9904b1932dd6063fa431",
+        "sha256": "c70cea89bccb11992afaaf5c154de8fa4a80cd007006669a6605bd455e3e3a23",
         "octets": 32033637,
         "sha256_hors_calques": "44147c1f94a44c7ff6045b183f8e275d16483790a188fd070d52fad0fd078ba3"
       }
@@ -634098,6 +634098,46 @@
       },
       "calque_fringe_apres": 0,
       "reference": "Metano_Town : Fringe ne contient que 135 tuiles transparentes"
+    },
+    "collisions": {
+      "manifeste": "tools/reverie_collisions.json.gz",
+      "bloquees": {
+        "WaterfallVillageCapital": 3602,
+        "WaterfallVillageCapital_Dev": 3602,
+        "reverie_centre": 2007,
+        "reverie_centre_Dev": 2007,
+        "reverie_nord": 2007,
+        "reverie_nord_Dev": 2007,
+        "reverie_etang": 140,
+        "reverie_etang_Dev": 140,
+        "reverie_residentiel": 1455,
+        "reverie_residentiel_Dev": 1455
+      },
+      "liberees": {
+        "WaterfallVillageCapital": 2133,
+        "WaterfallVillageCapital_Dev": 2133,
+        "reverie_centre": 2133,
+        "reverie_centre_Dev": 2133,
+        "reverie_nord": 2133,
+        "reverie_nord_Dev": 2133,
+        "reverie_etang": 2133,
+        "reverie_etang_Dev": 2133,
+        "reverie_residentiel": 2133,
+        "reverie_residentiel_Dev": 2133
+      },
+      "sha256_cartes_avant": {
+        "WaterfallVillageCapital": "4b47603b882469c72fa2160be8e363a58428067066d0b330d493541ee5c37216",
+        "WaterfallVillageCapital_Dev": "078f0df094c6df7b5dacd679344eefd808dc96f0925928017ef164169ec6f0ba",
+        "reverie_centre": "5ac8fd2042798602bea8bc6b971d4a9277871c4e9155c27698af34bd2ad35e75",
+        "reverie_centre_Dev": "e783984e5a768c3a8c5c28f29246b8d59519f8e3330bc8c4c3a1b4ee89d61d22",
+        "reverie_nord": "3679ff5bb14531f1f5c4476c0072aac695602b61accb5090d1cf4a9065685d5e",
+        "reverie_nord_Dev": "5366e894476128c5b46e15e0a8227ede96da8b6d4b8663ced1f4d3a6df31ba51",
+        "reverie_etang": "f62ed6e61659da7792482e1bbd0ec3de2224231cdb18f5ecf17533228865a0e1",
+        "reverie_etang_Dev": "b4a96781423cd6e4529f244deaa5a57b79009895c0a17e4e1798d84d556532bb",
+        "reverie_residentiel": "5ee0f82033a58de135083cd69b0f21a6a1ef7369a48b86bffe25967c2ac43b68",
+        "reverie_residentiel_Dev": "d300daeaf6fcbb51612ce6d8f6871c33b04299bfef3c9904b1932dd6063fa431"
+      },
+      "reference": "Metano_Town (PMU)"
     }
   }
 }

@@ -2,11 +2,14 @@
 """Fusion des obstacles, continuité des trois passages et quartiers préservés."""
 from pathlib import Path
 from collections import deque
-import gzip,hashlib,json
+import gzip,hashlib,json,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]));import reverie_collisions as _rc
 RANGS=372
 R=Path(__file__).resolve().parents[2];ref=R/'tools/reverie_reference_0.4.19';game=R/'payload'
 bassins=json.loads((R/'tools/reverie_polish_manifest.json').read_text())['retouches_metano']['bassins']['obstacles']
-def read(root,name):return gzip.decompress((root/(name+'.rsground.gz')).read_bytes())
+def read(root,name):
+ d=gzip.decompress((root/(name+'.rsground.gz')).read_bytes())
+ return _rc.sans(d,name) if root==game else d
 def part(data,key,end):
  a=data.index(('"'+key+'":').encode())+len(key)+3;b=data.index(end,a);return json.loads(data[a:b])
 def grid(data):return part(data,'obstacles',b',"rand":')
