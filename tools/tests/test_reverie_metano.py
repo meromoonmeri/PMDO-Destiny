@@ -11,6 +11,8 @@ arr_cases={tuple(row['cellule']) for row in arr['cellules']}
 assert len(arr_cases)==m['arrondis']['nombre_cases']==170
 import reverie_fringe_calques as _fr,reverie_cafe_tapis as _ct,reverie_pont_nord as _pn,reverie_decors_vides as _dv
 decors_cases={(i,x,y) for i,x,y,_,_ in _dv.charger()['cellules']}
+import reverie_finitions_ponctuelles as _fp
+fin_cases={(i,x,y) for i,x,y,_,_ in _fp.charger()['cellules']}
 pont_cases={(6,x,y) for x,y,_ in _pn.charger()['cellules']}
 cafe_cases={(6,x,y) for x,y,_ in _ct.charger()['cellules']}
 fringe_cases={(i,x,y) for x,y,t,_ in _fr.charger()['cellules'] for i in (t,10)}
@@ -60,7 +62,7 @@ trace_cases={tuple(row['cellule']) for row in m['traces_sable_metano']['cellules
 assert len(m['traces_sable_metano']['cellules'])==152
 tente_cases={tuple(row['cellule']) for row in m['retrait_tente_bellossom']['cellules_avant']}
 assert len(tente_cases)==110
-assert len(old_cases)==61 and changes==decors_cases|pont_cases|cafe_cases|fringe_cases|arbres_bord_cases|falaises_cases|sous_bois_cases|chemins_restants_cases|couture_capture_cases|herbe_berges_cases|comparaison_cases|canon_cases|reflets_cases|frag_cases|sud_cases|tente_cases|old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases|suite_cases|nord_cases|trace_cases
+assert len(old_cases)==61 and changes==fin_cases|decors_cases|pont_cases|cafe_cases|fringe_cases|arbres_bord_cases|falaises_cases|sous_bois_cases|chemins_restants_cases|couture_capture_cases|herbe_berges_cases|comparaison_cases|canon_cases|reflets_cases|frag_cases|sud_cases|tente_cases|old_cases|arr_cases|rive_cases|cascade_cases|arbres_cases|fleurs_cases|buches_cases|fleurs_masquees|bassins_cases|raccords_verts|lac_cases|anim_cases|lisieres_cases|interstice_cases|ecume_cases|suite_cases|nord_cases|trace_cases
 assert sum(i==1 for i,x,y in changes)==48+len(falaises_cases)
 assert all(92<=x<=110 and 159<=y<=172 for i,x,y in changes if i==1 and (i,x,y) not in sud_cases and (i,x,y) not in falaises_cases)
 common=None

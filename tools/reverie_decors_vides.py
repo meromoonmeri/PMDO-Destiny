@@ -19,6 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTE = ROOT / 'tools/reverie_decors_vides.json.gz'
 
 
+def _fp():
+    import reverie_finitions_ponctuelles as fp
+    return fp
+
+
 def charger() -> dict:
     return json.loads(gzip.decompress(MANIFESTE.read_bytes()))
 
@@ -39,6 +44,8 @@ def annuler_obstacles(obstacles: list, nom: str, donnees: dict | None = None) ->
 
 def sans(raw: bytes, nom: str, donnees: dict | None = None) -> bytes:
     """Octets de la carte `nom` avant la passe des décors (calques et collisions), pour les tests historiques."""
+    if donnees is None:  # défaire d'abord la passe suivante (finitions ponctuelles)
+        raw = _fp().sans(raw, nom)
     donnees = donnees or charger()
     nom = nom.removesuffix('.rsground').removesuffix('.gz')
     oa = raw.index(b'"obstacles":') + 12
