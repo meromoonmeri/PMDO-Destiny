@@ -238,7 +238,7 @@ jobs:
       - name: Download the verified Windows build
         uses: actions/download-artifact@v4
         with:
-          name: PMDO-Destiny-Windows-x64
+          name: PMDO-Destiny-0.8.7-Windows-x64
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: release-artifact
@@ -251,7 +251,7 @@ jobs:
         run: |
           set -euo pipefail
           new_ver="${TAG#v}"
-          mv release-artifact/PMDO-Destiny-Windows-x64.zip "release-artifact/PMDO-Destiny-Windows-x64-${new_ver}.zip"
+          mv release-artifact/PMDO-Destiny-0.8.7-Windows-x64.zip "release-artifact/PMDO-Destiny-Windows-x64-${new_ver}.zip"
           asset="release-artifact/PMDO-Destiny-Windows-x64-${new_ver}.zip"
           unzip -tq "$asset" > /dev/null
           sha256sum "$asset" > "${asset}.sha256"
