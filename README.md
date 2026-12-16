@@ -37,7 +37,7 @@ Si le son grésille, essayer `JOUER_A_DESTINY_WASAPI.bat`.
 
 ## Notes de mise à jour
 
-- [Préversion — intérieurs de la Guilde](docs/PREVERSION_GUILDE.md)
+- [Préversion 0.8.7 — intérieurs de la Guilde](docs/PREVERSION_GUILDE.md)
 
 - [Atelier Destiny — atlas Grand Large, guilde PMU, cinématiques et sources](docs/atelier-destiny/README.md)
 - [Réverie Town — bilan illustré des retouches de la ville](docs/atelier-destiny/Bilan-Reverie/Bilan_REVERIE_TOWN.md)
