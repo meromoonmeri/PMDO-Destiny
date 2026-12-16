@@ -52,6 +52,17 @@ def verify_dir_object(path: Path, expected_frames: int = 1) -> tuple[int, int]:
     return tw, th
 
 
+def _layer_sheets(layer: dict) -> set[str]:
+    return {
+        frame["Sheet"]
+        for col in layer.get("Tiles", [])
+        for tile in col
+        for anim in tile.get("Layers", [])
+        for frame in anim.get("Frames", [])
+        if frame.get("Sheet")
+    }
+
+
 def verify_room(
     asset_name: str,
     sheet_name: str,
@@ -67,42 +78,29 @@ def verify_room(
     g = json.loads((GAME / f"Data/Ground/{asset_name}.rsground").read_text(encoding="utf-8-sig"))["Object"]
     assert g["AssetName"] == asset_name
     assert g["TexSize"] == 1 and g["EdgeView"] == 1 and g["Music"] == "Guildmaster.ogg"
-    assert len(g["Layers"]) == 8
-    # Les salles de la Guilde portent 8 calques nommes d'apres leur role
-    # (`Floor`, `Walls`, `Shadows`, `Objects Under`, `04 verdure separee`,
-    # `05 ombres mobilier`, `06 immobilier`, premier plan).  Seul le calque 7,
-    # dessine devant les personnages, porte un DrawLayer non nul.
-    for li, layer in enumerate(g["Layers"]):
-        assert layer["Visible"] is True, f"{asset_name}: Layers[{li}] ({layer['Name']!r}) invisible"
-        attendu = 4 if li == 7 else 0
-        assert layer.get("Layer", 0) == attendu, \
-            f"{asset_name}: Layers[{li}] ({layer['Name']!r}) DrawLayer={layer.get('Layer', 0)} != {attendu}"
+    assert len(g["Layers"]) >= 10, f"{asset_name}: calques d’intégration Guild manquants"
+    # Les sept premiers calques constituent le socle de la salle; les suivants
+    # séparent les aperçus, supports, avant-plans et retouches spécifiques.
+    for li, layer in enumerate(g["Layers"][:7]):
+        assert layer["Visible"] is True, f"{asset_name}: calque de base {li} invisible"
+        assert layer.get("Layer", 0) == 0, f"{asset_name}: DrawLayer de base inattendu au calque {li}"
+    for li, layer in enumerate(g["Layers"][7:], 7):
+        assert isinstance(layer.get("Visible"), bool), f"{asset_name}: visibilité absente au calque {li}"
+        assert layer.get("Layer", 0) in (0, 4), f"{asset_name}: DrawLayer inattendu au calque {li}"
+        for sheet in _layer_sheets(layer):
+            assert (GAME / f"Content/Tile/{sheet}.tile").is_file(), f"{asset_name}: banque manquante {sheet}.tile"
     gw, gh = len(g["Layers"][0]["Tiles"]), len(g["Layers"][0]["Tiles"][0])
     assert (gw, gh) == expected_gw_gh, f"{asset_name}: attendu {expected_gw_gh}, obtenu {(gw, gh)}"
 
-    arch_sheets = {
-        f["Sheet"]
-        for li in (0, 1, 2, 7)
-        for col in g["Layers"][li]["Tiles"]
-        for t in col
-        for an in t.get("Layers", [])
-        for f in an.get("Frames", [])
-    }
-    assert arch_sheets == {sheet_name}, f"{asset_name}: calques architecture {arch_sheets}"
+    arch_sheets = set().union(*(_layer_sheets(g["Layers"][li]) for li in range(4)))
+    assert arch_sheets == {sheet_name}, f"{asset_name}: calques de base {arch_sheets}"
+    verd_sheets = _layer_sheets(g["Layers"][4])
+    assert verd_sheets == {"Destiny_Guilde_Verdure"}, f"{asset_name}: calque de verdure {verd_sheets}"
 
-    verd_sheets = {
-        f["Sheet"]
-        for col in g["Layers"][4]["Tiles"]
-        for t in col
-        for an in t.get("Layers", [])
-        for f in an.get("Frames", [])
-    }
-    assert verd_sheets == {"Destiny_Guilde_Verdure"}, f"{asset_name}: calque Fringe verdure {verd_sheets}"
-
-    # Les calques 5 (`05 ombres mobilier`) et 6 (`06 immobilier`) restent
-    # vierges : le mobilier est pose en objets `.dir`, pas en tuiles.
+    # Le mobilier des cartes reste posé dans les cartes; les deux calques
+    # dédiés aux réserves d’ombres/immobilier sont volontairement vides.
     for li in (5, 6):
-        assert sum(1 for col in g["Layers"][li]["Tiles"] for t in col if t.get("Layers")) == 0
+        assert sum(1 for col in g["Layers"][li]["Tiles"] for tile in col if tile.get("Layers")) == 0
 
     for loc, patch in bank.items():
         nz = patch[..., 3] > 0
@@ -112,20 +110,28 @@ def verify_room(
             b = patch[nz, 2].astype(int)
             assert not np.any(((r - gr) > 35) & ((b - gr) > 25)), f"{asset_name}: magenta dans tuile {loc}"
 
-    verd_active = sum(1 for col in g["Layers"][4]["Tiles"] for t in col if t.get("Layers"))
-    assert verd_active >= 20, f"{asset_name}: Fringe verdure vide ({verd_active})"
-    supports_active = sum(1 for col in g["Layers"][7]["Tiles"] for t in col if t.get("Layers"))
-    assert supports_active >= 20, f"{asset_name}: Supports vide ({supports_active})"
+    verd_active = sum(1 for col in g["Layers"][4]["Tiles"] for tile in col if tile.get("Layers"))
+    assert verd_active >= 20, f"{asset_name}: verdure vide ({verd_active})"
+    supports_active = sum(
+        1 for layer in g["Layers"] if layer.get("Layer", 0) == 4 and layer["Visible"]
+        for col in layer["Tiles"] for tile in col if tile.get("Layers")
+    )
+    assert supports_active >= 20, f"{asset_name}: avant-plan/supports vide ({supports_active})"
 
     obs = g["obstacles"]
-    # Seul le premier plan (DrawLayer 4, dessine DEVANT les personnages) ne doit
-    # pas couvrir de case praticable ; la verdure est au niveau du sol.
-    for over_li, over_name in ((7, "premier plan"),):
-        over_tiles = g["Layers"][over_li]["Tiles"]
-        for tx in range(gw):
-            for ty in range(gh):
-                if obs[tx][ty]["Tags"] == 0:
-                    assert not over_tiles[tx][ty]["Layers"], f"{asset_name}: {over_name} déborde sur sol praticable ({tx},{ty})"
+    # Les éléments de premier plan ne couvrent pas le passage, sauf les cellules
+    # d’eau animée explicitement testées dans le couloir est.
+    for layer in g["Layers"]:
+        if layer.get("Layer", 0) != 4 or not layer["Visible"]:
+            continue
+        for tx, col in enumerate(layer["Tiles"]):
+            for ty, tile in enumerate(col):
+                if obs[tx][ty]["Tags"] != 0 or not tile.get("Layers"):
+                    continue
+                sheets = _layer_sheets({"Tiles": [[tile]]})
+                assert asset_name == "guilde_destiny_couloir_est" and sheets == {"Destiny_Guilde_Couloir_Est_Fontaine"}, (
+                    f"{asset_name}: premier plan sur case praticable ({tx},{ty}), banques={sheets}"
+                )
 
     markers = {m["EntName"]: m["Collider"] for m in g["Entities"][0]["Markers"]}
     assert expected_markers <= set(markers), f"{asset_name}: marqueurs manquants {expected_markers - set(markers)}"
@@ -195,6 +201,8 @@ def main() -> None:
     assert not (GAME / "Content/Object/Guilde_Destiny_Porte_Salon_Ouverture.dir").exists(), "Aucune animation intermediaire ne doit subsister"
     for win_dir in sorted((GAME / "Content/Object").glob("Guilde_Fenetre_*.dir")):
         verify_dir_object(win_dir, expected_frames=1)
+    expected_kitchen_windows = 8
+    assert len(list((GAME / "Content/Object").glob("Guilde_Fenetre_Cuisine*.dir"))) == expected_kitchen_windows
 
     room_specs = [
         ("guilde_destiny_accueil", "Destiny_Guilde_Accueil", (64, 48), {"EntreeSudMarker", "CentreMedaillonMarker", "EscalierNordMarker"}, {"SortieGuilde", "EscalierNord"}, "EntreeSudMarker"),

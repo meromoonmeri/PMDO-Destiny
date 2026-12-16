@@ -136,6 +136,7 @@ def main() -> None:
     # Le dev.bat de la base vise PMDO.exe, mais l'exécutable s'appelle Destiny.exe ici.
     create_launcher('dev.bat', ' -dev')
     shutil.copy2(ROOT / 'docs' / 'LISEZ_MOI_WINDOWS.txt', publish_dir / 'LISEZ_MOI.txt')
+    shutil.copy2(ROOT / 'docs' / 'PREVERSION_GUILDE.md', publish_dir / 'MISE_A_JOUR_GUILDE.md')
     # Distribuer les attributions et leurs limites avec le jeu, pas seulement sur GitHub.
     shutil.copy2(ROOT / 'CREDITS.md', publish_dir / 'CREDITS.md')
     for notice in ('AUTEUR_ET_LECTURE_TECHNIQUE.md', 'PREUVES_ORIGINE_HUMAINE.md',
@@ -164,6 +165,7 @@ def main() -> None:
     # Structural checks on the actual package.
     required = [
         'Destiny.exe', 'Base/PathParams.xml', 'Content/UI/Title.png',
+        'MISE_A_JOUR_GUILDE.md',
         'CREDITS.md', 'AUTEUR_ET_LECTURE_TECHNIQUE.md', 'PREUVES_ORIGINE_HUMAINE.md',
         'VALIDATION_PMDO_0813.md', 'SOURCE_LOCK.json', 'SOURCES.md',
         'Content/Particle/Destiny080_Mega_Eclipse.dir',

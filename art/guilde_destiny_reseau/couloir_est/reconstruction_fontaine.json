@@ -1,0 +1,59 @@
+{
+  "asset": "Destiny_Guilde_Couloir_Est_Fontaine.tile",
+  "generated_source": "art/guilde_destiny_reseau/couloir_est/fontaine-source-pmd.png",
+  "magenta_key_rgb": [
+    255,
+    0,
+    255
+  ],
+  "metano_source": {
+    "reference_commit": "da6c2130d641507447e6386a5e47a296e8cb4c71",
+    "phase_atlas": "art/source/fontaine_metano/phases_extraites_reference.png",
+    "source_metadata": "art/source/fontaine_metano/source_reference.json",
+    "water_strip_origin_tile": [
+      115,
+      7
+    ],
+    "water_strip_tiles": [
+      6,
+      2
+    ],
+    "phase_count": 4,
+    "metano_tile_pixels": 8
+  },
+  "animation": {
+    "frames": 4,
+    "frame_length_ticks": 10,
+    "loop": "4 distinct phases in native order, repeating phase 1 after phase 4"
+  },
+  "sprite_px": [
+    64,
+    56
+  ],
+  "sprite_tiles": [
+    8,
+    7
+  ],
+  "map": "guilde_destiny_couloir_est",
+  "layer": 9,
+  "map_tile_origin": [
+    26,
+    19
+  ],
+  "pixel_origin": [
+    208,
+    152
+  ],
+  "collision_tiles": [
+    4,
+    3
+  ],
+  "frame_pngs": [
+    "fontaine_couloir_est_metano_phase_1.png",
+    "fontaine_couloir_est_metano_phase_2.png",
+    "fontaine_couloir_est_metano_phase_3.png",
+    "fontaine_couloir_est_metano_phase_4.png"
+  ],
+  "gif": "fontaine_couloir_est_metano_animation.gif",
+  "manual_pixel_art": false
+}

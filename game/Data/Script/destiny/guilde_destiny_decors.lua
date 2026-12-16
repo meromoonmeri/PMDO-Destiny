@@ -34,8 +34,7 @@ guilde_decors.FENETRES = {
     { name = 'Fenetre_Droite', x = 320, y = 40, w = 64, h = 80, jour = 'Guilde_Fenetre_05_refectoire_Droite_Jour', aube = 'Guilde_Fenetre_05_refectoire_Droite_Aube', crepuscule = 'Guilde_Fenetre_05_refectoire_Droite_Crepuscule', nuit = 'Guilde_Fenetre_05_refectoire_Droite_Nuit' },
   },
   ['guilde_destiny_cuisine'] = {
-    { name = 'Fenetre_Gauche', x = 136, y = 32, w = 48, h = 72, jour = 'Guilde_Fenetre_06_cuisine_Gauche_Jour', aube = 'Guilde_Fenetre_06_cuisine_Gauche_Aube', crepuscule = 'Guilde_Fenetre_06_cuisine_Gauche_Crepuscule', nuit = 'Guilde_Fenetre_06_cuisine_Gauche_Nuit' },
-    { name = 'Fenetre_Droite', x = 296, y = 32, w = 48, h = 72, jour = 'Guilde_Fenetre_06_cuisine_Droite_Jour', aube = 'Guilde_Fenetre_06_cuisine_Droite_Aube', crepuscule = 'Guilde_Fenetre_06_cuisine_Droite_Crepuscule', nuit = 'Guilde_Fenetre_06_cuisine_Droite_Nuit' },
+    { name = 'Fenetre_Centre', x = 200, y = 8, w = 80, h = 104, jour = 'Guilde_Fenetre_Cuisine_CentreV2_Jour', aube = 'Guilde_Fenetre_Cuisine_CentreV2_Aube', crepuscule = 'Guilde_Fenetre_Cuisine_CentreV2_Crepuscule', nuit = 'Guilde_Fenetre_Cuisine_CentreV2_Nuit' },
   },
   ['guilde_destiny_dortoir_nord_1'] = {
     { name = 'Fenetre_Centre', x = 192, y = 16, w = 64, h = 72, jour = 'Guilde_Fenetre_09_dortoir_nord_Centre_Jour', aube = 'Guilde_Fenetre_09_dortoir_nord_Centre_Aube', crepuscule = 'Guilde_Fenetre_09_dortoir_nord_Centre_Crepuscule', nuit = 'Guilde_Fenetre_09_dortoir_nord_Centre_Nuit' },
