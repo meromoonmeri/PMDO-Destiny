@@ -4,6 +4,6 @@
   <Description>Aventure Destiny en développement : prologue, exploration, guilde et cinématiques.</Description>
   <Namespace>destiny</Namespace>
   <UUID>746CBBCD-426F-5419-A735-D50248440935</UUID>
-  <Version>0.8.9</Version>
+  <Version>0.9.0</Version>
   <ModType>Quest</ModType>
 </Header>
