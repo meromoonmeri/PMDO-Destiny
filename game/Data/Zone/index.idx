@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "0.8.13.0",
   "Object": {
     "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
@@ -292,7 +292,15 @@
         "etangdudoyen_jour",
         "etangdudoyen_aube",
         "etangdudoyen_crepuscule",
-        "etangdudoyen_nuit"
+        "etangdudoyen_nuit",
+        "reverie_defile",
+        "reverie_marche_noir",
+        "reverie_lacets",
+        "ponton_sablefin_jour",
+        "ponton_sablefin_aube",
+        "ponton_sablefin_crepuscule",
+        "ponton_sablefin_nuit",
+        "dojo_kingambit_sanctuaire"
       ],
       "Maps": [],
       "Name": {

@@ -102,6 +102,7 @@ function falaise_promontoire_nuit.Init(map)
     map.EdgeView = RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
   end
   installer_retour_reverie(map)
+  require('destiny.souterrain_scene').acces(map)
   local hero = CH('PLAYER')
   if hero ~= nil and GAME:GetPlayerPartyCount() > 1 then
     local px, py = position_partenaire(map, hero.Position.X, hero.Position.Y)
@@ -125,6 +126,7 @@ function falaise_promontoire_nuit.GameLoad(map)
     map.EdgeView = RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
   end
   installer_retour_reverie(map)
+  require('destiny.souterrain_scene').acces(map)
   if synchroniser_ambiance(false) then return end
   restaurer_passage(map)
   demarrer_mer()
@@ -156,4 +158,11 @@ end
 function falaise_promontoire_nuit.GameSave(map)
 end
 
+function falaise_promontoire_nuit.DescenteMarche_Touch(obj,hero)
+  if sortie_en_cours or (hero and hero.EntName ~= 'PLAYER') then return end
+  sortie_en_cours=true
+  arreter_mer()
+  GAME:FadeOut(false,20)
+  GAME:EnterGroundMap('reverie','reverie_lacets','retour')
+end
 return falaise_promontoire_nuit

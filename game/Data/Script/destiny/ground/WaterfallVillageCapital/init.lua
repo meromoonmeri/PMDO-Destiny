@@ -724,7 +724,9 @@ local function appliquer_recit(map)
   vie_ville_activee = false
 end
 
+local quartier_souterrain
 function ville.Init(map)
+  quartier_souterrain = map and map.AssetName
   reinitialiser_ambiance()
   changement_quartier = false
   entree_batiment_en_cours = false
@@ -2946,5 +2948,18 @@ for nom, variantes in pairs(dialogues_habitants) do
   end
 end
 
+local parler_arbok = ville.NewObject_22_Action
+function ville.NewObject_22_Action(a,hero)
+  if quartier_souterrain == 'reverie_centre' then
+    UI:ChoiceMenuYesNo('Ophélie : Tu cherches le marché noir ? Je peux te montrer la descente.',false)
+    UI:WaitForChoice()
+    if UI:ChoiceResult() then
+      GAME:FadeOut(false,20)
+      GAME:EnterGroundMap('reverie','reverie_defile','entrance')
+      return
+    end
+  end
+  return parler_arbok(a,hero)
+end
 itinerants.Brancher(ville)
 return ville

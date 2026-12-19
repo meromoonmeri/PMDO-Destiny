@@ -36,4 +36,10 @@ function plage_sablefin_aube.SeuilPassageAquatique_Touch(obj, activator)
   scene.SeuilPassageAquatique_Touch(activator, state)
 end
 
+function plage_sablefin_aube.AccesPonton_Touch(obj,hero)
+  if state.sortie_en_cours or (hero and hero.EntName~='PLAYER') then return end
+  state.sortie_en_cours=true
+  GAME:FadeOut(false,20)
+  GAME:EnterGroundMap('reverie','ponton_sablefin_aube','entrance')
+end
 return plage_sablefin_aube
