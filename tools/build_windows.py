@@ -203,7 +203,7 @@ def main() -> None:
             if bad:
                 raise SystemExit(f'ZIP integrity failure: {bad}')
         print(f'ZIP verified: {archive} ({archive.stat().st_size / 1048576:.1f} MiB)')
-        versioned_archive = dist / 'PMDO-Destiny-0.8.8-Windows-x64.zip'
+        versioned_archive = dist / 'PMDO-Destiny-0.8.9-Windows-x64.zip'
         shutil.copy2(archive, versioned_archive)
         with zipfile.ZipFile(versioned_archive) as zf:
             bad = zf.testzip()

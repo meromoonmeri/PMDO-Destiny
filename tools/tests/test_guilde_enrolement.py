@@ -35,7 +35,7 @@ def main() -> None:
             anim_idx, vis = expected_anims[d['Name']]
             assert d['Visible'] is vis, (stem, d['Name'], d['Visible'])
             a = d['Anims'][0]
-            assert a['MapLoc'] == {'X': 109, 'Y': 24}, (stem, d['Name'], a['MapLoc'])
+            assert a['MapLoc'] == ({'X': 93, 'Y': 10} if d['Name']=='BatimentGuildeOmbre' else {'X': 109, 'Y': 24}), (stem, d['Name'], a['MapLoc'])
             assert a['ObjectAnim']['AnimIndex'] == anim_idx, (stem, d['Name'], a['ObjectAnim']['AnimIndex'])
             assert a['ObjectAnim']['AnimDir'] == 0
             assert (ROOT / 'game/Content/Object' / f'{anim_idx}.dir').is_file()
