@@ -300,7 +300,17 @@
         "ponton_sablefin_aube",
         "ponton_sablefin_crepuscule",
         "ponton_sablefin_nuit",
-        "dojo_kingambit_sanctuaire"
+        "dojo_kingambit_sanctuaire",
+        "carrefour_falaises_reverie",
+        "sentier_boise_reverie",
+        "pont_reverie_jour",
+        "rive_est_reverie_jour",
+        "pont_reverie_aube",
+        "rive_est_reverie_aube",
+        "pont_reverie_crepuscule",
+        "rive_est_reverie_crepuscule",
+        "pont_reverie_nuit",
+        "rive_est_reverie_nuit"
       ],
       "Maps": [],
       "Name": {

@@ -95,7 +95,19 @@ local function restaurer_passage(map)
   end
 end
 
+local function installer_sortie(map, nom, x, y, largeur, hauteur)
+  if map == nil or map:FindObject(nom) then return end
+  local sortie = RogueEssence.Ground.GroundObject()
+  sortie.EntName = nom
+  sortie.Collider = RogueElements.Rect(x, y, largeur, hauteur)
+  sortie.Passable = true
+  sortie:SetTriggerType(RogueEssence.Ground.GroundEntity.EEntityTriggerTypes.Touch)
+  sortie:OnMapInit()
+  map:AddObject(sortie)
+end
+
 function falaise_promontoire_crepuscule.Init(map)
+  if map and map.FindObject and map.AddObject and RogueEssence and RogueEssence.Ground and RogueEssence.Ground.GroundObject then installer_sortie(map,'PassageReseau',464, 232, 8, 64) end
   if meteo_reverie.SynchroniserZone ~= nil then meteo_reverie.SynchroniserZone() end
   sortie_en_cours = false
   if map ~= nil then
@@ -120,6 +132,7 @@ function falaise_promontoire_crepuscule.Enter(map)
 end
 
 function falaise_promontoire_crepuscule.GameLoad(map)
+  if map and map.FindObject and map.AddObject and RogueEssence and RogueEssence.Ground and RogueEssence.Ground.GroundObject then installer_sortie(map,'PassageReseau',464, 232, 8, 64) end
   if meteo_reverie.SynchroniserZone ~= nil then meteo_reverie.SynchroniserZone() end
   sortie_en_cours = false
   if map ~= nil then
@@ -164,5 +177,11 @@ function falaise_promontoire_crepuscule.DescenteMarche_Touch(obj,hero)
   arreter_mer()
   GAME:FadeOut(false,20)
   GAME:EnterGroundMap('reverie','reverie_lacets','retour')
+end
+function falaise_promontoire_crepuscule.PassageReseau_Touch(obj,activator)
+ if sortie_en_cours or (activator and activator.EntName~='PLAYER') then return end
+ sortie_en_cours=true
+ GAME:FadeOut(false,20)
+ GAME:EnterGroundMap('reverie','pont_reverie_crepuscule','ouest')
 end
 return falaise_promontoire_crepuscule
