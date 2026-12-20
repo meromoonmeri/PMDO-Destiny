@@ -217,9 +217,9 @@ jobs:
             data=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
             [ "$(jq -r '.head_sha' <<<"$data")" = "$TARGET" ]
             [ "$(jq -r '.name' <<<"$data")" = 'Build Windows' ]
-            [ "$(jq -r '.head_branch' <<<"$data")" = 'main' ]
+            [ "$(jq -r '.head_branch' <<<"$data")" = 'wip/reverie-integration-kingambit-cafe' ]
             [ "$(jq -r '.head_repository.full_name' <<<"$data")" = "$GITHUB_REPOSITORY" ]
-            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')" = "$TARGET" ]
+            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/wip/reverie-integration-kingambit-cafe" --jq '.object.sha')" = "$TARGET" ]
             if [ "$(jq -r '.status' <<<"$data")" = completed ]; then break; fi
             echo "Build Windows en cours : attente ${attempt}/90"
             sleep 20
