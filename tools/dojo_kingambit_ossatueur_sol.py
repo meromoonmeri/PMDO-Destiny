@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET_SHEET = "Kingambit_Accueil_Natif"
 NEW_SHEET = "Kingambit_Ossatueur_Floor"
 LAYER_NAME = "Texture du sol Ossatueur"
-SOURCE_FLOOR_TILES = ((10, 8), (10, 9))
+# Zone réellement dégagée au centre du dojo Ossatueur, à l'intérieur de son anneau.
+# On prélève le rendu de la carte (pas des tuiles isolées répétées en bandes).
+SOURCE_TEXTURE_BOX = (226, 201, 278, 238)
 
 
 def read_bank(path: Path) -> tuple[int, dict[tuple[int, int], Image.Image]]:
@@ -112,9 +114,29 @@ def render_day(obj: dict, bank: dict[tuple[int, int], Image.Image]) -> Image.Ima
     return out
 
 
+def render_ossatueur_main(map_path: Path, bank_path: Path) -> Image.Image:
+    data = json.loads(map_path.read_text(encoding="utf-8-sig"))
+    obj = data["Object"]
+    layer = next(item for item in obj["Layers"] if item["Name"] == "Main")
+    tile_size, bank = read_bank(bank_path)
+    grid = layer["Tiles"]
+    rendered = Image.new("RGBA", (len(grid) * tile_size, len(grid[0]) * tile_size), (0, 0, 0, 0))
+    for x, column in enumerate(grid):
+        for y, cell in enumerate(column):
+            for track in cell.get("Layers", []):
+                frame = track["Frames"][0]
+                if frame["Sheet"] == "MarowakDojo":
+                    rendered.alpha_composite(
+                        bank[(frame["TexLoc"]["X"], frame["TexLoc"]["Y"])],
+                        (x * tile_size, y * tile_size),
+                    )
+    return rendered
+
+
 def build() -> None:
     map_path = ROOT / "game/Data/Ground/dojo_kingambit.rsground"
     target_bank_path = ROOT / "game/Content/Tile/Kingambit_Accueil_Natif.tile"
+    source_map_path = ROOT / "game/Data/Ground/dojo_ossatueur.rsground"
     source_bank_path = ROOT / "game/Content/Tile/MarowakDojo.tile"
     new_bank_path = ROOT / "game/Content/Tile" / f"{NEW_SHEET}.tile"
     obsolete_bank = ROOT / "game/Content/Tile/Kingambit_Ossatueur_Sol.tile"
@@ -128,16 +150,21 @@ def build() -> None:
     ]
 
     target_size, target_bank = read_bank(target_bank_path)
-    source_size, source_bank = read_bank(source_bank_path)
-    if target_size != 8 or source_size != 24:
-        raise ValueError(f"Tailles de banque inattendues : Kingambit={target_size}, Ossatueur={source_size}")
-    source_tiles = [source_bank[coord] for coord in SOURCE_FLOOR_TILES]
-    if any(not np.all(is_floor_color(np.asarray(tile))) for tile in source_tiles):
-        raise ValueError("Une tuile source contient autre chose que du sol nu")
+    if target_size != 8:
+        raise ValueError(f"Taille de banque Kingambit inattendue : {target_size}")
 
-    # Texture de sol 24x48, prolongée par miroir afin d'éviter des joints nets.
-    vertical = np.concatenate([np.asarray(tile.convert("RGB")) for tile in source_tiles], axis=0)
-    mirrored_x = np.concatenate((vertical, vertical[:, ::-1, :]), axis=1)
+    # Prélèvement direct d'une zone ocre dégagée du vrai dojo Ossatueur.
+    # Une tuile source est rendue dans son contexte avant d'être échantillonnée,
+    # afin de reprendre son grain exact plutôt qu'un petit motif strié.
+    source_render = render_ossatueur_main(source_map_path, source_bank_path)
+    source_patch = source_render.crop(SOURCE_TEXTURE_BOX).convert("RGB")
+    source_pixels = np.asarray(source_patch)
+    if not np.all(is_floor_color(np.dstack((source_pixels, np.full(source_pixels.shape[:2], 255, dtype=np.uint8))))):
+        raise ValueError("La zone source du dojo Ossatueur n'est pas entièrement du sol ocre")
+
+    # Miroir des bords du prélèvement pour obtenir une répétition discrète,
+    # en gardant chaque pixel de texture du sol d'origine.
+    mirrored_x = np.concatenate((source_pixels, source_pixels[:, ::-1, :]), axis=1)
     texture = np.concatenate((mirrored_x, mirrored_x[::-1, :, :]), axis=0)
 
     base = render_day(obj, target_bank)
