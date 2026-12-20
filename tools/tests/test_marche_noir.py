@@ -15,6 +15,12 @@ def test_market_music_and_walkable_route() -> None:
     assert ground['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
 
+    # Verrouille des points sentinelles du rendu : murs, deux comptoirs et pilier
+    # doivent bloquer ; l'arène centrale doit rester praticable.
+    for x, y in ((336, 8), (120, 168), (552, 168), (184, 296), (648, 224)):
+        assert ground['obstacles'][x // 8][y // 8]['Tags'], f"obstacle traversable à {(x, y)}"
+    assert ground['obstacles'][336 // 8][224 // 8]['Tags'] == 0
+
     # La grille d'obstacles est en cellules de 8 px ; on modélise le joueur
     # par une boîte de 16 × 16 px et on vérifie le raccord entrée -> retour.
     obstacles = ground['obstacles']
