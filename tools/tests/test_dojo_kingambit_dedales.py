@@ -120,7 +120,7 @@ def dungeon():
 
 def ground():
     expected = {
-        'dojo_kingambit': ('Kingambit_Accueil_Natif',768,576,15),
+        'dojo_kingambit': ('Kingambit_Accueil_Natif',768,576,16),
         'dojo_kingambit_arene': ('Kingambit_Arene_Natif',768,576,9),
         'dojo_kingambit_reliques': ('Kingambit_Reliques_Natif',768,576,9),
     }
@@ -157,7 +157,7 @@ def ground():
     for x in (364,376,388):
         assert all(not acc['obstacles'][a][b]['Tags'] for a in range(x//8,(x+15)//8+1) for b in (32,33,34))
     assert kaito['Y']+kaito['Height'] < 270-40
-    print('PASS complexe Kingambit : échelles natives, tuiles résolues, 15/9/9 calques, portes et retour.')
+    print('PASS complexe Kingambit : échelles natives, tuiles résolues, 16/9/9 calques, portes et retour.')
 
 
 def trap():
