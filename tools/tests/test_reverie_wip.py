@@ -53,7 +53,7 @@ for name in ('dojo_kingambit', 'dojo_kingambit_arene', 'dojo_kingambit_reliques'
     counts[name] = textured, empty
 # Trames avec texture et trames transparentes, vérifiées séparément par salle.
 assert counts == {
-    'dojo_kingambit': (2_824, 0),
+    'dojo_kingambit': (3_385, 0),
     'dojo_kingambit_arene': (12_476, 209),
     'dojo_kingambit_reliques': (13_349, 411),
     'caféspindaaccueil': (4_514, 0),

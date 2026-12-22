@@ -130,7 +130,13 @@ def ground():
         assert s==g['TexSize']*8 and len(layers)==count and len(layers[0]['Tiles'])*s==w and len(layers[0]['Tiles'][0])*s==h
         refs=list(references(layers)); refs1=[(x,y) for b,x,y in refs if b==sheet]
         assert refs1 and set(refs1)==tiles.keys()
-        if name.startswith('dojo_kingambit'):
+        if name=='dojo_kingambit':
+            assert any(l['Name']=='Texture du sol Ossatueur' for l in layers)
+            assert all(len({f['Sheet'] for f in a['Frames']}-{'',sheet,'Kingambit_Ossatueur_Floor'})==0
+                       for l in layers for col in l['Tiles'] for c in col for a in c['Layers'])
+            assert any(f['Sheet']=='Kingambit_Ossatueur_Floor' for l in layers for col in l['Tiles']
+                       for c in col for a in c['Layers'] for f in a['Frames'])
+        elif name.startswith('dojo_kingambit'):
             assert all(len({f['Sheet'] for f in a['Frames']}-{'',sheet})==0 for l in layers for col in l['Tiles']
                        for c in col for a in c['Layers'])
         if originals:
