@@ -157,7 +157,7 @@ def ground():
     markers=acc['Entities'][0]['Markers'];assert markers[3]['EntName']=='RetourDedalesMarker'
     p=markers[3]['Collider']; x,y=p['X'],p['Y']
     assert (x,y)==(376,336) and all(not acc['obstacles'][a][b]['Tags'] for a in (47,48) for b in (42,43))
-    assert [l['Visible'] for l in acc['Layers'][8:14]] == [True,False,False,True,False,False]
+    assert [l['Visible'] for l in acc['Layers'][9:15]] == [True,False,False,True,False,False]
     kaito=acc['Entities'][0]['MapChars'][0]['Collider']
     assert (kaito['X'],kaito['Y'],kaito['Width'],kaito['Height'])==(376,184,16,16)
     for x in (364,376,388):
