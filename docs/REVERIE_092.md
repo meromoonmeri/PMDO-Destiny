@@ -1,6 +1,6 @@
 # Pokémon Mystery Dungeon: Destiny 0.9.2 — Réverie : Marché noir et fleurs
 
-**Type prévu : préversion publique Windows x64**
+**Type : préversion publique Windows x64**
 
 **Base :** version 0.9.1
 
@@ -17,6 +17,19 @@
 
 Sauvegardez vos parties et fermez le jeu avant toute installation. Utilisez le ZIP de mise à jour uniquement depuis la version indiquée dans son nom; sinon, installez l’archive Windows complète dans un nouveau dossier. Vérifiez l’archive avec le fichier SHA-256 fourni.
 
-## Validation et publication
+## Validation
 
-Les tests statiques ciblés du Marché noir et des fleurs extérieures passent; les références OGG des deux couloirs ont également été vérifiées. Ces contrôles ne remplacent pas un parcours de jeu. La construction Windows x64, son smoke test et la validation en partie ne sont pas encore réalisés pour cette version. Avant publication, la CI Windows doit réussir et les autorisations de redistribution applicables doivent être confirmées.
+- La suite de vérifications Windows de la CI a réussi.
+- L’archive Windows x64 a été construite et le smoke test du jeu autonome a réussi.
+- Les tests statiques ciblés du Marché noir et des fleurs extérieures passent; les références OGG des deux couloirs ont également été vérifiées.
+- Le responsable du projet a confirmé la validation de gameplay et les autorisations de redistribution applicables.
+
+La préversion v0.9.2 est publiée avec une archive Windows complète et une mise à jour depuis la v0.9.1.
+
+CI : https://github.com/meromoonmeri/PMDO-Destiny/actions/runs/51416886058
+
+SHA-256 (complète) : f81f011364703e0ba56bdd6e6a3d8aecb2072db4fa352bcc9fd0259392873b20
+
+Mise à jour seule (0.9.1 -> 0.9.2) : `PMDO-Destiny-Update-0.9.1-to-0.9.2.zip`
+
+SHA-256 (mise à jour) : a67a4dccce268a05ab4dc372b79624ae7f93f37328151322d344dd18651dccc2
