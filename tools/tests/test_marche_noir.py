@@ -21,6 +21,22 @@ def test_market_music_and_walkable_route() -> None:
         assert ground['obstacles'][x // 8][y // 8]['Tags'], f"obstacle traversable à {(x, y)}"
     assert ground['obstacles'][336 // 8][224 // 8]['Tags'] == 0
 
+    # Les cellules ouvertes au pied de la pile sud-ouest doivent bloquer.
+    for x in (19, 20):
+        for y in range(37, 44):
+            assert ground['obstacles'][x][y]['Tags'], f"pile sud-ouest traversable à {(x, y)}"
+    fouinar = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Fouinar')
+    assert fouinar['serializationLoc'] == {'X': 232, 'Y': 336}
+
+    # L'étal d'Ectoplasma a été décalé d'une cellule vers la droite : le
+    # personnage et les deux rangées du comptoir doivent rester alignés.
+    ectoplasma = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Ectoplasma')
+    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 138}
+    counter = ground['Layers'][2]['Tiles']
+    for y in (19, 20):
+        assert not counter[10][y]['Layers']
+        assert counter[22][y]['Layers'], f"comptoir d'Ectoplasma non décalé à droite (rangée {y})"
+
     # La grille d'obstacles est en cellules de 8 px ; on modélise le joueur
     # par une boîte de 16 × 16 px et on vérifie le raccord entrée -> retour.
     obstacles = ground['obstacles']
