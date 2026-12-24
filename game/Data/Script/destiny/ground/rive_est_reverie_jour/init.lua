@@ -38,6 +38,6 @@ end
 
 function rive_est_reverie_jour.Ouest_Touch(obj,activator)
  if activator and activator.EntName~='PLAYER' then return end
- aller('reverie','pont_reverie_jour','est')
+ aller('falaise_promontoire',meteo_reverie.CartePromontoire(),'entrance_plateau')
 end
 return rive_est_reverie_jour
