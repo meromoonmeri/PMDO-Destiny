@@ -182,6 +182,6 @@ function falaise_promontoire_aube.PassageReseau_Touch(obj,activator)
  if sortie_en_cours or (activator and activator.EntName~='PLAYER') then return end
  sortie_en_cours=true
  GAME:FadeOut(false,20)
- GAME:EnterGroundMap('reverie','pont_reverie_aube','ouest')
+ GAME:EnterGroundMap('reverie','rive_est_reverie_aube','pont')
 end
 return falaise_promontoire_aube
