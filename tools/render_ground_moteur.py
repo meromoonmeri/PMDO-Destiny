@@ -196,8 +196,9 @@ def rendu(p: dict, tick: int) -> tuple[Image.Image, int]:
 
     for img, b in _fond(o):
         mvt = b.get('BGMovement') or {}
-        bx = int((b.get('MapLoc') or {}).get('X', 0)) + int(mvt.get('X', 0)) * int(seconde)
-        by = int((b.get('MapLoc') or {}).get('Y', 0)) + int(mvt.get('Y', 0)) * int(seconde)
+        elapsed = tick / TICK_HZ
+        bx = round(int((b.get('MapLoc') or {}).get('X', 0)) + float(mvt.get('X', 0)) * elapsed)
+        by = round(int((b.get('MapLoc') or {}).get('Y', 0)) + float(mvt.get('Y', 0)) * elapsed)
         if b.get('RepeatX'):
             x = bx % img.width - img.width
             while x < W:
