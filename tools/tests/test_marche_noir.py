@@ -89,7 +89,13 @@ def test_market_music_and_walkable_route() -> None:
     # L’ancienne pile sud-ouest ayant été retirée, son ancienne collision
     # invisible doit également être libérée (vérifiée ci-dessus).
     fouinar = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Fouinar')
-    assert fouinar['serializationLoc'] == {'X': 232, 'Y': 336}
+    assert fouinar['serializationLoc'] == {'X': 152, 'Y': 336}, 'Fouinar doit être replacé hors du pilier sud-ouest'
+    fx, fy = fouinar['serializationLoc']['X'], fouinar['serializationLoc']['Y']
+    assert all(not ground['obstacles'][gx][gy]['Tags']
+               for gx in range(fx // 8, (fx + 15) // 8 + 1)
+               for gy in range(fy // 8, (fy + 15) // 8 + 1)), 'Fouinar doit apparaître sur quatre cellules libres'
+    scene = (ROOT / 'game/Data/Script/destiny/souterrain_scene.lua').read_text(encoding='utf-8')
+    assert "if hero then hero.CollisionDisabled=false end" in scene, 'les collisions du joueur doivent être réactivées à l’entrée'
 
     # L'étal d'Ectoplasma a été décalé d'une cellule vers la droite : le
     # personnage et les deux rangées du comptoir doivent rester alignés.
