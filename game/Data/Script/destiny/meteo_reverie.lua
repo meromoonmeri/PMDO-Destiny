@@ -218,11 +218,16 @@ end
 -- 'dark' par le filtrage LUT natif (monde + sprites) via SetDestinyAmbiance.
 function meteo.Appliquer(map)
   meteo.SynchroniserZone()
-  if map == nil or not exterieurs[map.AssetName] then return false end
-  local temps = meteo.Temps()
+  if map == nil then return false end
+  -- Marquer le moment comme synchronisé même sur les cartes non extérieures
+  -- (Rive Est, Promontoire) : sinon leur Update rappelle Appliquer chaque
+  -- frame (SyncGroundMaps répété) parce que MomentReverie ne rattrape jamais
+  -- MomentScenario.
   local moment = meteo.Moment()
   SV.Destiny = SV.Destiny or {}
   SV.Destiny.MomentReverie = moment
+  if not exterieurs[map.AssetName] then return false end
+  local temps = meteo.Temps()
   local ok, err = pcall(function()
     -- La ville possédait déjà ces ombres de nuage : les garder intactes.
     if map.AssetName ~= 'crossroadreverietown2' then

@@ -1104,7 +1104,9 @@ namespace RogueEssence.Data
 
             if (zoneCache.TryGetValue(index, out data))
             {
-                zoneCache.Clear();
+                // Keep the cached entry: SyncGroundMaps may poll GetZone every
+                // frame (Destiny Rive Est Update), and clearing here forced a
+                // reload from disk on every following call.
                 return data;
             }
             zoneCache.Clear();
@@ -1113,6 +1115,8 @@ namespace RogueEssence.Data
             {
 
                 data = LoadNamespacedData<ZoneData>(index, DataType.Zone.ToString());
+                if (data != null)
+                    zoneCache.Add(index, data);
                 return data;
             }
             catch (Exception ex)

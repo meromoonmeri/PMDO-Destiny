@@ -23,7 +23,7 @@ function rive_est_reverie_crepuscule.Enter(map) entrer() end
 function rive_est_reverie_crepuscule.GameLoad(map) meteo_reverie.Appliquer(map); entrer() end
 function rive_est_reverie_crepuscule.Update(map, time)
   if SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MomentScenario ~= nil
-      and SV.Destiny.MomentScenario ~= SV.Destiny.MomentReverie then
+      and meteo_reverie.Moment() ~= SV.Destiny.MomentReverie then
     meteo_reverie.Appliquer(map)
   end
 end

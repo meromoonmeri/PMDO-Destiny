@@ -1316,6 +1316,28 @@ namespace RogueEssence.Ground
             if (Entities == null)
                 Entities = new List<EntityLayer>();
 
+            // Some maps (Rive Est) were serialized with obstacle Tags only,
+            // without Bounds: their Bounds stay (0,0,0,0), so findWalls yields
+            // walls that never intersect anything and collision is lost.
+            // Rebuild the missing tile bounds like CreateNew does.
+            if (obstacles != null)
+            {
+                int divSize = GraphicsManager.TEX_SIZE;
+                for (int ii = 0; ii < obstacles.Length; ii++)
+                {
+                    if (obstacles[ii] == null)
+                        continue;
+                    for (int jj = 0; jj < obstacles[ii].Length; jj++)
+                    {
+                        GroundWall wall = obstacles[ii][jj];
+                        if (wall == null)
+                            obstacles[ii][jj] = new GroundWall(ii * divSize, jj * divSize, divSize, divSize);
+                        else if (wall.Tags > 0 && (wall.Bounds.Width <= 0 || wall.Bounds.Height <= 0))
+                            wall.Bounds = new Rect(ii * divSize, jj * divSize, divSize, divSize);
+                    }
+                }
+            }
+
             //recompute the grid
             grid = new AABB.Grid(MathUtils.DivUp(GroundWidth, GraphicsManager.TileSize), MathUtils.DivUp(GroundHeight, GraphicsManager.TileSize), GraphicsManager.TileSize);
 

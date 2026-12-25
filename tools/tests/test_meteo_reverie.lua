@@ -97,3 +97,14 @@ cross.Init(map)
 cross.SortieFalaise_Touch(nil,{EntName='PLAYER'})
 assert(#voyages==1 and voyages[1][1]=='destiny_cliff_tests' and voyages[1][2]=='cliffdaytest_nuit' and voyages[1][3]=='Dazzling_Entry_South')
 print('PASS synchronisation 4 ambiances LUT (sans dark) et routage auto carrefour')
+-- Carte non extérieure (Rive Est) : MomentReverie doit être synchronisé même
+-- sans effet de statut, sinon l'Update de la carte rappelle Appliquer (et
+-- SyncGroundMaps) chaque frame.
+SV={Destiny={JourneeVille=5,MeteoReverie={jour=5,temps='clair'}}}
+m.DefinirMomentScenario('nuit')
+SV.Destiny.MomentReverie='jour'
+statuses={autre=true};calls={}
+assert(m.Appliquer({AssetName='rive_est_reverie_nuit'})==false)
+assert(SV.Destiny.MomentReverie=='nuit')
+assert(statuses.autre and #calls==0)
+print('PASS carte non extérieure : MomentReverie synchronisé sans effet de statut')
