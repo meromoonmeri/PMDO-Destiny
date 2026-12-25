@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import animer_pont_rive_reverie as animation
@@ -37,22 +37,30 @@ def recover_source_road_mask(road_out):
     return source.getchannel("A")
 
 
+def full_path_mask(night_terrain, core_mask):
+    """Add the brown trail rim to the gray core, while rejecting green grass."""
+    core=Image.fromarray(np.where(np.asarray(core_mask)>0,255,0).astype(np.uint8))
+    dilated=np.asarray(core.filter(ImageFilter.MaxFilter(7)))>0
+    px=np.asarray(night_terrain)
+    r,g,b,a=(px[:,:,i].astype(np.int16) for i in range(4))
+    rim=(a>0)&(r>35)&(r<160)&(g>35)&(g<160)&(b>25)&(b<150)&((g-r)<=12)&((g-b)<45)
+    return Image.fromarray((dilated&rim).astype(np.uint8)*255)
+
+
 def make_extension(renderer, west_obj, road_mask):
     terrain=render_terrain(renderer,west_obj,"01_Promontoire_Terrain")
     src=np.asarray(terrain).copy()
     src[:,:,3]=np.where(np.asarray(road_mask)>0,src[:,:,3],0).astype(np.uint8)
     road=Image.fromarray(src)
-    # Extend the near-horizontal final 8-tile path segment exactly one time.
-    # Its endpoint continues to x=56; the mirrored bridge's land abutment
-    # begins there, while the original path remains untouched.
+    # Continue from the exact last full-width trail column, flipped back along
+    # the road's own natural texture. This joins at the rounded tip without
+    # periodically copying rectangular strips.
+    strip=road.crop((260,0,384,H*TILE)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     extension=Image.new("RGBA",(W*TILE,H*TILE),(0,0,0,0))
-    tail=road.crop((40*TILE,0,48*TILE,H*TILE))
-    extension.alpha_composite(tail,(48*TILE,0))
-    extension.alpha_composite(tail,(56*TILE,0))
-    # Stop at the cliff edge; the reflected bridge begins on that edge.
-    clip=Image.new("RGBA",extension.size,(0,0,0,0))
-    clip.alpha_composite(extension.crop((0,0,62*TILE,H*TILE)),(0,0))
-    return clip
+    # Continue immediately after the original rounded tip with one non-repeating
+    # textured strip (no 8-tile rectangular chunk copied over itself).
+    extension.alpha_composite(strip,(388,0))
+    return extension
 
 
 def layer_from_image(image,name,sheet,adder):
@@ -108,8 +116,10 @@ def refs_in(layers,sheet):
 def main():
     pm,renderer=animation.charger_renderer()
     west_night=animation.charger("falaise_promontoire_nuit")["Object"]
-    road_out=night_helpers.composante_sentier(render_terrain(renderer,west_night,"01_Promontoire_Terrain"))
-    road_mask=recover_source_road_mask(road_out)
+    night_terrain=render_terrain(renderer,west_night,"01_Promontoire_Terrain")
+    road_out=night_helpers.composante_sentier(night_terrain)
+    core_mask=recover_source_road_mask(road_out)
+    road_mask=full_path_mask(night_terrain,core_mask)
     east_night=animation.charger("rive_est_reverie_nuit")["Object"]
     east_night_layers={l["Name"]:l for l in east_night["Layers"]}
     plans=[]

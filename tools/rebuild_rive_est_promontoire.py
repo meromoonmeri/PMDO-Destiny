@@ -23,6 +23,7 @@ from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import animer_pont_rive_reverie as animation
+import add_promont_bridge as bridge_builder
 
 AMBIANCES = {"aube": "Aube", "jour": "Jour", "crepuscule": "Crepuscule", "nuit": "Nuit"}
 MAP_W, MAP_H, TILE = 80, 64, 8
@@ -177,29 +178,26 @@ def build_mirrored_sea(west_obj: dict, east_layers: dict, reader, adder, sheet: 
     return {"Name": west["Name"], "Layer": west["Layer"], "Visible": west["Visible"], "Tiles": tiles}
 
 
-def build_mirrored_terrain(west_layer: dict, path_cells: set[tuple[int, int]], west_extension: dict, reader, adder, sheet: str):
+def build_mirrored_terrain(west_layer: dict, path_cells: set[tuple[int, int]], reader, adder, sheet: str):
+    """Mirror the terrain while leaving its road pixels for one seamless path overlay."""
     mirror_tiles = [[{"Layers": []} for _ in range(MAP_H)] for _ in range(MAP_W)]
-    road_tiles = [[{"Layers": []} for _ in range(MAP_H)] for _ in range(MAP_W)]
     for sx in range(MAP_W):
         for y in range(MAP_H):
-            source_cell = west_layer["Tiles"][sx][y]
-            base_x = MAP_W - 1 - sx
-            road_x = MAP_W - 1 - sx
             if (sx, y) in path_cells:
-                # Keep the full mirror of the original Promontory path.
-                road_tiles[road_x][y] = flipped_cell(source_cell, reader, adder, sheet)
-            else:
-                mirror_tiles[base_x][y] = flipped_cell(source_cell, reader, adder, sheet)
-    # The West map has a separate path continuation from x=48 to the bridge.
-    # Mirror it too, so East's path reaches the left bridge and the far map edge.
-    for sx in range(MAP_W):
-        for y in range(MAP_H):
-            cell = west_extension["Tiles"][sx][y]
-            if cell.get("Layers"):
-                road_tiles[MAP_W - 1 - sx][y] = flipped_cell(cell, reader, adder, sheet)
-    mirror = {**copy.deepcopy(west_layer), "Name": MIRROR_LAYER, "Tiles": mirror_tiles}
-    road = {"Name": PATH_LAYER, "Layer": 0, "Visible": True, "Tiles": road_tiles}
-    return mirror, road
+                continue
+            mirror_tiles[MAP_W - 1 - sx][y] = flipped_cell(west_layer["Tiles"][sx][y], reader, adder, sheet)
+    return {**copy.deepcopy(west_layer), "Name": MIRROR_LAYER, "Tiles": mirror_tiles}
+
+
+def mirrored_path_image(renderer, west_obj: dict, road_mask: Image.Image) -> Image.Image:
+    """Mirror one continuous raster of trail, including its bridge-side extension."""
+    terrain=render_terrain(renderer,west_obj,"01_Promontoire_Terrain")
+    pixels=np.asarray(terrain).copy()
+    pixels[:,:,3]=np.where(np.asarray(road_mask)>0,pixels[:,:,3],0).astype(np.uint8)
+    west_path=Image.fromarray(pixels)
+    extension=bridge_builder.make_extension(renderer,west_obj,road_mask)
+    west_path.alpha_composite(extension)
+    return west_path.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
 
 
 def detect_bridge_mask(renderer, night_east: dict) -> Image.Image:
@@ -251,7 +249,11 @@ def needed_refs(layers: list[dict], sheet: str) -> set[tuple[int, int]]:
 def build_all() -> None:
     pm, renderer = animation.charger_renderer()
     night_west = animation.charger("falaise_promontoire_nuit")["Object"]
-    path_cells = detect_night_path_cells(render_terrain(renderer, night_west, "01_Promontoire_Terrain"))
+    night_terrain = render_terrain(renderer, night_west, "01_Promontoire_Terrain")
+    path_cells = detect_night_path_cells(night_terrain)
+    core = bridge_builder.night_helpers.composante_sentier(night_terrain)
+    core_mask = bridge_builder.recover_source_road_mask(core)
+    road_mask = bridge_builder.full_path_mask(night_terrain, core_mask)
     night_east = animation.charger("rive_est_reverie_nuit")["Object"]
     bridge_mask = detect_bridge_mask(renderer, night_east)
     plans = []
@@ -270,10 +272,10 @@ def build_all() -> None:
         reader = pm.SheetReader(ROOT / "game/Content/Tile" / f"Destiny_Promontoire_{bank}.tile")
 
         sea = build_mirrored_sea(west, east_layers, reader, adder, sheet)
-        extension = west_layers.get("Sentier vers le pont Rive Est")
-        if extension is None:
+        if "Sentier vers le pont Rive Est" not in west_layers:
             raise RuntimeError("Le pont/sentier de la Falaise doit être construit avant la Rive Est")
-        land, road = build_mirrored_terrain(west_layers["01_Promontoire_Terrain"], path_cells, extension, reader, adder, sheet)
+        land = build_mirrored_terrain(west_layers["01_Promontoire_Terrain"], path_cells, reader, adder, sheet)
+        road = layer_from_image(mirrored_path_image(renderer, west, road_mask), PATH_LAYER, sheet, adder)
         bridge = layer_from_image(bridge_image(renderer, east, bridge_mask), BRIDGE_LAYER, sheet, adder)
         reader.close()
 

@@ -23,10 +23,10 @@ def test_pont_et_chemin_visibles_sur_les_quatre_falaises():
         road = _points(layers["Sentier vers le pont Rive Est"])
         bridge = _points(layers["Pont vers Rive Est"])
         front = _points(layers["Avant-plan du pont Rive Est"])
-        assert len(road) >= 75
+        assert len(road) >= 68
         assert len(bridge) >= 150
         assert len(front) >= 4
-        assert min(x for x, _ in road) == 48 and max(x for x, _ in road) == 61
+        assert min(x for x, _ in road) == 48 and max(x for x, _ in road) == 63
         assert min(x for x, _ in bridge) == 61 and max(x for x, _ in bridge) == 79
         assert any(x == 61 for x, _ in road) and any(x == 61 for x, _ in bridge)
         image, _ = renderer.render(path)

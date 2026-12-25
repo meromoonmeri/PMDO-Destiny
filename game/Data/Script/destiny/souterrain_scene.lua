@@ -30,7 +30,11 @@ function S.make(k,defs)
     local u,w=x+v[1],y+v[2]
     local ok=true
     for i=math.floor(u/8),math.floor((u+15)/8) do for j=math.floor(w/8),math.floor((w+15)/8) do if map:GetObstacle(i,j)~=0 then ok=false end end end
-    if ok then team.Suivre(team.Partenaire(u,w,hero.Direction),hero);break end
+    if ok then
+     local partner=team.Partenaire(u,w,hero.Direction)
+     if partner then team.Suivre(partner,hero);partner.CollisionDisabled=false end
+     break
+    end
    end
   end
  end

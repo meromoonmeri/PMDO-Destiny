@@ -31,7 +31,7 @@ def test_les_quatre_rives_est_reprennent_promontoire_et_pont():
         road = layers["Chemin Promontoire"]
         assert _active(road) >= 320
         road_x = [x for x, col in enumerate(road["Tiles"]) for cell in col if cell.get("Layers")]
-        assert min(road_x) == 18 and max(road_x) == 79
+        assert min(road_x) == 16 and max(road_x) == 79
         assert _active(layers["Pont Rive Est"]) > 100
         # Static one-frame foam stamps were removed from the underlay; live sea animation remains.
         for x in (1, 2, 5, 6, 9, 10, 13, 14, 17):
