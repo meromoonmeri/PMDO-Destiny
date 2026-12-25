@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Collision des obstacles Rive Est : les .rsground Rive ne sérialisent que
-Tags (pas de Bounds). Le moteur répare les Bounds vides à la désérialisation
-(GroundMap.OnDeserializedMethod) ; sans cette réparation, findWalls produisait
-des murs (0,0,0,0) et le joueur traversait falaises et mer (validé en jeu).
+"""Collision des obstacles Rive Est et des allées : les .rsground sérialisent
+désormais leurs Bounds 8x8 dans le fichier. Le moteur répare aussi les Bounds
+vides à la désérialisation (GroundMap.OnDeserializedMethod) en filet de
+sécurité ; sans Bounds, findWalls produisait des murs (0,0,0,0) et le joueur
+traversait falaises et mer (validé en jeu).
 
 Ce test rejoue la désérialisation + réparation en Python pour les 9 cartes,
 et verrouille la présence des deux correctifs moteur (obstacles et cache
@@ -19,7 +20,7 @@ GROUND = ROOT / 'game/Data/Ground'
 CARTES = (
     [f'falaise_promontoire_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')]
     + [f'rive_est_reverie_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')]
-    + ['reverie_marche_noir']
+    + ['reverie_marche_noir', 'reverie_defile', 'reverie_lacets']
 )
 
 
@@ -50,9 +51,11 @@ def main() -> None:
         assert murs > 0, nb
         print(f'{nb} : {murs} murs avec Bounds 8x8 effectifs après réparation')
 
-    # Les Rive Est sérialisent Tags seul : la réparation moteur est indispensable.
-    rive = obstacles('rive_est_reverie_jour')
-    assert all('Bounds' not in c for colonne in rive for c in colonne)
+    # Les Rive Est et les allées sérialisent leurs Bounds 8x8 dans le fichier.
+    for nb in [f'rive_est_reverie_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')] + ['reverie_defile', 'reverie_lacets']:
+        for x, colonne in enumerate(obstacles(nb)):
+            for y, cell in enumerate(colonne):
+                assert cell.get('Bounds') == {'X': x * 8, 'Y': y * 8, 'Width': 8, 'Height': 8}, (nb, x, y)
     moteur = (ROOT / 'engine/RogueEssence/RogueEssence/Ground/Maps/GroundMap.cs').read_text(encoding='utf-8')
     assert re.search(r'wall\.Bounds = new Rect\(ii \* divSize, jj \* divSize, divSize, divSize\)', moteur), \
         'réparation des Bounds absente de GroundMap.OnDeserializedMethod'

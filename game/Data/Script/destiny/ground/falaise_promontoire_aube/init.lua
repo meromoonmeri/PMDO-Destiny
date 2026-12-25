@@ -107,7 +107,7 @@ local function installer_sortie(map, nom, x, y, largeur, hauteur)
 end
 
 function falaise_promontoire_aube.Init(map)
-  if map and map.FindObject and map.AddObject and RogueEssence and RogueEssence.Ground and RogueEssence.Ground.GroundObject then installer_sortie(map,'PassageReseau',464, 232, 8, 64) end
+  if map and map.FindObject and map.AddObject and RogueEssence and RogueEssence.Ground and RogueEssence.Ground.GroundObject then installer_sortie(map,'PassageReseau',632, 256, 8, 64) end
   if meteo_reverie.SynchroniserZone ~= nil then meteo_reverie.SynchroniserZone() end
   sortie_en_cours = false
   if map ~= nil then
@@ -132,7 +132,7 @@ function falaise_promontoire_aube.Enter(map)
 end
 
 function falaise_promontoire_aube.GameLoad(map)
-  if map and map.FindObject and map.AddObject and RogueEssence and RogueEssence.Ground and RogueEssence.Ground.GroundObject then installer_sortie(map,'PassageReseau',464, 232, 8, 64) end
+  if map and map.FindObject and map.AddObject and RogueEssence and RogueEssence.Ground and RogueEssence.Ground.GroundObject then installer_sortie(map,'PassageReseau',632, 256, 8, 64) end
   if meteo_reverie.SynchroniserZone ~= nil then meteo_reverie.SynchroniserZone() end
   sortie_en_cours = false
   if map ~= nil then

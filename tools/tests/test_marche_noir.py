@@ -108,8 +108,11 @@ def test_market_music_and_walkable_route() -> None:
 
     # L'étal d'Ectoplasma a été décalé d'une cellule vers la droite : le
     # personnage et les deux rangées du comptoir doivent rester alignés.
+    # Le marchand est collé à la face avant du comptoir (bas de sa boîte =
+    # face avant, y=176) : le moteur cherche l'interlocuteur dans la boîte
+    # du joueur décalée d'1 px, un écart rendrait le dialogue impossible.
     ectoplasma = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Ectoplasma')
-    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 138}
+    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 160}
     counter_layer = next(layer for layer in ground['Layers'] if layer['Name'] == 'Premier plan')
     counter = counter_layer['Tiles']
     for y in (19, 20):
@@ -169,26 +172,39 @@ def test_market_music_and_walkable_route() -> None:
     assert free(*start) and free(start[0] + 16, start[1])
     assert (start[0] + 16, start[1]) in visited
 
-    # Le trio du tapis ne doit plus condamner l'accès à Mimiqui.
-    expected_crowd = {'Roublenard': (397, 189), 'Scorvol': (426, 219), 'Tenefix': (397, 251)}
+    # Le trio du tapis se tient contre sa table : Cornebre/Roublenard au nord,
+    # Gloupti/Scorvol assis sur la table, Farfuret/Tenefix au sud.
+    expected_crowd = {'Cornebre': (251, 208), 'Gloupti': (232, 224), 'Farfuret': (251, 248),
+                      'Roublenard': (397, 208), 'Scorvol': (424, 224), 'Tenefix': (397, 248)}
     for name, point in expected_crowd.items():
         actor = next(c for c in entities['MapChars'] if c['EntName'] == name)
-        assert (actor['serializationLoc']['X'], actor['serializationLoc']['Y']) == point
+        assert (actor['serializationLoc']['X'], actor['serializationLoc']['Y']) == point, name
+    # Gloupti et Scorvol sont assis sur la table : leur boîte 16x16 est
+    # entièrement dans les cases solides de la table.
+    for name in ('Gloupti', 'Scorvol'):
+        loc = next(c for c in entities['MapChars'] if c['EntName'] == name)['serializationLoc']
+        assert all(obstacles[gx][gy]['Tags']
+                   for gx in range(loc['X'] // 8, (loc['X'] + 15) // 8 + 1)
+                   for gy in range(loc['Y'] // 8, (loc['Y'] + 15) // 8 + 1)), name
 
-    # Chaque marchand se tient côté intérieur, face au joueur. Au moins une
-    # position 16x16 atteignable permet de lui parler côté public, au sud du
-    # comptoir, sans pénétrer dans les cases bloquées ni traverser un autre NPC.
-    for name in ('Ectoplasma', 'Corboss', 'Mimiqui'):
+    # Chaque marchand se tient derrière son comptoir, face au sud, collé à la
+    # face avant : le bas de sa boîte (Y+16) est exactement sur la face avant
+    # des cases solides du comptoir, et une position joueur atteignable au sud
+    # du comptoir touche cette boîte (le moteur détecte l'interlocuteur dans
+    # la boîte du joueur avancée d'1 px vers l'avant).
+    marchands = {'Ectoplasma': ((128, 160), 176), 'Corboss': ((328, 136), 152), 'Mimiqui': ((536, 160), 176)}
+    for name, (point, front) in marchands.items():
         character = next(c for c in entities['MapChars'] if c['EntName'] == name)
         npc = character['serializationLoc']
         assert character['serializationDir'] == 0, f"{name} doit regarder vers la clientèle"
-        approach = [
-            (x, y) for x, y in visited
-            if y >= npc['Y'] + 32
-            and max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
-            and free(x, y)
-        ]
-        assert approach, f"aucune case libre atteignable devant le comptoir de {name}"
+        assert (npc['X'], npc['Y']) == point, f"{name} mal replacé: {(npc['X'], npc['Y'])}"
+        assert npc['Y'] + 16 == front, f"{name} n'est pas collé à la face avant de son comptoir"
+        assert all(obstacles[gx][gy]['Tags']
+                   for gx in range(npc['X'] // 8, (npc['X'] + 15) // 8 + 1)
+                   for gy in range(npc['Y'] // 8, (npc['Y'] + 15) // 8 + 1)), f"{name} hors des cases de son comptoir"
+        contact = [(x, y) for (x, y) in visited
+                   if y == front and x < npc['X'] + 16 and x + 16 > npc['X'] and free(x, y)]
+        assert contact, f"aucune position de dialogue au sud du comptoir de {name}"
 
     # Le script réactive les collisions à l'entrée et conserve cette garantie
     # après la création du compagnon suiveur.

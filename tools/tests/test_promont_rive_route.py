@@ -11,17 +11,19 @@ def load_zone(name):
     return json.loads((ROOT / f'game/Data/Zone/{name}.json').read_text())['Object']['GroundMaps']
 
 
-def reachable_player_box(ground, start, goal):
+def reachable_player_box(ground, start, goal, min_x=12):
     obstacles = ground['obstacles']
     width, height = len(obstacles) * 8, len(obstacles[0]) * 8
 
     def free(x, y):
-        if x < 12 or y < 0 or x + 16 > width or y + 16 > height:
+        if x < min_x or y < 0 or x + 16 > width or y + 16 > height:
             return False
         return all(obstacles[gx][gy]['Tags'] == 0
                    for gx in range(x // 8, (x + 15) // 8 + 1)
                    for gy in range(y // 8, (y + 15) // 8 + 1))
 
+    if not free(*start):
+        return False
     seen = {start}; queue = [start]
     for x, y in queue:
         if goal(x, y): return True
@@ -45,20 +47,27 @@ def test_direct_promont_rive_route():
 
         assert prom in promont_maps and rive in reverie_maps
         assert f"GAME:EnterGroundMap('reverie','{rive}','pont')" in prom_script, f'{prom}: sortie droite incorrecte'
-        assert "aller('falaise_promontoire',meteo_reverie.CartePromontoire(),'entrance_plateau')" in rive_script, f'{rive}: retour ouest incorrect'
+        assert "aller('falaise_promontoire',meteo_reverie.CartePromontoire(),'rive_est')" in rive_script, f'{rive}: retour ouest incorrect'
         assert "pont_reverie_" not in prom_script and "pont_reverie_" not in rive_script, 'l’itinéraire repasse par la carte-pont redondante'
         prom_markers = {m['EntName']: m for m in prom_obj['Entities'][0]['Markers']}
         rive_markers = {m['EntName']: m for m in rive_obj['Entities'][0]['Markers']}
         assert 'pont' in rive_markers, f'{rive}: marqueur pont absent'
+        assert rive_markers['pont']['Collider'] == {'X': 8, 'Y': 288, 'Width': 16, 'Height': 16}, f'{rive}: arrivée du pont à son extrémité ouest'
         assert 'entrance_plateau' in prom_markers, f'{prom}: marqueur de retour absent'
-        # PassageReseau est ajouté par Init à droite du sentier; vérifier ses coordonnées.
-        assert "installer_sortie(map,'PassageReseau',464, 232, 8, 64)" in prom_script
+        assert 'rive_est' in prom_markers, f'{prom}: marqueur d’arrivée depuis la Rive absent'
+        assert prom_markers['rive_est']['Collider'] == {'X': 616, 'Y': 272, 'Width': 16, 'Height': 16}, f'{prom}: arrivée de la Rive à l’extrémité est du pont'
+        # PassageReseau est ajouté par Init à l’extrémité du pont; vérifier ses coordonnées.
+        assert "installer_sortie(map,'PassageReseau',632, 256, 8, 64)" in prom_script
         prom_start = prom_markers.get('entrance', prom_markers['Main_Entrance_Marker'])['Collider']
         rive_start = rive_markers['pont']['Collider']
         assert reachable_player_box(prom_obj, (prom_start['X'], prom_start['Y']),
-                                    lambda x, y: x + 16 > 464 and x < 472 and y + 16 > 232 and y < 296), f'{prom}: sortie droite inaccessible'
+                                    lambda x, y: x + 16 > 632 and x < 640 and y + 16 > 256 and y < 320), f'{prom}: extrémité du pont inaccessible'
         assert reachable_player_box(rive_obj, (rive_start['X'], rive_start['Y']),
-                                    lambda x, y: x >= 560 and 180 < y < 330), f'{rive}: sentier vers l’est inaccessible'
+                                    lambda x, y: x >= 560 and 180 < y < 330, min_x=0), f'{rive}: plateau vers l’est inaccessible'
+        # Retour complet : depuis le plateau de la Rive, traverser le pont et
+        # atteindre le déclencheur Ouest à son extrémité.
+        assert reachable_player_box(rive_obj, (560, 240),
+                                    lambda x, y: x < 8 and 248 < y < 376, min_x=0), f'{rive}: retour au déclencheur ouest inaccessible'
         assert not any(g['EntName'] == 'Est' for g in rive_obj['Entities'][0]['GroundObjects']), f'{rive}: sortie droite non désirée'
 
 
