@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Contrôles statiques du marché noir ; ne remplace pas l'essai dans PMDO."""
+from collections import deque
+import json
+import struct
+from pathlib import Path
+import sys
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import render_ground_moteur as renderer
+GROUND = ROOT / 'game/Data/Ground/reverie_marche_noir.rsground'
+MUSIC = ROOT / 'game/Content/Music/Shady Shop.ogg'
+REFERENCE = ROOT / 'tools/tests/fixtures/marche-noir-sol-reference.png'
+BASE_OBSTACLES = ROOT / 'tools/tests/fixtures/marche-noir-obstacles-base.json'
+
+
+def test_market_music_and_walkable_route() -> None:
+    ground = json.loads(GROUND.read_text(encoding='utf-8-sig'))['Object']
+    assert ground['AssetName'] == 'reverie_marche_noir'
+    assert ground['Music'] == 'Shady Shop.ogg'
+    assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
+
+    # Les caisses/barils et les ombres des quatre zones annotées ont été
+    # retirés par les tuiles source; l'aperçu doit y correspondre au sol propre.
+    removed_layers = {'Correction Ombres Caisses', 'Fond des caisses', 'Caisses complètes'}
+    assert not (removed_layers & {layer['Name'] for layer in ground['Layers']})
+    assert struct.unpack_from('<i', (ROOT / 'game/Content/Tile/Destiny_reverie_marche_noir.tile').read_bytes(), 0)[0] == 8
+    rendered, orphan_cells = renderer.rendu(renderer.prepare(ground), 0)
+    assert orphan_cells == 0
+    reference = Image.open(REFERENCE).convert('RGBA')
+    assert reference.size == rendered.size == (672, 448)
+    actual = np.asarray(rendered)
+    clean = np.asarray(reference)
+    mask = np.zeros((448, 672), dtype=bool)
+    sx, sy = 862 / 672, 578 / 448
+    ellipses = (
+        (112.5, 416.0, 64.0, 56.0),
+        (778.0, 322.0, 136.0, 86.0),
+        (165.5, 520.5, 133.0, 64.0),
+        (769.5, 517.0, 112.0, 101.0),
+    )
+    for gx in range(84):
+        for gy in range(56):
+            px, py = (gx * 8 + 4) * sx, (gy * 8 + 4) * sy
+            if any(((px-cx)/rx)**2 + ((py-cy)/ry)**2 <= 1 for cx,cy,rx,ry in ellipses):
+                mask[gy*8:(gy+1)*8, gx*8:(gx+1)*8] = True
+    assert np.array_equal(actual[mask], clean[mask]), 'les zones marquées doivent correspondre au sol propre sans caisses/ombres'
+    before = json.loads(BASE_OBSTACLES.read_text(encoding='utf-8'))
+    expected_obstacles = json.loads(json.dumps(before['obstacles']))
+    for gx in range(36, 48):
+        expected_obstacles[gx][18]['Tags'] = 1
+    for gx in (19, 20):
+        for gy in range(37, 44):
+            expected_obstacles[gx][gy]['Tags'] = 0
+    brazier_footprints = (
+        (range(30, 34), range(19, 22)),
+        (range(50, 54), range(19, 22)),
+        (range(29, 34), range(43, 46)),
+        (range(50, 55), range(43, 46)),
+    )
+    for xs, ys in brazier_footprints:
+        for gx in xs:
+            for gy in ys:
+                expected_obstacles[gx][gy]['Tags'] = 1
+    assert ground['obstacles'] == expected_obstacles, 'seuls les pieds des braseros, le comptoir et l’ancienne pile doivent être corrigés'
+    assert all(ground['obstacles'][gx][gy]['Tags'] for gx in range(9, 23) for gy in range(16, 22)), 'comptoir gauche traversable'
+    assert all(ground['obstacles'][gx][gy]['Tags'] for gx in range(36, 48) for gy in range(16, 19)), 'comptoir central traversable'
+    assert all(ground['obstacles'][gx][gy]['Tags'] for gx in range(61, 74) for gy in range(16, 22)), 'comptoir droit traversable'
+    assert all(not ground['obstacles'][gx][gy]['Tags'] for gx in (19, 20) for gy in range(37, 44)), 'collision invisible après retrait de la pile'
+    for xs,ys in brazier_footprints:
+        assert all(ground['obstacles'][gx][gy]['Tags'] for gx in xs for gy in ys), 'pied de brasero traversable'
+    for xs in (range(23, 29), range(55, 61)):
+        assert all(ground['obstacles'][gx][gy]['Tags'] for gx in xs for gy in range(35, 46)), 'tronc/pilier traversable'
+    reference_alpha = np.asarray(Image.open(REFERENCE).convert('RGBA'))[:,:,3]
+    for gx in range(84):
+        for gy in range(56):
+            if np.all(reference_alpha[gy*8:(gy+1)*8,gx*8:(gx+1)*8] == 0):
+                assert ground['obstacles'][gx][gy]['Tags'], f'cellule dans le vide noir non bloquée: {(gx,gy)}'
+
+    # Verrouille des points sentinelles du rendu : murs, deux comptoirs et pilier
+    # doivent bloquer ; l'arène centrale doit rester praticable.
+    for x, y in ((336, 8), (120, 168), (552, 168), (184, 296), (648, 224)):
+        assert ground['obstacles'][x // 8][y // 8]['Tags'], f"obstacle traversable à {(x, y)}"
+    assert ground['obstacles'][336 // 8][224 // 8]['Tags'] == 0
+
+    # L’ancienne pile sud-ouest ayant été retirée, son ancienne collision
+    # invisible doit également être libérée (vérifiée ci-dessus).
+    fouinar = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Fouinar')
+    assert fouinar['serializationLoc'] == {'X': 232, 'Y': 336}
+
+    # L'étal d'Ectoplasma a été décalé d'une cellule vers la droite : le
+    # personnage et les deux rangées du comptoir doivent rester alignés.
+    ectoplasma = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Ectoplasma')
+    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 138}
+    counter_layer = next(layer for layer in ground['Layers'] if layer['Name'] == 'Premier plan')
+    counter = counter_layer['Tiles']
+    for y in (19, 20):
+        assert not counter[10][y]['Layers']
+        assert counter[22][y]['Layers'], f"comptoir d'Ectoplasma non décalé à droite (rangée {y})"
+
+    # La grille d'obstacles est en cellules de 8 px ; on modélise le joueur
+    # par une boîte de 16 × 16 px et on vérifie le raccord entrée -> retour.
+    obstacles = ground['obstacles']
+    width, height = len(obstacles), len(obstacles[0])
+    entities = ground['Entities'][0]
+    blocks = [
+        (obj['Collider']['X'], obj['Collider']['Y'],
+         obj['Collider']['Width'], obj['Collider']['Height'])
+        for obj in entities['GroundObjects'] if not obj['Passable']
+    ]
+
+    def free(x: int, y: int) -> bool:
+        if not (0 <= x <= width * 8 - 16 and 0 <= y <= height * 8 - 16):
+            return False
+        for gx in range(x // 8, (x + 15) // 8 + 1):
+            for gy in range(y // 8, (y + 15) // 8 + 1):
+                if obstacles[gx][gy]['Tags']:
+                    return False
+        return not any(
+            x < bx + bw and x + 16 > bx and y < by + bh and y + 16 > by
+            for bx, by, bw, bh in blocks
+        )
+
+    markers = {marker['EntName']: marker for marker in entities['Markers']}
+    start = (markers['entrance']['Collider']['X'], markers['entrance']['Collider']['Y'])
+    finish = (markers['retour']['Collider']['X'], markers['retour']['Collider']['Y'])
+    assert free(*start) and free(*finish)
+    visited = {start}
+    queue = deque([start])
+    while queue:
+        x, y = queue.popleft()
+        for dx, dy in ((8, 0), (-8, 0), (0, 8), (0, -8)):
+            point = (x + dx, y + dy)
+            if point not in visited and free(*point):
+                visited.add(point)
+                queue.append(point)
+    assert finish in visited, 'le passage entre les deux marqueurs est bloqué'
+
+    # Vérifie aussi que chaque personnage reste approchable dans une portée
+    # conservatrice de 24 px (modèle de dialogue, à confirmer en jeu).
+    for character in entities['MapChars']:
+        npc = character['serializationLoc']
+        close_enough = any(
+            max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
+            for x, y in visited
+        )
+        assert close_enough, f"personnage inaccessible : {character['EntName']}"
+
+
+if __name__ == '__main__':
+    test_market_music_and_walkable_route()
+    print('OK : musique et raccord entrée-sortie (contrôle statique uniquement).')

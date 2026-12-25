@@ -695,9 +695,9 @@ namespace RogueEssence.Script
         /// First the base game's table is applied
         /// then each mod adds on top of it
         /// </summary>
+        /// <param name="assignVar"></param>
         /// <param name="loadPath"></param>
         /// <param name="importpath"></param>
-        /// <returns></returns>
         /// <exception cref="InvalidDataException"></exception>
         private void ModLayerTable(string assignVar, string loadPath, string importpath)
         {
@@ -720,8 +720,10 @@ namespace RogueEssence.Script
                 string modulePath = GetModulePath(PathMod.HardMod(mod.Path, SCRIPT_PATH), Path.Join(mod.Namespace, loadPath));
                 if (modulePath != null)
                 {
-                    object[] ret = LoadLuaModule(modulePath, String.Format("{0}.{1}", mod.Namespace, importpath));
-                    if (ret.Length == 0 || ret[0] is not LuaTable)
+                    // Refresh map state on each entry (PMDO 0.8.14); retain Destiny UTF-8 paths.
+                    LuaFunction mapChunk = LuaState.LoadString(ReadUtf8ScriptBytes(modulePath), "@" + modulePath);
+                    object[] ret = mapChunk.Call(String.Format("{0}.{1}", mod.Namespace, importpath));
+                    if (ret == null || ret.Length == 0 || ret[0] is not LuaTable)
                         throw new InvalidDataException(String.Format("Script did not load a table at mod '{0}'", modulePath));
                     LuaTable tbl2 = (LuaTable)ret[0];
                     addmeta.Call(tbl, tbl2);
@@ -1356,7 +1358,7 @@ namespace RogueEssence.Script
         /// Use this to clean up the traces left behind by a zone package.
         /// Also collects garbages.
         /// </summary>
-        /// <param name="zoneassetname"></param>
+        /// <param name="mapassetname"></param>
         public void CleanDungeonMapScript(string mapassetname)
         {
             RunString(@"

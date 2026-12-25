@@ -51,6 +51,8 @@ jobs:
           python-version: '3.12'
       - name: Install validation dependency
         run: python -m pip install -r tools/requirements-validation.txt
+      - name: Check Destiny 0.9.0 and PMDO 0.8.14
+        run: python tools/check_088.py
       - name: Run complete sequential validation suite
         run: python tools/run_full_validation.py
       - name: Validate source tree
@@ -188,8 +190,8 @@ jobs:
       - name: Upload Windows ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: PMDO-Destiny-0.8.7-Windows-x64
-          path: dist/PMDO-Destiny-0.8.7-Windows-x64.zip
+          name: PMDO-Destiny-0.9.0-Windows-x64
+          path: dist/PMDO-Destiny-0.9.0-Windows-x64.zip
           if-no-files-found: error
 
   release:
@@ -215,9 +217,9 @@ jobs:
             data=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
             [ "$(jq -r '.head_sha' <<<"$data")" = "$TARGET" ]
             [ "$(jq -r '.name' <<<"$data")" = 'Build Windows' ]
-            [ "$(jq -r '.head_branch' <<<"$data")" = 'main' ]
+            [ "$(jq -r '.head_branch' <<<"$data")" = 'wip/reverie-integration-kingambit-cafe' ]
             [ "$(jq -r '.head_repository.full_name' <<<"$data")" = "$GITHUB_REPOSITORY" ]
-            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')" = "$TARGET" ]
+            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/wip/reverie-integration-kingambit-cafe" --jq '.object.sha')" = "$TARGET" ]
             if [ "$(jq -r '.status' <<<"$data")" = completed ]; then break; fi
             echo "Build Windows en cours : attente ${attempt}/90"
             sleep 20
@@ -238,7 +240,7 @@ jobs:
       - name: Download the verified Windows build
         uses: actions/download-artifact@v4
         with:
-          name: PMDO-Destiny-0.8.7-Windows-x64
+          name: PMDO-Destiny-0.9.0-Windows-x64
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: release-artifact
@@ -251,7 +253,7 @@ jobs:
         run: |
           set -euo pipefail
           new_ver="${TAG#v}"
-          mv release-artifact/PMDO-Destiny-0.8.7-Windows-x64.zip "release-artifact/PMDO-Destiny-Windows-x64-${new_ver}.zip"
+          mv release-artifact/PMDO-Destiny-0.9.0-Windows-x64.zip "release-artifact/PMDO-Destiny-Windows-x64-${new_ver}.zip"
           asset="release-artifact/PMDO-Destiny-Windows-x64-${new_ver}.zip"
           unzip -tq "$asset" > /dev/null
           sha256sum "$asset" > "${asset}.sha256"

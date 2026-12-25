@@ -1,0 +1,30 @@
+{
+  "sheet": "Destiny_Pont_Suspendu",
+  "tileSize": 8,
+  "columns": 48,
+  "rows": 16,
+  "west": {
+    "source": [
+      0,
+      0,
+      24,
+      16
+    ],
+    "destination": [
+      56,
+      27
+    ]
+  },
+  "east": {
+    "source": [
+      24,
+      0,
+      24,
+      16
+    ],
+    "destination": [
+      0,
+      27
+    ]
+  }
+}

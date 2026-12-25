@@ -1,0 +1,207 @@
+{
+  "interieurs": {
+    "Structure Kingambit": {
+      "salles": [
+        "Dojo Kingambit",
+        "Sanctuaire"
+      ],
+      "acces": "Rêverie Town → Dojo Kingambit → Sanctuaire"
+    }
+  },
+  "cartes": [
+    [
+      "Rêverie Town",
+      2,
+      2,
+      "archives/carte_WaterfallVillageCapital.png",
+      "Grand escalier nord : Grande Guilde. Ophélie : accès au Défilé."
+    ],
+    [
+      "Carrefour des falaises",
+      1,
+      2,
+      "archives/carte_carrefour_falaises_reverie.png",
+      "Remplace le carrefour de Rêverie. Nord : Daycliff. Est : ville. Sud : Sablefin. Ouest proposé : sentier boisé."
+    ],
+    [
+      "Daycliff",
+      1,
+      1,
+      "day_jour.png",
+      "Falaise de la maison du partenaire."
+    ],
+    [
+      "Sablefin",
+      1,
+      3,
+      "ambiances/jour.webp",
+      "Grotte ouest vers le Passage Aquatique. Chemin sud vers le ponton."
+    ],
+    [
+      "Ponton V5",
+      1,
+      4,
+      "quai/jour-fleuri.webp",
+      "Retour par la grotte nord. Les voyages de Lokhlass restent verrouillés au début."
+    ],
+    [
+      "Passage Aquatique",
+      0,
+      3,
+      "full/passage_aquatique_fond.png",
+      "Accès au donjon depuis la grotte ouest. Illustration : carte du fond du donjon."
+    ],
+    [
+      "Promontoire",
+      3,
+      2,
+      "v5O_jour.png",
+      "Retour vers le centre à l’ouest. Descente vers les Lacets à aménager avec l’escalier PMU."
+    ],
+    [
+      "Rive est",
+      4,
+      2,
+      "rive_jour.png",
+      "Arrivée par le pont V5. Le sentier continue à l’est : destination à définir."
+    ],
+    [
+      "Défilé",
+      2,
+      3,
+      "Atelier/6.webp",
+      "Accès par Ophélie, près d’Arbok. Vers le marché à l’autre extrémité."
+    ],
+    [
+      "Marché noir V2",
+      3,
+      3,
+      "marche.webp",
+      "Défilé à l’ouest, Lacets au sud. 13 Pokémon."
+    ],
+    [
+      "Lacets",
+      4,
+      3,
+      "Atelier/7.webp",
+      "Route entre le marché et le Promontoire, avec Séviper et Gloupti."
+    ],
+    [
+      "Structure Kingambit",
+      3,
+      1,
+      "dojo8/V7-Jour.webp",
+      "Bâtiment de Rêverie Town. Vue intérieure : hall du dojo. Le passage nord mène au sanctuaire, à l’arène et aux reliques."
+    ],
+    [
+      "Sentier boisé",
+      0,
+      2,
+      "archives/carte_sentier_boise_reverie.png",
+      "Entre le carrefour des falaises et l’étang du Doyen."
+    ],
+    [
+      "Étang du Doyen",
+      0,
+      1,
+      "etangdudoyen_jour.webp",
+      "Fin de promenade par le sentier boisé. Retour par le même chemin."
+    ],
+    [
+      "Grande Guilde",
+      2,
+      1,
+      "grande_guilde_jour.png",
+      "Depuis Rêverie Town, monter le grand escalier nord pour rejoindre directement la Grande Guilde."
+    ],
+    [
+      "Zone du réveil",
+      0,
+      4,
+      "zrv2_zone_reveil_jour.png",
+      "Raccord à Sablefin proposé, sous réserve des événements du scénario."
+    ]
+  ],
+  "liaisons": [
+    {
+      "de": "Rêverie Town",
+      "vers": "Carrefour des falaises",
+      "proposition": true
+    },
+    {
+      "de": "Carrefour des falaises",
+      "vers": "Daycliff",
+      "proposition": true
+    },
+    {
+      "de": "Carrefour des falaises",
+      "vers": "Sablefin",
+      "proposition": true
+    },
+    {
+      "de": "Sablefin",
+      "vers": "Ponton V5",
+      "proposition": false
+    },
+    {
+      "de": "Sablefin",
+      "vers": "Passage Aquatique",
+      "proposition": false
+    },
+    {
+      "de": "Rêverie Town",
+      "vers": "Promontoire",
+      "proposition": false
+    },
+    {
+      "de": "Rêverie Town",
+      "vers": "Défilé",
+      "proposition": false
+    },
+    {
+      "de": "Défilé",
+      "vers": "Marché noir V2",
+      "proposition": false
+    },
+    {
+      "de": "Marché noir V2",
+      "vers": "Lacets",
+      "proposition": false
+    },
+    {
+      "de": "Lacets",
+      "vers": "Promontoire",
+      "proposition": false
+    },
+    {
+      "de": "Rêverie Town",
+      "vers": "Structure Kingambit",
+      "proposition": false
+    },
+    {
+      "de": "Promontoire",
+      "vers": "Rive est",
+      "proposition": true
+    },
+    {
+      "de": "Carrefour des falaises",
+      "vers": "Sentier boisé",
+      "proposition": true
+    },
+    {
+      "de": "Sentier boisé",
+      "vers": "Étang du Doyen",
+      "proposition": true
+    },
+    {
+      "de": "Rêverie Town",
+      "vers": "Grande Guilde",
+      "proposition": false
+    },
+    {
+      "de": "Zone du réveil",
+      "vers": "Sablefin",
+      "proposition": true
+    }
+  ]
+}

@@ -56,6 +56,8 @@ end
 
 local function appliquer_portes(map)
   carte_active = map or (_ZONE ~= nil and _ZONE.CurrentGround or carte_active)
+  local moment = require('destiny.meteo_reverie').Moment()
+  for i,nom in ipairs({'aube','crepuscule','nuit'}) do set_layer_visible(carte_active,i,moment==nom) end
   appliquer_porte_gauche(carte_active, etat_porte_gauche_ouverte())
   appliquer_porte_droite(carte_active, etat_porte_droite_ouverte())
 end
@@ -183,4 +185,18 @@ function dojo_kingambit.KingambitDojoNorthDoorRight_Action(obj, activator)
   franchir_porte_droite(activator)
 end
 
+function dojo_kingambit.AccesNord_Action(obj,hero)
+  if sortie_en_cours or (hero and hero.EntName~='PLAYER') then return end
+  UI:ResetSpeaker()
+  UI:BeginChoiceMenu('Quel passage emprunter ?',{'Arène de combat','Salle des reliques','Sanctuaire','Rester ici'},1,4)
+  UI:WaitForChoice()
+  local n=UI:ChoiceResult()
+  if n==1 then franchir_porte_gauche(hero)
+  elseif n==2 then franchir_porte_droite(hero)
+  elseif n==3 then
+    sortie_en_cours=true
+    GAME:FadeOut(false,20)
+    GAME:EnterGroundMap('reverie','dojo_kingambit_sanctuaire','entree_sud')
+  end
+end
 return dojo_kingambit

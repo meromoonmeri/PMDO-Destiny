@@ -11,14 +11,14 @@ def sha256(path):
         for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
     return h.hexdigest()
 def inspect(package):
-    required=['Destiny.exe','Base/PathParams.xml','Data/StartParams.xml','Data/Universal.json','Data/Misc/Index.json','Data/Misc/MonsterFeature.json','Data/Misc/Rarity.json','Content/Chara/index.idx','Content/Portrait/index.idx','CREDITS.md','SOURCE_LOCK.json','PREUVES_ORIGINE_HUMAINE.md','VALIDATION_PMDO_0813.md']
+    required=['Destiny.exe','Base/PathParams.xml','Data/StartParams.xml','Data/Universal.json','Data/Misc/Index.json','Data/Misc/MonsterFeature.json','Data/Misc/Rarity.json','Content/Chara/index.idx','Content/Portrait/index.idx','CREDITS.md','SOURCE_LOCK.json','PREUVES_ORIGINE_HUMAINE.md','VALIDATION_PMDO_0814.md']
     missing=[rel for rel in required if not (package/rel).is_file() or (package/rel).stat().st_size==0]
     grounds=sorted(p.name for p in (ROOT/'game/Data/Ground').glob('*.rsground'))
     missing+=['Data/Ground/'+name for name in grounds if not (package/'Data/Ground'/name).is_file()]
     errors=[]
     if not missing:
         lock=json.loads((package/'SOURCE_LOCK.json').read_text(encoding='utf-8-sig'))
-        if lock.get('game_version')!='0.8.13':errors.append('Version moteur attendue 0.8.13')
+        if lock.get('game_version')!='0.8.14':errors.append('Version moteur attendue 0.8.14')
         if sha256(package/'CREDITS.md')!=sha256(ROOT/'CREDITS.md'):errors.append('Crédits différents du dépôt validé')
         with (package/'Destiny.exe').open('rb') as executable:
             if executable.read(2)!=b'MZ':errors.append('Signature PE absente')

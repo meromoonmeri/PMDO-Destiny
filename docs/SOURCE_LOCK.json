@@ -1,17 +1,17 @@
 {
   "project": "PMDO-Destiny",
-  "game_version": "0.8.13",
+  "game_version": "0.8.14",
   "git_lfs": false,
   "submodules": false,
   "sources": {
     "PMDC": {
       "repository": "https://github.com/PMDCollab/PMDC",
-      "commit": "c704ff453942d4223fc79847a8fa4739e30c2885"
+      "commit": "08b9193eff63df2149d19d98640fb204b83f1e98"
     },
     "PMDODump": {
       "repository": "https://github.com/audinowho/PMDODump",
-      "commit": "da4cbfed32107391f5efdc3bb0bc8b17009b39fa",
-      "tag": "v0.8.13"
+      "commit": "0e2a315a52a203baa4588a110b7dab347f760b61",
+      "tag": "v0.8.14"
     },
     "DumpAsset": {
       "repository": "https://github.com/audinowho/DumpAsset",
@@ -21,7 +21,7 @@
   "former_submodules": [
     {
       "status": " ",
-      "commit": "39a66d458f0a29a068586db2a9ecfa567d108549",
+      "commit": "3ec9ea2ae048de78ead14bb5c18d9ce8c60fda81",
       "path": "RogueEssence"
     },
     {
@@ -76,11 +76,11 @@
     },
     {
       "status": " ",
-      "commit": "a3869ec8f451ada25efdb453b85281fd098c1671",
+      "commit": "24bfc02d43d11ad67fb7a67dbd7e877039cd0d2f",
       "path": "RogueEssence/RogueElements"
     }
   ],
   "quest_uuid": "746CBBCD-426F-5419-A735-D50248440935",
   "title_source_sha256": "ab78c9bad3b00fa2d63bfe76b64fa9bc91c4bf4518399c253828d36c254977c2",
-  "destiny_migration_note": "PMDO 0.8.13 fusionné à trois versions avec les modifications Destiny ; validation et compilation consignées séparément. Le numéro du moteur est distinct de celui de la release Destiny."
+  "destiny_migration_note": "Candidat moteur 0.8.14. Base DumpAsset 0.8.13 conservée, adaptation ciblée de ReviveState. Compilation et tests en jeu à confirmer."
 }

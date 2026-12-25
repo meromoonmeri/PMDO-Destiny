@@ -36,6 +36,12 @@
 "BagEffect": true,
 "ItemStates": [
 {
+"$type": "PMDC.Dungeon.ReviveState, PMDC",
+"HPNumerator": 1,
+"HPDenominator": 1,
+"ChangeTo": "seed_plain"
+},
+{
 "$type": "PMDC.Dungeon.EdibleState, PMDC"
 },
 {
@@ -239,9 +245,7 @@
 "Value": {
 "$type": "PMDC.Dungeon.AutoReviveEvent, PMDC",
 "AskToUse": true,
-"DefaultYes": false,
-"HPFraction": 1,
-"ChangeTo": "seed_plain"
+"DefaultYes": false
 }
 }
 ],

@@ -140,7 +140,7 @@ def main() -> None:
     # Distribuer les attributions et leurs limites avec le jeu, pas seulement sur GitHub.
     shutil.copy2(ROOT / 'CREDITS.md', publish_dir / 'CREDITS.md')
     for notice in ('AUTEUR_ET_LECTURE_TECHNIQUE.md', 'PREUVES_ORIGINE_HUMAINE.md',
-                   'VALIDATION_PMDO_0813.md', 'SOURCE_LOCK.json', 'SOURCES.md'):
+                   'VALIDATION_PMDO_0814.md', 'SOURCE_LOCK.json', 'SOURCES.md'):
         shutil.copy2(ROOT / 'docs' / notice, publish_dir / notice)
     shutil.copy2(ROOT / 'docs' / 'reverie-cartes-edition.md', publish_dir / 'CALQUES_REVERIE.md')
     shutil.copy2(ROOT / 'docs' / 'reverie-planches-propres.md', publish_dir / 'PLANCHES_REVERIE.md')
@@ -167,7 +167,7 @@ def main() -> None:
         'Destiny.exe', 'Base/PathParams.xml', 'Content/UI/Title.png',
         'MISE_A_JOUR_GUILDE.md',
         'CREDITS.md', 'AUTEUR_ET_LECTURE_TECHNIQUE.md', 'PREUVES_ORIGINE_HUMAINE.md',
-        'VALIDATION_PMDO_0813.md', 'SOURCE_LOCK.json', 'SOURCES.md',
+        'VALIDATION_PMDO_0814.md', 'SOURCE_LOCK.json', 'SOURCES.md',
         'Content/Particle/Destiny080_Mega_Eclipse.dir',
         'Content/Sound/Battle/Destiny080_Mega_Evolution.ogg',
         'Data/Script/destiny/mega_animation_080.lua', 'LICENCE_MEGA_STONES.txt',
@@ -203,7 +203,7 @@ def main() -> None:
             if bad:
                 raise SystemExit(f'ZIP integrity failure: {bad}')
         print(f'ZIP verified: {archive} ({archive.stat().st_size / 1048576:.1f} MiB)')
-        versioned_archive = dist / 'PMDO-Destiny-0.8.7-Windows-x64.zip'
+        versioned_archive = dist / 'PMDO-Destiny-0.9.0-Windows-x64.zip'
         shutil.copy2(archive, versioned_archive)
         with zipfile.ZipFile(versioned_archive) as zf:
             bad = zf.testzip()

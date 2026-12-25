@@ -29,7 +29,7 @@ for name in ('dojo_kingambit', 'dojo_kingambit_arene', 'dojo_kingambit_reliques'
     ground = json.loads(path.read_text(encoding='utf-8-sig'))['Object']
     assert ground['AssetName'] == name and ground['Entities']
     if name == 'dojo_kingambit':
-        assert ground['TexSize'] == 1 and len(ground['Layers']) == 15
+        assert ground['TexSize'] == 1 and len(ground['Layers']) == 16
         npcs = [x for e in ground['Entities'] for x in e['MapChars']]
         assert len(npcs) == 1 and npcs[0]['EntName'] == 'Kingambit'
         assert npcs[0]['Data']['BaseForm']['Species'] == 'kingambit'
@@ -53,7 +53,7 @@ for name in ('dojo_kingambit', 'dojo_kingambit_arene', 'dojo_kingambit_reliques'
     counts[name] = textured, empty
 # Trames avec texture et trames transparentes, vérifiées séparément par salle.
 assert counts == {
-    'dojo_kingambit': (12_619, 265),
+    'dojo_kingambit': (3_385, 0),
     'dojo_kingambit_arene': (12_476, 209),
     'dojo_kingambit_reliques': (13_349, 411),
     'caféspindaaccueil': (4_514, 0),

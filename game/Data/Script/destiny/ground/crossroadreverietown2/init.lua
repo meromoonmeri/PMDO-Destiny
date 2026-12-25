@@ -36,7 +36,13 @@ local function entrer()
   GAME:FadeIn(20)
   SOUND:PlayBGM("Wigglytuff's Guild.ogg", true)
 end
-function crossroadreverietown2.Enter(map) entrer() end
+function crossroadreverietown2.Enter(map)
+ local hero=CH('PLAYER')
+ if not hero then entrer(); return end
+ local p=hero.Position
+ local marker=p.Y<100 and 'entree_falaise' or (p.Y>800 and 'entree_plage' or 'entree_ville')
+ GAME:EnterGroundMap('reverie','carrefour_falaises_reverie',marker)
+end
 function crossroadreverietown2.GameLoad(map) meteo_reverie.Appliquer(map); entrer() end
 function crossroadreverietown2.Update(map, time)
   if SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MomentScenario ~= nil

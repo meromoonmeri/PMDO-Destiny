@@ -13,8 +13,9 @@ idx = json.loads((GAME / "Data/Zone/index.idx").read_text(encoding="utf-8-sig"))
 assert z == idx == ["dojo_kingambit_arene", "dojo_kingambit_reliques"]
 
 acc = json.loads((GAME / "Data/Ground/dojo_kingambit.rsground").read_text(encoding="utf-8-sig"))["Object"]
-assert len(acc["Layers"]) == 15
-assert [acc["Layers"][i]["Visible"] for i in range(8, 14)] == [True, False, False, True, False, False]
+assert len(acc["Layers"]) == 16
+# La texture du sol Ossatueur a été intégrée en deuxième calque; les six calques de verrous suivent donc à partir de l’index 9.
+assert [acc["Layers"][i]["Visible"] for i in range(9, 15)] == [True, False, False, True, False, False]
 
 for room in ("dojo_kingambit_arene", "dojo_kingambit_reliques"):
     g = json.loads((GAME / f"Data/Ground/{room}.rsground").read_text(encoding="utf-8-sig"))["Object"]
@@ -22,4 +23,4 @@ for room in ("dojo_kingambit_arene", "dojo_kingambit_reliques"):
 
 os.chdir(ROOT)
 run(ROOT / "tools/tests/test_dojo_kingambit_complexe.lua", ROOT)
-print("PASS complexe Dojo Kingambit : zone, 3 GroundMaps, 15+9+9 calques et simulation Lua validés.")
+print("PASS complexe Dojo Kingambit : zone, 3 GroundMaps, 16+9+9 calques et simulation Lua validés.")

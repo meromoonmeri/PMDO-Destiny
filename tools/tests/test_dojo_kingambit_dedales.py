@@ -120,7 +120,7 @@ def dungeon():
 
 def ground():
     expected = {
-        'dojo_kingambit': ('Kingambit_Accueil_Natif',768,576,15),
+        'dojo_kingambit': ('Kingambit_Accueil_Natif',768,576,16),
         'dojo_kingambit_arene': ('Kingambit_Arene_Natif',768,576,9),
         'dojo_kingambit_reliques': ('Kingambit_Reliques_Natif',768,576,9),
     }
@@ -130,7 +130,13 @@ def ground():
         assert s==g['TexSize']*8 and len(layers)==count and len(layers[0]['Tiles'])*s==w and len(layers[0]['Tiles'][0])*s==h
         refs=list(references(layers)); refs1=[(x,y) for b,x,y in refs if b==sheet]
         assert refs1 and set(refs1)==tiles.keys()
-        if name.startswith('dojo_kingambit'):
+        if name=='dojo_kingambit':
+            assert any(l['Name']=='Texture du sol Ossatueur' for l in layers)
+            assert all(len({f['Sheet'] for f in a['Frames']}-{'',sheet,'Kingambit_Ossatueur_Floor'})==0
+                       for l in layers for col in l['Tiles'] for c in col for a in c['Layers'])
+            assert any(f['Sheet']=='Kingambit_Ossatueur_Floor' for l in layers for col in l['Tiles']
+                       for c in col for a in c['Layers'] for f in a['Frames'])
+        elif name.startswith('dojo_kingambit'):
             assert all(len({f['Sheet'] for f in a['Frames']}-{'',sheet})==0 for l in layers for col in l['Tiles']
                        for c in col for a in c['Layers'])
         if originals:
@@ -151,13 +157,13 @@ def ground():
     markers=acc['Entities'][0]['Markers'];assert markers[3]['EntName']=='RetourDedalesMarker'
     p=markers[3]['Collider']; x,y=p['X'],p['Y']
     assert (x,y)==(376,336) and all(not acc['obstacles'][a][b]['Tags'] for a in (47,48) for b in (42,43))
-    assert [l['Visible'] for l in acc['Layers'][8:14]] == [True,False,False,True,False,False]
+    assert [l['Visible'] for l in acc['Layers'][9:15]] == [True,False,False,True,False,False]
     kaito=acc['Entities'][0]['MapChars'][0]['Collider']
     assert (kaito['X'],kaito['Y'],kaito['Width'],kaito['Height'])==(376,184,16,16)
     for x in (364,376,388):
         assert all(not acc['obstacles'][a][b]['Tags'] for a in range(x//8,(x+15)//8+1) for b in (32,33,34))
     assert kaito['Y']+kaito['Height'] < 270-40
-    print('PASS complexe Kingambit : échelles natives, tuiles résolues, 15/9/9 calques, portes et retour.')
+    print('PASS complexe Kingambit : échelles natives, tuiles résolues, 16/9/9 calques, portes et retour.')
 
 
 def trap():
