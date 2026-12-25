@@ -14,4 +14,4 @@ Six tests `pytest` passent sur le candidat : rendu et références des cartes Ri
 
 ## Validation encore requise avant publication
 
-L’essai PMDO a chargé `rive_est_reverie_jour` et exécuté l’entrée de carte, mais la capture après transition reste noire. L’affichage jouable des cartes, la traversée réelle vers le Promontoire et l’accès en jeu aux marchands du Marché noir ne sont donc **pas confirmés**. Le build Windows autonome et son smoke test ne sont pas encore exécutés pour ce candidat. Ne pas créer/taguer une release publique 0.9.4 avant ces validations et l’autorisation de redistribution documentée.
+L’essai PMDO a chargé `rive_est_reverie_jour` et exécuté l’entrée de carte, mais la capture après transition reste noire. L’affichage jouable des cartes, la traversée réelle vers le Promontoire et l’accès en jeu aux marchands du Marché noir ne sont donc **pas confirmés**. Le build Windows et son smoke test doivent être vérifiés sur le run Actions du SHA exact avant toute publication. Ne pas créer/taguer une release publique 0.9.4 avant ces validations gameplay et l’autorisation de redistribution documentée.
