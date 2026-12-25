@@ -20,6 +20,12 @@ BASE_OBSTACLES = ROOT / 'tools/tests/fixtures/marche-noir-obstacles-base.json'
 def test_market_music_and_walkable_route() -> None:
     ground = json.loads(GROUND.read_text(encoding='utf-8-sig'))['Object']
     assert ground['AssetName'] == 'reverie_marche_noir'
+    # RogueEssence ne se contente pas des Tags : chaque case doit avoir son
+    # rectangle Bounds sérialisé comme sur WaterfallVillageCapital.
+    for gx, column in enumerate(ground['obstacles']):
+        for gy, cell in enumerate(column):
+            assert cell.get('Bounds') == {'X': gx * 8, 'Y': gy * 8, 'Width': 8, 'Height': 8}, (gx, gy)
+            assert cell.get('Tags') in (0, 1)
     assert ground['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
 
@@ -50,6 +56,9 @@ def test_market_music_and_walkable_route() -> None:
     assert np.array_equal(actual[mask], clean[mask]), 'les zones marquées doivent correspondre au sol propre sans caisses/ombres'
     before = json.loads(BASE_OBSTACLES.read_text(encoding='utf-8'))
     expected_obstacles = json.loads(json.dumps(before['obstacles']))
+    for gx, column in enumerate(expected_obstacles):
+        for gy, cell in enumerate(column):
+            cell['Bounds'] = {'X': gx * 8, 'Y': gy * 8, 'Width': 8, 'Height': 8}
     for gx in range(36, 48):
         expected_obstacles[gx][18]['Tags'] = 1
     for gx in (19, 20):
@@ -89,7 +98,13 @@ def test_market_music_and_walkable_route() -> None:
     # L’ancienne pile sud-ouest ayant été retirée, son ancienne collision
     # invisible doit également être libérée (vérifiée ci-dessus).
     fouinar = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Fouinar')
-    assert fouinar['serializationLoc'] == {'X': 232, 'Y': 336}
+    assert fouinar['serializationLoc'] == {'X': 152, 'Y': 336}, 'Fouinar doit être replacé hors du pilier sud-ouest'
+    fx, fy = fouinar['serializationLoc']['X'], fouinar['serializationLoc']['Y']
+    assert all(not ground['obstacles'][gx][gy]['Tags']
+               for gx in range(fx // 8, (fx + 15) // 8 + 1)
+               for gy in range(fy // 8, (fy + 15) // 8 + 1)), 'Fouinar doit apparaître sur quatre cellules libres'
+    scene = (ROOT / 'game/Data/Script/destiny/souterrain_scene.lua').read_text(encoding='utf-8')
+    assert "if hero then hero.CollisionDisabled=false end" in scene, 'les collisions du joueur doivent être réactivées à l’entrée'
 
     # L'étal d'Ectoplasma a été décalé d'une cellule vers la droite : le
     # personnage et les deux rangées du comptoir doivent rester alignés.
@@ -111,6 +126,15 @@ def test_market_music_and_walkable_route() -> None:
          obj['Collider']['Width'], obj['Collider']['Height'])
         for obj in entities['GroundObjects'] if not obj['Passable']
     ]
+    # Les MapChars immobiles du marché ont aussi leur boîte de collision;
+    # leur ancien alignement fermait le passage vers Mimiqui.
+    for character in entities['MapChars']:
+        if character.get('CollisionDisabled'):
+            continue
+        loc = character['serializationLoc']
+        collider = character.get('Collider', {'X': 0, 'Y': 0, 'Width': 16, 'Height': 16})
+        blocks.append((loc['X'] + collider['X'], loc['Y'] + collider['Y'],
+                       collider['Width'], collider['Height']))
 
     def free(x: int, y: int) -> bool:
         if not (0 <= x <= width * 8 - 16 and 0 <= y <= height * 8 - 16):
@@ -139,15 +163,40 @@ def test_market_music_and_walkable_route() -> None:
                 queue.append(point)
     assert finish in visited, 'le passage entre les deux marqueurs est bloqué'
 
-    # Vérifie aussi que chaque personnage reste approchable dans une portée
-    # conservatrice de 24 px (modèle de dialogue, à confirmer en jeu).
-    for character in entities['MapChars']:
+    # Les deux protagonistes ont un départ libre à l'entrée; leurs boîtes de
+    # 16x16 ne doivent ni commencer dans un obstacle ni pouvoir traverser un
+    # comptoir (la grille moteur est la même pour héros et compagnon).
+    assert free(*start) and free(start[0] + 16, start[1])
+    assert (start[0] + 16, start[1]) in visited
+
+    # Le trio du tapis ne doit plus condamner l'accès à Mimiqui.
+    expected_crowd = {'Roublenard': (397, 189), 'Scorvol': (426, 219), 'Tenefix': (397, 251)}
+    for name, point in expected_crowd.items():
+        actor = next(c for c in entities['MapChars'] if c['EntName'] == name)
+        assert (actor['serializationLoc']['X'], actor['serializationLoc']['Y']) == point
+
+    # Chaque marchand se tient côté intérieur, face au joueur. Au moins une
+    # position 16x16 atteignable permet de lui parler côté public, au sud du
+    # comptoir, sans pénétrer dans les cases bloquées ni traverser un autre NPC.
+    for name in ('Ectoplasma', 'Corboss', 'Mimiqui'):
+        character = next(c for c in entities['MapChars'] if c['EntName'] == name)
         npc = character['serializationLoc']
-        close_enough = any(
-            max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
-            for x, y in visited
-        )
-        assert close_enough, f"personnage inaccessible : {character['EntName']}"
+        assert character['serializationDir'] == 0, f"{name} doit regarder vers la clientèle"
+        approach = [
+            (x, y) for x, y in visited
+            if y >= npc['Y'] + 32
+            and max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
+            and free(x, y)
+        ]
+        assert approach, f"aucune case libre atteignable devant le comptoir de {name}"
+
+    # Le script réactive les collisions à l'entrée et conserve cette garantie
+    # après la création du compagnon suiveur.
+    scene = (ROOT / 'game/Data/Script/destiny/souterrain_scene.lua').read_text(encoding='utf-8')
+    assert 'hero.CollisionDisabled=false' in scene
+    assert 'partner.CollisionDisabled=false' in scene
+    from executer_lua import run
+    run(ROOT / 'tools/tests/test_marche_noir_runtime.lua', ROOT)
 
 
 if __name__ == '__main__':

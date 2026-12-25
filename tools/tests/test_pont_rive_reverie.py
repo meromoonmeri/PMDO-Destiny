@@ -43,8 +43,9 @@ def test_pont_rive_animation_and_corridors():
         for stem in (f'pont_reverie_{amb}', f'rive_est_reverie_{amb}'):
             obj = charge(stem)
             is_rive = stem.startswith('rive_est_')
-            # Rive Est includes both the path and a 4-cell bridge foreground overlay.
-            assert len(obj['Layers']) == (4 if is_rive else 2)
+            # The mirrored Rive has its own mirrored land, road, bridge and
+            # foreground layers; Pont remains the two-layer transition map.
+            assert len(obj['Layers']) == (6 if is_rive else 2)
             sea, terrain = obj['Layers'][:2]
             path_layer = next((l for l in obj['Layers'] if l['Name'] == 'Chemin Promontoire'), None)
             foreground = next((l for l in obj['Layers'] if l['Name'] == 'Pont Avant-plan'), None)
@@ -64,39 +65,53 @@ def test_pont_rive_animation_and_corridors():
                 path_cells = [(x, y) for x, col in enumerate(path_layer['Tiles'])
                               for y, cell in enumerate(col) if cell.get('Layers')]
                 assert 330 <= len(path_cells) <= 370
-                assert min(x for x, _ in path_cells) >= 23 and max(x for x, _ in path_cells) == 79
-                assert min(y for _, y in path_cells) == 26
-                assert max(y for _, y in path_cells) == 36
+                assert min(x for x, _ in path_cells) == 16 and max(x for x, _ in path_cells) == 79
+                assert min(y for _, y in path_cells) == 30
+                assert max(y for _, y in path_cells) == 39
             animated_cells = 0
+            sea_cells = set()
             for x, column in enumerate(sea['Tiles']):
                 for y, cell in enumerate(column):
                     sublayers = cell.get('Layers') or []
                     if not sublayers:
                         continue
+                    sea_cells.add((x, y))
                     animated_cells += 1
                     assert len(sublayers) == 1 and len(sublayers[0]['Frames']) == 12
                     assert sublayers[0]['FrameLength'] == 8
-                    assert all(frame['Sheet'] == f'Destiny_Promontoire_{bank}'
-                               for frame in sublayers[0]['Frames'])
-            assert animated_cells == 1075
+                    expected_sheet = f'Destiny_rive_est_reverie_{amb}' if is_rive else f'Destiny_Promontoire_{bank}'
+                    assert all(frame['Sheet'] == expected_sheet for frame in sublayers[0]['Frames'])
+            reference_sea = {(x, y) for x, col in enumerate(ref_anim['Tiles'])
+                             for y, cell in enumerate(col) if cell.get('Layers')}
+            if is_rive:
+                expected_sea = {(79 - x, y) for x, y in reference_sea}
+                assert sea_cells == expected_sea, 'la mer animée doit être le miroir exact du Promontoire'
+                assert animated_cells == 1075
+            else:
+                assert sea_cells == reference_sea
             # Le fond visuel statique a été dégagé pour montrer ciel, nuages
             # défilants et étoiles animées des mêmes ressources que Promontoire.
             assert all(not terrain['Tiles'][x][y].get('Layers')
                        for x in range(80) for y in range(19))
             bg_layers = obj['Background']['Layers']
             indexes = [entry['BG']['BGAnim']['AnimIndex'] for entry in bg_layers]
-            assert indexes[0] == f'FALAISE_PROMONTOIRE_{bank.upper()}_CIEL'
-            assert indexes[-1] == f'FALAISE_PROMONTOIRE_{bank.upper()}_NUAGES_HORIZON'
-            assert bg_layers[-1]['BG']['BGMovement']['X'] == -2
+            suffix = '_RIVE_EST' if is_rive else ''
+            assert indexes[0] == f'FALAISE_PROMONTOIRE_{bank.upper()}_CIEL{suffix}'
+            assert indexes[-1] == f'FALAISE_PROMONTOIRE_{bank.upper()}_NUAGES_HORIZON{suffix}'
+            west_cloud = next(entry['BG'] for entry in ref['Background']['Layers']
+                              if 'NUAGES_HORIZON' in entry['BG']['BGAnim']['AnimIndex'])
+            expected_cloud_x = -west_cloud['BGMovement']['X'] if is_rive else west_cloud['BGMovement']['X']
+            assert bg_layers[-1]['BG']['BGMovement']['X'] == expected_cloud_x
             assert bg_layers[-1]['BG']['RepeatX'] is True
             if amb in ('aube', 'crepuscule', 'nuit'):
-                assert f'FALAISE_PROMONTOIRE_{bank.upper()}_ETOILES' in indexes
+                assert f'FALAISE_PROMONTOIRE_{bank.upper()}_ETOILES{suffix}' in indexes
             for entry in bg_layers:
                 name = entry['BG']['BGAnim']['AnimIndex']
                 assert (ROOT / f'game/Content/BG/{name}.dir').is_file()
 
             # Les références de tuiles de l'animation sont toutes résolues.
-            atlas = ROOT / f'game/Content/Tile/Destiny_Promontoire_{bank}.tile'
+            atlas_sheet = f'Destiny_rive_est_reverie_{amb}' if is_rive else f'Destiny_Promontoire_{bank}'
+            atlas = ROOT / 'game/Content/Tile' / f'{atlas_sheet}.tile'
             tile_size, valid = slots(atlas)
             assert tile_size == 8
             refs = {(f['TexLoc']['X'], f['TexLoc']['Y'])
