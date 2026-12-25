@@ -177,21 +177,26 @@ def build_mirrored_sea(west_obj: dict, east_layers: dict, reader, adder, sheet: 
     return {"Name": west["Name"], "Layer": west["Layer"], "Visible": west["Visible"], "Tiles": tiles}
 
 
-def build_mirrored_terrain(west_layer: dict, path_cells: set[tuple[int, int]], reader, adder, sheet: str):
+def build_mirrored_terrain(west_layer: dict, path_cells: set[tuple[int, int]], west_extension: dict, reader, adder, sheet: str):
     mirror_tiles = [[{"Layers": []} for _ in range(MAP_H)] for _ in range(MAP_W)]
     road_tiles = [[{"Layers": []} for _ in range(MAP_H)] for _ in range(MAP_W)]
     for sx in range(MAP_W):
         for y in range(MAP_H):
             source_cell = west_layer["Tiles"][sx][y]
             base_x = MAP_W - 1 - sx
-            road_x = MAP_W - 1 - sx - 8
+            road_x = MAP_W - 1 - sx
             if (sx, y) in path_cells:
-                # Clear the old path on mirrored terrain; lay the same tile
-                # strip back 8 cells to meet the East bridge.
-                if 0 <= road_x < MAP_W:
-                    road_tiles[road_x][y] = flipped_cell(source_cell, reader, adder, sheet)
+                # Keep the full mirror of the original Promontory path.
+                road_tiles[road_x][y] = flipped_cell(source_cell, reader, adder, sheet)
             else:
                 mirror_tiles[base_x][y] = flipped_cell(source_cell, reader, adder, sheet)
+    # The West map has a separate path continuation from x=48 to the bridge.
+    # Mirror it too, so East's path reaches the left bridge and the far map edge.
+    for sx in range(MAP_W):
+        for y in range(MAP_H):
+            cell = west_extension["Tiles"][sx][y]
+            if cell.get("Layers"):
+                road_tiles[MAP_W - 1 - sx][y] = flipped_cell(cell, reader, adder, sheet)
     mirror = {**copy.deepcopy(west_layer), "Name": MIRROR_LAYER, "Tiles": mirror_tiles}
     road = {"Name": PATH_LAYER, "Layer": 0, "Visible": True, "Tiles": road_tiles}
     return mirror, road
@@ -265,11 +270,18 @@ def build_all() -> None:
         reader = pm.SheetReader(ROOT / "game/Content/Tile" / f"Destiny_Promontoire_{bank}.tile")
 
         sea = build_mirrored_sea(west, east_layers, reader, adder, sheet)
-        land, road = build_mirrored_terrain(west_layers["01_Promontoire_Terrain"], path_cells, reader, adder, sheet)
+        extension = west_layers.get("Sentier vers le pont Rive Est")
+        if extension is None:
+            raise RuntimeError("Le pont/sentier de la Falaise doit être construit avant la Rive Est")
+        land, road = build_mirrored_terrain(west_layers["01_Promontoire_Terrain"], path_cells, extension, reader, adder, sheet)
         bridge = layer_from_image(bridge_image(renderer, east, bridge_mask), BRIDGE_LAYER, sheet, adder)
         reader.close()
 
-        base = east_layers["Terrain"]
+        base = copy.deepcopy(east_layers["Terrain"])
+        # These one-frame white surf stamps sit above the animated sea and look frozen.
+        # Remove their overlays; the 12-frame animated sea remains underneath.
+        for x in (1, 2, 5, 6, 9, 10, 13, 14, 17):
+            base["Tiles"][x][50] = {"Layers": []}
         front = east_layers.get("Pont Avant-plan", {"Name": "Pont Avant-plan", "Layer": 0,
                 "Visible": True, "Tiles": [[{"Layers": []} for _ in range(MAP_H)] for _ in range(MAP_W)]})
         east["Background"] = mirror_background(west)

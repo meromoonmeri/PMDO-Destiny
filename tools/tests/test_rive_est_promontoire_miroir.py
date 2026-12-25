@@ -28,7 +28,15 @@ def test_les_quatre_rives_est_reprennent_promontoire_et_pont():
         assert "Chemin Promontoire" in layers
         assert "Pont Rive Est" in layers
         assert _active(layers["Promontoire (miroir)"]) > 2000
-        assert _active(layers["Chemin Promontoire"]) == 261
+        road = layers["Chemin Promontoire"]
+        assert _active(road) >= 320
+        road_x = [x for x, col in enumerate(road["Tiles"]) for cell in col if cell.get("Layers")]
+        assert min(road_x) == 18 and max(road_x) == 79
         assert _active(layers["Pont Rive Est"]) > 100
+        # Static one-frame foam stamps were removed from the underlay; live sea animation remains.
+        for x in (1, 2, 5, 6, 9, 10, 13, 14, 17):
+            assert not layers["Terrain"]["Tiles"][x][50].get("Layers")
+            frames = layers["00_Mer_Sharpedo_Animes"]["Tiles"][x][50]["Layers"][0]["Frames"]
+            assert len(frames) == 12
         assert any("FALAISE_PROMONTOIRE" in layer.get("BG", {}).get("BGAnim", {}).get("AnimIndex", "")
                    for layer in obj["Background"].get("Layers", []))
