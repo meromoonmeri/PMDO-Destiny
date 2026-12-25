@@ -134,12 +134,13 @@ def flipped_cell(cell: dict, reader, adder, sheet: str) -> dict:
     return result
 
 
-def build_mirrored_sea(west_obj: dict, east_layers: dict, reader, adder, sheet: str) -> dict:
+def build_mirrored_sea(west_obj: dict, reader, adder, sheet: str) -> dict:
     west = next(layer for layer in west_obj["Layers"] if layer["Name"].startswith("00_Mer"))
-    old = east_layers["00_Mer_Sharpedo_Animes"]["Tiles"]
     source = west["Tiles"]
+    # Strict horizontal mirror: do not keep extra east-side water stamps that
+    # have no counterpart on Promontoire (most visibly in the night variant).
     active = {(x, y) for x in range(MAP_W) for y in range(MAP_H)
-              if old[x][y].get("Layers") or source[MAP_W - 1 - x][y].get("Layers")}
+              if source[MAP_W - 1 - x][y].get("Layers")}
     safe_cache: dict[int, int] = {}
 
     def safe_x(row: int, preferred: int) -> int:
@@ -271,7 +272,7 @@ def build_all() -> None:
         adder = animation.AjoutTuiles(old_entries)
         reader = pm.SheetReader(ROOT / "game/Content/Tile" / f"Destiny_Promontoire_{bank}.tile")
 
-        sea = build_mirrored_sea(west, east_layers, reader, adder, sheet)
+        sea = build_mirrored_sea(west, reader, adder, sheet)
         if "Sentier vers le pont Rive Est" not in west_layers:
             raise RuntimeError("Le pont/sentier de la Falaise doit être construit avant la Rive Est")
         land = build_mirrored_terrain(west_layers["01_Promontoire_Terrain"], path_cells, reader, adder, sheet)

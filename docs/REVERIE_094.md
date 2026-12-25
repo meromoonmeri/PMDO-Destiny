@@ -10,7 +10,7 @@
 
 ## Contrôles automatisés
 
-Cinq tests `pytest` passent sur le candidat : rendu et références des cartes Rive Est/Promontoire dans les quatre ambiances, chemin/pont, animations de mer, contrôles statiques du Marché noir et position de la lune nocturne. Un contrat Lua exécuté avec doubles confirme la réactivation des collisions joueur/partenaire à l’entrée. Ces contrôles ne remplacent pas une partie jouée dans PMDO.
+Six tests `pytest` passent sur le candidat : rendu et références des cartes Rive Est/Promontoire dans les quatre ambiances, miroir exact de la mer animée, chemin/pont, contrôles statiques du Marché noir et position de la lune nocturne. Un contrat Lua exécuté avec doubles confirme la réactivation des collisions joueur/partenaire à l’entrée. Ces contrôles ne remplacent pas une partie jouée dans PMDO.
 
 ## Validation encore requise avant publication
 

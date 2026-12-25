@@ -56,8 +56,11 @@ def main() -> None:
 
         clouds = [entry['BG'] for entry in obj['Background']['Layers']
                   if 'NUAGES_HORIZON' in entry['BG']['BGAnim']['AnimIndex']]
-        assert len(clouds) == 1
-        assert clouds[0]['RepeatX'] and clouds[0]['BGMovement']['X'] == -2
+        west = json.loads((ROOT / f'game/Data/Ground/falaise_promontoire_{amb}.rsground').read_text(encoding='utf-8-sig'))['Object']
+        west_clouds = [entry['BG'] for entry in west['Background']['Layers']
+                       if 'NUAGES_HORIZON' in entry['BG']['BGAnim']['AnimIndex']]
+        assert len(clouds) == len(west_clouds) == 1
+        assert clouds[0]['RepeatX'] and clouds[0]['BGMovement']['X'] == -west_clouds[0]['BGMovement']['X']
 
     # Confirm visible image changes, not just metadata: animated sea phase and
     # scrolling cloud layer both alter the rendered frame.
