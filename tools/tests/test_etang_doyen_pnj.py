@@ -2,8 +2,8 @@
 """Étang du Doyen : peuplement selon l'ambiance (etangdudoyen_scene.lua).
 
 - Régime « draco » (jour, crépuscule) : Dracoloss sur la plateforme centrale
-  (376,224), Lougarok forme Jour au point vert (272,416) — forme
-  Crépusculaire (2) à la toute première arrivée de jour — Mentali au point
+  (376,224), Lougarok forme Jour au point vert (272,416) le jour, forme
+  Crépusculaire (2) au crépuscule — Mentali au point
   bleu (460,424).
 - Première arrivée : cinématique unique (gardes, partenaire, Dracoloss qui
   atterrit en volant / Mélotic qui émerge de l'eau), puis chaque PNJ raconte
@@ -40,7 +40,7 @@ def main() -> None:
     for espece in ('dragonite', 'milotic', 'lycanroc', 'espeon', 'umbreon'):
         assert f"'{espece}'" in txt, espece
         assert (MONSTER / f'{espece}.json').exists(), espece
-    assert 'forme_vert = 2' in txt and "amb == 'jour' and not premiere_terminee()" in txt
+    assert 'forme_vert = 2' in txt and "amb == 'crepuscule' then forme_vert = 2" in txt  # Crépuscule (2) au crépuscule, Jour (0) le jour
     assert "'lycanroc', 1" in txt  # forme Nuit (régime melotic)
     # Cinématique de première arrivée + histoires quotidiennes.
     assert 'scene.JouerPremiereVisite(map' in txt

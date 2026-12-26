@@ -191,10 +191,10 @@ function scene.PeuplementDoyen(map, amb)
     local d = poser('Doyen_Draco', 'dragonite', 0, Gender.Genderless, 'Dracoloss', POSTES.plateforme)
     if d ~= nil then pcall(function() d.HideShadow = false end) end
     scene.AppliquerOndes(map, false)
-    -- À la toute première arrivée de jour, le garde du point vert est
-    -- encore en forme Crépusculaire ; il reprend sa forme Jour ensuite.
+    -- Forme du garde vert selon l'ambiance : Jour (0) le jour,
+    -- Crépusculaire (2) au crépuscule ; aube/nuit : forme Nuit (1) ci-dessous.
     local forme_vert = 0
-    if amb == 'jour' and not premiere_terminee() then forme_vert = 2 end
+    if amb == 'crepuscule' then forme_vert = 2 end
     poser('Doyen_Lougarok', 'lycanroc', forme_vert, Gender.Male, 'Lougarok', POSTES.vert)
     poser('Doyen_Mentali', 'espeon', 0, Gender.Male, 'Mentali', POSTES.bleu)
   else
@@ -524,8 +524,8 @@ function scene.JouerPremiereVisite(map, amb)
   pcall(function() hero.CollisionDisabled = true end)
   pcall(function() AI:DisableCharacterAI(partenaire) end)
 
-  -- Le Doyen attend son entrée : Dracoloss au nord de l'étang, Mélotic
-  -- sous la surface devant la plateforme, ondes masquées pour l'instant.
+  -- Le Doyen attend son entrée : Dracoloss au nord, Mélotic sous la
+  -- surface devant la plateforme, ondes masquées pour l'instant.
   if reg == 'melotic' then
     pcall(function() GROUND:TeleportTo(doyen, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2], Direction.Down) end)
     pcall(function() doyen.HideShadow = true end)
@@ -541,10 +541,27 @@ function scene.JouerPremiereVisite(map, amb)
   pcall(function() GROUND:TeleportTo(partenaire, SCENE_PARTENAIRE[1], SCENE_PARTENAIRE[2], Direction.Up) end)
   pcall(function() GROUND:EntTurn(garde_vert, Direction.Down) end)
   pcall(function() GROUND:EntTurn(garde_bleu, Direction.Down) end)
+
+  -- Panoramique selon le guide PMDO : horizontal d'abord, puis vertical,
+  -- à vitesse constante (1 à 2 px/frame), sans dérive sur l'autre axe.
+  local function panoramique(x, y, vitesse)
+    local centre = {X = 376, Y = 336}
+    pcall(function() centre = GAME:GetCameraCenter() end)
+    vitesse = vitesse or 1.5
+    if x ~= centre.X then
+      GAME:MoveCamera(x, centre.Y, math.ceil(math.abs(x - centre.X) / vitesse), false)
+    end
+    if y ~= centre.Y then
+      GAME:MoveCamera(x, y, math.ceil(math.abs(y - centre.Y) / vitesse), false)
+    end
+  end
+
+  -- Ouverture : plan d'ensemble, fondu, puis la musique (c'est celle de
+  -- la carte, elle continuera ensuite sans jamais être coupée).
   GAME:MoveCamera(376, 336, 1, false)
   GAME:FadeIn(30)
   SOUND:PlayBGM('Luminous Spring.ogg', true)
-  GAME:WaitFrames(10)
+  GAME:WaitFrames(45)
 
   local function restaurer()
     UI:ResetSpeaker()
@@ -568,88 +585,70 @@ function scene.JouerPremiereVisite(map, amb)
   end
 
   local ok, err = pcall(function()
-    -- Accueil par les deux gardes.
+    -- Plan de l'accueil : la caméra descend pour garder les quatre
+    -- acteurs au-dessus de la boîte de dialogue. Les gardes se tournent
+    -- vers les visiteurs, désynchronisés de 2 frames.
+    panoramique(376, 400, 1.5)
     cinematique.RegarderGroupe({
       {garde_vert, hero, 0, 4},
-      {garde_bleu, hero, 4, 4},
-      {partenaire, garde_vert, 8, 4},
+      {garde_bleu, hero, 2, 4},
     })
     cinematique.Emote(garde_vert, 'exclaim', 'EVT_Emote_Exclaim')
-    if reg == 'melotic' then
-      dire_a(garde_vert, hero, 'Determined', 'Halte ! … Non, attendez. Ce sont les explorateurs de Réverie Town, pas des intrus.')
-    else
-      dire_a(garde_vert, hero, 'Determined', 'Halte-là ! Personne ne passe sans… Oh. Oh ! Ce sont les explorateurs de Réverie Town ?')
-    end
-    cinematique.Respirer(15)
-    if reg == 'melotic' then
-      dire_a(garde_bleu, hero, 'Happy', 'Bienvenue à l’Étang du Doyen. Le Maître vous attendait… à sa façon.')
-    else
-      dire_a(garde_bleu, hero, 'Happy', 'Bienvenue à l’Étang du Doyen, voyageurs. Vous cherchez le Maître, n’est-ce pas ?')
-    end
-    cinematique.Respirer(15)
-    if amb == 'jour' then
-      dire_a(partenaire, hero, 'Surprised', '(Son pelage a la couleur du crépuscule… Lougarok monte la garde depuis l’aube, on dirait.)')
-      cinematique.Respirer(10)
-    end
-    dire_a(partenaire, hero, 'Happy', 'C’est magnifique… On dirait que l’eau respire. Mais… où est le Doyen, au juste ?')
-    cinematique.Respirer(15)
-    if reg == 'melotic' then
-      dire_a(garde_vert, hero, 'Worried', 'Le Maître-Doyen est là. Enfin… presque. Il écoute l’eau avant de se montrer.')
-      cinematique.Respirer(10)
-      cinematique.Emote(garde_vert, 'sweatdrop', nil)
-      dire_a(garde_bleu, hero, 'Sigh', 'Regardez les ondes. L’étang va vous répondre.')
-    else
-      dire_a(garde_vert, hero, 'Worried', 'Le Maître-Doyen ? Euh… il est… très occupé à contempler l’horizon. Très fort.')
-      cinematique.Respirer(10)
-      cinematique.Emote(garde_vert, 'sweatdrop', nil)
-      dire_a(garde_bleu, hero, 'Sigh', 'Lougarok. Ne laisse pas les visiteurs imaginer qu’il s’est perdu dans le brouillard.')
-    end
-    cinematique.Respirer(15)
+    dire_a(garde_vert, hero, 'Determined', 'Halte ! …Pardon. On annonce les visiteurs avant d’entrer, ici.')
+    cinematique.Respirer(20)
+    dire_a(garde_bleu, hero, 'Happy', 'Laissez-le. Ce sont les explorateurs de Réverie, pas des curieux.')
+    cinematique.Respirer(20)
+    -- Le partenaire cherche le Doyen des yeux, puis demande.
+    cinematique.TournerGroupe({{partenaire, Direction.UpLeft, 0, 5}})
+    cinematique.Respirer(25)
+    cinematique.TournerGroupe({{partenaire, Direction.Up, 0, 4}})
+    dire_a(partenaire, hero, 'Normal', 'On vient voir le Grand Doyen. Il est… où, exactement ?')
+    cinematique.Respirer(20)
+    dire_a(garde_vert, hero, 'Worried', 'Le Maître ? Il était sur sa plateforme, il y a un instant…')
+    cinematique.Respirer(20)
+    dire_a(garde_bleu, hero, 'Sigh', 'Il est toujours là où on ne l’attend pas. Regardez bien.')
+    cinematique.Respirer(20)
 
-    -- Le Doyen paraît.
+    -- Le partenaire remarque l'arrivée ; le héros réagit un peu après,
+    -- moins fort que lui (un seul SFX, pour la première réaction).
+    executer_en_parallele({
+      function() cinematique.Emote(partenaire, 'notice', 'EVT_Emote_Exclaim') end,
+      function() GAME:WaitFrames(6) cinematique.Emote(hero, 'exclaim', nil) end,
+    })
     if reg == 'melotic' then
-      cinematique.Emote(partenaire, 'notice', 'EVT_Emote_Exclaim')
-      dire_a(partenaire, hero, 'Surprised', 'Les ondes ! Pas sur la plateforme… dans l’eau, juste devant elle. Quelque chose remonte !')
-      cinematique.Respirer(15)
-      cinematique.RegarderGroupe({
-        {partenaire, doyen, 0, 4},
-        {garde_vert, doyen, 4, 4},
-        {garde_bleu, doyen, 8, 4},
-      })
-      GAME:MoveCamera(348, 256, 36, false)
+      dire_a(partenaire, hero, 'Surprised', 'Là… devant la plateforme !')
+    else
+      dire_a(partenaire, hero, 'Surprised', 'Là-haut !')
+    end
+    cinematique.Respirer(20)
+    cinematique.RegarderGroupe({
+      {garde_vert, doyen, 0, 4},
+      {garde_bleu, doyen, 2, 4},
+      {partenaire, doyen, 6, 4},
+    })
+    cinematique.Respirer(20)
+
+    -- Le Doyen paraît : la caméra suit lentement son arrivée.
+    if reg == 'melotic' then
+      panoramique(348, 256, 2)
       SOUND:PlayBattleSE('DUN_Bubble')
       pcall(function() GROUND:Unhide(doyen_nom) end)
       pcall(function() GROUND:TeleportTo(doyen, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2], Direction.Down) end)
       scene.AppliquerOndes(map, true, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2])
-      GAME:WaitFrames(8)
+      cinematique.Respirer(20)
       SOUND:PlayBattleSE('DUN_Waterfall')
-      pcall(function() GROUND:MoveToPosition(doyen, POSTES.melotic[1], POSTES.melotic[2], false, 1) end)
+      pcall(function() GROUND:MoveToPosition(doyen, POSTES.melotic[1], POSTES.melotic[2], false, 0.5) end)
       cinematique.Emote(doyen, 'happy', nil)
-      GAME:WaitFrames(10)
       scene.PreparerNage(map, doyen)
-      cinematique.Respirer(15)
-      dire_a(partenaire, hero, 'Surprised', 'C’est… Mélotic ?! La Doyenne de l’étang en personne ?!')
-      cinematique.Respirer(10)
-      dire_a(doyen, hero, 'Happy', 'Vous avez entendu l’eau, petits voyageurs. Bienvenue chez moi.')
-      cinematique.Respirer(10)
-      dire_a(doyen, hero, 'Normal', 'Ici, les histoires des anciens sauvetages dorment sous la surface. Approchez quand vous voudrez : je vous en raconterai une nouvelle chaque jour.')
     else
-      cinematique.Emote(partenaire, 'notice', 'EVT_Emote_Exclaim')
-      dire_a(partenaire, hero, 'Surprised', 'Attendez… ce battement d’ailes, là-haut au-dessus des arbres ! Quelque chose descend vers la plateforme !')
-      cinematique.Respirer(15)
-      cinematique.RegarderGroupe({
-        {partenaire, doyen, 0, 4},
-        {garde_vert, doyen, 4, 4},
-        {garde_bleu, doyen, 8, 4},
-      })
       SOUND:PlayBattleSE('DUN_Fly')
       pcall(function() GROUND:Unhide(doyen_nom) end)
       pcall(function() GROUND:TeleportTo(doyen, SCENE_VOL_DEPART[1], SCENE_VOL_DEPART[2], Direction.Down) end)
       executer_en_parallele({
-        function() GAME:MoveCamera(376, 208, 30, false) end,
+        function() GAME:MoveCamera(376, 256, 96, false) end,
         function()
-          pcall(function() GROUND:MoveToPosition(doyen, 376, 160, false, 2.5) end)
-          pcall(function() GROUND:MoveToPosition(doyen, POSTES.plateforme[1], POSTES.plateforme[2], false, 1.5) end)
+          pcall(function() GROUND:MoveToPosition(doyen, 376, 152, false, 2) end)
+          pcall(function() GROUND:MoveToPosition(doyen, POSTES.plateforme[1], POSTES.plateforme[2], false, 1) end)
         end,
       })
       pcall(function() GROUND:CharSetAnim(doyen, 'Hop', false) end)
@@ -658,25 +657,21 @@ function scene.JouerPremiereVisite(map, amb)
       pcall(function() doyen.HideShadow = false end)
       pcall(function() GROUND:EntTurn(doyen, Direction.Down) end)
       cinematique.Emote(doyen, 'happy', nil)
-      cinematique.Respirer(15)
-      dire_a(partenaire, hero, 'Surprised', 'C’est lui ?! Le vrai Grand Doyen — Dracoloss en personne ?!')
-      cinematique.Respirer(10)
-      dire_a(doyen, hero, 'Happy', 'Lui-même, petit voyageur. Et vous arrivez juste à l’heure : l’étang vient de se réveiller.')
-      cinematique.Respirer(10)
-      dire_a(doyen, hero, 'Normal', 'Approchez quand vous voudrez. Ici, même les plus vieux sauvetages finissent en histoires à raconter au bord de l’eau.')
     end
-    cinematique.Respirer(15)
-    if reg == 'melotic' then
-      dire_a(garde_bleu, hero, 'Happy', 'Le Maître aime les nouveaux visages… et les oreilles qui écoutent l’eau.')
-      cinematique.Respirer(10)
-      dire_a(garde_vert, hero, 'Determined', 'Et Lougarok aime être le premier à vous accueillir. Même sous la lune.')
-    else
-      dire_a(garde_bleu, hero, 'Happy', 'Le Maître aime les nouveaux visages. Et Lougarok aime… faire semblant d’être impressionnant.')
-      cinematique.Respirer(10)
-      cinematique.Emote(garde_vert, 'sweatdrop', nil)
-      dire_a(garde_vert, hero, 'Angry', 'Eh ! Garde de l’étang, de jour comme de nuit —')
-      dire_a(partenaire, hero, 'Happy', '…ou de crépuscule ?')
-    end
+    cinematique.Respirer(30)
+    dire_a(doyen, hero, 'Happy', 'Me voici. Bien le bonjour, explorateurs.')
+    cinematique.Respirer(20)
+    dire_a(doyen, hero, 'Normal', 'Approchez quand vous voudrez.\nJ’ai toujours une histoire à raconter.')
+    cinematique.Respirer(20)
+
+    -- Retour au plan de l'accueil pour la chute.
+    panoramique(376, 400, 2)
+    dire_a(garde_bleu, hero, 'Happy', 'Le Maître aime les nouveaux visages.')
+    cinematique.Respirer(20)
+    dire_a(garde_vert, hero, 'Determined', 'Et moi, je garde l’entrée. De jour comme de nuit.')
+    cinematique.Respirer(20)
+    dire_a(partenaire, hero, 'Happy', 'On n’en doutait pas.')
+    cinematique.Respirer(20)
   end)
 
   if ok then
