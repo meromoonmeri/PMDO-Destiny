@@ -594,19 +594,20 @@ function scene.JouerPremiereVisite(map, amb)
       {garde_bleu, hero, 2, 4},
     })
     cinematique.Emote(garde_vert, 'exclaim', 'EVT_Emote_Exclaim')
-    dire_a(garde_vert, hero, 'Determined', 'Halte ! …Pardon. On annonce les visiteurs avant d’entrer, ici.')
+    dire_a(garde_vert, hero, 'Determined', 'Halte ! On ne passe pas sans se présenter !')
     cinematique.Respirer(20)
-    dire_a(garde_bleu, hero, 'Happy', 'Laissez-le. Ce sont les explorateurs de Réverie, pas des curieux.')
+    dire_a(garde_bleu, hero, 'Happy', 'Du calme. Ce sont les explorateurs de Réverie.')
     cinematique.Respirer(20)
     -- Le partenaire cherche le Doyen des yeux, puis demande.
     cinematique.TournerGroupe({{partenaire, Direction.UpLeft, 0, 5}})
     cinematique.Respirer(25)
     cinematique.TournerGroupe({{partenaire, Direction.Up, 0, 4}})
-    dire_a(partenaire, hero, 'Normal', 'On vient voir le Grand Doyen. Il est… où, exactement ?')
+    dire_a(partenaire, hero, 'Normal', 'Euh... on vient pour le Grand Doyen.\nIl est là ? Tu le vois, toi ?')
     cinematique.Respirer(20)
-    dire_a(garde_vert, hero, 'Worried', 'Le Maître ? Il était sur sa plateforme, il y a un instant…')
+    dire_a(garde_vert, hero, 'Worried', 'Le Maître ? Ben... il était là, il y a deux secondes...')
+    cinematique.Emote(garde_vert, 'sweatdrop', 'EVT_Emote_Sweatdrop')
     cinematique.Respirer(20)
-    dire_a(garde_bleu, hero, 'Sigh', 'Il est toujours là où on ne l’attend pas. Regardez bien.')
+    dire_a(garde_bleu, hero, 'Sigh', 'Il fait toujours ça. Attendez... le voilà.')
     cinematique.Respirer(20)
 
     -- Le partenaire remarque l'arrivée ; le héros réagit un peu après,
@@ -616,9 +617,9 @@ function scene.JouerPremiereVisite(map, amb)
       function() GAME:WaitFrames(6) cinematique.Emote(hero, 'exclaim', nil) end,
     })
     if reg == 'melotic' then
-      dire_a(partenaire, hero, 'Surprised', 'Là… devant la plateforme !')
+      dire_a(partenaire, hero, 'Surprised', 'Là ! Juste devant !')
     else
-      dire_a(partenaire, hero, 'Surprised', 'Là-haut !')
+      dire_a(partenaire, hero, 'Surprised', 'Là-haut... !')
     end
     cinematique.Respirer(20)
     cinematique.RegarderGroupe({
@@ -659,18 +660,18 @@ function scene.JouerPremiereVisite(map, amb)
       cinematique.Emote(doyen, 'happy', nil)
     end
     cinematique.Respirer(30)
-    dire_a(doyen, hero, 'Happy', 'Me voici. Bien le bonjour, explorateurs.')
+    dire_a(doyen, hero, 'Happy', 'Ah... vous voilà. Bonjour, les explorateurs.')
     cinematique.Respirer(20)
-    dire_a(doyen, hero, 'Normal', 'Approchez quand vous voudrez.\nJ’ai toujours une histoire à raconter.')
+    dire_a(doyen, hero, 'Normal', 'Repassez quand vous voulez... j’aurai une histoire pour vous.')
     cinematique.Respirer(20)
 
     -- Retour au plan de l'accueil pour la chute.
     panoramique(376, 400, 2)
-    dire_a(garde_bleu, hero, 'Happy', 'Le Maître aime les nouveaux visages.')
+    dire_a(garde_bleu, hero, 'Happy', 'Il aime bien les nouveaux visages, le Maître.')
     cinematique.Respirer(20)
-    dire_a(garde_vert, hero, 'Determined', 'Et moi, je garde l’entrée. De jour comme de nuit.')
+    dire_a(garde_vert, hero, 'Determined', 'Et moi je monte la garde. Jour, nuit... toujours là !')
     cinematique.Respirer(20)
-    dire_a(partenaire, hero, 'Happy', 'On n’en doutait pas.')
+    dire_a(partenaire, hero, 'Happy', '(Il a l’air tellement fier...)')
     cinematique.Respirer(20)
   end)
 
