@@ -25,7 +25,7 @@ SCENE = ROOT / 'game/Data/Script/destiny/etangdudoyen_scene.lua'
 GROUND = ROOT / 'game/Data/Ground/etangdudoyen_jour.rsground'
 MONSTER = ROOT / 'base/Data/Monster'
 POSTES_TERRESTRES = {'plateforme': (376, 224), 'vert': (272, 416), 'bleu': (460, 424),
-                     'scene_hero': (376, 456), 'scene_partenaire': (360, 464)}
+                     'scene_hero': (368, 448), 'scene_partenaire': (400, 448)}
 
 
 def libre(obs, x, y):
@@ -60,7 +60,7 @@ def main() -> None:
     assert txt.count('scene.SynchroniserDoyen(map') == 4  # définition + Init, Enter, GameLoad
     assert 'scene.PreparerNage(map, melo)' in txt  # nage réservée à Mélotic
     # Postes.
-    for x, y in list(POSTES_TERRESTRES.values()) + [(320, 272), (376, 96), (320, 288)]:
+    for x, y in list(POSTES_TERRESTRES.values()) + [(320, 272), (272, 72), (376, 168)]:
         assert f'{{{x}, {y}}}' in txt, (x, y)
     # Formes Lougarok : 0 = Midday, 1 = Midnight, 2 = Dusk (données PMDO).
     lyc = json.loads((MONSTER / 'lycanroc.json').read_text(encoding='utf-8-sig'))

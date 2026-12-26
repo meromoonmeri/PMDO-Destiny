@@ -503,7 +503,7 @@ end
 -- Mélotic émerge de l'eau devant elle (régime melotic). Sans partenaire
 -- présent, la scène est simplement différée à une prochaine visite.
 local SCENE_HERO = {368, 448}
-local SCENE_PARTENAIRE = {400, 456}
+local SCENE_PARTENAIRE = {400, 448}
 -- Le groupe avance ensuite vers la plateforme avant l'apparition du Doyen.
 local SCENE_AVANCE_HERO = {376, 384}
 local SCENE_AVANCE_PARTENAIRE = {408, 392}
