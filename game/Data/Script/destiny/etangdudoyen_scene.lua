@@ -8,7 +8,7 @@ local equipe_scene = require 'destiny.equipe_scene'
 local meteo_reverie = require 'destiny.meteo_reverie'
 
 local scene = {}
-local NOMS_DOYEN = {'Grand_Doyen', 'Doyen_Draco', 'Draco'}
+local NOMS_DOYEN = {'Grand_Doyen', 'Doyen_Draco', 'Doyen_Melotic', 'Draco'}
 
 local function each_list(col, fn)
   if col == nil then return end
@@ -93,6 +93,109 @@ function scene.PreparerNage(map, personnage, x, y, dir)
   return personnage
 end
 
+-- Peuplement du Doyen et de ses gardes selon l'ambiance : les variantes
+-- jour/crepuscule placent Dracoloss sur la plateforme centrale (marqueur
+-- centre_pierre) ; aube/nuit le remplacent par Melotic dans l'eau devant la
+-- plateforme (animation de nage des ondes). Les deux gardes changent avec le
+-- regime : point vert = Lougarok (forme Jour avec Dracoloss, forme Nuit avec
+-- Melotic), point bleu = Mentali avec Dracoloss, Noctali avec Melotic.
+local POSTES = {
+  plateforme = {376, 224},
+  melotic = {320, 272},
+  vert = {272, 416},
+  bleu = {460, 424},
+}
+
+local function regime_de(amb)
+  if amb == 'aube' or amb == 'nuit' then return 'melotic' end
+  return 'draco'
+end
+
+local function retirer_figurant(nom)
+  if CH(nom) ~= nil then pcall(function() GROUND:RemoveCharacter(nom) end) end
+end
+
+local function creer_figurant(map, nom, espece, forme, genre, surnom, x, y, dir)
+  local existant = CH(nom)
+  if existant ~= nil then
+    local forme_ok = true
+    local ok, bf = pcall(function() return existant.Data.BaseForm end)
+    if ok and bf ~= nil then
+      local ok2, sp = pcall(function() return bf.Species end)
+      local ok3, fm = pcall(function() return bf.Form end)
+      if ok2 and sp ~= espece then forme_ok = false end
+      if ok3 and fm ~= nil and fm ~= (forme or 0) then forme_ok = false end
+    end
+    if forme_ok then
+      pcall(function() GROUND:TeleportTo(existant, x, y, dir) end)
+      return existant
+    end
+    retirer_figurant(nom)
+    existant = nil
+  end
+  local data = RogueEssence.Dungeon.CharData()
+  data.BaseForm = RogueEssence.Dungeon.MonsterID(espece, forme or 0, 'normal', genre)
+  data.Level = 5
+  local acteur = RogueEssence.Ground.GroundChar(
+    data, RogueElements.Loc(x, y), dir or Direction.Down, nom)
+  if acteur.Data ~= nil and surnom ~= nil then acteur.Data.Nickname = surnom end
+  pcall(function() AI:DisableCharacterAI(acteur) end)
+  pcall(function() acteur:ReloadEvents() end)
+  local cible = map
+  if cible == nil and GAME.GetCurrentGround ~= nil then cible = GAME:GetCurrentGround() end
+  if cible ~= nil and cible.AddMapChar ~= nil then cible:AddMapChar(acteur) end
+  return acteur
+end
+
+function scene.PeuplementDoyen(map, amb)
+  if map == nil then return end
+  local reg = regime_de(amb)
+  local function poser(nom, espece, forme, genre, surnom, poste)
+    local ok, acteur = pcall(function()
+      return creer_figurant(map, nom, espece, forme, genre, surnom,
+        poste[1], poste[2], Direction.Down)
+    end)
+    if not ok then
+      print('[Destiny] etang, pose ' .. nom .. ' : ' .. tostring(acteur))
+      return nil
+    end
+    return acteur
+  end
+  if reg == 'draco' then
+    retirer_figurant('Doyen_Melotic')
+    local d = poser('Doyen_Draco', 'dragonite', 0, Gender.Genderless, 'Dracoloss', POSTES.plateforme)
+    if d ~= nil then pcall(function() d.HideShadow = false end) end
+    scene.AppliquerOndes(map, false)
+    poser('Doyen_Lougarok', 'lycanroc', 0, Gender.Male, 'Lougarok', POSTES.vert)
+    poser('Doyen_Mentali', 'espeon', 0, Gender.Male, 'Mentali', POSTES.bleu)
+  else
+    retirer_figurant('Doyen_Draco')
+    poser('Doyen_Melotic', 'milotic', 0, Gender.Female, 'Mélotic', POSTES.melotic)
+    poser('Doyen_Lougarok', 'lycanroc', 1, Gender.Male, 'Lougarok', POSTES.vert)
+    poser('Doyen_Mentali', 'umbreon', 0, Gender.Male, 'Noctali', POSTES.bleu)
+  end
+end
+
+function scene.AmbianceDeCarte(carte)
+  if carte ~= nil then
+    local amb = string.match(carte, 'etangdudoyen_(%a+)$')
+    if amb ~= nil then return amb end
+  end
+  return 'jour'
+end
+
+function scene.SynchroniserDoyen(map, amb)
+  scene.PeuplementDoyen(map, amb)
+  if regime_de(amb) == 'melotic' then
+    local melo = CH('Doyen_Melotic') or scene.TrouverDoyen()
+    if melo ~= nil then return scene.PreparerNage(map, melo) end
+    scene.AppliquerOndes(map, false)
+    return nil
+  end
+  scene.AppliquerOndes(map, false)
+  return CH('Doyen_Draco')
+end
+
 function scene.SynchroniserNageDoyen(map)
   local doyen = scene.TrouverDoyen()
   if doyen == nil then
@@ -111,7 +214,8 @@ function scene.InitCarte(map, amb, state)
       pcall(function() map:SetDestinyAmbiance(amb, false) end)
     end
   end
-  scene.SynchroniserNageDoyen(map)
+  state.ambiance = amb
+  scene.SynchroniserDoyen(map, amb)
   local hero = CH('PLAYER')
   if hero ~= nil and GAME ~= nil and GAME.GetPlayerPartyCount ~= nil and GAME:GetPlayerPartyCount() > 1 then
     local px, py = scene.PositionPartenaire(map, hero.Position.X, hero.Position.Y)
@@ -165,7 +269,7 @@ function scene.EnterCarte(map, carte, state)
   state.sortie_en_cours = false
   if scene.SynchroniserAmbiance(carte, state, false) then return end
   scene.RestaurerPassage(map, carte)
-  scene.SynchroniserNageDoyen(map)
+  scene.SynchroniserDoyen(map, scene.AmbianceDeCarte(carte))
   GAME:FadeIn(20)
   SOUND:PlayBGM('Luminous Spring.ogg', true)
 end
@@ -174,7 +278,7 @@ function scene.GameLoadCarte(map, amb, carte, state)
   scene.InitCarte(map, amb, state)
   if scene.SynchroniserAmbiance(carte, state, false) then return end
   scene.RestaurerPassage(map, carte)
-  scene.SynchroniserNageDoyen(map)
+  scene.SynchroniserDoyen(map, amb)
   GAME:FadeIn(20)
   SOUND:PlayBGM('Luminous Spring.ogg', true)
 end
