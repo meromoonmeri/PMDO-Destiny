@@ -53,6 +53,13 @@ def main() -> None:
         attendues = {b + SUFFIXE[amb] for b in BASES}
         assert sheets_des_layers(obj, (9, 10)) == attendues, (amb, sheets_des_layers(obj, (9, 10)))
         assert len(obj['Entities'][0].get('GroundObjects') or []) == 3, amb
+        # Filtre d'ambiance aussi sur les objets (tentes/panneau) : sheets *_FILTRE dédiées.
+        idx_attendus = tuple(b + SUFFIXE[amb] for b in ('Tent', 'Tent', 'Sign'))
+        idx_reels = tuple((g.get('ObjectAnim') or {}).get('AnimIndex')
+                            for g in obj['Entities'][0]['GroundObjects'])
+        assert idx_reels == idx_attendus, (amb, idx_reels)
+        for s in set(idx_attendus):
+            assert (ROOT / 'game/Content/Object' / f'{s}.dir').exists(), (amb, s)
         assert obj.get('Music') == 'Luminous Spring.ogg', amb
         noms = [m.get('EntName') for m in obj['Entities'][0].get('Markers') or []]
         assert noms == ['Main_Entrance_Marker', 'entrance', 'centre_pierre', 'grand_doyen'], (amb, noms)
