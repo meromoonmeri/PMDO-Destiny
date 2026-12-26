@@ -502,9 +502,12 @@ end
 -- paraît — Dracoloss descend en volant sur la plateforme (régime draco),
 -- Mélotic émerge de l'eau devant elle (régime melotic). Sans partenaire
 -- présent, la scène est simplement différée à une prochaine visite.
-local SCENE_HERO = {384, 448}
-local SCENE_PARTENAIRE = {352, 456}
-local SCENE_VOL_DEPART = {376, 96}
+local SCENE_HERO = {368, 448}
+local SCENE_PARTENAIRE = {400, 456}
+-- Le groupe avance ensuite vers la plateforme avant l'apparition du Doyen.
+local SCENE_AVANCE_HERO = {376, 384}
+local SCENE_AVANCE_PARTENAIRE = {408, 392}
+local SCENE_VOL_DEPART = {272, 72}
 -- Mélotic émerge devant la cascade, derrière (au nord de) la plateforme.
 local SCENE_EAU_DEPART = {376, 168}
 
@@ -561,8 +564,8 @@ function scene.JouerPremiereVisite(map, amb)
 
   -- Départ au bas de l'escalier (hors collider de sortie, y560) : le plan
   -- d'ouverture les fait monter à leur place. Gardes rapprochés du centre.
-  pcall(function() GROUND:TeleportTo(hero, 376, 512, Direction.Up) end)
-  pcall(function() GROUND:TeleportTo(partenaire, 352, 520, Direction.Up) end)
+  pcall(function() GROUND:TeleportTo(hero, 360, 512, Direction.Up) end)
+  pcall(function() GROUND:TeleportTo(partenaire, 392, 520, Direction.Up) end)
   pcall(function() GROUND:TeleportTo(garde_vert, 288, 408, Direction.Down) end)
   pcall(function() GROUND:TeleportTo(garde_bleu, 448, 408, Direction.Down) end)
 
@@ -665,16 +668,44 @@ function scene.JouerPremiereVisite(map, amb)
     })
     cinematique.Respirer(20)
 
+    -- Le groupe avance vers la plateforme : c'est en s'en approchant,
+    -- et en le remarquant, que le Doyen paraît (ombre puis arrivée).
+    executer_en_parallele({
+      function() pcall(function() GROUND:MoveToPosition(hero, SCENE_AVANCE_HERO[1], SCENE_AVANCE_HERO[2], false, 1) end) end,
+      function() pcall(function() GROUND:MoveToPosition(partenaire, SCENE_AVANCE_PARTENAIRE[1], SCENE_AVANCE_PARTENAIRE[2], false, 1) end) end,
+    })
+    cinematique.Respirer(10)
+
     -- Le Doyen paraît : la caméra suit lentement son arrivée.
     if reg == 'melotic' then
-      -- Émergence devant la cascade, derrière (au nord de) la plateforme :
-      -- Mélotic surgit de l'eau au pied des chutes et y reste, derrière
-      -- la plateforme, face au groupe (ondes actives au point d'émergence).
+      -- Approche en ombre dans l'eau sombre, puis émergence écumeuse
+      -- devant la cascade, derrière (au nord de) la plateforme : comme
+      -- si elle sortait de plonger, l'ombre glisse sous la surface
+      -- (ondes mobiles à l'ouest) jusqu'au pied des chutes.
       panoramique(376, 240, 2)
+      pcall(function() doyen.HideShadow = false end)
+      pcall(function() GROUND:TeleportTo(doyen, 296, 316, Direction.Down) end)
+      scene.AppliquerOndes(map, true, 296, 316)
+      -- L'ombre et les ondes avancent ensemble, par pas de téléportation
+      -- (un acteur caché ne se déplace pas avec MoveToPosition).
+      local tav = 0
+      while tav < 1 do
+        tav = math.min(1, tav + 0.02)
+        local ax = math.floor(296 + (SCENE_EAU_DEPART[1] - 296) * tav + 0.5)
+        local ay = math.floor(316 + (SCENE_EAU_DEPART[2] - 316) * tav + 0.5)
+        scene.AppliquerOndes(map, true, ax, ay)
+        pcall(function() GROUND:TeleportTo(doyen, ax, ay, Direction.Down) end)
+        GAME:WaitFrames(2)
+      end
       SOUND:PlayBattleSE('DUN_Bubble')
       pcall(function() GROUND:Unhide(doyen_nom) end)
       pcall(function() GROUND:TeleportTo(doyen, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2], Direction.Down) end)
-      scene.AppliquerOndes(map, true, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2])
+      -- Écume d'émergence : les ondes s'élargissent autour d'elle.
+      for _, decal in ipairs({0, 6, -6, 10, -10, 0}) do
+        scene.AppliquerOndes(map, true, SCENE_EAU_DEPART[1] + decal, SCENE_EAU_DEPART[2])
+        GAME:WaitFrames(3)
+      end
+      pcall(function() GROUND:CharSetAnim(doyen, 'Hop', false) end)
       cinematique.Respirer(20)
       SOUND:PlayBattleSE('DUN_Waterfall')
       pcall(function() GROUND:EntTurn(doyen, Direction.Down) end)
@@ -683,7 +714,12 @@ function scene.JouerPremiereVisite(map, amb)
     else
       SOUND:PlayBattleSE('DUN_Fly')
       pcall(function() GROUND:Unhide(doyen_nom) end)
+      -- Son ombre portée arrive avec lui pendant tout le vol.
+      pcall(function() doyen.HideShadow = false end)
       pcall(function() GROUND:TeleportTo(doyen, SCENE_VOL_DEPART[1], SCENE_VOL_DEPART[2], Direction.Down) end)
+      if not pcall(function() GROUND:CharSetAnim(doyen, 'Fly', true) end) then
+        pcall(function() GROUND:CharSetAnim(doyen, 'Hop', true) end)
+      end
       executer_en_parallele({
         function() GAME:MoveCamera(376, 256, 96, false) end,
         function()
@@ -692,6 +728,7 @@ function scene.JouerPremiereVisite(map, amb)
           pcall(function() GROUND:MoveToPosition(doyen, POSTES.plateforme[1], POSTES.plateforme[2], false, 1) end)
         end,
       })
+      pcall(function() GROUND:CharEndAnim(doyen) end)
       pcall(function() GROUND:CharSetAnim(doyen, 'Hop', false) end)
       GAME:WaitFrames(16)
       pcall(function() GROUND:CharEndAnim(doyen) end)
