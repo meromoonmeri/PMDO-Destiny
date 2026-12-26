@@ -39,6 +39,11 @@ function etangdudoyen_nuit.PreparerNage(map, personnage, x, y, dir)
   return scene.PreparerNage(map, personnage, x, y, dir)
 end
 
+function etangdudoyen_nuit.Doyen_Draco_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
+function etangdudoyen_nuit.Doyen_Melotic_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
+function etangdudoyen_nuit.Doyen_Lougarok_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
+function etangdudoyen_nuit.Doyen_Mentali_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
+
 function etangdudoyen_nuit.Exit(map) end
 function etangdudoyen_nuit.GameSave(map) end
 

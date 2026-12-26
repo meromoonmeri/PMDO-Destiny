@@ -2,8 +2,12 @@
 """Étang du Doyen : peuplement selon l'ambiance (etangdudoyen_scene.lua).
 
 - Régime « draco » (jour, crépuscule) : Dracoloss sur la plateforme centrale
-  (376,224), Lougarok forme Jour au point vert (272,416), Mentali au point bleu
-  (460,424).
+  (376,224), Lougarok forme Jour au point vert (272,416) — forme
+  Crépusculaire (2) à la toute première arrivée de jour — Mentali au point
+  bleu (460,424).
+- Première arrivée : cinématique unique (gardes, partenaire, Dracoloss qui
+  atterrit en volant / Mélotic qui émerge de l'eau), puis chaque PNJ raconte
+  une histoire quotidienne tournante (références PMD).
 - Régime « melotic » (aube, nuit) : Mélotic dans l'eau devant la plateforme
   (320,272) avec l'animation de nage, Lougarok forme Nuit au point vert,
   Noctali au point bleu.
@@ -20,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SCENE = ROOT / 'game/Data/Script/destiny/etangdudoyen_scene.lua'
 GROUND = ROOT / 'game/Data/Ground/etangdudoyen_jour.rsground'
 MONSTER = ROOT / 'base/Data/Monster'
-POSTES_TERRESTRES = {'plateforme': (376, 224), 'vert': (272, 416), 'bleu': (460, 424)}
+POSTES_TERRESTRES = {'plateforme': (376, 224), 'vert': (272, 416), 'bleu': (460, 424),
+                     'scene_hero': (376, 456), 'scene_partenaire': (360, 464)}
 
 
 def libre(obs, x, y):
@@ -35,24 +40,40 @@ def main() -> None:
     for espece in ('dragonite', 'milotic', 'lycanroc', 'espeon', 'umbreon'):
         assert f"'{espece}'" in txt, espece
         assert (MONSTER / f'{espece}.json').exists(), espece
-    assert "'lycanroc', 0" in txt and "'lycanroc', 1" in txt  # formes Jour / Nuit
+    assert 'forme_vert = 2' in txt and "amb == 'jour' and not premiere_terminee()" in txt
+    assert "'lycanroc', 1" in txt  # forme Nuit (régime melotic)
+    # Cinématique de première arrivée + histoires quotidiennes.
+    assert 'scene.JouerPremiereVisite(map' in txt
+    assert 'EtangDoyenPremiereVisite' in txt
+    assert "'DUN_Fly'" in txt and "'DUN_Waterfall'" in txt  # atterrissage / émergence
+    assert 'scene.DialogueDoyen(personnage, activator)' in txt
+    assert '(journee_etang() % #liste) + 1' in txt  # rotation par journée de sauvegarde
+    for ref in ('Grand Canyon', 'Tour du Temps', 'Darkrai', 'Shaymin', 'Alakazam', 'Uxie'):
+        assert ref in txt, ref
+    # Actions PNJ branchées dans les 4 variantes de carte.
+    for amb in ('aube', 'jour', 'crepuscule', 'nuit'):
+        init = (ROOT / f'game/Data/Script/destiny/ground/etangdudoyen_{amb}/init.lua').read_text(encoding='utf-8')
+        for acteur in ('Doyen_Draco', 'Doyen_Melotic', 'Doyen_Lougarok', 'Doyen_Mentali'):
+            assert f'{acteur}_Action(personnage, activator)' in init, (amb, acteur)
+            assert 'scene.DialogueDoyen(personnage, activator)' in init, (amb, acteur)
     assert "'Doyen_Melotic'" in txt and "'Doyen_Draco'" in txt
     assert txt.count('scene.SynchroniserDoyen(map') == 4  # définition + Init, Enter, GameLoad
     assert 'scene.PreparerNage(map, melo)' in txt  # nage réservée à Mélotic
     # Postes.
-    for x, y in list(POSTES_TERRESTRES.values()) + [(320, 272)]:
+    for x, y in list(POSTES_TERRESTRES.values()) + [(320, 272), (376, 96), (320, 288)]:
         assert f'{{{x}, {y}}}' in txt, (x, y)
-    # Formes Lougarok : 0 = Midday, 1 = Midnight (données PMDO).
+    # Formes Lougarok : 0 = Midday, 1 = Midnight, 2 = Dusk (données PMDO).
     lyc = json.loads((MONSTER / 'lycanroc.json').read_text(encoding='utf-8-sig'))
     formes = lyc['Object']['Forms'] if 'Object' in lyc else lyc['Forms']
     assert formes[0]['FormName']['DefaultText'] == 'Midday Lycanroc'
     assert formes[1]['FormName']['DefaultText'] == 'Midnight Lycanroc'
+    assert formes[2]['FormName']['DefaultText'] == 'Dusk Lycanroc'
     # Postes terrestres libres dans les obstacles ; Mélotic est dans l'eau (téléportée).
     obs = json.loads(GROUND.read_text(encoding='utf-8'))['Object']['obstacles']
     for nom, (x, y) in POSTES_TERRESTRES.items():
         assert libre(obs, x, y), nom
     assert not libre(obs, 320, 272)  # eau : case occupée, Mélotic y est téléportée pour la nage
-    print('test_etang_doyen_pnj: OK (draco jour/crépuscule, melotic aube/nuit, gardes par ambiance)')
+    print('test_etang_doyen_pnj: OK (draco jour/crépuscule, melotic aube/nuit, gardes par ambiance, 1re arrivée + histoires du jour)')
 
 
 if __name__ == '__main__':
