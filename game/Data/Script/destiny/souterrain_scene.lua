@@ -32,7 +32,7 @@ function S.make(k,defs)
     for i=math.floor(u/8),math.floor((u+15)/8) do for j=math.floor(w/8),math.floor((w+15)/8) do if map:GetObstacle(i,j)~=0 then ok=false end end end
     if ok then
      local partner=team.Partenaire(u,w,hero.Direction)
-     if partner then team.Suivre(partner,hero);partner.CollisionDisabled=false end
+     if partner then team.Suivre(partner,hero);partner.CollisionDisabled=true end
      break
     end
    end

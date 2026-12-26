@@ -16,6 +16,6 @@ local map={GetObstacle=function(self,x,y) return 0 end}
 local scene=require('destiny.souterrain_scene').make(2,{})
 scene.Init(map)
 assert(hero.CollisionDisabled==false,'le héros doit récupérer ses collisions en entrant')
-assert(partenaire.CollisionDisabled==false,'le compagnon doit récupérer ses collisions après Suivre')
+assert(partenaire.CollisionDisabled==true,'le compagnon doit rester non bloquant après Suivre')
 assert(suivi,'le compagnon doit être créé et rattaché au héros')
 assert(partenaire.spawn.x==72 and partenaire.spawn.y==216,'le compagnon doit apparaître dans la case libre voisine')

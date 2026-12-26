@@ -206,11 +206,12 @@ def test_market_music_and_walkable_route() -> None:
                    if y == front and x < npc['X'] + 16 and x + 16 > npc['X'] and free(x, y)]
         assert contact, f"aucune position de dialogue au sud du comptoir de {name}"
 
-    # Le script réactive les collisions à l'entrée et conserve cette garantie
-    # après la création du compagnon suiveur.
+    # Le script réactive la collision du héros à l'entrée, mais le compagnon
+    # suiveur doit rester non bloquant : un corps solide + son IA de suivi
+    # deadlockent les couloirs étroits des allées (vérifié en jeu au Défilé).
     scene = (ROOT / 'game/Data/Script/destiny/souterrain_scene.lua').read_text(encoding='utf-8')
     assert 'hero.CollisionDisabled=false' in scene
-    assert 'partner.CollisionDisabled=false' in scene
+    assert 'partner.CollisionDisabled=true' in scene
     from executer_lua import run
     run(ROOT / 'tools/tests/test_marche_noir_runtime.lua', ROOT)
 
