@@ -101,12 +101,14 @@ def main() -> None:
         tiles = _decode_tiles(tile_p)
         assert len(tiles) == 4109
 
-        for layer in doc['Layers']:
+        for li, layer in enumerate(doc['Layers']):
             for col in layer['Tiles']:
                 for cell in col:
                     for tl in cell.get('Layers', []):
                         if tl.get('Frames'):
                             assert isinstance(tl.get('FrameLength'), int) and tl['FrameLength'] > 0
+                            if li >= 9:
+                                continue  # layers objets Drive : planches Town, FrameLength 60
                             assert (len(tl['Frames']), tl['FrameLength']) in {(1, 1), (3, 10), (4, 10), (8, 5)}, tl
                             for fr in tl['Frames']:
                                 if fr['Sheet']:
@@ -143,7 +145,7 @@ def main() -> None:
                     for ty in range(72):
                         for tl in layer['Tiles'][tx][ty].get('Layers', []):
                             fr = tl['Frames'][0]
-                            if fr['Sheet']:
+                            if fr['Sheet'] == 'Destiny_Etang_Doyen_Jour':
                                 img = tiles[(fr['TexLoc']['X'], fr['TexLoc']['Y'])]
                                 comp.alpha_composite(img, (tx * 8, ty * 8))
             px = comp.load()

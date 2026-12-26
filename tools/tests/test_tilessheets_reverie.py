@@ -33,7 +33,7 @@ def tile(triple):
  return b[off:off+8+ln]
 for item in trans:assert tile(item['source'])==tile(item['nouvelle']),item
 expected={x['banque'] for x in manifest['planches']};assert len(expected)==14
-assert {p.stem for p in (ROOT/'game/Content/Tile').glob('Reverie_Geo_*.tile')}==expected
+assert {p.stem for p in (ROOT/'game/Content/Tile').glob('Reverie_Geo_*.tile') if not p.stem.endswith('_FILTRE')}==expected
 for entry in manifest['planches']:
  name=entry['banque'];data,idx=cache[name];assert len(idx)==entry['tuiles'] and hashlib.sha256(data).hexdigest()==entry['sha256_tile']
  assert (ROOT/'art/reverie/tilesheets'/f'{name}.png').exists()

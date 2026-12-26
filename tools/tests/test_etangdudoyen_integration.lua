@@ -18,6 +18,7 @@ Direction = {
   Up = 'Up', Down = 'Down', Left = 'Left', Right = 'Right',
   UpLeft = 'UpLeft', UpRight = 'UpRight', DownLeft = 'DownLeft', DownRight = 'DownRight',
 }
+Gender = {Male = 'Male', Female = 'Female', Genderless = 'Genderless'}
 RogueElements = {
   Loc = function(x, y) return {X = x, Y = y} end,
 }

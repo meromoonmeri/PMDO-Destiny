@@ -5,7 +5,7 @@ import hashlib,ijson,json,sys,tempfile,gzip
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'tools'));import compiler_carte_reverie as compiler
 GAME=ROOT/'game';dev=GAME/'Data/Ground/WaterfallVillageCapital_Dev.rsground';jeu=GAME/'Data/Ground/WaterfallVillageCapital.rsground';tiles=GAME/'Content/Tile'
 assert dev.is_file() and jeu.is_file();assert (GAME/'Data/Script/destiny/ground/WaterfallVillageCapital_Dev/init.lua').read_bytes()==(GAME/'Data/Script/destiny/ground/WaterfallVillageCapital/init.lua').read_bytes()
-assert len(list(tiles.glob('Reverie_Geo_*.tile')))==14 and (tiles/'Reverie_Corrections_Audit.tile').is_file()
+assert len([p for p in tiles.glob('Reverie_Geo_*.tile') if not p.stem.endswith('_FILTRE')])==14 and (tiles/'Reverie_Corrections_Audit.tile').is_file()
 lot=json.loads((ROOT/'tools/reverie_polish_manifest.json').read_text(encoding='utf-8'))
 names=[];water=0;seq=[];durations={}
 with dev.open('rb') as f:

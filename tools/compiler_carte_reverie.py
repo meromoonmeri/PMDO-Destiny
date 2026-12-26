@@ -17,6 +17,7 @@ def compile_map(source: Path,tile_dir: Path,destination: Path):
  if destination==source or destination.exists():raise ValueError('Destination existante ou identique à la source : aucun écrasement.')
  banks={}
  for p in tile_dir.glob('Reverie_Geo_*.tile'):
+  if p.stem.endswith('_FILTRE'): continue  # variantes d'ambiance d'autres cartes (ex. Étang du Doyen)
   with p.open('rb') as f:
    hdr=f.read(8)
    if len(hdr)!=8:raise ValueError('Planche tronquée : '+p.name)
