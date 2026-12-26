@@ -48,6 +48,7 @@ function etangdudoyen_nuit.Exit(map) end
 function etangdudoyen_nuit.GameSave(map) end
 
 function etangdudoyen_nuit.PassageReseau_Touch(obj,activator)
+ if not scene.SortieAutorisee(state) then return end
  if state.sortie_en_cours or (activator and activator.EntName~='PLAYER') then return end
  state.sortie_en_cours=true
  GAME:FadeOut(false,20)

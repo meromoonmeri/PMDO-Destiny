@@ -120,6 +120,19 @@ local function premiere_terminee()
     and SV.Destiny.EtangDoyenPremiereVisite == 'terminee'
 end
 
+-- En mode dev (éditeur Test Map / panneau Travel), la scène doit rester
+-- vérifiable : rejeu de la première visite et accès direct aux variantes
+-- d'ambiance, sans dépendre de la sauvegarde ni de l'équipe complète.
+local function mode_dev()
+  local ok, dev = pcall(function()
+    return (_ZONE ~= nil and _ZONE.InDevZone == true)
+      or (RogueEssence ~= nil and RogueEssence.DiagManager ~= nil
+        and RogueEssence.DiagManager.Instance ~= nil
+        and RogueEssence.DiagManager.Instance.DevMode == true)
+  end)
+  return ok and dev == true
+end
+
 -- Même compteur de journée que la ville (incrémenté par la sieste au
 -- café Spinda) : il fait tourner l'histoire quotidienne de chaque PNJ.
 local function journee_etang()
@@ -489,10 +502,11 @@ end
 -- paraît — Dracoloss descend en volant sur la plateforme (régime draco),
 -- Mélotic émerge de l'eau devant elle (régime melotic). Sans partenaire
 -- présent, la scène est simplement différée à une prochaine visite.
-local SCENE_HERO = {376, 456}
-local SCENE_PARTENAIRE = {360, 464}
+local SCENE_HERO = {384, 448}
+local SCENE_PARTENAIRE = {352, 456}
 local SCENE_VOL_DEPART = {376, 96}
-local SCENE_EAU_DEPART = {320, 288}
+-- Mélotic émerge devant la cascade, derrière (au nord de) la plateforme.
+local SCENE_EAU_DEPART = {376, 168}
 
 local function executer_en_parallele(taches)
   if TASK ~= nil and TASK.BranchCoroutine ~= nil and TASK.JoinCoroutines ~= nil then
@@ -507,10 +521,18 @@ local function executer_en_parallele(taches)
 end
 
 function scene.JouerPremiereVisite(map, amb)
-  if premiere_terminee() then return false end
+  if premiere_terminee() and not mode_dev() then return false end
   if cinematique_en_cours then return true end
   local hero = CH('PLAYER')
   local partenaire = CH('Teammate1')
+  if partenaire == nil and mode_dev() then
+    -- Test Map dev en solo : partenaire temporaire pour jouer la scène.
+    partenaire = creer_figurant(map, 'Teammate1', 'riolu', 0, Gender.Male, nil,
+      SCENE_PARTENAIRE[1], SCENE_PARTENAIRE[2], Direction.Up)
+    if partenaire ~= nil then
+      print('[Destiny][dev] partenaire temporaire cree pour la premiere visite')
+    end
+  end
   if hero == nil or partenaire == nil then return false end
   local reg = regime_de(amb)
   local doyen_nom = reg == 'melotic' and 'Doyen_Melotic' or 'Doyen_Draco'
@@ -537,10 +559,12 @@ function scene.JouerPremiereVisite(map, amb)
     pcall(function() GROUND:Hide(doyen_nom) end)
   end
 
-  pcall(function() GROUND:TeleportTo(hero, SCENE_HERO[1], SCENE_HERO[2], Direction.Up) end)
-  pcall(function() GROUND:TeleportTo(partenaire, SCENE_PARTENAIRE[1], SCENE_PARTENAIRE[2], Direction.Up) end)
-  pcall(function() GROUND:EntTurn(garde_vert, Direction.Down) end)
-  pcall(function() GROUND:EntTurn(garde_bleu, Direction.Down) end)
+  -- Départ au bas de l'escalier (hors collider de sortie, y560) : le plan
+  -- d'ouverture les fait monter à leur place. Gardes rapprochés du centre.
+  pcall(function() GROUND:TeleportTo(hero, 376, 512, Direction.Up) end)
+  pcall(function() GROUND:TeleportTo(partenaire, 352, 520, Direction.Up) end)
+  pcall(function() GROUND:TeleportTo(garde_vert, 288, 408, Direction.Down) end)
+  pcall(function() GROUND:TeleportTo(garde_bleu, 448, 408, Direction.Down) end)
 
   -- Panoramique selon le guide PMDO : horizontal d'abord, puis vertical,
   -- à vitesse constante (1 à 2 px/frame), sans dérive sur l'autre axe.
@@ -588,20 +612,31 @@ function scene.JouerPremiereVisite(map, amb)
     -- Plan de l'accueil : la caméra descend pour garder les quatre
     -- acteurs au-dessus de la boîte de dialogue. Les gardes se tournent
     -- vers les visiteurs, désynchronisés de 2 frames.
-    panoramique(376, 400, 1.5)
+    -- y424 (au lieu de 400) : les quatre acteurs restent au-dessus de la
+    -- boîte de dialogue pendant tout l'échange d'accueil.
+    panoramique(376, 424, 1.5)
+    executer_en_parallele({
+      function() pcall(function() GROUND:MoveToPosition(hero, SCENE_HERO[1], SCENE_HERO[2], false, 1) end) end,
+      function() pcall(function() GROUND:MoveToPosition(partenaire, SCENE_PARTENAIRE[1], SCENE_PARTENAIRE[2], false, 1) end) end,
+    })
     cinematique.RegarderGroupe({
       {garde_vert, hero, 0, 4},
       {garde_bleu, hero, 2, 4},
     })
+    -- Le garde vert avance d'un pas vers les visiteurs avant d'aboyer.
+    pcall(function() GROUND:MoveToPosition(garde_vert, 312, 408, false, 1) end)
     cinematique.Emote(garde_vert, 'exclaim', 'EVT_Emote_Exclaim')
     dire_a(garde_vert, hero, 'Determined', 'Halte ! On ne passe pas sans se présenter !')
     cinematique.Respirer(20)
+    cinematique.RegarderGroupe({{garde_bleu, partenaire, 0, 4}})
+    cinematique.Emote(garde_bleu, 'happy', nil)
     dire_a(garde_bleu, hero, 'Happy', 'Du calme. Ce sont les explorateurs de Réverie.')
     cinematique.Respirer(20)
     -- Le partenaire cherche le Doyen des yeux, puis demande.
     cinematique.TournerGroupe({{partenaire, Direction.UpLeft, 0, 5}})
     cinematique.Respirer(25)
     cinematique.TournerGroupe({{partenaire, Direction.Up, 0, 4}})
+    cinematique.RegarderGroupe({{partenaire, hero, 0, 4}})
     dire_a(partenaire, hero, 'Normal', 'Euh... on vient pour le Grand Doyen.\nIl est là ? Tu le vois, toi ?')
     cinematique.Respirer(20)
     dire_a(garde_vert, hero, 'Worried', 'Le Maître ? Ben... il était là, il y a deux secondes...')
@@ -626,19 +661,23 @@ function scene.JouerPremiereVisite(map, amb)
       {garde_vert, doyen, 0, 4},
       {garde_bleu, doyen, 2, 4},
       {partenaire, doyen, 6, 4},
+      {hero, doyen, 4, 4},
     })
     cinematique.Respirer(20)
 
     -- Le Doyen paraît : la caméra suit lentement son arrivée.
     if reg == 'melotic' then
-      panoramique(348, 256, 2)
+      -- Émergence devant la cascade, derrière (au nord de) la plateforme :
+      -- Mélotic surgit de l'eau au pied des chutes et y reste, derrière
+      -- la plateforme, face au groupe (ondes actives au point d'émergence).
+      panoramique(376, 240, 2)
       SOUND:PlayBattleSE('DUN_Bubble')
       pcall(function() GROUND:Unhide(doyen_nom) end)
       pcall(function() GROUND:TeleportTo(doyen, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2], Direction.Down) end)
       scene.AppliquerOndes(map, true, SCENE_EAU_DEPART[1], SCENE_EAU_DEPART[2])
       cinematique.Respirer(20)
       SOUND:PlayBattleSE('DUN_Waterfall')
-      pcall(function() GROUND:MoveToPosition(doyen, POSTES.melotic[1], POSTES.melotic[2], false, 0.5) end)
+      pcall(function() GROUND:EntTurn(doyen, Direction.Down) end)
       cinematique.Emote(doyen, 'happy', nil)
       scene.PreparerNage(map, doyen)
     else
@@ -648,6 +687,7 @@ function scene.JouerPremiereVisite(map, amb)
       executer_en_parallele({
         function() GAME:MoveCamera(376, 256, 96, false) end,
         function()
+          pcall(function() GROUND:MoveToPosition(doyen, 330, 120, false, 2) end)
           pcall(function() GROUND:MoveToPosition(doyen, 376, 152, false, 2) end)
           pcall(function() GROUND:MoveToPosition(doyen, POSTES.plateforme[1], POSTES.plateforme[2], false, 1) end)
         end,
@@ -666,9 +706,10 @@ function scene.JouerPremiereVisite(map, amb)
     cinematique.Respirer(20)
 
     -- Retour au plan de l'accueil pour la chute.
-    panoramique(376, 400, 2)
+    panoramique(376, 424, 2)
     dire_a(garde_bleu, hero, 'Happy', 'Il aime bien les nouveaux visages, le Maître.')
     cinematique.Respirer(20)
+    cinematique.Emote(garde_vert, 'exclaim', nil)
     dire_a(garde_vert, hero, 'Determined', 'Et moi je monte la garde. Jour, nuit... toujours là !')
     cinematique.Respirer(20)
     dire_a(partenaire, hero, 'Happy', '(Il a l’air tellement fier...)')
@@ -687,6 +728,7 @@ end
 function scene.InitCarte(map, amb, state)
   if meteo_reverie.SynchroniserZone ~= nil then meteo_reverie.SynchroniserZone() end
   state.sortie_en_cours = false
+  state.frames = 0
   if map ~= nil then
     map.EdgeView = RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
     if map.SetDestinyAmbiance ~= nil then
@@ -704,7 +746,9 @@ function scene.InitCarte(map, amb, state)
 end
 
 function scene.SynchroniserAmbiance(carte, state, avec_fondu)
-  if not avec_fondu and meteo_reverie.AccesDirectDevSansScenario ~= nil
+  -- En dev, la variante ouverte directement est toujours respectée,
+  -- même depuis UpdateCarte (avec_fondu) : seul le jeu normal resynchronise.
+  if meteo_reverie.AccesDirectDevSansScenario ~= nil
       and meteo_reverie.AccesDirectDevSansScenario() then
     return false
   end
@@ -748,6 +792,8 @@ end
 
 function scene.EnterCarte(map, carte, state)
   state.sortie_en_cours = false
+  state.frames = 0
+  cinematique_en_cours = false
   if scene.SynchroniserAmbiance(carte, state, false) then return end
   scene.RestaurerPassage(map, carte)
   scene.SynchroniserDoyen(map, scene.AmbianceDeCarte(carte))
@@ -766,7 +812,19 @@ function scene.GameLoadCarte(map, amb, carte, state)
   SOUND:PlayBGM('Luminous Spring.ogg', true)
 end
 
+function scene.SortieAutorisee(state)
+  -- Grâce anti-boucle : un héros qui spawne sur le collider de sortie
+  -- (Test Map dev, marqueurs de warp) ne doit pas déclencher le retour
+  -- au sentier avant ~45 frames d'Update.
+  return state ~= nil and (state.frames or 0) >= 45
+end
+
 function scene.UpdateCarte(carte, state)
+  if state ~= nil then state.frames = (state.frames or 0) + 1 end
+  if mode_dev() and meteo_reverie.AccesDirectDevSansScenario ~= nil
+      and meteo_reverie.AccesDirectDevSansScenario() then
+    return
+  end
   if SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MomentScenario ~= nil
       and meteo_reverie.CarteEtangDoyen() ~= carte then
     scene.SynchroniserAmbiance(carte, state, true)
