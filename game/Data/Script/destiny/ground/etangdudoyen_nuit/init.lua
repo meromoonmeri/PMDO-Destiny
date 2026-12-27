@@ -39,16 +39,10 @@ function etangdudoyen_nuit.PreparerNage(map, personnage, x, y, dir)
   return scene.PreparerNage(map, personnage, x, y, dir)
 end
 
-function etangdudoyen_nuit.Doyen_Draco_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
-function etangdudoyen_nuit.Doyen_Melotic_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
-function etangdudoyen_nuit.Doyen_Lougarok_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
-function etangdudoyen_nuit.Doyen_Mentali_Action(personnage, activator) return scene.DialogueDoyen(personnage, activator) end
-
 function etangdudoyen_nuit.Exit(map) end
 function etangdudoyen_nuit.GameSave(map) end
 
 function etangdudoyen_nuit.PassageReseau_Touch(obj,activator)
- if not scene.SortieAutorisee(state) then return end
  if state.sortie_en_cours or (activator and activator.EntName~='PLAYER') then return end
  state.sortie_en_cours=true
  GAME:FadeOut(false,20)

@@ -2,6 +2,7 @@
 """Contrôles statiques du marché noir ; ne remplace pas l'essai dans PMDO."""
 from collections import deque
 import json
+import re
 import struct
 from pathlib import Path
 import sys
@@ -212,6 +213,19 @@ def test_market_music_and_walkable_route() -> None:
     scene = (ROOT / 'game/Data/Script/destiny/souterrain_scene.lua').read_text(encoding='utf-8')
     assert 'hero.CollisionDisabled=false' in scene
     assert 'partner.CollisionDisabled=true' in scene
+
+    # Cinématique d'entrée réécrite (v14) : l'hôte est le Cornebre déjà
+    # placé sur la carte (251,208), déplacé par trajets alignés ; aucun
+    # téléport, aucune création de personnage, aucune collision touchée
+    # pendant la scène, et des pauses courtes du guide (<= 30 frames).
+    cinematic = scene[scene.index('cinematic_marche = function'):scene.index(' local function go(hero,delta)')]
+    assert "local corb = CH('Cornebre')" in cinematic, 'hôte = le Cornebre existant de la carte'
+    for forbidden in ('TeleportTo', 'CreateCharacter', 'AddMapChar', 'RemoveCharacter',
+                      'CollisionDisabled', 'ligne_libre', 'attendre_a'):
+        assert forbidden not in cinematic, forbidden
+    assert 'marcher(corb, 251, 208' in cinematic, 'Cornebre doit regagner son poste (251,208)'
+    pauses = [int(x) for x in re.findall(r'Respirer\((\d+)\)', cinematic)]
+    assert pauses and max(pauses) <= 30, pauses
     from executer_lua import run
     run(ROOT / 'tools/tests/test_marche_noir_runtime.lua', ROOT)
 

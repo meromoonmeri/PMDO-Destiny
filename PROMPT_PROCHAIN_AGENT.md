@@ -1,0 +1,59 @@
+# Prompt / consignes — prochain agent (collisions des cartes + cutscenes)
+
+Branche de travail : `fix/collisions-cartes-rive-marche` (dépôt PMDO-Destiny).
+Ne pas toucher à la release 0.9.7 publiée sans demande explicite de l'utilisateur.
+Tout le travail de capture/aperçu est **local** (runtime dans `/home/user/build/runtime-0.9.4/PMDO-Destiny`, vidéos dans `/home/user/etang_video`, aperçu unique `/home/user/apercu_v8_097` port 8006) : ne jamais committer le runtime, les vidéos, `/tmp` ni les marqueurs harnais.
+
+## 1. Priorité immédiate — collisions logiques des tuiles (à checker par layer)
+
+Cartes concernées en premier : `reverie_marche_noir`, `etangdudoyen_jour|aube|crepuscule|nuit` (et par extension `reverie_defile`, `reverie_lacets`, rives/promontoire si le même défaut y est vu).
+
+Constat utilisateur : **les collisions ne sont pas les bonnes**. Les objets-tuiles n'ont pas de collision logique cohérente avec le visuel. À faire, carte par carte :
+
+1. Lire le `.rsground` (JSON) : layers `Sol`, `Eau`, `Premier plan`, champ `obstacles` (`Tags` 1 = bloqué, `Bounds` 8×8 par case, grille en `[x][y]`).
+2. Pour chaque case, la collision doit suivre ce qui se voit :
+   - **Bloqué (Tags=1)** : murs, falaises/rochers, troncs/piliers, comptoirs/étals/tables, caisses/barils pleins, braseros (pied), eau de l'étang hors pierres, tout décor du **Premier plan** qui se traverse visuellement mal (comptoir, auvent bas), personnages-objets fixes des marchands.
+   - **Libre (Tags=0)** : sol, tapis, chemins, pierres traversables de l'étang, avant-comptoir côté client, couloirs réellement marchables.
+   - Incohérences à traquer : tuile visuelle solide mais Tags=0 (« on traverse le comptoir »), tuile au sol mais Tags=1 invisible (« mur invisible », ex. ancienne pile retirée), collision décalée d'une case par rapport au sprite, décor de Premier plan sans collision alors qu'il cache/est censé bloquer.
+3. Vérifier les **boîtes 16×16** des acteurs (héros, partenaire, PNJ, marchands) : elles ne doivent ni commencer dans une case bloquée, ni fermer un couloir nécessaire, ni empêcher le dialogue (le marchand doit rester joignable : le joueur au sud du comptoir, boîte avancée d'1 px vers l'avant, doit toucher la boîte du marchand).
+4. Vérifier le **raccord complet** entrée → retour en BFS 8 px (modèle de `tools/tests/test_marche_noir.py::free`) avec les boîtes des `MapChars` comme obstacles. Si un PNJ bloque un passage, le déplacer de quelques cases libres (jamais dans une case bloquée) plutôt que de retirer sa collision au hasard.
+5. **Problème visuel confirmé (screenshot utilisateur)** : sur le marché noir, Ectoplasma en (128,160) derrière son comptoir n'est plus que deux yeux et des pieds sous la bande du comptoir (Premier plan rows 19–20). Corriger **sans le déplacer pendant les cinématiques** : soit le placer juste devant la face avant du comptoir (box collée à la face avant, sprite entier visible), soit ajuster la position/layer pour que tête et buste dépassent proprement du comptoir. Mettre à jour `tools/tests/test_marche_noir.py` en conséquence (position attendue, contact dialogue, cases du marchand) et re-vérifier le BFS.
+6. Ne **jamais** « réparer » un trajet en ajoutant/retirant une collision sur un Pokémon : en cutscene, les positions scriptées doivent rester celles prévues. On corrige la carte (Tags/positions), pas les boîtes des acteurs en scène. Partenaire suiveur = non-bloquant (`CollisionDisabled=true` après `Suivre`, comportement validé) ; héros = collisions réactivées à l'entrée de carte (`hero.CollisionDisabled=false` dans `Init`).
+
+## 2. Cutscenes Étang + marché noir — appliquer le guide Palika
+
+Références à relire avant de toucher au moindre staging :
+- Guide : `/home/user/cine_guide/guide_paras.txt` (copie de `/home/user/google_drive/Cutscene Scripting Guide`).
+- Scènes validées du projet à imiter : `game/Data/Script/destiny/etangdudoyen_scene.lua` (première visite), `guilde_cliff_scene.lua` (enrôlement), helpers `cinematique.lua` (`Dire`, `TournerGroupe`, `RegarderGroupe`, `Emote`, `Respirer`).
+
+Standards à appliquer partout (les deux cutscenes) :
+- **Caméra** : acteurs principaux au centre ou juste au-dessus de la boîte de dialogue ; panoramiques **horizontale d'abord, puis verticale**, vitesse constante 1–2 px/frame, aucune dérive sur l'autre axe ; attention au clamp caméra aux bords de carte (EdgeView Clamp) — déplacer les acteurs dans le cadre plutôt que forcer la caméra.
+- **Déplacements** : vitesse standard 1 px/frame (1,5 énergique, 0,5 fatigué) ; chemins en **8 directions**, points alignés par pas de 8 px (les diagonales involontaires = coordonnées désalignées, à proscrire) ; espacements de 24–32 px entre acteurs (8/4 pour les ajustements fins) ; alignement vérifié à l'ombre ; **jamais de collision entre acteurs** en file indienne (délais de départ en cascade).
+- **Rotations** : vitesse 4 par défaut (5 lent/solennel, 3 ou 6 vif), jamais instantanées sauf EntTurn de raccord invisible.
+- **Désynchronisation** : réactions décalées de **2 à 10 frames, jamais un multiple de 4** quand la rotation coûte 4 frames/pas — en pratique **6 frames** partout dans ce projet. Le partenaire (énergique) réagit avant le héros (sobre, moins fort : *notice* puis *exclaim* sans son, sweatdrop…). Foule : vagues espacées, pas de métronome.
+- **Gestuelle** : chaque action a une raison (regarder = se tourner, hésiter = détour 45° + pause, montrer = se tourner vers l'objet désigné) ; éviter le statique bavard ; fonds vivants = Idle tant qu'ils ne sont pas dans l'échange, puis `None`/gestes quand ils sont concernés ; ne pas sur-animer non plus (pas un geste après chaque réplique).
+- **Respirations** : 10 frames (réaction vive) à 30 frames (moment grave) entre actions/répliques ; 75 frames seulement pour laisser découvrir l'ouverture. **Interdit** de gonfler la durée avec des waits de 100+ frames : si une scène doit durer, on ajoute des beats (arrêts, gestes, dialogues), pas des pauses vides.
+- **Émotes/SFX** : intensité graduée (*notice* < *exclaim* < *shock*) ; un seul SFX par réaction de groupe, porté par la première émotée ; *happy/glowing/notice* souvent sans son ; visages opposés dans un face-à-face (portrait standard à gauche, `droite` à droite avec `reverse`).
+- **Idles de cutscene** : `CutsceneMode(true)` met les non-volants en None ; les figurants d'arrière-plan gardent leur Idle jusqu'à être concernés. Attention aux espèces flottantes (Ectoplasma) : ne pas leur forcer un Idle qui les ferait sortir de leur poste/décor.
+
+Spécifique **marché noir** (`souterrain_scene.lua`, `cinematic_marche`, v14/v15 déjà en place) :
+- Hôte = **Cornebre existant (251,208)**, jamais un doublon créé en scène. Il se tourne, descend par la rangée libre **y208** (au nord de la table de Gloupti) puis **y216**, accueille, visite en file indienne, regagne son poste. Aucun téléport pendant l'action, aucun `CollisionDisabled` touché.
+- **Ectoplasma reste à son comptoir** (un émote quand Cornebre le désigne) — mais doit être **visible** (voir §1.5).
+- Garder les gardes-fous du test : pas de `TeleportTo`/`CreateCharacter`/`CollisionDisabled`/`ligne_libre`/`attendre_a` dans la cinématique, pauses ≤ 30.
+
+Spécifique **Étang** (`etangdudoyen_scene.lua`) :
+- **Aucune ombre d'arbre ajoutée** : les disques v8/v9 ont été retirés sur ordre de l'utilisateur ; ne pas les réintroduire (banques `Etang_Ombre_Arbre*` supprimées).
+- Conserver : gardes face aux héros pendant les échanges, Mélotic centrée dans l'écume devant la plateforme, Dracoloss en `'Walk'` (pas `'Fly'` = planeur), file indienne sur les pierres (2 tuiles de large), caméra qui suit sans jitter.
+
+## 3. Validation obligatoire avant de livrer
+
+1. Lua : `load()` du fichier modifié via lupa (le module doit répondre « OK »).
+2. Tests : `python3 -m pytest tools/tests/test_marche_noir.py -q` (+ tests Étang encore présents) ; tout nouveau comportement doit avoir son assertion (positions, collisions, interdits de staging).
+3. Capture moteur : `python3 /home/user/etang_video/record_v22.py jour|nuit|aube|crepuscule|marche`
+   - **Vider** `/tmp/capture_<mode>` **et** `capture_<mode>/scrot` avant chaque capture (le recorder copie sans vider).
+   - Avant une capture Étang, remettre le harnais runtime (`.../ground/personality_test/init.lua`, runtime uniquement) sur `etangdudoyen_nuit` ; le recorder bascule ensuite vers la cible.
+   - Ne jamais committer le marqueur `[HARNAIS VIDEO] ... termine` : il n'existe que dans le runtime de capture (à réinjecter après chaque copie du script repo → runtime).
+   - Attendre le marqueur de fin (`terminee=True`), puis contrôler par planche **et** frames pleine taille : alignements à l'ombre, aucun acteur dans un étal, Ectoplasma visible à son comptoir, aucun fantôme d'ombre d'arbre.
+4. Encodage : `encode_v8.py` en flux uniquement (jamais l'ancien encodeur PNG temporaires, jamais pendant une capture). Durée = frames gardées / fps choisi lisse (~10–13 fps) ; ne pas forcer une durée ronde au prix d'un diaporama.
+5. Aperçu : **un seul dossier** `/home/user/apercu_v8_097` (port 8006) ; mettre à jour vidéo + poster + texte ensemble. Ne pas recréer d'anciens aperçus.
+6. Git : committer uniquement les fichiers du projet (jamais `git add -A` aveugle : dépôt en **sparse-checkout + partial clone blob:none**, les fichiers non matérialisés apparaissent comme supprimés — fantômes à exclure). Pusher seulement sur demande explicite de l'utilisateur.
