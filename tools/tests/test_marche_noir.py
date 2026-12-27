@@ -113,7 +113,12 @@ def test_market_music_and_walkable_route() -> None:
     # face avant, y=176) : le moteur cherche l'interlocuteur dans la boîte
     # du joueur décalée d'1 px, un écart rendrait le dialogue impossible.
     ectoplasma = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Ectoplasma')
-    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 160}
+    # Y=128 (et non 160) : le bloc du marchand est allongé vers le nord
+    # (Collider 16x48, bas de boîte toujours sur la face avant en y=176) pour
+    # remonter le centre du sprite de 16 px ; sinon la bande du comptoir en
+    # Premier plan (rangées 19-20, y152-167) ne laissait voir que ses pieds.
+    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 128}
+    assert ectoplasma['Collider'] == {'X': 0, 'Y': 0, 'Width': 16, 'Height': 48}
     counter_layer = next(layer for layer in ground['Layers'] if layer['Name'] == 'Premier plan')
     counter = counter_layer['Tiles']
     for y in (19, 20):
@@ -189,20 +194,35 @@ def test_market_music_and_walkable_route() -> None:
                    for gy in range(loc['Y'] // 8, (loc['Y'] + 15) // 8 + 1)), name
 
     # Chaque marchand se tient derrière son comptoir, face au sud, collé à la
-    # face avant : le bas de sa boîte (Y+16) est exactement sur la face avant
-    # des cases solides du comptoir, et une position joueur atteignable au sud
-    # du comptoir touche cette boîte (le moteur détecte l'interlocuteur dans
-    # la boîte du joueur avancée d'1 px vers l'avant).
-    marchands = {'Ectoplasma': ((128, 160), 176), 'Corboss': ((328, 136), 152), 'Mimiqui': ((536, 160), 176)}
-    for name, (point, front) in marchands.items():
+    # face avant : le bas de sa boîte est exactement sur la face avant des
+    # cases solides du comptoir, et une position joueur atteignable au sud du
+    # comptoir touche cette boîte (le moteur détecte l'interlocuteur dans la
+    # boîte du joueur avancée d'1 px vers l'avant).
+    #
+    # Correction visuelle (audit collisions §1.5) : le moteur dessine le
+    # Premier plan APRÈS les acteurs ; avec une boîte 16x16, le sprite du
+    # marchand était centré sur la bande du comptoir (Ectoplasma/Mimiqui :
+    # rangées 19-20 ; Corboss : 16-17) et n'en dépassait que les pieds.
+    # La boîte est donc allongée vers le nord (16x48, même bas collé à la
+    # face avant) : le centre du sprite remonte de 16 px, tête et yeux
+    # passent au-dessus de la bande, le bas du sprite reste caché derrière
+    # le comptoir. Dialogue et raccord BFS inchangés (empreinte dans les
+    # cases déjà solides du comptoir).
+    # (position, hauteur du Collider, face avant, centre du sprite attendu)
+    marchands = {'Ectoplasma': ((128, 128), 48, 176, 152),
+                 'Corboss': ((328, 104), 48, 152, 128),
+                 'Mimiqui': ((536, 128), 48, 176, 152)}
+    for name, (point, collider_h, front, centre_y) in marchands.items():
         character = next(c for c in entities['MapChars'] if c['EntName'] == name)
         npc = character['serializationLoc']
         assert character['serializationDir'] == 0, f"{name} doit regarder vers la clientèle"
         assert (npc['X'], npc['Y']) == point, f"{name} mal replacé: {(npc['X'], npc['Y'])}"
-        assert npc['Y'] + 16 == front, f"{name} n'est pas collé à la face avant de son comptoir"
+        assert character['Collider'] == {'X': 0, 'Y': 0, 'Width': 16, 'Height': collider_h}, name
+        assert npc['Y'] + collider_h == front, f"{name} n'est pas collé à la face avant de son comptoir"
+        assert npc['Y'] + collider_h // 2 == centre_y, f"{name} : centre du sprite mal remonté"
         assert all(obstacles[gx][gy]['Tags']
                    for gx in range(npc['X'] // 8, (npc['X'] + 15) // 8 + 1)
-                   for gy in range(npc['Y'] // 8, (npc['Y'] + 15) // 8 + 1)), f"{name} hors des cases de son comptoir"
+                   for gy in range(npc['Y'] // 8, (npc['Y'] + collider_h - 1) // 8 + 1)), f"{name} hors des cases de son comptoir"
         contact = [(x, y) for (x, y) in visited
                    if y == front and x < npc['X'] + 16 and x + 16 > npc['X'] and free(x, y)]
         assert contact, f"aucune position de dialogue au sud du comptoir de {name}"

@@ -57,3 +57,18 @@ Spécifique **Étang** (`etangdudoyen_scene.lua`) :
 4. Encodage : `encode_v8.py` en flux uniquement (jamais l'ancien encodeur PNG temporaires, jamais pendant une capture). Durée = frames gardées / fps choisi lisse (~10–13 fps) ; ne pas forcer une durée ronde au prix d'un diaporama.
 5. Aperçu : **un seul dossier** `/home/user/apercu_v8_097` (port 8006) ; mettre à jour vidéo + poster + texte ensemble. Ne pas recréer d'anciens aperçus.
 6. Git : committer uniquement les fichiers du projet (jamais `git add -A` aveugle : dépôt en **sparse-checkout + partial clone blob:none**, les fichiers non matérialisés apparaissent comme supprimés — fantômes à exclure). Pusher seulement sur demande explicite de l'utilisateur.
+
+## 4. Passage du 27/12/2026 (2e passage) — fait et reste à décider
+
+Fait sur `fix/collisions-cartes-rive-marche` (HEAD de départ `00148c23`, les 2 commits au-delà des `3f107036`/`6c23013b` communiqués ne touchent qu'1 ligne de ce prompt ; cumul vs tag v0.9.7 toujours 42 chemins, tag intact) :
+
+- **§1.5 marchands du marché noir corrigé** : Ectoplasma, Corboss et Mimiqui avaient même défaut (mesuré sur les `.chara` : contenu dessiné dans la bande du comptoir en Premier plan, seuls les pieds dépassaient). Boîtes allongées vers le nord (Collider 16×48, positions 128,128 / 328,104 / 536,128), bas de boîte inchangé sur la face avant (dialogue et BFS inchangés, empreinte dans les cases déjà solides). `init.lua`, `test_marche_noir.py` mis à jour ; composites moteur (sol → sprite → Premier plan) vérifiés visuellement.
+- **Test runtime réparé** : `test_marche_noir_runtime.lua` attendait `CollisionDisabled=false` pour le compagnon (régression du commit v14) alors que le comportement validé et le test Python exigent `true` — HEAD était en échec sur `test_marche_noir.py`, il repasse au vert avec lupa installé.
+- Audit collisions par layer (rendu moteur + masques, `Tags` par tuile) : marché noir cohérent (les cases Premier plan libres opaques sont les flammes des braseros, pieds bloqués) ; Étang cohérent sur les 4 ambiances (grilles identiques, pierres libres, eau/falaises bloquées, raccord entrée→pierre centrale OK) ; défilé OK en BFS avec PNJ ; rive est : la bande d'herbe au nord du sentier du promontoire est bloquée (mur invisible potentiel, non touché sans capture).
+- Capture moteur non rejouée ce passage : runtime local absent du nouveau sandbox (`/home/user/build/runtime-0.9.4` non présent), validation par composites de rendu moteur + tests statiques/ruines Lua uniquement.
+
+À décider par l'utilisateur avant tout chantier :
+
+- **Cinématique d'arrivée de l'Étang absente de la branche** : le commit v14 a supprimé `JouerPremiereVisite`/`PeuplementDoyen`/`DialogueDoyen` (687 lignes) de `etangdudoyen_scene.lua` en plus des ombres d'arbres ; le §2 ci-dessus (« conserver gardes/Mélotic/Dracoloss… ») suppose cette scène présente. Faut-il restaurer la version du tag v0.9.7 (sans les banques d'ombres d'arbres) ou assumer sa suppression ?
+- Lacets : Seviper ferme le passage à son spawn (152,56) tant qu'il patrouille ; le test des allées exclut volontairement les boîtes PNJ mobiles. Déplacer son spawn/route si le blocage est ressenti en jeu.
+- Rive est : bande d'herbe nord bloquée et 2 cellules isolées bloquées dans les lacets — à confirmer en jeu avant correction.
