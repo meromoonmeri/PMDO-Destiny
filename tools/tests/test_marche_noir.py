@@ -1,91 +1,191 @@
 #!/usr/bin/env python3
-"""Contrôles statiques du marché noir ; ne remplace pas l'essai dans PMDO."""
+"""Vérifie le marché v16 runtime, ses quatre ambiances et son cheminement."""
 from collections import deque
+import copy
 import json
 from pathlib import Path
+import sys
+import numpy as np
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import render_ground_moteur as renderer
 GROUND = ROOT / 'game/Data/Ground/reverie_marche_noir.rsground'
+SCENE = ROOT / 'game/Data/Script/destiny/ground/reverie_marche_noir/init.lua'
+MAP_SCRIPT_ENTRY = ROOT / 'game/Data/Script/origin/ground/reverie_marche_noir/init.lua'
 MUSIC = ROOT / 'game/Content/Music/Shady Shop.ogg'
+SOURCE = ROOT / 'artwork/reverie-marche-noir/runtime-map-source'
+BASE_OBSTACLES = ROOT / 'tools/tests/fixtures/marche-noir-obstacles-base.json'
+MOODS = ('jour', 'aube', 'crepuscule', 'nuit')
+CADENCE = {'jour': 9, 'aube': 9, 'crepuscule': 3, 'nuit': 3}
 
 
-def test_market_music_and_walkable_route() -> None:
+def render_mood(ground_obj: dict, mood: str, tick: int = 0):
+    copy_obj = copy.deepcopy(ground_obj)
+    layer_index = MOODS.index(mood)
+    for i, layer in enumerate(copy_obj['Layers']):
+        layer['Visible'] = i == layer_index
+    return renderer.rendu(renderer.prepare(copy_obj), tick)
+
+
+def test_market_runtime_four_ambiences_and_walkability() -> None:
     ground = json.loads(GROUND.read_text(encoding='utf-8-sig'))['Object']
     assert ground['AssetName'] == 'reverie_marche_noir'
     assert ground['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
+    scene_source = SCENE.read_text(encoding='utf-8')
+    entry_source = MAP_SCRIPT_ENTRY.read_text(encoding='utf-8')
+    assert "destiny.ground.reverie_marche_noir.init" in entry_source, 'le loader PMDO doit atteindre le script Destiny du GroundMap'
+    assert "CH('Teammate1') or CH('Partner')" in scene_source, 'le banc d’essai peut appeler le partenaire Partner'
+    assert "(CH('Teammate1') or CH('Partner'))" in scene_source, 'le mode cinématique doit aussi accepter Partner'
+    assert "return 'crepuscule' end" in scene_source, 'la première arrivée doit forcer le crépuscule'
+    assert 'Par ici… Restez près de moi, je vous conduis au marché noir.' in scene_source, 'Crocorible doit guider le duo, pas le saluer comme des inconnus'
+    assert struct_tile_size() == 8
 
-    # Verrouille des points sentinelles du rendu : murs, deux comptoirs et pilier
-    # doivent bloquer ; l'arène centrale doit rester praticable.
-    for x, y in ((336, 8), (120, 168), (552, 168), (184, 296), (648, 224)):
-        assert ground['obstacles'][x // 8][y // 8]['Tags'], f"obstacle traversable à {(x, y)}"
-    assert ground['obstacles'][336 // 8][224 // 8]['Tags'] == 0
+    names = [layer['Name'] for layer in ground['Layers']]
+    assert names == [
+        '00 Jour — eau animée',
+        '01 Aube — eau animée',
+        '02 Crépuscule — eau et braseros animés',
+        '03 Nuit — eau et braseros animés',
+    ]
+    assert [layer['Visible'] for layer in ground['Layers']] == [True, False, False, False]
+    assert all(len(layer['Tiles']) == 84 and len(layer['Tiles'][0]) == 56 for layer in ground['Layers'])
 
-    # Les cellules ouvertes au pied de la pile sud-ouest doivent bloquer.
-    for x in (19, 20):
-        for y in range(37, 44):
-            assert ground['obstacles'][x][y]['Tags'], f"pile sud-ouest traversable à {(x, y)}"
+    # Chaque ambiance doit reproduire exactement le premier frame du preview;
+    # le frame suivant valide aussi l'animation intégrée dans les .tile.
+    for mood in MOODS:
+        source = Image.open(SOURCE / f'{mood}.png')
+        source.seek(0)
+        expected0 = source.convert('RGBA').copy()
+        rendered0, orphans = render_mood(ground, mood, 0)
+        assert orphans == 0, f'tuile manquante pour {mood}'
+        assert ImageChops.difference(rendered0.convert('RGBA'), expected0).getbbox() is None, f'rendu {mood} différent du preview'
+        source.seek(1)
+        expected1 = source.convert('RGBA').copy()
+        rendered1, orphans = render_mood(ground, mood, CADENCE[mood] * 120)
+        assert orphans == 0
+        assert ImageChops.difference(rendered1.convert('RGBA'), expected1).getbbox() is None, f'animation {mood} différente du preview'
+
+    # Vérifie que les espaces transparents autour de la salle ne deviennent
+    # jamais des cases franchissables.
+    alpha = np.asarray(Image.open(SOURCE / 'jour.png').convert('RGBA'))[:, :, 3]
+    obstacles = ground['obstacles']
+    assert len(obstacles) == 84 and all(len(col) == 56 for col in obstacles)
+    for gx in range(84):
+        for gy in range(56):
+            if np.all(alpha[gy * 8:(gy + 1) * 8, gx * 8:(gx + 1) * 8] == 0):
+                assert obstacles[gx][gy]['Tags'], f'case dans le vide non bloquée: {(gx, gy)}'
+
+    # Les quatre bases de braseros, les trois comptoirs et les piliers ne sont
+    # pas des cases de passage; la zone centrale et les sols de service restent
+    # accessibles selon la grille de collisions testée avant le remplacement.
+    brazier_footprints = (
+        (range(30, 34), range(19, 22)),
+        (range(50, 54), range(19, 22)),
+        (range(29, 34), range(43, 46)),
+        (range(50, 55), range(43, 46)),
+    )
+    for xs, ys in brazier_footprints:
+        assert all(obstacles[gx][gy]['Tags'] for gx in xs for gy in ys), 'pied de brasero traversable'
+    assert all(obstacles[gx][gy]['Tags'] for gx in range(9, 23) for gy in range(16, 22)), 'comptoir gauche non bloqué'
+    assert all(obstacles[gx][gy]['Tags'] for gx in range(36, 48) for gy in range(16, 19)), 'comptoir central non bloqué'
+    assert all(obstacles[gx][gy]['Tags'] for gx in range(61, 74) for gy in range(16, 22)), 'comptoir droit non bloqué'
+    for xs in (range(23, 29), range(55, 61)):
+        assert all(obstacles[gx][gy]['Tags'] for gx in xs for gy in range(35, 46)), 'pilier traversable'
+    assert obstacles[336 // 8][224 // 8]['Tags'] == 0, 'piste de circulation centrale bloquée'
+
+    # Les cases de la pile retirée restent libérées (Fouinar peut s'y approcher).
+    for gx in (19, 20):
+        for gy in range(37, 44):
+            assert obstacles[gx][gy]['Tags'] == 0
     fouinar = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Fouinar')
     assert fouinar['serializationLoc'] == {'X': 232, 'Y': 336}
 
-    # L'étal d'Ectoplasma a été décalé d'une cellule vers la droite : le
-    # personnage et les deux rangées du comptoir doivent rester alignés.
-    ectoplasma = next(c for c in ground['Entities'][0]['MapChars'] if c['EntName'] == 'Ectoplasma')
-    assert ectoplasma['serializationLoc'] == {'X': 128, 'Y': 138}
-    counter = ground['Layers'][2]['Tiles']
-    for y in (19, 20):
-        assert not counter[10][y]['Layers']
-        assert counter[22][y]['Layers'], f"comptoir d'Ectoplasma non décalé à droite (rangée {y})"
-
-    # La grille d'obstacles est en cellules de 8 px ; on modélise le joueur
-    # par une boîte de 16 × 16 px et on vérifie le raccord entrée -> retour.
-    obstacles = ground['obstacles']
-    width, height = len(obstacles), len(obstacles[0])
+    # Le modèle joueur (16×16) doit pouvoir relier l'entrée au retour et
+    # atteindre les marchands et habitants sans traverser les collisions.
     entities = ground['Entities'][0]
     blocks = [
-        (obj['Collider']['X'], obj['Collider']['Y'],
-         obj['Collider']['Width'], obj['Collider']['Height'])
+        (obj['Collider']['X'], obj['Collider']['Y'], obj['Collider']['Width'], obj['Collider']['Height'])
         for obj in entities['GroundObjects'] if not obj['Passable']
     ]
 
     def free(x: int, y: int) -> bool:
-        if not (0 <= x <= width * 8 - 16 and 0 <= y <= height * 8 - 16):
+        if not (0 <= x <= 84 * 8 - 16 and 0 <= y <= 56 * 8 - 16):
             return False
         for gx in range(x // 8, (x + 15) // 8 + 1):
             for gy in range(y // 8, (y + 15) // 8 + 1):
                 if obstacles[gx][gy]['Tags']:
                     return False
-        return not any(
-            x < bx + bw and x + 16 > bx and y < by + bh and y + 16 > by
-            for bx, by, bw, bh in blocks
-        )
+        return not any(x < bx + bw and x + 16 > bx and y < by + bh and y + 16 > by
+                       for bx, by, bw, bh in blocks)
 
-    markers = {marker['EntName']: marker for marker in entities['Markers']}
+    # Les trois vendeurs sont placés côté visiteurs, immédiatement au sud de
+    # leur comptoir, tournés vers l’allée et sur des cases réellement libres.
+    marchands = {name: ((152, 176), (328, 160), (504, 176))[i]
+                 for i, name in enumerate(('Ectoplasma', 'Corboss', 'Mimiqui'))}
+    for name, expected in marchands.items():
+        merchant = next(c for c in entities['MapChars'] if c['EntName'] == name)
+        position = merchant['serializationLoc']
+        assert (position['X'], position['Y']) == expected
+        assert merchant['serializationDir'] == 0, f'{name} ne fait pas face aux visiteurs'
+        assert free(position['X'], position['Y']), f'{name} est dans le comptoir / une case bloquée'
+        assert free(position['X'], position['Y'] + 16), f'case d’interaction inaccessible devant {name}'
+
+    markers = {m['EntName']: m for m in entities['Markers']}
     start = (markers['entrance']['Collider']['X'], markers['entrance']['Collider']['Y'])
     finish = (markers['retour']['Collider']['X'], markers['retour']['Collider']['Y'])
-    assert free(*start) and free(*finish)
-    visited = {start}
-    queue = deque([start])
-    while queue:
-        x, y = queue.popleft()
-        for dx, dy in ((8, 0), (-8, 0), (0, 8), (0, -8)):
-            point = (x + dx, y + dy)
-            if point not in visited and free(*point):
-                visited.add(point)
-                queue.append(point)
-    assert finish in visited, 'le passage entre les deux marqueurs est bloqué'
+    south_intro = (markers['arrivee_sud']['Collider']['X'], markers['arrivee_sud']['Collider']['Y'])
+    assert markers['arrivee_sud']['Collider'] == markers['retour']['Collider']
+    assert free(*start) and free(*finish) and free(*south_intro)
 
-    # Vérifie aussi que chaque personnage reste approchable dans une portée
-    # conservatrice de 24 px (modèle de dialogue, à confirmer en jeu).
+    # La zone encadrée dans la capture fournie correspond au sol est du marché.
+    # Elle doit pouvoir accueillir un personnage 16×16 et rester connectée au sud.
+    for gx in range(63, 73):
+        for gy in range(29, 46):
+            assert obstacles[gx][gy]['Tags'] == 0, f"zone demandée encore bloquée: {(gx, gy)}"
+
+    def reachable(origin):
+        visited = {origin}
+        queue = deque([origin])
+        while queue:
+            x, y = queue.popleft()
+            for dx, dy in ((8, 0), (-8, 0), (0, 8), (0, -8)):
+                point = (x + dx, y + dy)
+                if point not in visited and free(*point):
+                    visited.add(point)
+                    queue.append(point)
+        return visited
+
+    visited = reachable(start)
+    assert finish in visited, 'le trajet entrée ouest → sortie sud est bloqué'
+    depuis_sud = reachable(south_intro)
+    assert (520, 288) in depuis_sud, 'la zone est n’est pas reliée à l’arrivée sud'
+    etapes_visite = ((320, 256), (344, 272), (320, 192), (344, 208), (344, 320), (360, 192),
+                     (256, 192), (176, 200), (128, 200), (272, 208), (192, 216), (152, 216), (288, 184), (208, 192),
+                     (208, 208), (320, 200), (384, 200), (224, 208), (336, 200), (416, 200), (224, 192), (432, 200),
+                     (456, 208), (480, 208), (464, 224), (512, 208), (456, 192), (528, 192),
+                     (416, 248), (400, 192), (336, 240))
+    assert all(point in depuis_sud for point in etapes_visite), 'une étape de la visite guidée est bloquée'
+    depuis_centre = reachable((320, 256))
+    assert (128, 200) in depuis_centre and (480, 208) in depuis_centre, 'le tour des comptoirs n’est pas praticable'
+    guide = next(c for c in entities['MapChars'] if c['EntName'] == 'Crocorible')
+    assert guide['Data']['BaseForm']['Species'] == 'krookodile'
+    assert guide['serializationLoc'] == {'X': 344, 'Y': 352} and free(344, 352), 'Crocorible doit accueillir le groupe près de l’entrée'
+    assert (344, 352) in depuis_sud, 'Crocorible doit être accessible depuis l’entrée sud'
     for character in entities['MapChars']:
         npc = character['serializationLoc']
-        close_enough = any(
-            max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
-            for x, y in visited
-        )
-        assert close_enough, f"personnage inaccessible : {character['EntName']}"
+        close = any(max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
+                    for x, y in visited)
+        assert close, f"personnage inaccessible : {character['EntName']}"
+
+
+def struct_tile_size() -> int:
+    import struct
+    return struct.unpack_from('<i', (ROOT / 'game/Content/Tile/Destiny_reverie_marche_noir.tile').read_bytes(), 0)[0]
 
 
 if __name__ == '__main__':
-    test_market_music_and_walkable_route()
-    print('OK : musique et raccord entrée-sortie (contrôle statique uniquement).')
+    test_market_runtime_four_ambiences_and_walkability()
+    print('OK : 4 ambiances animées, collisions et trajet entrée-sortie vérifiés.')

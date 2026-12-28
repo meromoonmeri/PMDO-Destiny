@@ -34,6 +34,8 @@ function S.make(k,defs)
  function m.Enter(map) GAME:FadeIn(20) end
  function m.GameLoad(map) m.Init(map);m.Enter(map) end
  function m.GameSave(map) end
+ function m.SetBusy(value) busy=value==true end
+ function m.IsBusy() return busy or leaving end
  function m.Exit(map)
   leaving=true
   for name,s in pairs(actors) do stop(CH(name),s) end
@@ -47,7 +49,7 @@ function S.make(k,defs)
   end
  end
  for _,d in ipairs(defs) do hook(d) end
- local reactions={'question','exclaim','happy','happy','question','exclaim','happy','exclaim','sweating','question','exclaim','happy','question'}
+ local reactions={'question','exclaim','happy','happy','question','exclaim','happy','exclaim','sweating','question','exclaim','happy','question','happy'}
  local function advance(a,s,d)
   if d.route then
    local route=d.route
@@ -98,7 +100,17 @@ function S.make(k,defs)
    local target=require('destiny.meteo_reverie').CartePromontoire()
    SV.Destiny=SV.Destiny or {};SV.Destiny.PassageAmbiancePromontoire={carte=target,x=S.x,y=S.y+24,dir='Down'}
    GAME:EnterGroundMap('falaise_promontoire',target,'entrance')
-  else GAME:EnterGroundMap('reverie',ids[dest],delta==1 and 'entrance' or 'retour') end
+  else
+   local point = delta==1 and 'entrance' or 'retour'
+   if dest==2 then
+    SV.Destiny=SV.Destiny or {}
+    if not SV.Destiny.MarcheNoirVisite then
+     SV.Destiny.MarcheNoirIntroEnCours=true
+     point='arrivee_sud'
+    end
+   end
+   GAME:EnterGroundMap('reverie',ids[dest],point)
+  end
  end
  function m.Passage0_Touch(obj,hero) go(hero,-1) end
  function m.Passage1_Touch(obj,hero) go(hero,1) end
