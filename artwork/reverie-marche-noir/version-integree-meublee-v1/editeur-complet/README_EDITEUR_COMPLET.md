@@ -179,12 +179,15 @@ exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
 - **Eau animée** : le fond de map est l'APNG de l'ambiance courante
   (`assets/maps/reverie_marche_noir_<ambiance>_eau-animee.png`), **régénéré
   en boucle parfaite dans le style de la source du dojo Kingambit**
-  (`generer_eau_bassins()` dans le builder : ondulation des chutes qui
-  descend — 3 px/frame, λ 15 px — anneaux sortants depuis l'impact, écume
-  et scintillements de bord, tous en harmoniques entiers, 5 frames ×
-  150 ms ; aucune déformation de texture). Le **tilesheet** des 5 frames
+  (`generer_eau_bassins()` dans le builder : le ruban des chutes serpente
+  en descendant — ondulation latérale λ 30 px déformant le filet dans une
+  bande douce — anneaux sortants depuis l'impact, rotation douce de la
+  texture du bassin (tourbillon), écume et scintillements de bord, tous en
+  harmoniques entiers, 5 frames × 150 ms). Le **tilesheet** des 5 frames
   (zone animée, ambiance jour) est écrit dans
-  `version-integree-meublee-v1/tilesheet_eau_bassins.png`. L'export PNG
+  `version-integree-meublee-v1/tilesheet_eau_bassins.png`, avec la
+  comparaison animée référence (planche Sky Temple) / nos bassins dans
+  `comparaison_ref_nos_bassins.png` au même endroit. L'export PNG
   prend la première frame. (Les APNG validés d'origine, procéduraux avec
   un saut de boucle frame 4 → frame 0, ne sont plus copiés.)
 - **Teintes canoniques** : les filtres CSS approximatifs d'origine sont

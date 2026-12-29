@@ -1149,6 +1149,25 @@ def copy_existing_assets():
     # validée : ils sont régénérés en boucle parfaite par generer_eau_bassins().
 
 
+def _bilinear(rgb, xs, ys):
+    """Échantillonnage bilinéaire d'une image RGB (float) aux coords (xs, ys)."""
+    Hh, Ww = rgb.shape[:2]
+    x0 = np.floor(xs).astype(int)
+    y0 = np.floor(ys).astype(int)
+    wx = (xs - x0)[..., None]
+    wy = (ys - y0)[..., None]
+    x0 = np.clip(x0, 0, Ww - 1)
+    x1 = np.clip(x0 + 1, 0, Ww - 1)
+    y0 = np.clip(y0, 0, Hh - 1)
+    y1 = np.clip(y0 + 1, 0, Hh - 1)
+    Ia = rgb[y0, x0]
+    Ib = rgb[y0, x1]
+    Ic = rgb[y1, x0]
+    Id = rgb[y1, x1]
+    return (Ia * (1 - wx) * (1 - wy) + Ib * wx * (1 - wy)
+            + Ic * (1 - wx) * wy + Id * wx * wy)
+
+
 def generer_eau_bassins():
     """Eau animée des bassins du Marché noir, reconstruite dans le style de
     la source du dojo Kingambit (ground dojo_kingambit_sanctuaire : filet qui
@@ -1188,27 +1207,68 @@ def generer_eau_bassins():
         interior = pool.copy()
         for dy, dx in ((2, 0), (-2, 0), (0, 2), (0, -2)):
             interior &= np.roll(pool, (dy, dx), axis=(0, 1))
-        glint = pool & ~interior & (h1 > 0.965)
+        glint = pool & ~interior & (h1 > 0.94)
         dist = np.sqrt((xx - cx) ** 2 + (yy - (pool_top + 3)) ** 2)
-        sides.append(dict(stream=stream, pool=pool, glint=glint, d=dist))
+        # Bande douce autour du filet (masque floute) : l'ondulation laterale
+        # deforme le ruban d'eau lui-meme, fondee aux bords sans frange.
+        wband = stream.astype(np.float32)
+        for _ in range(6):
+            wband = (wband + np.roll(wband, 1, 0) + np.roll(wband, -1, 0)
+                     + np.roll(wband, 1, 1) + np.roll(wband, -1, 1)) / 5.0
+        # Même fondu pour la rotation douce de la texture du bassin.
+        poolfade = np.zeros((H, W), np.float32)
+        cur = pool.copy()
+        for _ in range(3):
+            nxt = cur.copy()
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nxt &= np.roll(cur, (dy, dx), axis=(0, 1))
+            cur = nxt
+            poolfade += cur
+        poolfade /= 3.0
+        poolfade[~pool] = 0.0
+        sides.append(dict(stream=stream, pool=pool, glint=glint, d=dist, wband=wband,
+                          poolfade=poolfade, cx=cx, cy=pool_top + 3))
 
-    def facteur(t):
+    def frame_arr(arr, t):
         ph = 2 * np.pi * 2 * t / N
-        fac = np.ones((H, W), np.float32)
+        out = arr.copy()
+        rgb = arr[:, :, :3]
         for s in sides:
+            # Chute : le ruban d'eau serpente comme celui du dojo Kingambit/
+            # Sky Temple (grande ondulation laterale, lambda 30 px, 6 px/frame
+            # -> boucle nette en 5 frames), deformee dans la bande douce du
+            # filet puis modulee en lumieres descendantes.
+            wband = s["wband"]
+            sway = 2.6 * np.sin(2 * np.pi * (yy - 6 * t) / 30.0
+                                + 0.5 * np.sin(0.08 * xx)) * wband
+            warped = _bilinear(rgb, xx + sway, yy)
+            out[:, :, :3] = out[:, :, :3] * (1 - wband[..., None]) + warped * wband[..., None]
             ond = np.sin(2 * np.pi * (yy - 3 * t) / 15.0 + 0.7 * np.sin(0.10 * xx))
             ond2 = np.sin(2 * np.pi * (yy - 3 * t) / 7.5 + 1.2 * np.sin(0.23 * xx + 1.7))
-            ecume_f = np.sin(2 * np.pi * (yy - 3 * t) / 5.0 + 2.0 * np.sin(0.31 * xx)) ** 6
-            f_chute = 1.0 + 0.11 * ond + 0.05 * ond2 + 0.13 * ecume_f
-            fac[s["stream"]] *= f_chute[s["stream"]]
+            ecume_f = np.sin(2 * np.pi * (yy - 3 * t) / 5.0 + 2.0 * np.sin(0.31 * xx)) ** 4
+            f_chute = 1.0 + 0.28 * ond + 0.12 * ond2 + 0.26 * ecume_f
+            out[s["stream"], :3] = np.clip(
+                out[s["stream"], :3] * f_chute[s["stream"], None], 0, 255)
+            # Bassin : rotation douce de la texture autour de l'impact (le
+            # tourbillon du bassin Kingambit), fondue aux bords, puis anneaux
+            # sortants, ecume et scintillements.
+            ang = np.radians(4.0) * np.sin(ph)
+            ca, sa = np.cos(ang), np.sin(ang)
+            rx = xx - s["cx"]
+            ry = yy - s["cy"]
+            rot = _bilinear(rgb, s["cx"] + ca * rx - sa * ry, s["cy"] + sa * rx + ca * ry)
+            pf = s["poolfade"][..., None]
+            pool_rgb = out[:, :, :3] * (1 - pf) + rot * pf
             d = s["d"]
-            anneaux = 1.0 + 0.07 * np.sin(0.5 * d - ph)
-            ecume_b = 1.0 + 0.18 * np.exp(-d / 7.0) * (
+            anneaux = 1.0 + 0.18 * np.sin(0.5 * d - ph)
+            ecume_b = 1.0 + 0.40 * np.exp(-d / 6.0) * (
                 0.5 + 0.5 * np.sin(0.9 * d - ph + 0.8 * np.sin(0.4 * xx)))
-            fac[s["pool"]] *= (anneaux * ecume_b)[s["pool"]]
-            scint = 1.0 + 0.22 * (0.5 + 0.5 * np.sin(ph + h2 * 2 * np.pi))
-            fac[s["glint"]] *= scint[s["glint"]]
-        return fac
+            out[s["pool"], :3] = np.clip(
+                pool_rgb[s["pool"]] * (anneaux * ecume_b)[s["pool"], None], 0, 255)
+            scint = 1.0 + 0.40 * (0.5 + 0.5 * np.sin(ph + h2 * 2 * np.pi))
+            out[s["glint"], :3] = np.clip(
+                out[s["glint"], :3] * scint[s["glint"], None], 0, 255)
+        return out
 
     jour_frames = None
     for amb in ("jour", "aube", "crepuscule", "nuit"):
@@ -1216,10 +1276,9 @@ def generer_eau_bassins():
         arr = np.asarray(base).astype(np.float32)
         frames = []
         for t in range(N):
-            out = arr.copy()
-            f = facteur(t)
-            out[mask, :3] = np.clip(arr[mask, :3] * f[mask, None], 0, 255)
-            frames.append(Image.fromarray(out.astype(np.uint8), "RGBA"))
+            out = frame_arr(arr, t)
+            frames.append(Image.fromarray(
+                np.clip(np.rint(out), 0, 255).astype(np.uint8), "RGBA"))
         dest = ASSETS / "maps" / f"reverie_marche_noir_{amb}_eau-animee.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         frames[0].save(dest, format="PNG", save_all=True, append_images=frames[1:],
