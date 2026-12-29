@@ -1111,7 +1111,7 @@ function renderItems(){'''
     rep('const FILTERS={jour:"none",aube:"sepia(0.22) saturate(1.08) brightness(1.02)",crepuscule:"sepia(0.5) saturate(1.3) hue-rotate(-14deg) brightness(0.97)",nuit:"brightness(0.6) saturate(0.8) sepia(0.3) hue-rotate(168deg)"};',
         'const FILTERS={jour:"none",aube:"none",crepuscule:"none",nuit:"none"}; // teinte canonique via variantes pré-teintées assets/amb/ (gains de appliquer_ambiances_eau.py)', label="FILTERS neutres")
     rep('mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}.png`;',
-        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (5 frames x 150 ms, boucle parfaite style dojo Kingambit)', label="map APNG")
+        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (tilesheet palette cycling, 4 frames x 150 ms, boucle parfaite)', label="map APNG")
     rep('el.innerHTML=`<img src="${d.src}"',
         'el.innerHTML=`<img src="${srcAmb(d)}"', label="renderItems srcAmb")
     rep('ghostImg.src=def.src;', 'ghostImg.src=srcAmb(def);', label="ghost srcAmb")
@@ -1149,38 +1149,19 @@ def copy_existing_assets():
     # validée : ils sont régénérés en boucle parfaite par generer_eau_bassins().
 
 
-def _bilinear(rgb, xs, ys):
-    """Échantillonnage bilinéaire d'une image RGB (float) aux coords (xs, ys)."""
-    Hh, Ww = rgb.shape[:2]
-    x0 = np.floor(xs).astype(int)
-    y0 = np.floor(ys).astype(int)
-    wx = (xs - x0)[..., None]
-    wy = (ys - y0)[..., None]
-    x0 = np.clip(x0, 0, Ww - 1)
-    x1 = np.clip(x0 + 1, 0, Ww - 1)
-    y0 = np.clip(y0, 0, Hh - 1)
-    y1 = np.clip(y0 + 1, 0, Hh - 1)
-    Ia = rgb[y0, x0]
-    Ib = rgb[y0, x1]
-    Ic = rgb[y1, x0]
-    Id = rgb[y1, x1]
-    return (Ia * (1 - wx) * (1 - wy) + Ib * wx * (1 - wy)
-            + Ic * (1 - wx) * wy + Id * wx * wy)
-
-
 def generer_eau_bassins():
-    """Eau animée des bassins du Marché noir, reconstruite dans le style de
-    la source du dojo Kingambit (ground dojo_kingambit_sanctuaire : filet qui
-    ondule en descendant, remous du bassin, 5 frames x 150 ms) et adaptée à
-    la géométrie de nos deux chutes+bassins : modulation lumineuse seule (pas
-    de déformation de texture), ondulation des chutes défilant vers le bas
-    (3 px/frame, lambda 15 px), anneaux sortants depuis l'impact, ecume et
-    scintillements de bord — tous en harmoniques entiers de 2pi t/5, donc
-    boucle mathématiquement parfaite (frame t=5 identique a frame t=0).
-    Écrit les APNG par ambiance dans assets/maps/ et le tilesheet (zone
-    animée, ambiance jour, lecture ligne par ligne) dans le dossier parent."""
+    """Eau animée des bassins du Marché noir en vrai tilesheet à cycles de
+    tuiles (palette cycling), comme les banques PMDO (Étang du Doyen 0.9.7,
+    source du dojo Kingambit) : aucune déformation d'image — chaque tuile
+    8x8 de la zone d'eau existe en 4 variantes cyclées (bandes descendantes
+    des chutes, anneaux sortants des bassins, écume, scintillements), motifs
+    continus en coordonnées de map (aucune couture entre tuiles), boucle
+    parfaite en 4 frames x 150 ms. Écrit les APNG par ambiance
+    (assets/maps/), le tilesheet PNG (banque ambiance jour) et les banques
+    .tile par ambiance (tilesheet_eau_bassins_<amb>.tile) dans le dossier
+    parent, prêtes à brancher dans les grounds runtime."""
     amb_src = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
-    N, DUR = 5, 150
+    N, DUR = 4, 150
     jour = Image.open(amb_src / "reverie_marche_noir_jour.png").convert("RGBA")
     W, H = jour.size
     a = np.asarray(jour).astype(int)
@@ -1209,92 +1190,84 @@ def generer_eau_bassins():
             interior &= np.roll(pool, (dy, dx), axis=(0, 1))
         glint = pool & ~interior & (h1 > 0.94)
         dist = np.sqrt((xx - cx) ** 2 + (yy - (pool_top + 3)) ** 2)
-        # Bande douce autour du filet (masque floute) : l'ondulation laterale
-        # deforme le ruban d'eau lui-meme, fondee aux bords sans frange.
-        wband = stream.astype(np.float32)
-        for _ in range(6):
-            wband = (wband + np.roll(wband, 1, 0) + np.roll(wband, -1, 0)
-                     + np.roll(wband, 1, 1) + np.roll(wband, -1, 1)) / 5.0
-        # Même fondu pour la rotation douce de la texture du bassin.
-        poolfade = np.zeros((H, W), np.float32)
-        cur = pool.copy()
-        for _ in range(3):
-            nxt = cur.copy()
-            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                nxt &= np.roll(cur, (dy, dx), axis=(0, 1))
-            cur = nxt
-            poolfade += cur
-        poolfade /= 3.0
-        poolfade[~pool] = 0.0
-        sides.append(dict(stream=stream, pool=pool, glint=glint, d=dist, wband=wband,
-                          poolfade=poolfade, cx=cx, cy=pool_top + 3))
+        sides.append(dict(stream=stream, pool=pool, glint=glint, d=dist))
 
-    def frame_arr(arr, t):
-        ph = 2 * np.pi * 2 * t / N
-        out = arr.copy()
-        rgb = arr[:, :, :3]
+    def facteur(t):
+        """Facteur lumineux par pixel pour le pas t (0..N-1), 1 hors eau."""
+        ph = 2 * np.pi * t / N
+        fac = np.ones((H, W), np.float32)
         for s in sides:
-            # Chute : le ruban d'eau serpente comme celui du dojo Kingambit/
-            # Sky Temple (grande ondulation laterale, lambda 30 px, 6 px/frame
-            # -> boucle nette en 5 frames), deformee dans la bande douce du
-            # filet puis modulee en lumieres descendantes.
-            wband = s["wband"]
-            sway = 2.6 * np.sin(2 * np.pi * (yy - 6 * t) / 30.0
-                                + 0.5 * np.sin(0.08 * xx)) * wband
-            warped = _bilinear(rgb, xx + sway, yy)
-            out[:, :, :3] = out[:, :, :3] * (1 - wband[..., None]) + warped * wband[..., None]
-            ond = np.sin(2 * np.pi * (yy - 3 * t) / 15.0 + 0.7 * np.sin(0.10 * xx))
-            ond2 = np.sin(2 * np.pi * (yy - 3 * t) / 7.5 + 1.2 * np.sin(0.23 * xx + 1.7))
-            ecume_f = np.sin(2 * np.pi * (yy - 3 * t) / 5.0 + 2.0 * np.sin(0.31 * xx)) ** 4
-            f_chute = 1.0 + 0.28 * ond + 0.12 * ond2 + 0.26 * ecume_f
-            out[s["stream"], :3] = np.clip(
-                out[s["stream"], :3] * f_chute[s["stream"], None], 0, 255)
-            # Bassin : rotation douce de la texture autour de l'impact (le
-            # tourbillon du bassin Kingambit), fondue aux bords, puis anneaux
-            # sortants, ecume et scintillements.
-            ang = np.radians(4.0) * np.sin(ph)
-            ca, sa = np.cos(ang), np.sin(ang)
-            rx = xx - s["cx"]
-            ry = yy - s["cy"]
-            rot = _bilinear(rgb, s["cx"] + ca * rx - sa * ry, s["cy"] + sa * rx + ca * ry)
-            pf = s["poolfade"][..., None]
-            pool_rgb = out[:, :, :3] * (1 - pf) + rot * pf
+            # Chute : bandes d'ecume qui descendent (lambda 16 px, motif
+            # continu en y) et scintillements defilants — cycle des tuiles.
+            band = np.sin(2 * np.pi * yy / 16.0 - ph + 0.7 * np.sin(0.10 * xx))
+            spk = np.sin(2 * np.pi * yy / 8.0 - 2 * ph + 2.0 * np.sin(0.31 * xx)) ** 4
+            f_chute = 1.0 + 0.20 * band + 0.18 * spk
+            fac[s["stream"]] *= f_chute[s["stream"]]
+            # Bassin : anneaux sortants depuis l'impact, ecume, scintillements.
             d = s["d"]
-            anneaux = 1.0 + 0.18 * np.sin(0.5 * d - ph)
-            ecume_b = 1.0 + 0.40 * np.exp(-d / 6.0) * (
+            anneaux = 1.0 + 0.16 * np.sin(0.55 * d - ph)
+            ecume_b = 1.0 + 0.38 * np.exp(-d / 6.0) * (
                 0.5 + 0.5 * np.sin(0.9 * d - ph + 0.8 * np.sin(0.4 * xx)))
-            out[s["pool"], :3] = np.clip(
-                pool_rgb[s["pool"]] * (anneaux * ecume_b)[s["pool"], None], 0, 255)
-            scint = 1.0 + 0.40 * (0.5 + 0.5 * np.sin(ph + h2 * 2 * np.pi))
-            out[s["glint"], :3] = np.clip(
-                out[s["glint"], :3] * scint[s["glint"], None], 0, 255)
-        return out
+            fac[s["pool"]] *= (anneaux * ecume_b)[s["pool"]]
+            scint = 1.0 + 0.38 * (0.5 + 0.5 * np.sin(ph + h2 * 2 * np.pi))
+            fac[s["glint"]] *= scint[s["glint"]]
+        fac[~mask] = 1.0
+        return fac
 
-    jour_frames = None
+    # Cellules 8x8 touchant le masque d'eau.
+    ys_m, xs_m = np.where(mask)
+    cells = sorted({(int(c), int(r)) for r, c in zip(ys_m // 8, xs_m // 8)})
+
+    def ecrire_banque(path, tiles):
+        """tiles : images 8x8 RGBA uniques -> fichier .tile PMDO (32 colonnes)."""
+        entries, body = b"", b""
+        cur = 8 + 16 * len(tiles)
+        for idx, tile in enumerate(tiles):
+            buf = io.BytesIO()
+            tile.save(buf, format="PNG", optimize=False)
+            png = buf.getvalue()
+            entries += struct.pack("<iiq", idx % 32, idx // 32, cur)
+            body += struct.pack("<q", len(png)) + png
+            cur += 8 + len(png)
+        Path(path).write_bytes(struct.pack("<ii", 8, len(tiles)) + entries + body)
+
     for amb in ("jour", "aube", "crepuscule", "nuit"):
         base = Image.open(amb_src / f"reverie_marche_noir_{amb}.png").convert("RGBA")
         arr = np.asarray(base).astype(np.float32)
-        frames = []
+        frames_rgb = []
         for t in range(N):
-            out = frame_arr(arr, t)
-            frames.append(Image.fromarray(
-                np.clip(np.rint(out), 0, 255).astype(np.uint8), "RGBA"))
+            f = facteur(t)
+            fr = arr.copy()
+            fr[mask, :3] = np.clip(arr[mask, :3] * f[mask, None], 0, 255)
+            frames_rgb.append(fr)
+        # APNG de la map complète (fond animé de l'éditeur), composé des tuiles.
+        frames = [Image.fromarray(np.clip(np.rint(fr), 0, 255).astype(np.uint8), "RGBA")
+                  for fr in frames_rgb]
         dest = ASSETS / "maps" / f"reverie_marche_noir_{amb}_eau-animee.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         frames[0].save(dest, format="PNG", save_all=True, append_images=frames[1:],
                        duration=DUR, loop=0, optimize=True)
+        # Banque de tuiles : variantes uniques (cellule x pas) de la zone d'eau.
+        uniq, tiles = {}, []
+        for (cx_, cy_) in cells:
+            for fr in frames_rgb:
+                tile = Image.fromarray(np.clip(
+                    np.rint(fr[cy_ * 8:(cy_ + 1) * 8, cx_ * 8:(cx_ + 1) * 8]), 0, 255
+                ).astype(np.uint8), "RGBA")
+                buf = io.BytesIO()
+                tile.save(buf, format="PNG", optimize=False)
+                key = buf.getvalue()
+                if key not in uniq:
+                    uniq[key] = len(tiles)
+                    tiles.append(tile)
+        ecrire_banque(HERE.parent / f"tilesheet_eau_bassins_{amb}.tile", tiles)
         if amb == "jour":
-            jour_frames = frames
-    # Tilesheet : zone animée (5 frames, ambiance jour), lecture ligne par ligne.
-    ys_m, xs_m = np.where(mask)
-    zx0, zx1 = int(xs_m.min()), int(xs_m.max()) + 1
-    zy0, zy1 = int(ys_m.min()), int(ys_m.max()) + 1
-    zw, zh = zx1 - zx0, zy1 - zy0
-    sheet = Image.new("RGBA", (zw * N + 4 * (N - 1), zh), (18, 18, 22, 255))
-    for i, fr_im in enumerate(jour_frames):
-        crop = fr_im.crop((zx0, zy0, zx1, zy1))
-        sheet.paste(crop, (i * (zw + 4), 0), crop)
-    sheet.save(HERE.parent / "tilesheet_eau_bassins.png", optimize=True)
+            rows = (len(tiles) + 31) // 32
+            sheet = Image.new("RGBA", (32 * 8, rows * 8), (18, 18, 22, 255))
+            for idx, tile in enumerate(tiles):
+                sheet.paste(tile, ((idx % 32) * 8, (idx // 32) * 8), tile)
+            sheet.resize((sheet.width * 2, sheet.height * 2), Image.NEAREST).save(
+                HERE.parent / "tilesheet_eau_bassins.png", optimize=True)
 
 
 AMBIANCE_GAINS = {"jour": (1.05, 1.02, 0.98), "aube": (1.07, 0.89, 0.96),

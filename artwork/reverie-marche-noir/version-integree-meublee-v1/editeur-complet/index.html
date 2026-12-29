@@ -188,7 +188,7 @@ function renderItems(){
 }
 function applyStage(){
   stage.style.width=(W*scale)+"px"; stage.style.height=(H*scale)+"px";
-  mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (5 frames x 150 ms, boucle parfaite style dojo Kingambit)
+  mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (tilesheet palette cycling, 4 frames x 150 ms, boucle parfaite)
   itemsLayer.style.filter=FILTERS[ambiance];
   gridOv.style.backgroundSize=`${GRID*scale}px ${GRID*scale}px`;
   gridOv.style.display=$("gridChk").checked?"block":"none";
