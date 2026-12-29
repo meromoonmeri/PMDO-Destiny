@@ -30,6 +30,34 @@ viennent du manifeste de la banque PMU Destiny, de
 `Inventaire-sources-PMU.json` (noms atelier FR) et de `Modeles.txt`
 (étiquettes des gabarits Mob/Cpt/DecA/DecB).
 
+## Échelle des pièces (cohérence avec la map)
+
+Toutes les pièces sont en **pixels natifs** du jeu, sauf 10 « coins de pièce »
+des banques PMU qui sont des vignettes multi-objets (rideaux de scène,
+intérieur complet, coin de chambre…) dont la surface dépassait celle d'un
+stand du marché (123 × 85 px, la référence d'échelle de la map). Ces 10 pièces
+sont réduites **×0,5 au plus proche voisin** (pixels nets) pour rester
+plaçables à l'échelle de la map ; leur taille native est conservée dans le
+champ `note` du catalogue :
+
+| Pièce | Native | Réduite |
+|---|---|---|
+| Mob_084 (rideaux de scène) | 194 × 94 | 97 × 47 |
+| Mob_102 (coin de chambre et bureau) | 190 × 73 | 95 × 37 |
+| Cpt_163 (banque de pierres) | 194 × 67 | 97 × 34 |
+| Mob_046 (comptoirs bas et vaisselle) | 130 × 141 | 65 × 70 |
+| Cpt_152 (bac de verdure et pièces de sol) | 122 × 131 | 61 × 66 |
+| DecA_239 (coin de repas et banquettes) | 102 × 124 | 51 × 62 |
+| Cpt_155 (mur de briques sur soubassement) | 98 × 123 | 49 × 62 |
+| Cpt_139 (comptoir à antennes et frise) | 106 × 110 | 53 × 55 |
+| Mob_022 (étal de literie et denrées) | 162 × 85 | 81 × 42 |
+| DecB_251 (perchoir en bois doré) | 128 × 98 | 64 × 49 |
+
+L'ancien tapis central (257 × 126) est conservé à sa **taille native** : c'est
+un tapis de sol extrait de l'ancien ground de cette même map, et ses tables
+internes (~50 px) sont déjà à l'échelle des autres tables. La table de banquet
+PMU (163 × 45) reste native aussi : longue mais basse, c'est du mobilier.
+
 ## Collisions affichées et exportées
 
 Cases à cocher / rectangles sur la map (et sur le PNG exporté) :

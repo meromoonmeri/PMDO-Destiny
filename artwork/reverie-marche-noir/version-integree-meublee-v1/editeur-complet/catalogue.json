@@ -1330,17 +1330,18 @@
   "name": "Étal de literie et denrées (Mob 022)",
   "section": "PMU — Mobilier (Mob)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Mob_022.png",
-  "w": 162,
-  "h": 85,
+  "w": 81,
+  "h": 42,
   "type": "meuble",
   "col": {
    "x": 0,
-   "y": 64,
-   "w": 159,
-   "h": 21
+   "y": 32,
+   "w": 79,
+   "h": 10
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_Mob_022.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Mob_022.dir",
+  "note": "Pièce de scène des banques PMU, native 162x85, réduite x0.5 (81x42) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Mob_023",
@@ -1728,17 +1729,18 @@
   "name": "Comptoirs bas et vaisselle (Mob 046)",
   "section": "PMU — Mobilier (Mob)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Mob_046.png",
-  "w": 130,
-  "h": 141,
+  "w": 65,
+  "h": 70,
   "type": "meuble",
   "col": {
-   "x": 4,
-   "y": 117,
-   "w": 126,
-   "h": 24
+   "x": 1,
+   "y": 52,
+   "w": 64,
+   "h": 18
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_Mob_046.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Mob_046.dir",
+  "note": "Pièce de scène des banques PMU, native 130x141, réduite x0.5 (65x70) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Mob_047",
@@ -2359,17 +2361,18 @@
   "name": "Rideaux rouges et mobilier de scène (Mob 084)",
   "section": "PMU — Mobilier (Mob)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Mob_084.png",
-  "w": 194,
-  "h": 94,
+  "w": 97,
+  "h": 47,
   "type": "meuble",
   "col": {
    "x": 0,
-   "y": 70,
-   "w": 193,
-   "h": 24
+   "y": 35,
+   "w": 96,
+   "h": 12
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_Mob_084.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Mob_084.dir",
+  "note": "Pièce de scène des banques PMU, native 194x94, réduite x0.5 (97x47) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Mob_085",
@@ -2650,17 +2653,18 @@
   "name": "Coin de chambre et bureau (Mob 102)",
   "section": "PMU — Mobilier (Mob)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Mob_102.png",
-  "w": 190,
-  "h": 73,
+  "w": 95,
+  "h": 36,
   "type": "meuble",
   "col": {
    "x": 0,
-   "y": 55,
-   "w": 171,
-   "h": 18
+   "y": 27,
+   "w": 85,
+   "h": 9
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_Mob_102.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Mob_102.dir",
+  "note": "Pièce de scène des banques PMU, native 190x73, réduite x0.5 (95x36) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Mob_103",
@@ -3229,17 +3233,18 @@
   "name": "Comptoir à antennes et frise (Cpt 139)",
   "section": "PMU — Comptoirs (Cpt)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Cpt_139.png",
-  "w": 106,
-  "h": 110,
+  "w": 53,
+  "h": 55,
   "type": "meuble",
   "col": {
-   "x": 22,
-   "y": 86,
-   "w": 84,
-   "h": 24
+   "x": 11,
+   "y": 41,
+   "w": 42,
+   "h": 14
   },
   "mode": "kiosque",
-  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_139.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_139.dir",
+  "note": "Pièce de scène des banques PMU, native 106x110, réduite x0.5 (53x55) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Cpt_140",
@@ -3425,17 +3430,18 @@
   "name": "Bac de verdure et pièces de sol (Cpt 152)",
   "section": "PMU — Comptoirs (Cpt)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Cpt_152.png",
-  "w": 122,
-  "h": 131,
+  "w": 61,
+  "h": 66,
   "type": "meuble",
   "col": {
    "x": 0,
-   "y": 107,
-   "w": 110,
-   "h": 24
+   "y": 50,
+   "w": 57,
+   "h": 16
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_152.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_152.dir",
+  "note": "Pièce de scène des banques PMU, native 122x131, réduite x0.5 (61x66) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Cpt_153",
@@ -3471,12 +3477,13 @@
   "name": "Mur de briques sur soubassement (Cpt 155)",
   "section": "PMU — Comptoirs (Cpt)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Cpt_155.png",
-  "w": 98,
-  "h": 123,
+  "w": 49,
+  "h": 62,
   "type": "meuble",
   "col": null,
   "mode": "paroi",
-  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_155.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_155.dir",
+  "note": "Pièce de scène des banques PMU, native 98x123, réduite x0.5 (49x62) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Cpt_156",
@@ -3587,17 +3594,18 @@
   "name": "Banque de pierres, maçonnerie et couche (Cpt 163)",
   "section": "PMU — Comptoirs (Cpt)",
   "src": "assets/mobilier/pmu/Guilde_PMU_Cpt_163.png",
-  "w": 194,
-  "h": 67,
+  "w": 97,
+  "h": 34,
   "type": "meuble",
   "col": {
    "x": 0,
-   "y": 50,
-   "w": 194,
-   "h": 17
+   "y": 26,
+   "w": 97,
+   "h": 8
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_163.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_Cpt_163.dir",
+  "note": "Pièce de scène des banques PMU, native 194x67, réduite x0.5 (97x34) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_Cpt_164",
@@ -4709,17 +4717,18 @@
   "name": "Coin de repas et banquettes (DecA 239)",
   "section": "PMU — Décoratifs A (DecA)",
   "src": "assets/mobilier/pmu/Guilde_PMU_DecA_239.png",
-  "w": 102,
-  "h": 124,
+  "w": 51,
+  "h": 62,
   "type": "meuble",
   "col": {
    "x": 0,
-   "y": 100,
-   "w": 102,
-   "h": 24
+   "y": 46,
+   "w": 51,
+   "h": 16
   },
   "mode": "ensemble",
-  "source_dir": "game/Content/Object/Guilde_PMU_DecA_239.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_DecA_239.dir",
+  "note": "Pièce de scène des banques PMU, native 102x124, réduite x0.5 (51x62) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_DecA_240",
@@ -4873,12 +4882,13 @@
   "name": "Perchoir en bois doré (DecB 251)",
   "section": "PMU — Décoratifs B (DecB)",
   "src": "assets/mobilier/pmu/Guilde_PMU_DecB_251.png",
-  "w": 128,
-  "h": 98,
+  "w": 64,
+  "h": 49,
   "type": "meuble",
   "col": null,
   "mode": "panneau",
-  "source_dir": "game/Content/Object/Guilde_PMU_DecB_251.dir"
+  "source_dir": "game/Content/Object/Guilde_PMU_DecB_251.dir",
+  "note": "Pièce de scène des banques PMU, native 128x98, réduite x0.5 (64x49) pour rester cohérente avec le mobilier de la map (stand de référence 123x85)."
  },
  {
   "id": "Guilde_PMU_DecB_252",

@@ -56,6 +56,7 @@ VARIANT_NAMES = {
     8: "Comptoir de l'Oracle", 9: "Comptoir des Techniques", 10: "Comptoir de la Banque",
 }
 WALL_MODES = {"sol", "panneau", "drapeau", "toile", "miroir", "paroi", "arche", "echelle"}
+SCALED: list[tuple] = []  # pièces PMU réduites x0.5 pour cohérence d'échelle (voir pmu_entries)
 
 
 # ------------------------------------------------------------------- git util
@@ -304,14 +305,31 @@ def pmu_entries(batch, manifest, imm_names, modeles):
             section = "PMU — Autres objets .dir"
             name = (dir_objects.get(stem, {}) or {}).get("name") or stem
             mode = "bloc"
+        # Cohérence d'échelle avec la map validée : le plus grand meuble de
+        # référence est le stand du marché (123x85, ~10 455 px). Les « coins
+        # de pièce » des banques PMU (vignettes multi-objets de 12 000 à
+        # 18 000 px de surface) sont réduits x0.5 (nearest, pixels nets) pour
+        # rester des pièces plaçables à l'échelle de la map ; la taille
+        # native est conservée dans la note. Le reste est en pixels natifs.
+        note = None
+        if im.width * im.height > 11000:
+            ow, oh = im.width, im.height
+            im = im.resize((max(1, round(ow * 0.5)), max(1, round(oh * 0.5))), Image.NEAREST)
+            note = (f"Pièce de scène des banques PMU, native {ow}x{oh}, réduite x0.5 "
+                    f"({im.width}x{im.height}) pour rester cohérente avec le mobilier "
+                    f"de la map (stand de référence 123x85).")
+            SCALED.append((stem, ow, oh, im.width, im.height))
         dest = PMU_DIR / f"{stem}.png"
         im.save(dest, optimize=True)
-        entries.append({
+        entry = {
             "id": stem, "name": name, "section": section,
             "src": f"assets/mobilier/pmu/{stem}.png", "w": im.width, "h": im.height,
             "type": "meuble", "col": collision_sol(im, mode), "mode": mode,
             "source_dir": f"game/Content/Object/{stem}.dir",
-        })
+        }
+        if note:
+            entry["note"] = note
+        entries.append(entry)
     order = ["PMU — Guilde nommé (Imm_pmu)", "PMU — Mobilier (Mob)", "PMU — Comptoirs (Cpt)",
              "PMU — Décoratifs A (DecA)", "PMU — Décoratifs B (DecB)", "PMU — Variantes Destiny",
              "PMU — Autres objets .dir"]
@@ -676,6 +694,9 @@ def main():
     for sec, n in counts.items():
         print(f"  {n:4d}  {sec}")
     print(f"PMU ignorés: {len(skipped)} {skipped[:5]}")
+    print(f"PMU réduits x0.5 (coherence d'echelle): {len(SCALED)}")
+    for stem, ow, oh, nw, nh in SCALED:
+        print(f"  {stem}: {ow}x{oh} -> {nw}x{nh}")
     print(f"layout pré-chargé: {len(layout)} objets ({len(layout) - 12} Pokémon PNJ)")
     print("OK : éditeur complet construit dans", HERE)
 
