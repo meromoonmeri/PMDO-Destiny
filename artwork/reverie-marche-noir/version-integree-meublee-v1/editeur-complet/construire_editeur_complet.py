@@ -418,32 +418,33 @@ def _hue_rotate(im: Image.Image, delta_deg: float) -> Image.Image:
 
 
 def tapis_assortis_entries(batch):
-    """Recoloration simple du tapis vert (Guilde_Imm_tapis_48, 130×42 natif)
+    """Recoloration simple du tapis vert 96×40 (Halcyon, halcyon_metano_06)
     aux couleurs dominantes des 3 stands du Marché noir (Ectoplasma violet,
-    Corboss bleu, Mimikyu doré) : même image à taille native, seule la teinte
-    est tournée vers la couleur du stand (aucun élargissement)."""
+    Corboss bleu, Mimikyu doré) : même image à taille native 96×40, seule la
+    teinte est tournée vers la couleur du stand (aucun élargissement)."""
     valide_cat = {e["id"]: e for e in json.loads((VALIDE_ED / "catalogue.json").read_text(encoding="utf-8"))}
     stands = [("ectoplasma", "Ectoplasma", "violet"), ("corboss", "Corboss", "bleu"),
               ("mimiqui", "Mimikyu", "doré")]
     stand_hue = {slug: _dominant_hue(Image.open(VALIDE_ED / valide_cat[f"{slug}_stand"]["src"]).convert("RGBA"))
                  for slug, _, _ in stands}
-    source_dir = "game/Content/Object/Guilde_Imm_tapis_48.dir"
-    base_im = trim_alpha(decode_dir_first_visible(read_repo(batch, source_dir)))
+    hsrc = valide_cat["halcyon_metano_06"]["src"]
+    source_dir = f"version-validee-ambiances-vides/editeur/{hsrc}"
+    base_im = Image.open(VALIDE_ED / hsrc).convert("RGBA")
     base_hue = _dominant_hue(base_im)
     entries = []
     for slug, stand_nom, couleur in stands:
         delta = (stand_hue[slug] - base_hue) % 360
         im = _hue_rotate(base_im, delta)
-        im.save(ASSETS / "mobilier" / "marche-noir" / f"tapis_assorti_{slug}_tapislong.png", optimize=True)
+        im.save(ASSETS / "mobilier" / "marche-noir" / f"tapis_assorti_{slug}_halcyonvert.png", optimize=True)
         entries.append({
-            "id": f"tapis_assorti_{slug}_tapislong",
-            "name": f"Tapis vert du stand {stand_nom} ({couleur})",
+            "id": f"tapis_assorti_{slug}_halcyonvert",
+            "name": f"Tapis vert 96×40 du stand {stand_nom} ({couleur})",
             "section": "Marché noir — tapis assortis aux stands",
-            "src": f"assets/mobilier/marche-noir/tapis_assorti_{slug}_tapislong.png",
+            "src": f"assets/mobilier/marche-noir/tapis_assorti_{slug}_halcyonvert.png",
             "w": im.width, "h": im.height, "type": "meuble", "col": None, "mode": "sol",
             "source_dir": source_dir,
-            "note": (f"Recoloration simple du tapis vert (Guilde_Imm_tapis_48, "
-                     f"{base_im.width}×{base_im.height} natif, sans élargissement) teintée "
+            "note": (f"Recoloration simple du tapis vert 96×40 (Halcyon "
+                     f"halcyon_metano_06, taille native, sans élargissement) teintée "
                      f"aux couleurs du stand {stand_nom} (rotation de teinte {delta:.0f}°)."),
         })
     return entries

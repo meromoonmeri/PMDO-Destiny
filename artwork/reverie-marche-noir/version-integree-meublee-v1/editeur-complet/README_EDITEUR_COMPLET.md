@@ -13,7 +13,7 @@ sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 | Marché noir — PMDO Destiny 0.9.9 | 16 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
-| Marché noir — tapis assortis aux stands | 3 | Recolorisations simples du tapis vert `Guilde_Imm_tapis_48` (130×42 natif) aux couleurs des stands (voir ci-dessous) |
+| Marché noir — tapis assortis aux stands | 3 | Recolorisations simples du tapis vert 96×40 Halcyon (`halcyon_metano_06`, taille native) aux couleurs des stands (voir ci-dessous) |
 | Dojo de Ledian — objets des banques | 20 | Objets extraits des banques de tuiles `Ledian_Dojo_*.tile` par segmentation (voir ci-dessous) |
 | PMU — Guilde nommé (Imm_pmu) | 33 | Objets décoratifs nommés de l'atelier Guilde |
 | PMU — Mobilier (Mob) | 128 | Banques PMU Destiny (sources originales) |
@@ -101,12 +101,12 @@ tailles sont celles des planches reconstruites (pixels natifs de la banque).
 
 ### Tapis assortis aux stands
 
-Le **tapis vert simple** (`Guilde_Imm_tapis_48`, 130 × 42 natif) existe en
+Le **tapis vert 96 × 40** (Halcyon, `halcyon_metano_06`) existe en
 **3 recolorisations** aux couleurs dominantes des stands — violet Ectoplasma,
 bleu Corboss, doré Mimikyu — par simple rotation de teinte à taille native
-(même image, aucun élargissement ; le motif et la frange crème sont
-préservés). Poser la variante assortie devant le stand correspondant ; le
-tapis vert d'origine reste au catalogue (section PMU). Sans collision
+(même image, aucun élargissement ; le motif et la frange sont préservés).
+Poser la variante assortie devant le stand correspondant ; le tapis vert
+d'origine reste au catalogue (section Halcyon). Sans collision
 (`mode: "sol"`), donc toujours sous les meubles via les calques logiques.
 
 ### Dojo Kingambit — portail et source animés (2)
