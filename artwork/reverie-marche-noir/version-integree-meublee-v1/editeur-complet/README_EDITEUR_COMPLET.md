@@ -204,7 +204,7 @@ brasero ; pré-placée avec chaque brasero dans le layout.
 
 Ce sont ces variantes **animées à flamme de base** qui sont **pré-placées**
 dans le layout aux places de la 0.9.8 (centres x 260/414 en haut, 266/412
-en bas) ; les braseros complets statiques restent au catalogue. Ils se
+en bas) ; les braseros statiques (nus ou complets) restent au catalogue mais sont **retirés des layouts enregistrés au chargement** : seuls les braseros animés restent placés sur la map. Ils se
 déplacent, se retournent et se dupliquent comme n'importe quelle pièce.
 Aperçus : `apercu_braseros_base_{jour,crepuscule,nuit}.png` (+ zooms),
 `apercu_lumiere_reference_map.gif` (nuit, flammes animées 50 ms).
