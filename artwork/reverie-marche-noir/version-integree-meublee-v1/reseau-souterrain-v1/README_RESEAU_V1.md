@@ -115,3 +115,24 @@ libre** jusqu'à la bordure basse de la map.
   67 cases ; rendu moteur diff max 0 ; 1537 tuiles uniques.
   **Non testé en jeu.**
 - Builder : `construire_carte_magenta_v6.py` ; candidat : `carte_v6/`.
+
+## v7 — génération au prompt exact fourni, sol Marché noir, zéro relief aux entrées
+- Brut `bruts/carte_tunnel_magenta_brute_v7.png` généré avec le prompt
+  exact fourni par l'utilisateur (tunnel presque droit à courbe douce,
+  magenta pur dehors, références lacets actuel + salle brute).
+- Corrections appliquées à la construction :
+  - **sans les petites pierres** : le sol est recomposé depuis le patch
+    du vrai sol du Marché noir (salle brute jour, lignes 180–320 /
+    cols 200–340), aucun caillou ni débris du brut ne subsiste ;
+  - **même texture rocheuse** du Marché noir pour le liseré des bords
+    (patch lignes 0–140 / cols 40–180), 14 px, pas de profondeur de mur ;
+  - **aucun relief vers les entrées** : linteau nord et seuil sud
+    supprimés, sol plat jusqu'aux bordures haute et basse ;
+  - silhouette régularisée **étendue aux entrées** : largeur constante
+    (±8 % de la médiane) jusqu'en bas, plus d'étranglement à l'entrée sud.
+- Fidélité indicative : sol 0,9 · roche 22,7 (seuil MD 35).
+- Connexions : Passage0 sud (160,552) ; Passage1 nord (172,0) ;
+  marqueurs entrance (184,528) / retour (196,16). BFS sud→nord
+  70 cases ; rendu moteur diff max 0 ; 1413 tuiles uniques.
+  **Non testé en jeu.**
+- Builder : `construire_carte_magenta_v7.py` ; candidat : `carte_v7/`.
