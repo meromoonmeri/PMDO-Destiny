@@ -13,11 +13,14 @@ local ids={'reverie_defile','reverie_marche_noir'}  -- 1.0.0 : chemin v19 seul, 
 function S.make(k,defs)
  local m,actors={},{}
  local cinematic_marche
+ local grille_appliquer,grille_est_ouverte,cinematic_defile,carte
  local tick,busy,leaving=0,false,false
  local function stop(a,s)
   if s and s.walk then TASK:StopEntityTask(a);s.walk=false;GROUND:CharEndAnim(a) end
  end
  function m.Init(map)
+  carte=map
+  if k==1 and grille_appliquer then grille_appliquer(map, grille_est_ouverte()) end
   actors={};tick=0;busy=false;leaving=false
   map.EdgeView=RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
   for i,d in ipairs(defs) do actors[d[1]]={next=45*i,walk=false,target=5} end
@@ -124,34 +127,50 @@ function S.make(k,defs)
   cinematique.Dire(locuteur, emotion or 'Normal', texte, placement)
  end
 
- -- Première descente au marché noir — réécrite de zéro (v14) :
- -- le partenaire présente les souterrains, puis le Cornebre déjà placé
- -- sur la carte (256,200, contre sa table) les accueille : il se tourne
- -- vers eux, descend dans le couloir libre (rangée y208 puis y216, jamais
- -- à travers les étals), et les fait visiter en file indienne pendant
- -- qu'Ectoplasma reste à son comptoir. Mise en scène alignée sur le guide
- -- Palika et les scènes validées : mouvements parallèles désynchronisés
- -- de 6 frames (jamais multiples de 4), caméra panoramique à vitesse constante (horizontale
- -- d'abord), pauses courtes de 10 à 30 frames, gestes d'arrière-plan
- -- (guet, Gloupti, Farfuret, Roublenard, Scorvol) au moment où le groupe
- -- les remarque. Aucun téléport pendant l'action, aucune collision
- -- touchée sur les Pokémon : seuls des trajets alignés sur la carte.
- cinematic_marche = function(map)
-  if busy or leaving then return false end
-  if SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirPremiereVisite == 'terminee' then return false end
+ -- Grille du marche noir (defile) : objet anime Destiny_GrilleMarche.
+ -- Fermee par defaut (frame 0, obstacles bloques). Une fois ouverte
+ -- (MarcheNoirGrilleOuverte dans la sauvegarde), la frame 15 transparente
+ -- est l'animation par defaut, l'objet devient passant et les obstacles
+ -- de la grille sont retires a chaque entree dans le defile.
+ grille_est_ouverte = function()
+  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirGrilleOuverte == true
+ end
+ grille_appliquer = function(map, ouverte)
+  if map == nil then return nil end
+  local g = nil
+  pcall(function() g = map:FindObject('GrilleMarche') end)
+  if g == nil then return nil end
+  pcall(function()
+   if ouverte then
+    GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, 15, 15, Direction.Down)
+    g.Passable = true
+    for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, 0) end end
+   else
+    GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, 0, 0, Direction.Down)
+    g.Passable = false
+    for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, 1) end end
+   end
+  end)
+  return g
+ end
+
+ -- Premiere arrivee devant la grille : Crocorible laisse passer les
+ -- visiteurs apres les trois regles, la grille se leve (tremblement,
+ -- son de mecanisme lourd), puis le heros entre et le partenaire le suit.
+ -- Le passage de la grille (Passage1) lance ensuite le transfert au marche.
+ cinematic_defile = function(map)
+  if busy or leaving or grille_est_ouverte() then return false end
   local hero = CH('PLAYER')
   local partenaire = CH('Teammate1')
-  local corb = CH('Cornebre')
-  if hero == nil or partenaire == nil or corb == nil then return false end
-  local ecto = CH('Ectoplasma')
-  local guet = CH('CornebreGuet')
-  local gloupti = CH('Gloupti')
-  local farfuret = CH('Farfuret')
-  local roublenard = CH('Roublenard')
-  local scorvol = CH('Scorvol')
+  local croco = CH('Crocorible')
+  local masc = CH('Mascaïman')
+  local escro = CH('Escroco')
+  if hero == nil or croco == nil or map == nil then return false end
+  local grille = nil
+  pcall(function() grille = map:FindObject('GrilleMarche') end)
+  if grille == nil then return false end
   busy = true
 
-  -- Exécute des tâches en parallèle (modèle des scènes validées).
   local function executer_en_parallele(taches)
     if TASK ~= nil and TASK.BranchCoroutine ~= nil and TASK.JoinCoroutines ~= nil then
       local branches = {}
@@ -165,25 +184,196 @@ function S.make(k,defs)
   end
 
   local function marcher(acteur, x, y, vitesse)
+    if acteur == nil then return end
     pcall(function() GROUND:MoveToPosition(acteur, x, y, false, vitesse or 1) end)
   end
 
-  -- Geste d'arrière-plan : l'acteur se tourne (vitesse 5) puis émote,
-  -- sans SON (les SFX sont réservés aux réactions des héros).
-  local function geste_bg(acteur, dir, delai, emote)
+  GAME:CutsceneMode(true)
+  if partenaire ~= nil then pcall(function() AI:DisableCharacterAI(partenaire) end) end
+
+  local ok, err = pcall(function()
+    GAME:MoveCamera(192, 120, 1, false)
+    GAME:FadeIn(20)
+    GAME:WaitFrames(10)
+
+    -- Le heros et le partenaire se placent devant les gardes, sans
+    -- jamais les traverser : marques libres dans la rangee sud.
+    executer_en_parallele({
+      function()
+        marcher(hero, 184, 136, 1)
+        cinematique.TournerGroupe({{hero, Direction.Up, 0, 4}})
+      end,
+      function()
+        if partenaire ~= nil then marcher(partenaire, 160, 152, 1) end
+        if partenaire ~= nil then cinematique.TournerGroupe({{partenaire, Direction.Up, 0, 4}}) end
+      end,
+    })
+    cinematique.Respirer(24)
+    cinematique.RegarderGroupe({
+      {croco, hero, 0, 5},
+      {masc, hero, 6, 5},
+      {escro, hero, 12, 5},
+    })
+    cinematique.Respirer(12)
+
+    -- Scene 1 : les trois regles de Crocorible.
+    dire_marche(partenaire, hero, 'Worried', "Attends... Il y a quelqu’un\ndevant cette grille.")
+    cinematique.Respirer(20)
+    cinematique.Emote(croco, 'question', nil)
+    cinematique.Respirer(14)
+    dire_marche(croco, hero, 'Normal', "Halte. Cul-de-sac, les mioches.\nDemi-tour.")
+    cinematique.Respirer(20)
+    cinematique.RegarderGroupe({
+      {hero, croco, 0, 4},
+      {partenaire, croco, 6, 4},
+    })
+    cinematique.Respirer(12)
+    dire_marche(partenaire, hero, 'Worried', "On vient de Réverie.\nOn explore, c’est tout...")
+    cinematique.Respirer(16)
+    dire_marche(partenaire, hero, 'Normal', "Pour les Cristaux Z,\nc’est bien en bas que ça se trouve ?")
+    cinematique.Respirer(20)
+    cinematique.Emote(masc, 'question', nil)
+    cinematique.Respirer(12)
+    dire_marche(croco, hero, 'Sigh', "T’as l’œil. C’est pas forcément\nune qualité, ici.")
+    cinematique.Respirer(20)
+    dire_marche(croco, hero, 'Normal', "Ici, on ne « regarde » pas.\nOn achète, on vend, et on oublie.")
+    cinematique.Respirer(24)
+    dire_marche(croco, hero, 'Normal', "Trois règles. Un : ce que vous voyez\nen bas reste en bas.")
+    cinematique.Respirer(16)
+    dire_marche(croco, hero, 'Normal', "Deux : pas de bagarre.\nTrois : vous ne demandez rien à personne.")
+    cinematique.Respirer(20)
+    dire_marche(escro, hero, 'Normal', "Si lui décide que vous passez...\nmoi, je ne dirai rien.")
+    cinematique.Respirer(16)
+    cinematique.TournerGroupe({{croco, Direction.Up, 0, 5}})
+    cinematique.Respirer(14)
+    dire_marche(croco, hero, 'Sigh', "Me faites pas regretter.\n...Ouvrez !")
+    cinematique.Respirer(24)
+
+    -- Scene 2 : tremblement, puis la grille se leve dans un bruit de
+    -- mecanisme lourd (porte de guilde PMD du projet).
+    cinematique.RegarderGroupe({
+      {hero, croco, 0, 4},
+      {partenaire, croco, 6, 4},
+    })
+    cinematique.Respirer(12)
+    GROUND:MoveScreen(RogueEssence.Content.ScreenMover(1, 3, 18))
+    cinematique.Respirer(18)
+    SOUND:PlayBattleSE('EVT_CH02_Guild_Gate_Open')
+    GROUND:MoveScreen(RogueEssence.Content.ScreenMover(0, 4, 75))
+    GROUND:ObjectSetAnim(grille, 5, 0, 15, Direction.Down, 1)
+    GAME:WaitFrames(88)
+    SV.Destiny = SV.Destiny or {}
+    SV.Destiny.MarcheNoirGrilleOuverte = true
+    grille_appliquer(map, true)
+    cinematique.Respirer(20)
+
+    -- Crocorible s'ecarte vers l'ouest ; les gardes reagissent en decale.
+    executer_en_parallele({
+      function()
+        marcher(croco, 144, 104, 1.5)
+        cinematique.TournerGroupe({{croco, Direction.DownRight, 0, 4}})
+      end,
+      function() cinematique.Emote(escro, 'question', nil) end,
+      function()
+        GAME:WaitFrames(6)
+        cinematique.Emote(masc, 'happy', nil)
+      end,
+    })
+    cinematique.Respirer(20)
+    dire_marche(croco, hero, 'Normal', "Passez. Et n’oubliez pas :\nce que vous voyez en bas reste en bas.")
+    cinematique.Respirer(20)
+
+    -- Le heros passe sous la grille levee ; le partenaire hesite,
+    -- puis le suit. busy est relache pour que Passage1_Touch
+    -- (zone y24-48) lance le fondu vers le marche.
+    SV.Destiny.MarcheNoirCineDefile = 'faite'
+    busy = false
+    executer_en_parallele({
+      function() marcher(hero, 184, 40, 1.5) end,
+      function()
+        GAME:WaitFrames(24)
+        if partenaire ~= nil then cinematique.Emote(partenaire, 'question', nil) end
+        GAME:WaitFrames(20)
+        if partenaire ~= nil then marcher(partenaire, 184, 88, 1.5) end
+      end,
+    })
+  end)
+
+  if not ok then
+    print('[Destiny] cinematique defile : ' .. tostring(err))
+    GAME:CutsceneMode(false)
+    busy = false
+  end
+  return true
+ end
+
+ -- Premiere descente au marche noir (entree sud) : Crocorible,
+ -- qui a ouvert la grille dans le defile, accueille les visiteurs a
+ -- l'entree sud de la salle et les presente aux trois marchands :
+ -- Mimiqui (objets de donjon uniques, cles vers les Cristaux Z),
+ -- Ectoplasma (CT sur mesure), Corboss (Mega-Gemmes et tresors).
+ -- File indienne desynchronisee (6/12 frames), panoramiques a vitesse
+ -- constante, trajets entierement dans les couloirs libres de la salle
+ -- (aucun personnage ne traverse etals ou PNJ). La musique de la carte
+ -- (Shady Shop) demarre seule a l'entree.
+ cinematic_marche = function(map)
+  if busy or leaving then return false end
+  if SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirPremiereVisite == 'terminee' then return false end
+  local hero = CH('PLAYER')
+  local partenaire = CH('Teammate1')
+  if hero == nil then return false end
+
+  -- Crocorible temporaire pour la visite (retire en fin de scene).
+  local croco = nil
+  local ok_spawn, cree = pcall(function()
+    local data = RogueEssence.Dungeon.CharData()
+    data.BaseForm = RogueEssence.Dungeon.MonsterID('krookodile', 0, 'normal', Gender.Male)
+    data.Nickname = 'Crocorible'
+    data.Level = 5
+    local a = GROUND:CreateCharacterFromCharData('CrocoribleGuide', RogueEssence.Dungeon.Character(data), 336, 360, Direction.Down)
+    AI:DisableCharacterAI(a)
+    a.CollisionDisabled = true
+    return a
+  end)
+  if ok_spawn then croco = cree end
+  if croco == nil then
+    print('[Destiny] Crocorible guide introuvable : cinematique reportee a la prochaine entree.')
+    return false
+  end
+
+  local mimikyu = CH('Mimiqui')
+  local ecto = CH('Ectoplasma')
+  local corboss = CH('Corboss')
+  busy = true
+
+  local function executer_en_parallele(taches)
+    if TASK ~= nil and TASK.BranchCoroutine ~= nil and TASK.JoinCoroutines ~= nil then
+      local branches = {}
+      for _, tache in ipairs(taches) do
+        table.insert(branches, TASK:BranchCoroutine(tache))
+      end
+      if #branches > 0 then TASK:JoinCoroutines(branches) end
+      return
+    end
+    for _, tache in ipairs(taches) do tache() end
+  end
+
+  local function marcher(acteur, x, y, vitesse)
     if acteur == nil then return end
-    cinematique.TournerGroupe({{acteur, dir, delai or 0, 5}})
-    if emote ~= nil and emote ~= '' then
-      pcall(function() GROUND:CharSetEmote(acteur, emote, 1) end)
+    pcall(function() GROUND:MoveToPosition(acteur, x, y, false, vitesse or 1) end)
+  end
+
+  local function suivre_route(acteur, route, vitesse)
+    if acteur == nil then return end
+    for _, pt in ipairs(route) do
+      marcher(acteur, pt[1], pt[2], vitesse)
     end
   end
 
-  -- Panoramique du guide : horizontale d'abord, puis verticale, à
-  -- vitesse constante, sans dérive sur l'autre axe.
   local function panoramique(x, y, vitesse)
-    local centre = {X = 160, Y = 216}
+    local centre = {X = 336, Y = 240}
     pcall(function() centre = GAME:GetCameraCenter() end)
-    if centre == nil or centre.X == nil or centre.Y == nil then centre = {X = 160, Y = 216} end
+    if centre == nil or centre.X == nil or centre.Y == nil then centre = {X = 336, Y = 240} end
     vitesse = vitesse or 1.5
     if x ~= centre.X then
       GAME:MoveCamera(x, centre.Y, math.ceil(math.abs(x - centre.X) / vitesse), false)
@@ -195,245 +385,170 @@ function S.make(k,defs)
 
   local function restaurer()
     UI:ResetSpeaker()
+    pcall(function() GROUND:RemoveCharacter('CrocoribleGuide') end)
     pcall(function()
-      local team = require 'destiny.equipe_scene'
-      team.Suivre(partenaire, hero)
+      if partenaire ~= nil then
+        local team = require 'destiny.equipe_scene'
+        team.Suivre(partenaire, hero)
+      end
     end)
     GAME:MoveCamera(0, 0, 1, true)
     GAME:CutsceneMode(false)
     busy = false
   end
 
+  local function visite(route_g, route_h, route_p, cam_x, cam_y)
+    executer_en_parallele({
+      function() panoramique(cam_x, cam_y, 1.5) end,
+      function() suivre_route(croco, route_g, 1.5) end,
+      function()
+        GAME:WaitFrames(6)
+        if partenaire ~= nil then suivre_route(partenaire, route_p, 1.5) end
+      end,
+      function()
+        GAME:WaitFrames(12)
+        suivre_route(hero, route_h, 1.5)
+      end,
+    })
+    cinematique.Respirer(20)
+  end
+
   GAME:CutsceneMode(true)
-  pcall(function() AI:DisableCharacterAI(partenaire) end)
-  -- Les figurants visibles restent « vivants » en arrière-plan (Idle) tant
-  -- qu'ils ne sont pas dans l'échange : le guet qui surveille l'entrée et
-  -- Ectoplasma derrière son comptoir.
-  if guet ~= nil then pcall(function() GROUND:CharSetAnim(guet, 'Idle', true) end) end
-  -- Ectoplasma n'est pas mis en Idle : son animation de flottement le
-  -- ferait sortir de derrière son comptoir. Il reste tel quel, seul un
-  -- signe (émote) signale sa présence au moment du coup d'œil de Cornebre.
+  if partenaire ~= nil then pcall(function() AI:DisableCharacterAI(partenaire) end) end
 
   local ok, err = pcall(function()
-    GAME:MoveCamera(160, 216, 1, false)
+    GAME:MoveCamera(336, 328, 1, false)
     GAME:FadeIn(30)
-    GAME:WaitFrames(75)  -- laisser découvrir les souterrains (guide)
+    GAME:WaitFrames(60)
 
-    -- Ouverture : le partenaire part en éclaireur vers l'est, le héros
-    -- suit 6 frames plus tard (désync guide, jamais multiple de 4).
+    -- Scene 3 : decouverte de la salle, depuis l'entree sud.
     executer_en_parallele({
       function()
-        marcher(partenaire, 136, 216, 1)
-        cinematique.TournerGroupe({{partenaire, Direction.UpRight, 0, 5}})
+        marcher(hero, 328, 384, 1)
+        cinematique.TournerGroupe({{hero, Direction.Up, 0, 4}})
       end,
       function()
-        GAME:WaitFrames(6)
-        marcher(hero, 112, 216, 1)
-        cinematique.TournerGroupe({{hero, Direction.Right, 0, 4}})
+        if partenaire ~= nil then marcher(partenaire, 352, 384, 1) end
+        if partenaire ~= nil then cinematique.TournerGroupe({{partenaire, Direction.UpLeft, 0, 4}}) end
       end,
-    })
-    cinematique.Respirer(20)
-    geste_bg(guet, Direction.UpRight, 0, 'question')
-    dire_marche(partenaire, hero, 'Worried', 'On est sous Réverie...\nloin du sentier.')
-    cinematique.Respirer(20)
-    cinematique.RegarderGroupe({
-      {partenaire, hero, 0, 5},
-      {hero, partenaire, 6, 4},
-    })
-    dire_marche(partenaire, hero, 'Worried', 'Des roublards vivent ici.\nReste près de moi.')
-    cinematique.Respirer(20)
-
-    -- Cornebre, sur son poste à l'est, remarque les visiteurs : rotation
-    -- rapide vers l'ouest, hésitation, puis les héros réagissent en
-    -- décalé (le partenaire d'abord, plus expressif).
-    cinematique.TournerGroupe({{corb, Direction.Left, 0, 6}})
-    cinematique.Respirer(14)
-    cinematique.Emote(corb, 'question', nil)
-    cinematique.Respirer(18)
-    executer_en_parallele({
-      function() cinematique.Emote(partenaire, 'notice', 'EVT_Emote_Exclaim') end,
-      function() GAME:WaitFrames(6); cinematique.Emote(hero, 'exclaim', nil) end,
-    })
-    cinematique.Respirer(20)
-    cinematique.RegarderGroupe({
-      {partenaire, corb, 0, 4},
-      {hero, corb, 6, 4},
-    })
-    cinematique.Respirer(16)
-
-    -- Cornebre descend de son poste et vient à leur rencontre dans le
-    -- couloir libre : ouest en rangée y208 (au nord de la table de
-    -- Gloupti), coup d'œil au sud vers Gloupti, puis descente en y216
-    -- devant les héros. Les héros pivottent pour le suivre des yeux.
-    cinematique.TournerGroupe({{corb, Direction.DownLeft, 0, 5}})
-    cinematique.Respirer(14)
-    executer_en_parallele({
-      function()
-        marcher(corb, 208, 208, 1.5)
-        cinematique.TournerGroupe({{corb, Direction.Down, 0, 5}})
-        GAME:WaitFrames(18)
-        geste_bg(gloupti, Direction.Up, 0, 'happy')
-        cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-        marcher(corb, 168, 208, 1.5)
-        marcher(corb, 168, 216, 1)
-        cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-      end,
-      function()
-        GAME:WaitFrames(6)
-        cinematique.TournerGroupe({{partenaire, Direction.Right, 0, 4}})
-      end,
-      function()
-        GAME:WaitFrames(18)
-        cinematique.TournerGroupe({{hero, Direction.Right, 0, 4}})
-      end,
+      function() cinematique.TournerGroupe({{croco, Direction.DownLeft, 0, 5}}) end,
     })
     cinematique.Respirer(24)
-    cinematique.Emote(corb, 'happy', nil)
-    cinematique.Respirer(12)
-    dire_marche(corb, hero, 'Happy', 'Tiens, tiens... des visiteurs\ndans mes souterrains.')
+    dire_marche(partenaire, hero, 'Surprised', "Wouah... Tout ça,\njuste sous Reverie Town ?")
     cinematique.Respirer(20)
-    executer_en_parallele({
-      function() cinematique.RegarderGroupe({{partenaire, corb, 0, 4}}) end,
-      function() GAME:WaitFrames(6); cinematique.RegarderGroupe({{hero, corb, 0, 4}}) end,
-    })
-    dire_marche(partenaire, hero, 'Worried', 'Euh... on vient de Réverie.\nOn voulait juste voir.')
-    cinematique.Respirer(16)
-    executer_en_parallele({
-      function() cinematique.RegarderGroupe({{hero, partenaire, 0, 5}}) end,
-      function() GAME:WaitFrames(6); cinematique.Emote(hero, 'sweatdrop', 'EVT_Emote_Sweatdrop') end,
-    })
-    cinematique.Respirer(14)
-    dire_marche(corb, hero, 'Sigh', 'Voir ? Ici, tout s’achète...\nou se troque.')
-    cinematique.Respirer(20)
-
-    -- Cornebre désigne le comptoir au nord-ouest : Ectoplasma ne bouge
-    -- pas de son poste, il se tourne simplement vers les visiteurs.
-    cinematique.TournerGroupe({{corb, Direction.UpLeft, 0, 5}})
-    cinematique.Respirer(16)
-    if ecto ~= nil then pcall(function() GROUND:CharSetEmote(ecto, 'happy', 1) end) end
-    cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-    cinematique.Respirer(12)
-    dire_marche(partenaire, hero, 'Worried', 'On n’a rien à troquer...\non regarde, promis.')
-    cinematique.Respirer(20)
-    cinematique.Emote(corb, 'happy', nil)
-    dire_marche(corb, hero, 'Happy', 'Alors regardez.\nLes yeux, c’est gratuit.')
-    cinematique.Respirer(24)
-    cinematique.TournerGroupe({{corb, Direction.Right, 0, 4}})
-    cinematique.Respirer(14)
-    dire_marche(corb, hero, 'Normal', 'Suivez-moi. Je vous montre...\nde loin, toujours.')
+    dire_marche(croco, hero, 'Normal', "Suivez-moi. Je vous fais les présentations.\nUne seule fois.")
     cinematique.Respirer(24)
 
-    -- Visite guidée en file indienne dans la rangée libre y208 : Cornebre
-    -- mène, le partenaire suit à 6 frames, le héros à 12. La caméra
-    -- panoramique vers l'est en même temps.
-    executer_en_parallele({
-      function() panoramique(272, 216, 1) end,
-      function()
-        marcher(corb, 168, 208, 1.5)
-        marcher(corb, 288, 208, 1.5)
-        cinematique.TournerGroupe({{corb, Direction.Right, 0, 4}})
-      end,
-      function()
-        GAME:WaitFrames(6)
-        marcher(partenaire, 160, 208, 1)
-        marcher(partenaire, 256, 208, 1)
-        cinematique.TournerGroupe({{partenaire, Direction.Right, 0, 4}})
-      end,
-      function()
-        GAME:WaitFrames(18)
-        marcher(hero, 128, 208, 1)
-        marcher(hero, 224, 208, 1)
-        cinematique.TournerGroupe({{hero, Direction.Right, 0, 4}})
-      end,
-    })
-    cinematique.Respirer(20)
-
-    -- Arrêt devant la table au sud : Gloupti et Farfuret réagissent en
-    -- arrière-plan, désynchronisés, pendant que le groupe se tourne.
-    executer_en_parallele({
-      function() geste_bg(gloupti, Direction.Up, 0, 'happy') end,
-      function() GAME:WaitFrames(6); geste_bg(farfuret, Direction.Up, 0, 'question') end,
-    })
+    -- Scene 4 : Mimiqui, a l'est — objets uniques et cles speciales.
+    visite(
+      {{336,360},{352,384},{488,336},{488,216},{472,216}},
+      {{328,384},{488,336},{488,216}},
+      {{352,384},{488,336},{488,216},{504,216}},
+      480, 210)
     cinematique.TournerGroupe({
-      {corb, Direction.Down, 0, 4},
-      {partenaire, Direction.DownRight, 6, 4},
-      {hero, Direction.Down, 18, 4},
+      {croco, Direction.UpRight, 0, 4},
+      {hero, Direction.UpRight, 6, 4},
+      {partenaire, Direction.Up, 12, 4},
     })
-    cinematique.Respirer(20)
-    dire_marche(partenaire, hero, 'Surprised', 'Ces caisses sentent la baie...\net autre chose.')
-    cinematique.Respirer(20)
-    cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-    dire_marche(corb, hero, 'Sigh', 'Gloupti les garde.\nNe demande pas ce qu’il y a dedans.')
-    cinematique.Respirer(20)
-
-    -- Vers l'est : Roublenard et Scorvol se tournent vers le groupe.
-    cinematique.TournerGroupe({
-      {corb, Direction.Right, 0, 4},
-      {partenaire, Direction.Right, 6, 4},
-      {hero, Direction.Right, 18, 4},
-    })
-    executer_en_parallele({
-      function() geste_bg(roublenard, Direction.Left, 0, 'happy') end,
-      function() GAME:WaitFrames(6); geste_bg(scorvol, Direction.Left, 0, 'question') end,
-    })
+    if mimikyu ~= nil then
+      cinematique.TournerGroupe({{mimikyu, Direction.DownLeft, 0, 5}})
+      cinematique.Emote(mimikyu, 'happy', nil)
+    end
     cinematique.Respirer(16)
-    dire_marche(corb, hero, 'Normal', 'Là-bas, Roublenard vend\ndes plans très secrets.')
+    dire_marche(mimikyu, hero, 'Normal', "Psst... approche, approche.")
+    cinematique.Respirer(16)
+    dire_marche(mimikyu, hero, 'Normal', "Toi, tu cherches des objets\nqu’on ne trouve nulle part ailleurs, pas vrai ?")
+    cinematique.Respirer(16)
+    dire_marche(partenaire, hero, 'Worried', "Des objets... de donjon ?")
+    cinematique.Respirer(16)
+    dire_marche(mimikyu, hero, 'Happy', "Des objets de donjon uniques.\nDes reliques, des trésors scellés...")
+    cinematique.Respirer(16)
+    dire_marche(mimikyu, hero, 'Normal', "Et des clés spéciales. Elles ouvrent\ndes lieux qui ne figurent sur aucune carte.")
     cinematique.Respirer(18)
-    executer_en_parallele({
-      function() cinematique.Emote(partenaire, 'question', 'EVT_Emote_Confused') end,
-      function() GAME:WaitFrames(6); cinematique.RegarderGroupe({{hero, corb, 0, 4}}) end,
-    })
-    dire_marche(partenaire, hero, 'Normal', 'Et Scorvol, il vend quoi ?')
-    cinematique.Respirer(18)
-    dire_marche(corb, hero, 'Happy', 'Des cartes. Pas toujours\nles vraies, paraît-il.')
+    dire_marche(partenaire, hero, 'Surprised', "Des lieux... avec des Cristaux Z ?")
+    cinematique.Respirer(16)
+    dire_marche(mimikyu, hero, 'Sigh', "Peut-être. Moi, je vends les portes.\nCe qu’il y a derrière... c’est votre problème.")
     cinematique.Respirer(20)
-    cinematique.Emote(partenaire, 'sweatdrop', nil)
-    cinematique.RegarderGroupe({
-      {partenaire, hero, 0, 5},
-      {hero, partenaire, 6, 4},
-    })
-    dire_marche(partenaire, hero, 'Worried', 'On regarde de loin...\nles pattes bien ici.')
+    dire_marche(croco, hero, 'Normal', "On n’insiste pas, ici.")
     cinematique.Respirer(24)
 
-    -- Retour : le partenaire repart le premier vers l'ouest, le héros
-    -- suit à 6 frames, Cornebre les raccompagne des yeux puis regagne
-    -- son poste (256,200) en dernier, dans la même rangée libre.
-    executer_en_parallele({
-      function() panoramique(160, 216, 1) end,
-      function()
-        cinematique.TournerGroupe({{partenaire, Direction.Left, 0, 4}})
-        marcher(partenaire, 160, 208, 1)
-        marcher(partenaire, 136, 216, 1)
-        cinematique.TournerGroupe({{partenaire, Direction.Right, 0, 4}})
-      end,
-      function()
-        GAME:WaitFrames(6)
-        cinematique.TournerGroupe({{hero, Direction.Left, 0, 4}})
-        marcher(hero, 128, 208, 1)
-        marcher(hero, 112, 216, 1)
-        cinematique.TournerGroupe({{hero, Direction.Right, 0, 4}})
-      end,
-      function()
-        GAME:WaitFrames(18)
-        cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-        marcher(corb, 256, 200, 1.5)
-        cinematique.TournerGroupe({{corb, Direction.Down, 0, 4}})
-      end,
+    -- Scene 5 : Ectoplasma, a l'ouest — CT sur mesure.
+    visite(
+      {{472,216},{144,216}},
+      {{488,216},{160,216}},
+      {{504,216},{176,216}},
+      220, 210)
+    cinematique.TournerGroupe({
+      {croco, Direction.Up, 0, 4},
+      {hero, Direction.Up, 6, 4},
+      {partenaire, Direction.Up, 12, 4},
     })
+    if ecto ~= nil then cinematique.Emote(ecto, 'happy', nil) end
+    cinematique.Respirer(14)
+    dire_marche(ecto, hero, 'Happy', "Bouh !")
+    cinematique.Respirer(16)
+    cinematique.Emote(partenaire, 'exclaim', 'EVT_Emote_Exclaim')
+    cinematique.Respirer(14)
+    dire_marche(ecto, hero, 'Happy', "Bienvenue, bienvenue... Je vends des CT.\nPas n’importe lesquelles.")
+    cinematique.Respirer(16)
+    dire_marche(ecto, hero, 'Normal', "Des techniques sur mesure, dessinées\npour ce monde-ci. On n’en trouve pas ailleurs.")
+    cinematique.Respirer(16)
+    dire_marche(partenaire, hero, 'Worried', "Sur mesure... pour qui ?")
+    cinematique.Respirer(16)
+    dire_marche(ecto, hero, 'Sigh', "Pour celui qui l’utilise ?\nLa plupart du temps.")
+    cinematique.Respirer(20)
+    dire_marche(croco, hero, 'Normal', "On passe.")
     cinematique.Respirer(24)
-    cinematique.Emote(corb, 'happy', nil)
-    cinematique.RegarderGroupe({
-      {partenaire, corb, 0, 4},
-      {hero, corb, 6, 4},
+
+    -- Scene 6 : Corboss, au nord — Mega-Gemmes et tresors sans provenance.
+    visite(
+      {{144,216},{320,208},{336,208}},
+      {{160,216},{320,208}},
+      {{176,216},{304,208}},
+      328, 190)
+    cinematique.TournerGroupe({
+      {croco, Direction.Up, 0, 4},
+      {hero, Direction.Up, 6, 4},
+      {partenaire, Direction.Up, 12, 4},
     })
-    cinematique.Respirer(12)
-    dire_marche(partenaire, hero, 'Normal', 'Bon... on regarde.\nDe loin. Les pattes ici.')
-    cinematique.Respirer(30)
+    if corboss ~= nil then
+      cinematique.TournerGroupe({{corboss, Direction.Down, 0, 5}})
+      cinematique.Emote(corboss, 'question', nil)
+    end
+    cinematique.Respirer(16)
+    dire_marche(corboss, hero, 'Normal', "Crocorible. Tu m’amènes des enfants ?")
+    cinematique.Respirer(16)
+    dire_marche(croco, hero, 'Normal', "Ils achètent. Peut-être.")
+    cinematique.Respirer(16)
+    dire_marche(corboss, hero, 'Happy', "Hm. Ici, je vends certaines Méga-Gemmes.\nPas toutes. Les bonnes.")
+    cinematique.Respirer(16)
+    dire_marche(corboss, hero, 'Normal', "Et des trésors rares.\nDont personne ne demande la provenance.")
+    cinematique.Respirer(16)
+    dire_marche(partenaire, hero, 'Worried', "La provenance... ?")
+    cinematique.Respirer(16)
+    dire_marche(corboss, hero, 'Sigh', "La curiosité coûte cher, ici.\nPlus cher que mes gemmes.")
+    cinematique.Respirer(16)
+    dire_marche(corboss, hero, 'Happy', "Revenez avec de quoi payer...\nou pas du tout.")
+    cinematique.Respirer(24)
+
+    -- Scene 7 : bilan devant Corboss, rappel de la regle numero un,
+    -- puis le controle est rendu (Crocorible retire par restaurer()).
+    cinematique.TournerGroupe({{croco, Direction.Down, 0, 5}})
+    cinematique.Respirer(14)
+    dire_marche(croco, hero, 'Normal', "Voilà. Les portes de Mimiqui,\nles CT d’Ectoplasma, les gemmes de Corboss.")
+    cinematique.Respirer(18)
+    dire_marche(croco, hero, 'Normal', "Et la règle numéro un :\nce que vous voyez en bas reste en bas.")
+    cinematique.Respirer(18)
+    dire_marche(partenaire, hero, 'Normal', "Compris. On... on explore,\nc’est tout.")
+    cinematique.Respirer(24)
     executer_en_parallele({
       function() cinematique.Emote(partenaire, 'happy', nil) end,
-      function() GAME:WaitFrames(6); cinematique.Emote(hero, 'exclaim', nil) end,
+      function()
+        GAME:WaitFrames(6)
+        cinematique.Emote(hero, 'exclaim', nil)
+      end,
     })
-    cinematique.Respirer(20)
+    cinematique.Respirer(24)
   end)
 
   if ok then
@@ -444,6 +559,7 @@ function S.make(k,defs)
   if not ok then print('[Destiny] marche noir, premiere visite : ' .. tostring(err)) end
   return true
  end
+
 
  local function go(hero,delta)
   if busy or leaving or (hero and hero.EntName~='PLAYER') then return end
@@ -456,6 +572,12 @@ function S.make(k,defs)
  end
  function m.Passage0_Touch(obj,hero) go(hero,-1) end
  function m.Passage1_Touch(obj,hero) go(hero,1) end
+ function m.ZoneGrille_Touch(obj,hero)
+  if k~=1 or busy or leaving then return end
+  if hero==nil or hero.EntName~='PLAYER' then return end
+  if grille_est_ouverte and grille_est_ouverte() then return end
+  if cinematic_defile then cinematic_defile(carte) end
+ end
  return m
 end
 return S

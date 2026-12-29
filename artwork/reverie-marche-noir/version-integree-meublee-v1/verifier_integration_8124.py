@@ -12,8 +12,8 @@ Contrôles (aucun test moteur — PMDO non lancé) :
   5 frames FrameLength 11, premier plan brasiers 4 frames FrameLength 3
 - jouabilité statique : BFS entrée->retour (boîte 16x16), passages atteignables,
   les 13 PNJ joignables pour le dialogue (contact à 1 px)
-- cinématique : segments marcher() de souterrain_scene.lua libres sur la grille
-  finale, Cornebre regagne son poste 8124 (256,200)
+- cinématique : segments de visite de souterrain_scene.lua (runtime, entrée
+  sud, guide Crocorible temporaire) libres sur la grille runtime installée
 - rendu : recomposition Sol+Eau+Premier plan depuis les .tile candidats ==
   maps meublées (premier plan figé frame 0 ; tolérance <= 10 px et écart <= 2)
 """
@@ -221,16 +221,31 @@ def verifier() -> list[str]:
         check(joignable, f"{name} joignable pour le dialogue")
 
     # ---------------------------------------------------------- cinématique (lecture seule)
+    # Runtime installé (entrée sud) : routes de visite libres sur sa grille.
     scene = SCENE.read_text(encoding="utf-8")
     section = scene[scene.index("cinematic_marche = function"):scene.index("\n local function go(")]
-    check("marcher(corb, 256, 200" in section, "cinématique: Cornebre regagne son poste 8124 (256,200)")
-    seqs: dict[str, list[tuple[int, int]]] = {"hero": [start], "partenaire": [(start[0] + 16, start[1])],
-                                              "corb": [npc["Cornebre"][:2]]}
-    for acteur, x, y in re.findall(r"marcher\((hero|partenaire|corb),\s*(\d+),\s*(\d+)", section):
+    check("CreateCharacterFromCharData('CrocoribleGuide'" in section
+          and "RemoveCharacter('CrocoribleGuide')" in section,
+          "cinématique: guide Crocorible temporaire créé puis retiré")
+    rt = load(OLD_GROUND)["Object"]
+    blocked_rt = np.array([[rt["obstacles"][gx][gy]["Tags"] != 0 for gx in range(NX)]
+                           for gy in range(NY)])
+    markers_rt = {m["EntName"]: m["Collider"] for m in rt["Entities"][0]["Markers"]}
+    start_rt = (markers_rt["entrance"]["X"], markers_rt["entrance"]["Y"])
+    check(start_rt == (328, 384), "cinématique: entrée sud (328,384)")
+    seqs: dict[str, list[tuple[int, int]]] = {"hero": [start_rt],
+                                              "partenaire": [(start_rt[0] + 16, start_rt[1])],
+                                              "croco": [(336, 360)]}
+    for acteur, x, y in re.findall(r"marcher\((hero|partenaire),\s*(\d+),\s*(\d+)", section):
         seqs[acteur].append((int(x), int(y)))
+    routes = re.findall(r"\{(?:\{\d+,\d+\},?)+\}", section)
+    check(len(routes) == 9, f"cinématique: 9 routes de visite ({len(routes)} trouvées)")
+    for i, route in enumerate(routes):
+        pts = [(int(a), int(b)) for a, b in re.findall(r"\{(\d+),(\d+)\}", route)]
+        seqs[("croco", "hero", "partenaire")[i % 3]].extend(pts)
 
     def boite_libre(x, y):
-        return all(not blocked[gy, gx] for gx in range(x // 8, (x + 15) // 8 + 1)
+        return all(not blocked_rt[gy, gx] for gx in range(x // 8, (x + 15) // 8 + 1)
                    for gy in range(y // 8, (y + 15) // 8 + 1))
 
     for acteur, pts in seqs.items():

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Contrôles statiques du lot 1.0.0 des souterrains de Rêverie ; ne remplace
-pas l'essai dans PMDO (aucun binaire moteur ici).
+"""Contrôles statiques du lot 1.0.0 des souterrains de Rêverie + cinématique
+« Le Marché Noir » ; ne remplace pas l'essai dans PMDO (aucun binaire moteur ici).
 
 Périmètre verrouillé :
 - réseau réduit au seul chemin sud→nord v19 validé (sol + grille régénérée,
@@ -17,6 +17,7 @@ obstacles, rendu moteur sans orphelin, égalité des grilles avec les JSON de
 référence, BFS boîte 16x16 (spawns, partenaires, déclencheurs, contacts de
 dialogue à 1 px), segments de cinématique libres, contrat Lua d'init.
 """
+import copy
 from collections import deque
 import json
 import re
@@ -158,15 +159,54 @@ def test_defile_v19_bodyguards() -> None:
     blocked = obstacles_ok(obj)
     assert blocked.shape == (72, 48)
 
-    # Installation = candidat bodyguards au bit près ; géométrie = v19 intacte.
-    assert DEFILE_GROUND.read_bytes() == CAND_DEFILE.read_bytes(), 'défilé installé != candidat bodyguards'
+    # Installation = candidat bodyguards ; géométrie v19 intacte SAUF la
+    # grille : le sprite baké du calque 1 (rectangle ancré en 148,16) est
+    # retiré et remplacé par l'objet animé Destiny_GrilleMarche, ses
+    # obstacles passent bloqués et deux objets sont ajoutés.
     assert DEFILE_TILE.read_bytes() == CAND_DEFILE_TILE.read_bytes(), 'planche défilé != candidat'
     v19 = load(V19_GROUND)
-    assert obj['Layers'] == v19['Layers'], 'calques v19 modifiés par les bodyguards'
-    assert obj['obstacles'] == v19['obstacles'], 'obstacles v19 modifiés par les bodyguards'
+    assert obj['Layers'][0] == v19['Layers'][0], 'calque sol v19 modifié'
+    for gx in range(48):
+        for gy in range(72):
+            avant = v19['Layers'][1]['Tiles'][gx][gy]
+            apres = obj['Layers'][1]['Tiles'][gx][gy]
+            if 18 <= gx <= 29 and 2 <= gy <= 11:
+                assert not apres.get('Layers'), (gx, gy)
+                assert {k: v for k, v in apres.items() if k != 'Layers'} == \
+                       {k: v for k, v in avant.items() if k != 'Layers'}, (gx, gy)
+            else:
+                assert apres == avant, (gx, gy)
+    for gx in range(48):
+        for gy in range(72):
+            avant, apres = v19['obstacles'][gx][gy], obj['obstacles'][gx][gy]
+            if 19 <= gx <= 28 and 4 <= gy <= 10:
+                # rectangle entièrement bloqué après installation (la bordure
+                # est gx28 pouvait déjà l'être en v19)
+                assert apres['Tags'] == 1, (gx, gy)
+                assert apres['Bounds'] == avant['Bounds'], (gx, gy)
+            else:
+                assert apres == avant, (gx, gy)
     ent, ent19 = obj['Entities'][0], v19['Entities'][0]
-    assert ent['GroundObjects'] == ent19['GroundObjects']
+    assert ent['GroundObjects'][:2] == ent19['GroundObjects']
     assert ent['Markers'] == ent19['Markers']
+    grille_obj = next(g for g in ent['GroundObjects'] if g['EntName'] == 'GrilleMarche')
+    zone = next(g for g in ent['GroundObjects'] if g['EntName'] == 'ZoneGrille')
+    assert grille_obj['Collider'] == {'X': 152, 'Y': 32, 'Width': 80, 'Height': 56}
+    assert grille_obj['Passable'] is False and grille_obj['triggerType'] == 0
+    assert grille_obj['ObjectAnim']['AnimIndex'] == 'Destiny_GrilleMarche'
+    assert (grille_obj['ObjectAnim']['StartFrame'], grille_obj['ObjectAnim']['EndFrame']) == (0, 0)
+    assert zone['Collider'] == {'X': 160, 'Y': 120, 'Width': 80, 'Height': 40}
+    assert zone['Passable'] is True and zone['triggerType'] == 2
+    # .dir de la grille : en-tête, frame 0 == sprite natif, frame 15 transparente.
+    import io as _io
+    raw_dir = (ROOT / 'game/Content/Object/Destiny_GrilleMarche.dir').read_bytes()
+    (plen,) = struct.unpack_from('<q', raw_dir, 0)
+    tw, th, rot, tot = struct.unpack_from('<iiii', raw_dir, 8 + plen)
+    assert (tw, th, rot, tot) == (88, 80, 0, 16)
+    atlas = Image.open(_io.BytesIO(raw_dir[8:8 + plen])).convert('RGBA')
+    sprite = Image.open(RESEAU / 'carte_v19/grille_rocheuse_native_88x80.png').convert('RGBA')
+    assert list(atlas.crop((0, 0, tw, th)).get_flattened_data()) == list(sprite.get_flattened_data())
+    assert atlas.crop((3 * tw, 3 * th, 4 * tw, 4 * th)).getchannel('A').getextrema() == (0, 0)
 
     # Les trois bodyguards, devant la grille (bord bas y=96), face au joueur.
     chars = ent['MapChars']
@@ -186,22 +226,42 @@ def test_defile_v19_bodyguards() -> None:
                                                     c['serializationLoc']['Y']) for c in chars]
     assert all(texte for _n, texte, _x, _y in defs)
 
-    # Jouabilité : entrée sud -> Passage1 malgré les gardes, retour libre,
-    # un emplacement de partenaire libre, gardes joignables en dialogue.
+    # Jouabilité grille fermée : entrée sud -> ZoneGrille et Passage0 sud,
+    # Passage1 inatteignable, emplacement de partenaire libre, gardes
+    # joignables en dialogue. Grille ouverte (obstacles retirés + objet
+    # passant, comme grille_appliquer) : retour et Passage1 libérés.
     start, visited, free = bfs(obj, blocked)
     markers = {m['EntName']: m['Collider'] for m in ent['Markers']}
-    assert free(markers['retour']['X'], markers['retour']['Y']), 'spawn retour bloqué'
     assert any(free(start[0] + dx, start[1] + dy)
                for dx, dy in ((16, 0), (-16, 0), (0, 16), (0, -16))), 'aucun spawn partenaire libre'
     passages = {g['EntName']: g['Collider'] for g in ent['GroundObjects']}
-    assert touche(visited, passages['Passage1']), 'Passage1 (grille) inatteignable'
+    assert touche(visited, passages['ZoneGrille']), 'ZoneGrille inatteignable'
     assert touche(visited, passages['Passage0']), 'Passage0 sud inatteignable'
+    assert not touche(visited, passages['Passage1']), 'Passage1 atteignable grille fermée !'
     for c in chars:
         loc = c['serializationLoc']
         assert contact_dialogue(visited, loc['X'], loc['Y'], 16, 16), f"{c['EntName']} injoignable"
+    obj_ouvert = copy.deepcopy(obj)
+    for gx in range(19, 29):
+        for gy in range(4, 11):
+            obj_ouvert['obstacles'][gx][gy]['Tags'] = 0
+    obj_ouvert['Entities'][0]['GroundObjects'] = [
+        g for g in obj_ouvert['Entities'][0]['GroundObjects'] if g['EntName'] != 'GrilleMarche']
+    _s2, visited2, free2 = bfs(obj_ouvert, obstacles_ok(obj_ouvert))
+    assert free2(markers['retour']['X'], markers['retour']['Y']), "spawn retour bloqué grille ouverte"
+    assert touche(visited2, passages['Passage1']), 'Passage1 inatteignable grille ouverte'
 
-    # Rendu = aperçu v19 validé (fond noir), grille comprise.
-    rendu_tolere(obj, Image.open(V19_APERCU), fond_noir=True, minute='défilé v19')
+    # Rendu tuiles + frame 0 de la grille animée ancrée en (148,16) =
+    # aperçu v19 validé (fond noir), grille comprise.
+    rendu, orphelins = renderer.rendu(renderer.prepare(obj), 0)
+    assert orphelins == 0, f'défilé : cases orphelines {orphelins}'
+    rendu = rendu.copy()
+    rendu.alpha_composite(atlas.crop((0, 0, tw, th)), (148, 16))
+    canvas = Image.new('RGBA', rendu.size, (0, 0, 0, 255))
+    canvas.alpha_composite(rendu)
+    diff = np.abs(np.asarray(canvas).astype(int) -
+                  np.asarray(Image.open(V19_APERCU).convert('RGBA')).astype(int))
+    assert int((diff.max(axis=2) > 0).sum()) <= 10 and int(diff.max()) <= 2, 'défilé v19 divergent'
 
 
 # --------------------------------------------------------------------- marché
@@ -224,17 +284,36 @@ def test_marche_8124_installe() -> None:
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
 
-    # Grille d'obstacles = référence 8124 (2835/4704 bloquées).
+    # Grille d'obstacles = référence 8124 (2835/4704 bloquées) SAUF deux
+    # rectangles bornés de la cinématique : couloir sud libéré (entrée par
+    # le sud, gx40-43 gy50-55) et ancien couloir ouest scellé (gx1-10
+    # gy27-28, gx4-10 gy29).
     doc_c = json.loads(COLLISIONS_8124.read_text(encoding='utf-8'))
     grille = np.array([[ch == '1' for ch in row] for row in doc_c['grille']])
-    assert grille.shape == (56, 84) and np.array_equal(blocked, grille)
+    assert grille.shape == (56, 84)
+    attendu = grille.copy()
+    attendu[50:56, 40:44] = False
+    for gy in (27, 28):
+        attendu[gy, 1:11] = True
+    attendu[29, 4:11] = True
+    assert np.array_equal(blocked, attendu)
 
-    # Chaîne 1.0.0 : seule la sortie ouest subsiste (plus de sud vers les lacets).
+    # Chaîne 1.0.0 + cinématique : entrée/sortie au sud uniquement (le
+    # couloir de la grille débouche sur le sud de la salle) ; plus d'entrée
+    # ouest. Tuiles des rectangles modifiés = copies bornées (sol gy48
+    # prolongé au sud, roche gy26 refermant l'ouest) sur chaque calque.
     ent = obj['Entities'][0]
     assert [(g['EntName'], g['Collider']) for g in ent['GroundObjects']] == [
-        ('Passage0', {'X': 8, 'Y': 192, 'Width': 24, 'Height': 64})]
+        ('Passage0', {'X': 320, 'Y': 416, 'Width': 32, 'Height': 32})]
     assert [(m['EntName'], m['Direction'], m['Collider']) for m in ent['Markers']] == [
-        ('entrance', 6, {'X': 56, 'Y': 216, 'Width': 16, 'Height': 16})]
+        ('entrance', 4, {'X': 328, 'Y': 384, 'Width': 16, 'Height': 16})]
+    for lay in obj['Layers']:
+        for gx in range(40, 44):
+            for gy in range(50, 56):
+                assert lay['Tiles'][gx][gy] == lay['Tiles'][gx][48], (lay['Name'], gx, gy)
+        for gx, gy in [(x, y) for y in (27, 28) for x in range(1, 11)] + \
+                      [(x, 29) for x in range(4, 11)]:
+            assert lay['Tiles'][gx][gy] == lay['Tiles'][gx][26], (lay['Name'], gx, gy)
     for path in (ROOT / 'game/Data/Ground/reverie_lacets.rsground',
                  ROOT / 'game/Content/Tile/Destiny_reverie_lacets.tile',
                  ROOT / 'game/Data/Script/destiny/ground/reverie_lacets/init.lua'):
@@ -286,17 +365,32 @@ def test_marche_8124_installe() -> None:
     assert all((x, y) == (chars[n]['serializationLoc']['X'], chars[n]['serializationLoc']['Y'])
                for n, _t, x, y in defs)
 
-    # Jouabilité : entrée -> sortie ouest, partenaire à l'est, PNJ joignables.
+    # Jouabilité : entrée sud -> sortie sud (Passage0), partenaire à l'est,
+    # PNJ joignables ; l'ancien accès ouest est scellé.
     start, visited, free = bfs(obj, blocked)
     assert free(start[0] + 16, start[1]) and (start[0] + 16, start[1]) in visited
-    assert touche(visited, ent['GroundObjects'][0]['Collider']), 'Passage0 ouest inatteignable'
+    assert touche(visited, ent['GroundObjects'][0]['Collider']), 'Passage0 sud inatteignable'
+    assert (8, 216) not in visited and (24, 224) not in visited, 'ancien accès ouest encore ouvert'
     for name, c in chars.items():
         loc, col = c['serializationLoc'], c['Collider']
         assert contact_dialogue(visited, loc['X'], loc['Y'], col['Width'], col['Height']), \
             f'{name} injoignable pour le dialogue'
 
-    # Rendu installé (jour) = map meublée 8124 jour, premier plan frame 0.
-    rendu_tolere(obj, Image.open(MEUBLEE_JOUR), fond_noir=False, minute='marché 8124 jour')
+    # Rendu installé (jour) = map meublée 8124 jour, premier plan frame 0,
+    # SAUF les deux rectangles modifiés (couloir sud, ouest scellé) où les
+    # écarts sont attendus et vérifiés présents.
+    rendu, orphelins = renderer.rendu(renderer.prepare(obj), 0)
+    assert orphelins == 0, f'marché 8124 jour : cases orphelines {orphelins}'
+    delta = np.abs(np.asarray(rendu).astype(int) -
+                   np.asarray(Image.open(MEUBLEE_JOUR).convert('RGBA')).astype(int)).max(axis=2)
+    diff = delta > 0
+    masque = np.zeros(diff.shape, dtype=bool)
+    masque[400:448, 320:352] = True
+    masque[216:240, 8:88] = True
+    hors = diff & ~masque
+    assert int(hors.sum()) <= 10 and (not hors.any() or int(delta[hors].max()) <= 2), \
+        'rendu marché divergent hors zones modifiées'
+    assert diff[400:448, 320:352].any() and diff[216:240, 8:88].any(), 'zones modifiées sans effet'
 
 
 # ---------------------------------------------------------------------- scène
@@ -308,15 +402,42 @@ def test_chaine_scene_100() -> None:
     assert 'hero.CollisionDisabled=false' in scene, 'le héros doit récupérer ses collisions'
     assert 'partner.CollisionDisabled=true' in scene, 'le compagnon suiveur reste non bloquant'
 
-    # Cinématique d'entrée : hôte = Cornebre existant, aucun téléport ni
-    # création de personnage, pauses <= 30 frames, poste final = spawn 8124,
-    # segments libres sur la grille installée.
+    def seg_libre(grille_bloq: np.ndarray, a, b) -> bool:
+        pas = max(1, max(abs(b[0] - a[0]), abs(b[1] - a[1])) // 4)
+        for i in range(pas + 1):
+            x = round(a[0] + (b[0] - a[0]) * i / pas)
+            y = round(a[1] + (b[1] - a[1]) * i / pas)
+            if grille_bloq[y // 8:(y + 15) // 8 + 1, x // 8:(x + 15) // 8 + 1].any():
+                return False
+        return True
+
+    # Cinématique du défilé : grille animée (tremblement + son PMD de
+    # mécanisme lourd), flag persistant appliqué à l'Init, segments libres.
+    bloc_d = scene[scene.index('cinematic_defile = function'):scene.index('cinematic_marche = function')]
+    assert 'ObjectSetAnim(grille, 5, 0, 15' in bloc_d
+    assert bloc_d.count('ScreenMover') == 2
+    assert "SOUND:PlayBattleSE('EVT_CH02_Guild_Gate_Open')" in bloc_d
+    assert 'MarcheNoirGrilleOuverte = true' in bloc_d
+    assert 'function m.ZoneGrille_Touch' in scene
+    assert 'grille_appliquer(map, grille_est_ouverte())' in scene
+    obj_d = load(DEFILE_GROUND)
+    blocked_d = obstacles_ok(obj_d)
+    ouvert_d = blocked_d.copy()
+    ouvert_d[4:11, 19:29] = False
+    assert seg_libre(ouvert_d, (184, 136), (184, 40)), 'traversée du héros sous la grille bloquée'
+    assert seg_libre(blocked_d, (184, 104), (144, 104)), 'écartement de Crocorible bloqué'
+    assert seg_libre(ouvert_d, (160, 152), (184, 88)), 'suivi du partenaire bloqué'
+
+    # Cinématique du marché : guide temporaire Crocorible (créé puis retiré),
+    # aucun téléport, pauses Respirer <= 30, les trois routes de visite et
+    # les regroupements entièrement libres sur la grille installée.
     bloc = scene[scene.index('cinematic_marche = function'):scene.index(' local function go(hero,delta)')]
-    assert "local corb = CH('Cornebre')" in bloc
-    for interdit in ('TeleportTo', 'CreateCharacter', 'AddMapChar', 'RemoveCharacter',
-                     'CollisionDisabled', 'ligne_libre', 'attendre_a'):
+    for interdit in ('TeleportTo', 'AddMapChar', 'ligne_libre', 'attendre_a'):
         assert interdit not in bloc, interdit
-    assert 'marcher(corb, 256, 200' in bloc, 'Cornebre doit regagner son poste (256,200)'
+    assert "CreateCharacterFromCharData('CrocoribleGuide'" in bloc
+    assert "MonsterID('krookodile'" in bloc
+    assert "RemoveCharacter('CrocoribleGuide')" in bloc
+    assert "MarcheNoirPremiereVisite = 'terminee'" in bloc
     pauses = [int(x) for x in re.findall(r'Respirer\((\d+)\)', bloc)]
     assert pauses and max(pauses) <= 30, pauses
 
@@ -325,24 +446,17 @@ def test_chaine_scene_100() -> None:
     ent = obj['Entities'][0]
     markers = {m['EntName']: m['Collider'] for m in ent['Markers']}
     start = (markers['entrance']['X'], markers['entrance']['Y'])
-    corb = next(c for c in ent['MapChars'] if c['EntName'] == 'Cornebre')['serializationLoc']
-    seqs = {'hero': [start], 'partenaire': [(start[0] + 16, start[1])],
-            'corb': [(corb['X'], corb['Y'])]}
-    for acteur, x, y in re.findall(r'marcher\((hero|partenaire|corb),\s*(\d+),\s*(\d+)', bloc):
+    seqs = {'hero': [start], 'partenaire': [(start[0] + 16, start[1])], 'croco': [(336, 360)]}
+    for acteur, x, y in re.findall(r'marcher\((hero|partenaire),\s*(\d+),\s*(\d+)', bloc):
         seqs[acteur].append((int(x), int(y)))
-
-    def boite_libre(x: int, y: int) -> bool:
-        if not (0 <= x <= 84 * 8 - 16 and 0 <= y <= 56 * 8 - 16):
-            return False
-        return not blocked[y // 8:(y + 15) // 8 + 1, x // 8:(x + 15) // 8 + 1].any()
-
+    routes = re.findall(r'\{(?:\{\d+,\d+\},?)+\}', bloc)
+    assert len(routes) == 9, routes
+    for i, route in enumerate(routes):
+        pts = [(int(a), int(b)) for a, b in re.findall(r'\{(\d+),(\d+)\}', route)]
+        seqs[('croco', 'hero', 'partenaire')[i % 3]].extend(pts)
     for acteur, pts in seqs.items():
-        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            pas = max(1, max(abs(x2 - x1), abs(y2 - y1)) // 4)
-            mauvais = [(round(x1 + (x2 - x1) * i / pas), round(y1 + (y2 - y1) * i / pas))
-                       for i in range(pas + 1)]
-            mauvais = [p for p in mauvais if not boite_libre(*p)]
-            assert not mauvais, f'cinématique {acteur} {(x1, y1)}->{(x2, y2)} bloquée en {mauvais[:1]}'
+        for a, b in zip(pts, pts[1:]):
+            assert seg_libre(blocked, a, b), f'cinématique marché {acteur} {a}->{b} bloquée'
 
     from executer_lua import run
     run(ROOT / 'tools/tests/test_marche_noir_runtime.lua', ROOT)

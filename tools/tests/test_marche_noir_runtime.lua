@@ -8,7 +8,7 @@ package.preload['destiny.equipe_scene']=function()
     Suivre=function(p,h) suivi=(p==partenaire and h~=nil) end
   }
 end
-local hero={Position={X=56,Y=216},Direction=0,CollisionDisabled=true}
+local hero={Position={X=328,Y=384},Direction=4,CollisionDisabled=true}
 CH=function(n) if n=='PLAYER' then return hero end end
 GAME={GetPlayerPartyCount=function() return 2 end}
 RogueEssence={Dungeon={BaseMap={ScrollEdge={Clamp=1}}}}
@@ -18,4 +18,12 @@ scene.Init(map)
 assert(hero.CollisionDisabled==false,'le héros doit récupérer ses collisions en entrant')
 assert(partenaire.CollisionDisabled==true,'le compagnon doit rester non bloquant après Suivre')
 assert(suivi,'le compagnon doit être créé et rattaché au héros')
-assert(partenaire.spawn.x==72 and partenaire.spawn.y==216,'le compagnon doit apparaître dans la case libre voisine')
+assert(partenaire.spawn.x==344 and partenaire.spawn.y==384,'le compagnon doit apparaître dans la case libre voisine')
+
+-- Chemin defile (k=1) : Init doit appliquer l'etat de la grille sans
+-- erreur meme si l'objet grille est absent de la carte de test.
+local scene1=require('destiny.souterrain_scene').make(1,{})
+local map1={GetObstacle=function(self,x,y) return 0 end}
+scene1.Init(map1)
+assert(scene1.ZoneGrille_Touch~=nil,'le déclencheur de la cinématique de grille doit exister')
+assert(scene1.Passage1_Touch~=nil,'Passage1 doit rester branché')
