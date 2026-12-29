@@ -9,7 +9,7 @@ function S.acces(map)
  a:SetTriggerType(RogueEssence.Ground.GroundEntity.EEntityTriggerTypes.Touch)
  a:OnMapInit();map:AddObject(a)
 end
-local ids={'reverie_defile','reverie_marche_noir','reverie_lacets'}
+local ids={'reverie_defile','reverie_marche_noir'}  -- 1.0.0 : chemin v19 seul, puis la salle (lacets retirés)
 function S.make(k,defs)
  local m,actors={},{}
  local cinematic_marche
@@ -126,7 +126,7 @@ function S.make(k,defs)
 
  -- Première descente au marché noir — réécrite de zéro (v14) :
  -- le partenaire présente les souterrains, puis le Cornebre déjà placé
- -- sur la carte (251,208, contre sa table) les accueille : il se tourne
+ -- sur la carte (256,200, contre sa table) les accueille : il se tourne
  -- vers eux, descend dans le couloir libre (rangée y208 puis y216, jamais
  -- à travers les étals), et les fait visiter en file indienne pendant
  -- qu'Ectoplasma reste à son comptoir. Mise en scène alignée sur le guide
@@ -397,7 +397,7 @@ function S.make(k,defs)
 
     -- Retour : le partenaire repart le premier vers l'ouest, le héros
     -- suit à 6 frames, Cornebre les raccompagne des yeux puis regagne
-    -- son poste (251,208) en dernier, dans la même rangée libre.
+    -- son poste (256,200) en dernier, dans la même rangée libre.
     executer_en_parallele({
       function() panoramique(160, 216, 1) end,
       function()
@@ -416,7 +416,7 @@ function S.make(k,defs)
       function()
         GAME:WaitFrames(18)
         cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-        marcher(corb, 251, 208, 1.5)
+        marcher(corb, 256, 200, 1.5)
         cinematique.TournerGroupe({{corb, Direction.Down, 0, 4}})
       end,
     })
@@ -452,10 +452,6 @@ function S.make(k,defs)
   if dest==0 then
    SV.Destiny=SV.Destiny or {};SV.Destiny.PassageQuartier={x=544,y=1400,px=568,py=1400,dir='Down'}
    GAME:EnterGroundMap('town02_waterfallvillage','reverie_centre','entrance')
-  elseif dest==4 then
-   local target=require('destiny.meteo_reverie').CartePromontoire()
-   SV.Destiny=SV.Destiny or {};SV.Destiny.PassageAmbiancePromontoire={carte=target,x=S.x,y=S.y+24,dir='Down'}
-   GAME:EnterGroundMap('falaise_promontoire',target,'entrance')
   else GAME:EnterGroundMap('reverie',ids[dest],delta==1 and 'entrance' or 'retour') end
  end
  function m.Passage0_Touch(obj,hero) go(hero,-1) end
