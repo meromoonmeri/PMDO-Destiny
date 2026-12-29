@@ -970,6 +970,78 @@
   "note": "Lueur chaude, socle de pierre et ombres de contact cuits dans la pièce (méthode v0.9.8, modèle dojo de Ledian) ; socle recoloré assorti au sable de la map (médiane RVB (128, 94, 47)), au lieu des facettes grises de la 0.9.8."
  },
  {
+  "id": "brasero_haut_gauche_skytemple",
+  "name": "Brasero (haut, gauche) — flamme et lumière Sky Temple (animé)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_haut_gauche_skytemple.gif",
+  "w": 159,
+  "h": 93,
+  "type": "meuble",
+  "col": {
+   "x": 69,
+   "y": 43,
+   "w": 22,
+   "h": 14
+  },
+  "mode": "bloc",
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny",
+  "note": "Torche du Sky Temple (EoS) appliquée au brasero du Marché noir : flamme animée 4 poses échantillonnée aux pixels natifs, bassin de lumière chaude au sol frémissant en synchro, socle assorti au sable et ombres de contact comme le brasero complet. GIF animé."
+ },
+ {
+  "id": "brasero_haut_droit_skytemple",
+  "name": "Brasero (haut, droit) — flamme et lumière Sky Temple (animé)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_haut_droit_skytemple.gif",
+  "w": 158,
+  "h": 94,
+  "type": "meuble",
+  "col": {
+   "x": 69,
+   "y": 44,
+   "w": 22,
+   "h": 14
+  },
+  "mode": "bloc",
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny",
+  "note": "Torche du Sky Temple (EoS) appliquée au brasero du Marché noir : flamme animée 4 poses échantillonnée aux pixels natifs, bassin de lumière chaude au sol frémissant en synchro, socle assorti au sable et ombres de contact comme le brasero complet. GIF animé."
+ },
+ {
+  "id": "brasero_bas_gauche_skytemple",
+  "name": "Brasero (bas, gauche) — flamme et lumière Sky Temple (animé)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_bas_gauche_skytemple.gif",
+  "w": 160,
+  "h": 94,
+  "type": "meuble",
+  "col": {
+   "x": 69,
+   "y": 44,
+   "w": 22,
+   "h": 14
+  },
+  "mode": "bloc",
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny",
+  "note": "Torche du Sky Temple (EoS) appliquée au brasero du Marché noir : flamme animée 4 poses échantillonnée aux pixels natifs, bassin de lumière chaude au sol frémissant en synchro, socle assorti au sable et ombres de contact comme le brasero complet. GIF animé."
+ },
+ {
+  "id": "brasero_bas_droit_skytemple",
+  "name": "Brasero (bas, droit) — flamme et lumière Sky Temple (animé)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_bas_droit_skytemple.gif",
+  "w": 159,
+  "h": 93,
+  "type": "meuble",
+  "col": {
+   "x": 69,
+   "y": 43,
+   "w": 22,
+   "h": 14
+  },
+  "mode": "bloc",
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny",
+  "note": "Torche du Sky Temple (EoS) appliquée au brasero du Marché noir : flamme animée 4 poses échantillonnée aux pixels natifs, bassin de lumière chaude au sol frémissant en synchro, socle assorti au sable et ombres de contact comme le brasero complet. GIF animé."
+ },
+ {
   "id": "metano_objects_01",
   "name": "Metano Town — objects 01",
   "section": "Halcyon — Metano Town (banques Destiny)",

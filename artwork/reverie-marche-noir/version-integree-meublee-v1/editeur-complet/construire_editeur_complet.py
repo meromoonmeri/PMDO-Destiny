@@ -908,6 +908,137 @@ def braseros_complets_entries():
         positions.append([eid, int(cx_map - cx - BRASERO_PAD_X), int(foot_map - cy)])
     return entries, positions
 
+
+SKYTEMPLE_FLAME_DIR = ASSETS / "sources-skytemple"
+BRASERO_SKY_PAD_X, BRASERO_SKY_PAD_B = 64, 36
+
+def _gif_p_frames(frames_rgba):
+    """Frames RGBA -> frames P (transparence réservée en index 255, palette
+    attachée à chaque frame — les GIF animés s'affichent dans l'éditeur)."""
+    out = []
+    for fr in frames_rgba:
+        fa = np.asarray(fr)
+        pal = Image.fromarray(fa[:, :, :3].copy()).quantize(colors=255, method=Image.MEDIANCUT)
+        pa = np.asarray(pal).copy()
+        pa[fa[:, :, 3] <= 127] = 255
+        gf = Image.fromarray(pa, mode="P")
+        gf.putpalette(pal.getpalette())
+        gf.info["transparency"] = 255
+        out.append(gf)
+    return out
+
+def braseros_skytemple_entries():
+    """Braseros du Marché noir à la lumière des torches du Sky Temple (EoS) :
+    flamme animée échantillonnée sur la planche « Fire animations » du Sky
+    Temple (poses natives 22-27 px, assets/sources-skytemple/), posée sur le
+    bol sans sa flamme d'origine ; bassin de lumière chaude au sol façon
+    torche EoS (ellipse en aplats de 4 px, fondu continu en trame ordonnée, dessiné sous le sprite) frémissant en synchro avec la flamme (GIF animé
+    4 frames x 150 ms, comme l'eau : l'<img> GIF s'anime dans l'éditeur) ;
+    socle assorti au sol et ombres de contact repris des braseros complets.
+    Retourne (entrées, positions layout aux places 0.9.8)."""
+    from PIL import ImageDraw
+    flames_src = [Image.open(SKYTEMPLE_FLAME_DIR / f"skytemple_flame_{k}.png").convert("RGBA")
+                  for k in range(4)]
+    sand = _sol_median()
+    def scaled(f):
+        return tuple(min(255, max(0, round(c * f))) for c in sand) + (255,)
+    slab_base, slab_low, slab_top = scaled(0.66), scaled(0.57), scaled(0.75)
+    facet_l, facet_m = scaled(0.90), scaled(0.80)
+    facet_d1, facet_d2 = scaled(0.60), scaled(0.64)
+    shadow_c, contact_side, contact_ctr = (20, 14, 7, 82), (29, 19, 10, 100), (25, 16, 8, 118)
+    noms = {"haut_gauche": "Brasero (haut, gauche)", "haut_droit": "Brasero (haut, droit)",
+            "bas_gauche": "Brasero (bas, gauche)", "bas_droit": "Basero (bas, droit)"}
+    noms["bas_droit"] = "Brasero (bas, droit)"
+    flicker = [1.0, 0.85, 0.94, 0.78]
+    entries, positions = [], []
+    for suffix, (cx_map, foot_map) in BRAZIERS_098.items():
+        pid = f"brasero_{suffix}"
+        sprite_path = ASSETS / "mobilier" / "marche-noir" / f"{pid}.png"
+        sprite0 = Image.open(sprite_path).convert("RGBA")
+        w, h = sprite0.size
+        cx = (w - 1) // 2
+        cy = h - 4
+        side_y = h - 10
+        left_x, right_x = cx - 9, cx + 9
+        # Sprite sans sa flamme : pixels chauds au-dessus du bol retirés.
+        arr = np.asarray(sprite0).astype(int)
+        flame_mask = (arr[:, :, 3] > 0) & (arr[:, :, 0] > 140) & (arr[:, :, 0] > arr[:, :, 1] + 35)
+        flame_mask[cy - 8:, :] = False
+        arr2 = np.asarray(sprite0).copy()
+        arr2[flame_mask] = (0, 0, 0, 0)
+        sprite = Image.fromarray(arr2, "RGBA")
+        # Flammes EoS mises à hauteur commune (26 px, nearest).
+        flames = []
+        for fs in flames_src:
+            fh = 26
+            fw = max(1, round(fs.width * fh / fs.height))
+            flames.append(fs.resize((fw, fh), Image.NEAREST))
+        W2, H2 = w + 2 * BRASERO_SKY_PAD_X, h + BRASERO_SKY_PAD_B
+        cx2, cy2 = cx + BRASERO_SKY_PAD_X, cy
+        flame_anchor_y = cy2 - 15
+        frames = []
+        for fi, fl in enumerate(flames):
+            flk = flicker[fi % len(flicker)]
+            # Bassin de lumière au sol (torche EoS) + halo de flamme : l'alpha
+            # continu est rendu en trame ordonnée 1 px (Bayer), car le GIF
+            # n'a qu'une transparence 1 bit — les pixels opaques répartis
+            # selon l'intensité donnent le fondu optique façon GBA.
+            yy_g, xx_g = np.mgrid[0:H2, 0:W2]
+            _bayer = np.array(((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5)))
+            bsub = _bayer[yy_g % 4, xx_g % 4]
+            rr_pool = ((xx_g - cx2) / 60.0) ** 2 + ((yy_g - (cy2 - 2)) / 30.0) ** 2
+            al_pool = 140 * np.clip(1 - rr_pool, 0, 1) ** 1.3 * flk
+            pool_arr = np.zeros((H2, W2, 4), np.uint8)
+            pool_arr[(rr_pool < 1.0) & (bsub < al_pool * 16 / 255)] = (232, 168, 84, 255)
+            out = Image.fromarray(pool_arr, "RGBA")
+            fcx, fcy = cx2, flame_anchor_y - 12
+            rr_glow = ((xx_g - fcx) / 20.0) ** 2 + ((yy_g - fcy) / 20.0) ** 2
+            al_glow = 60 * np.clip(1 - rr_glow, 0, 1) ** 1.2 * flk
+            glow_arr = np.zeros((H2, W2, 4), np.uint8)
+            glow_arr[(rr_glow < 1.0) & (bsub < al_glow * 16 / 255)] = (255, 170, 70, 255)
+            out = Image.alpha_composite(out, Image.fromarray(glow_arr, "RGBA"))
+            # Socle assorti au sol + ombre de pose (comme les braseros complets).
+            lay = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
+            d = ImageDraw.Draw(lay)
+            d.polygon([(cx2 - 10, cy2 + 2), (cx2 - 7, cy2 + 1), (cx2 + 8, cy2 + 1), (cx2 + 11, cy2 + 3), (cx2 + 7, cy2 + 5), (cx2 - 8, cy2 + 5)], fill=shadow_c)
+            d.polygon([(cx2 - 13, cy2 - 6), (cx2 - 10, cy2 - 8), (cx2 + 9, cy2 - 8), (cx2 + 13, cy2 - 5), (cx2 + 12, cy2 + 1), (cx2 + 8, cy2 + 3), (cx2 - 9, cy2 + 3), (cx2 - 13, cy2 + 1)], fill=slab_base)
+            d.polygon([(cx2 - 12, cy2 - 2), (cx2 + 12, cy2 - 2), (cx2 + 12, cy2 + 1), (cx2 + 8, cy2 + 3), (cx2 - 9, cy2 + 3), (cx2 - 13, cy2 + 1)], fill=slab_low)
+            d.polygon([(cx2 - 11, cy2 - 6), (cx2 - 9, cy2 - 7), (cx2 + 8, cy2 - 7), (cx2 + 11, cy2 - 5), (cx2 + 10, cy2 - 1), (cx2 + 7, cy2), (cx2 - 8, cy2), (cx2 - 11, cy2 - 2)], fill=slab_top)
+            d.polygon([(cx2 - 8, cy2 - 6), (cx2 - 4, cy2 - 7), (cx2 - 2, cy2 - 5), (cx2 - 6, cy2 - 4)], fill=facet_l)
+            d.rectangle((cx2 + 2, cy2 - 6, cx2 + 6, cy2 - 5), fill=facet_m)
+            d.rectangle((cx2 - 5, cy2 - 2, cx2 - 2, cy2 - 1), fill=facet_d1)
+            d.rectangle((cx2 + 5, cy2 - 2, cx2 + 8, cy2 - 1), fill=facet_d2)
+            out = Image.alpha_composite(out, lay)
+            # Ombres de contact sous chaque pied (modèle dojo de Ledian).
+            lay2 = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
+            d2 = ImageDraw.Draw(lay2)
+            d2.rectangle((left_x + BRASERO_SKY_PAD_X - 1, side_y + 1, left_x + BRASERO_SKY_PAD_X + 1, side_y + 1), fill=contact_side)
+            d2.rectangle((cx2 - 1, cy2 + 1, cx2 + 1, cy2 + 2), fill=contact_ctr)
+            d2.rectangle((right_x + BRASERO_SKY_PAD_X - 1, side_y + 1, right_x + BRASERO_SKY_PAD_X + 1, side_y + 1), fill=contact_side)
+            out = Image.alpha_composite(out, lay2)
+            # Bol sans flamme, puis flamme EoS par-dessus.
+            out.paste(sprite, (BRASERO_SKY_PAD_X, 0), sprite)
+            out.paste(fl, (cx2 - fl.width // 2, flame_anchor_y - fl.height), fl)
+            frames.append(out)
+        eid = f"{pid}_skytemple"
+        dest = ASSETS / "mobilier" / "marche-noir" / f"{eid}.gif"
+        gifs = _gif_p_frames(frames)
+        gifs[0].save(dest, format="GIF", save_all=True, append_images=gifs[1:], duration=150, loop=0, transparency=255, optimize=False)
+        col0 = collision_sol(sprite0, "bloc")
+        col = {"x": col0["x"] + BRASERO_SKY_PAD_X, "y": col0["y"], "w": col0["w"], "h": col0["h"]} if col0 else None
+        entries.append({
+            "id": eid, "name": f"{noms[suffix]} — flamme et lumière Sky Temple (animé)",
+            "section": "Marché noir — PMDO Destiny 0.9.9",
+            "src": f"assets/mobilier/marche-noir/{eid}.gif",
+            "w": W2, "h": H2, "type": "meuble", "col": col, "mode": "bloc",
+            "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny",
+            "note": ("Torche du Sky Temple (EoS) appliquée au brasero du Marché noir : flamme animée 4 poses "
+                     "échantillonnée aux pixels natifs, bassin de lumière chaude au sol frémissant en synchro, "
+                     "socle assorti au sable et ombres de contact comme le brasero complet. GIF animé."),
+        })
+        positions.append([eid, int(cx_map - cx - BRASERO_SKY_PAD_X), int(foot_map - cy)])
+    return entries, positions
+
 # ---------------------------------------------------------- Reverie Town + autres
 def _animindex_names(raw: bytes) -> list[str]:
     return sorted({m.decode("utf-8", "replace") for m in re.findall(rb'"AnimIndex":"([^"]+)"', raw)})
@@ -1217,7 +1348,7 @@ def build_html(catalogue, layout, eau_bassins=None):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complets</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) pré-placés aux places de la 0.9.8. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complétés</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) au catalogue ; les variantes <b>Sky Temple animées</b> (flamme EoS échantillonnée sur la planche Sky Temple + bassin de lumière chaude au sol frémissant, GIF animé comme l’eau) sont pré-placées aux places de la 0.9.8. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -1626,8 +1757,13 @@ def ecrire_variantes_ambiance(catalogue):
                           for fr in frames]
                 dest = ASSETS / "amb" / amb / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                tinted[0].save(dest, format="PNG", save_all=True, append_images=tinted[1:],
-                               duration=durs, loop=0, optimize=True)
+                if e["src"].endswith(".gif"):
+                    gifs = _gif_p_frames(tinted)
+                    gifs[0].save(dest, format="GIF", save_all=True, append_images=gifs[1:],
+                                 duration=durs, loop=0, transparency=255, optimize=False)
+                else:
+                    tinted[0].save(dest, format="PNG", save_all=True, append_images=tinted[1:],
+                                   duration=durs, loop=0, optimize=True)
             continue
         arr = np.asarray(src_im.convert("RGBA")).astype(np.float32)
         src_im.close()
@@ -1685,7 +1821,8 @@ def main():
     finally:
         batch.close()
 
-    braseros_complets, brasero_layout = braseros_complets_entries()
+    braseros_complets, _brasero_positions = braseros_complets_entries()
+    braseros_sky, brasero_layout = braseros_skytemple_entries()
     catalogue = existing_entries()
     ancien = ancien_tapis()
     if ancien:
@@ -1694,6 +1831,7 @@ def main():
     catalogue += dojo_entries
     catalogue += kingambit_entries
     catalogue += braseros_complets
+    catalogue += braseros_sky
     catalogue += town_halcyon
     catalogue += cafe_uf
     catalogue += pmu
