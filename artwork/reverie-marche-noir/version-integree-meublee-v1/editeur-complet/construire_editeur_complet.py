@@ -13,6 +13,8 @@ Ajouts :
   Inventaire-sources-PMU.json et Modeles.txt (PMU-Orientations).
   Collision au sol proposée (rectangle dans la bande basse, ou aucune pour
   tapis/décors muraux) — indicative, à valider à l'intégration.
+- Dojo de Ledian : objets extraits des banques de tuiles Ledian_Dojo_*
+  (Objects/Over/Under/Animated) par segmentation en composantes connexes.
 - Reverie Town : objets .dir réellement référencés par les Decorations des
   grounds de la ville (capitale WaterfallVillageCapital du payload + falaises
   cliffdaytest*/BG), sans collision ; plus tous les autres .dir Destiny de
@@ -459,6 +461,124 @@ def tapis_assortis_entries(batch):
     return entries
 
 
+def _bank_first_frame_sheet(raw: bytes) -> Image.Image:
+    """Planche d'une banque .tile (1re tuile par cellule)."""
+    tsize, n = struct.unpack_from("<ii", raw, 0)
+    cells = {}
+    for i in range(n):
+        tx, ty, off = struct.unpack_from("<iiq", raw, 8 + 16 * i)
+        ln = struct.unpack_from("<q", raw, off)[0]
+        im = Image.open(io.BytesIO(raw[off + 8: off + 8 + ln])).convert("RGBA")
+        cells.setdefault((tx, ty), im)
+    out = Image.new("RGBA", ((max(x for x, y in cells) + 1) * tsize,
+                             (max(y for x, y in cells) + 1) * tsize), (0, 0, 0, 0))
+    for (x, y), im in cells.items():
+        out.paste(im, (x * tsize, y * tsize))
+    return out
+
+
+def _bank_components(sheet_img: Image.Image) -> list[Image.Image]:
+    """Composantes connexes (alpha>0 dilaté d'1 px, jointures de tuiles) de la
+    planche, recadrées au contenu, en gardant les pixels de la composante.
+    Les éclats de moins de 100 px dilatés (étincelles…) sont écartés."""
+    a = np.asarray(sheet_img)
+    mask = a[:, :, 3] > 0
+    d = mask.copy()
+    d[1:, :] |= mask[:-1, :]
+    d[:-1, :] |= mask[1:, :]
+    d[:, 1:] |= mask[:, :-1]
+    d[:, :-1] |= mask[:, 1:]
+    H, W = mask.shape
+    labels = np.zeros(mask.shape, int)
+    comps = []
+    for y in range(H):
+        for x in range(W):
+            if d[y, x] and labels[y, x] == 0:
+                cid = len(comps) + 1
+                q = deque([(y, x)])
+                labels[y, x] = cid
+                pix = []
+                while q:
+                    cy, cx = q.popleft()
+                    pix.append((cy, cx))
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= nx < W and 0 <= ny < H and d[ny, nx] and labels[ny, nx] == 0:
+                            labels[ny, nx] = cid
+                            q.append((ny, nx))
+                comps.append(pix)
+    out = []
+    for i, pix in enumerate(comps, 1):
+        if len(pix) < 100:
+            continue
+        ys = [p[0] for p in pix]
+        xs = [p[1] for p in pix]
+        y0, y1, x0, x1 = min(ys), max(ys) + 1, min(xs), max(xs) + 1
+        crop = a[y0:y1, x0:x1].copy()
+        crop[labels[y0:y1, x0:x1] != i] = 0
+        alpha = crop[:, :, 3] > 0
+        yy, xx = np.where(alpha)
+        crop = crop[yy.min():yy.max() + 1, xx.min():xx.max() + 1]
+        out.append(Image.fromarray(crop, "RGBA"))
+    return out
+
+
+def ledian_dojo_entries(batch):
+    """Objets du dojo de Ledian : ils n'existent qu'en tuiles cuites dans les
+    banques Ledian_Dojo_*.tile (ground ledian_dojo.rsground). Chaque banque
+    est rendue en planche, segmentée en composantes connexes, dédupliquée au
+    pixel exact. L'échelle en bambou (Objects_Over, haute et étroite) reçoit
+    un nom propre. Over = premier plan, Under = sol, Animated = overlay."""
+    import hashlib
+    dest_dir = ASSETS / "mobilier" / "dojo-ledian"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    banks = [
+        ("Objects", "objet", "bloc", ""),
+        ("Objects_Over", "over_objet", "panneau", "premier plan"),
+        ("Objects_Under", "under_objet", "sol", "sous les personnages"),
+        ("Animated", "anime_objet", "overlay", "premier plan"),
+    ]
+    entries = []
+    for bank_stem, id_prefix, mode, label in banks:
+        path = f"game/Content/Tile/Ledian_Dojo_{bank_stem}.tile"
+        sheet_img = _bank_first_frame_sheet(read_repo(batch, path))
+        seen = set()
+        idx = 0
+        ladder_named = False
+        for comp in _bank_components(sheet_img):
+            hsh = hashlib.md5(np.asarray(comp).tobytes()).hexdigest()
+            if hsh in seen:
+                continue
+            seen.add(hsh)
+            idx += 1
+            is_ladder = (bank_stem == "Objects_Over" and comp.height >= 100
+                         and comp.width <= 40 and not ladder_named)
+            if is_ladder:
+                ladder_named = True
+                eid, name = "ledian_dojo_echelle_bambou", "Échelle en bambou (dojo de Ledian)"
+            else:
+                eid = f"ledian_dojo_{id_prefix}_{idx:02d}"
+                name = f"Objet du dojo de Ledian {idx:02d}" + (f" — {label}" if label else "")
+            # Tapis plat déposé au sol dans la banque Objects : mode sol.
+            mode_eff = "sol" if (bank_stem == "Objects" and comp.width >= 48
+                                 and comp.height <= 44 and comp.height <= 0.75 * comp.width) else mode
+            im, note_fit = fit_surface_note(comp, "Objet du dojo de Ledian", eid)
+            im.save(dest_dir / f"{eid}.png", optimize=True)
+            notes = [f"Extrait de la banque {path} (planche 1re frame, composante connexe) ; "
+                     f"objet cuit en tuiles dans le ground ledian_dojo.rsground."]
+            if note_fit:
+                notes.append(note_fit)
+            entries.append({
+                "id": eid, "name": name,
+                "section": "Dojo de Ledian — objets des banques",
+                "src": f"assets/mobilier/dojo-ledian/{eid}.png", "w": im.width, "h": im.height,
+                "type": "meuble",
+                "col": None if mode_eff in ("overlay", "panneau", "sol") else collision_sol(im, mode_eff),
+                "mode": mode_eff, "source_dir": path, "note": " ".join(notes),
+            })
+    return entries
+
+
 # ---------------------------------------------------------- Reverie Town + autres
 def _animindex_names(raw: bytes) -> list[str]:
     return sorted({m.decode("utf-8", "replace") for m in re.findall(rb'"AnimIndex":"([^"]+)"', raw)})
@@ -832,7 +952,7 @@ function defaultLayer(it){
   const d=DEFS[it.id];
   if(d.mode==="sol"||/tapis|paillasson/i.test(d.id+" "+(d.name||""))) return 0;
   if(d.source_dir&&d.source_dir.includes("/BG/")) return 0;
-  if(d.id.includes("-over")||d.mode==="overlay") return 2;
+  if(d.id.includes("-over")||d.id.includes("_over_")||d.mode==="overlay") return 2;
   return 1;
 }
 function layerOf(it){ return (it.extra&&typeof it.extra.layer==="number")?it.extra.layer:defaultLayer(it); }
@@ -994,6 +1114,7 @@ def main():
         manifest, imm_names, modeles = load_manifests(batch)
         pmu, skipped = pmu_entries(batch, manifest, imm_names, modeles)
         tapis_variants = tapis_assortis_entries(batch)
+        dojo_entries = ledian_dojo_entries(batch)
         town, town_stems, town_missing = reverie_town_entries(batch)
         autres, autres_skipped = destiny_autres_entries(batch, town_stems)
         poke, poke_layout = pokemon_entries(batch, tree_set)
@@ -1005,6 +1126,7 @@ def main():
     if ancien:
         catalogue.append(ancien)
     catalogue += tapis_variants
+    catalogue += dojo_entries
     catalogue += pmu
     catalogue += town
     catalogue += autres

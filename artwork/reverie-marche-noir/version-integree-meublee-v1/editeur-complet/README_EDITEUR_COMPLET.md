@@ -6,7 +6,7 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (736 pièces plaçables)
+## Catalogue (756 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
@@ -14,6 +14,7 @@ sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
 | Marché noir — tapis assortis aux stands | 6 | Variantes teintées des grands tapis verts rectangulaires (voir ci-dessous) |
+| Dojo de Ledian — objets des banques | 20 | Objets extraits des banques de tuiles `Ledian_Dojo_*.tile` par segmentation (voir ci-dessous) |
 | PMU — Guilde nommé (Imm_pmu) | 33 | Objets décoratifs nommés de l'atelier Guilde |
 | PMU — Mobilier (Mob) | 128 | Banques PMU Destiny (sources originales) |
 | PMU — Comptoirs (Cpt) | 41 | Banques PMU Destiny |
@@ -65,6 +66,38 @@ lumières DN1, auras Quiz, ombres de falaises…) sont réduites à leur **1ʳ�
 frame**. Les effets (lumière, glow, ondes, rayons, ombres, auras, ciels,
 nuages…) et les décors muraux (fenêtres, tentures…) sont sans collision ;
 les autres pièces ont une bande basse proposée comme les PMU.
+
+### Dojo de Ledian — objets extraits des banques de tuiles (20)
+
+Le dojo de Ledian n'a **aucun `.dir`** : ses objets sont dessinés directement
+dans les banques de tuiles `game/Content/Tile/Ledian_Dojo_{Objects,Objects_Over,Objects_Under,Animated}.tile`,
+utilisées par le ground `game/Data/Ground/ledian_dojo.rsground`. Les objets
+sont donc extraits en reconstruisant la planche de la 1re frame de chaque
+banque, puis en segmentant les composantes connexes (alpha > 0 dilaté de
+1 px), en dédupliquant au pixel exact et en écartant les éclats (étincelles
+des braseros, < 100 px dilatés). Catalogue :
+
+- **Banque Objects (10 pièces, mode `objet`, collision basse par défaut)** :
+  piliers latéraux (32×59), coffre à provisions avec baies (37×35), rochers,
+  mousses, grelots dorés, bûches (23×31), caillou — et le **tapis rouge plat
+  (56×40)** posé au sol, détecté et classé `mode: sol` (calque `sol`, sans
+  collision) plutôt que bloc.
+- **Banque Objects_Over (3 pièces, mode `panneau`, calque `premier_plan`)** :
+  **l'échelle en bambou (24×120)** — entité complète de la banque (la seule
+  copie partielle connue, 24×72, est dans
+  `experiments/reverie-etudes-0.4.12/reseau-ledian-calques.zip`,
+  `materiaux/echelle_native.png`), une mousse (16×14) et un caillou (10×9).
+  Sans collision (objet décoratif en hauteur).
+- **Banque Objects_Under (3 pièces uniques, mode `sol`)** : rochers et
+  mousses très plats posés sous les personnages (29×45, 16×13, 13×11).
+- **Banque Animated (4 pièces, mode `overlay`, calque `premier_plan`)** :
+  les 4 braseros entiers de la 1re frame (29-32 px de large, 45-57 px de
+  haut), état cadre 0 figé — les étincelles détachées (< 100 px) écartées.
+
+Toutes les pièces portent en provenance la banque d'origine et le ground
+`ledian_dojo.rsground` dans leur champ `note`. Attention : ces objets sont
+des extractions de banques de tuiles, pas des `.dir` natifs — leurs
+tailles sont celles des planches reconstruites (pixels natifs de la banque).
 
 ### Tapis assortis aux stands
 
