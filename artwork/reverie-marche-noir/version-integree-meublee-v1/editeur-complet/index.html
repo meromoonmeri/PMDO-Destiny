@@ -130,6 +130,20 @@ function selected(){ return items.find(i=>i.uid===selectedUid)||null; }
 function snapV(v){ return snap?Math.round(v/GRID)*GRID:Math.round(v); }
 
 function saveLS(){ try{ const payload=JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z,extra})=>({id,x,y,flip,z,...(extra?{extra}:{})})),collisionsLibres:freeColls.map(f=>({x:f.x,y:f.y,w:f.w,h:f.h}))}); localStorage.setItem("marcheNoirEditorV2Complet",payload); localStorage.setItem("marcheNoirEditorV1",payload); }catch(e){} }
+function addLightFor(it){
+  const LID="lumiere_brasero_skytemple"; if(!DEFS[LID]||!/^brasero_/.test(it.id)) return;
+  let cx,foot;
+  if(it.id.endsWith("_skytemple")){ cx=it.x+Math.round(it.w/2); foot=it.y+it.h-40; }
+  else if(it.id.endsWith("_complet")){ cx=it.x+51; foot=it.y+it.h-4; }
+  else { cx=it.x+Math.round(it.w/2); foot=it.y+it.h-4; }
+  if(it.flip) cx=it.x+(it.w-(cx-it.x));
+  const lx=cx-75, ly=foot-6-42;
+  if(!items.some(o=>o.id===LID&&Math.abs(o.x-lx)<=12&&Math.abs(o.y-ly)<=12)) items.push(mkItem(LID,lx,ly,false));
+}
+function migrateLights(){
+  const avant=items.length; for(const it of [...items]) addLightFor(it);
+  if(items.length>avant) setMsg("Lumière ajoutée sur "+(items.length-avant)+" brasero(s) déjà placés : chaque brasero émet maintenant son bassin de lumière (déplacez-les ensemble).");
+}
 function loadLS(){ try{ const raw=localStorage.getItem("marcheNoirEditorV2Complet")||localStorage.getItem("marcheNoirEditorV1"); const s=JSON.parse(raw); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip,i.extra||null); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); freeColls=(s.collisionsLibres||[]).filter(f=>f&&f.w>0&&f.h>0).map(f=>({uid:freeSeq++,x:f.x|0,y:f.y|0,w:f.w|0,h:f.h|0})); selectedFree=null; return true; } }catch(e){} return false; }
 
 function normTxt(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
@@ -226,7 +240,7 @@ stage.addEventListener("click",ev=>{
   const s=snappedPos(ev,armedDef); const it=clampPos(mkItem(armedDef.id,s.x,s.y,false));
   const uhEl=ev.target&&ev.target.closest?ev.target.closest(".placed"):null;
   if(uhEl&&items.some(i=>i.uid===+uhEl.dataset.uid)){ it.extra=it.extra||{}; it.extra.layer=2; }
-  items.push(it); selectedUid=it.uid; renderItems(); saveLS();
+  items.push(it); addLightFor(it); selectedUid=it.uid; renderItems(); saveLS();
   setMsg(`« ${armedDef.name} » posé en x${it.x}, y${it.y}. Cliquez encore pour poser un autre exemplaire, Échap pour arrêter.`);
 });
 stage.addEventListener("dragover",ev=>{ ev.preventDefault(); if(armedDef){} });
@@ -235,7 +249,7 @@ stage.addEventListener("drop",ev=>{
   const s=snappedPos(ev,d); const it=clampPos(mkItem(d.id,s.x,s.y,false));
   const uhEl2=ev.target&&ev.target.closest?ev.target.closest(".placed"):null;
   if(uhEl2&&items.some(i=>i.uid===+uhEl2.dataset.uid)){ it.extra=it.extra||{}; it.extra.layer=2; }
-  items.push(it); selectedUid=it.uid; renderItems(); saveLS();
+  items.push(it); addLightFor(it); selectedUid=it.uid; renderItems(); saveLS();
 });
 
 function startDrag(ev,it,el){
@@ -252,7 +266,7 @@ function startDrag(ev,it,el){
 
 function act(fn){ const s=selected(); if(!s){ setMsg("Sélectionnez d’abord un meuble posé sur la map."); return; } fn(s); renderItems(); saveLS(); }
 $("btnFlip").onclick=()=>act(s=>{s.flip=!s.flip;});
-$("btnDup").onclick=()=>act(s=>{ const ex=s.extra?{...s.extra,npc:null}:null; const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip,ex); items.push(n); selectedUid=n.uid; });
+$("btnDup").onclick=()=>act(s=>{ const ex=s.extra?{...s.extra,npc:null}:null; const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip,ex); items.push(n); addLightFor(n); selectedUid=n.uid; });
 $("btnFront").onclick=()=>act(s=>{ setLayer(s,Math.min(2,layerOf(s)+1)); });
 $("btnBack").onclick=()=>act(s=>{ setLayer(s,Math.max(0,layerOf(s)-1)); });
 function setCollMode(m){ collMode=m; const bf=$("btnCollFree"),bt=$("btnCollTrace"); if(bf)bf.classList.toggle("on",m==="libre"); if(bt)bt.classList.toggle("on",m==="objet"); if(m){ const c=$("collChk"); if(c)c.checked=true; renderItems(); } }
@@ -345,7 +359,7 @@ $("btnPNG").onclick=async()=>{
 };
 
 if(!loadLS()){ items=defLayout().map(o=>mkItem(o.id,o.x,o.y,o.flip,o.extra)); }
-renderPalette(); applyStage(); saveLS();
+migrateLights(); renderPalette(); applyStage(); saveLS();
 </script>
 </body>
 </html>

@@ -1660,6 +1660,32 @@ $("btnSaveServer").onclick=async ()=>{
     rep('  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length;',
         '  if(showCollOn()){ for(const fc of freeColls){ const c=document.createElement("div"); c.className="coll free"+(fc.uid===selectedFree?" sel":""); c.style.left=(fc.x*scale)+"px"; c.style.top=(fc.y*scale)+"px"; c.style.width=(fc.w*scale)+"px"; c.style.height=(fc.h*scale)+"px"; c.style.zIndex=9000; c.addEventListener("pointerdown",ev=>startDragFree(ev,fc)); itemsLayer.appendChild(c); } }\n  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length;', label="render free colls")
 
+    # Lumière des braseros : tout brasero posé (layout existant du navigateur
+    # via migration à chaque chargement, ou nouvelle pose par clic/glisser/duplication)
+    # reçoit son bassin `lumiere_brasero_skytemple` centré sur lui, pour que
+    # les braseros de la map émettent toujours leur lumière.
+    rep('function loadLS(){',
+        'function addLightFor(it){\n'
+        '  const LID="lumiere_brasero_skytemple"; if(!DEFS[LID]||!/^brasero_/.test(it.id)) return;\n'
+        '  let cx,foot;\n'
+        '  if(it.id.endsWith("_skytemple")){ cx=it.x+Math.round(it.w/2); foot=it.y+it.h-40; }\n'
+        '  else if(it.id.endsWith("_complet")){ cx=it.x+51; foot=it.y+it.h-4; }\n'
+        '  else { cx=it.x+Math.round(it.w/2); foot=it.y+it.h-4; }\n'
+        '  if(it.flip) cx=it.x+(it.w-(cx-it.x));\n'
+        '  const lx=cx-75, ly=foot-6-42;\n'
+        '  if(!items.some(o=>o.id===LID&&Math.abs(o.x-lx)<=12&&Math.abs(o.y-ly)<=12)) items.push(mkItem(LID,lx,ly,false));\n'
+        '}\n'
+        'function migrateLights(){\n'
+        '  const avant=items.length; for(const it of [...items]) addLightFor(it);\n'
+        '  if(items.length>avant) setMsg("Lumière ajoutée sur "+(items.length-avant)+" brasero(s) déjà placés : chaque brasero émet maintenant son bassin de lumière (déplacez-les ensemble).");\n'
+        '}\n'
+        'function loadLS(){', label="addLightFor+migrateLights def")
+    rep('items.push(it); selectedUid=it.uid; renderItems(); saveLS();',
+        'items.push(it); addLightFor(it); selectedUid=it.uid; renderItems(); saveLS();', 2, label="pose brasero -> lumiere (clic+drop)")
+    rep('items.push(n); selectedUid=n.uid;',
+        'items.push(n); addLightFor(n); selectedUid=n.uid;', label="dup brasero -> lumiere")
+    rep('renderPalette(); applyStage(); saveLS();',
+        'migrateLights(); renderPalette(); applyStage(); saveLS();', label="init migrateLights")
     html = html.replace("400+ pièces plaçables", f"{len(catalogue)} pièces plaçables")
     return html
 

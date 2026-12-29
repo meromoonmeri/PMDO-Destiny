@@ -186,7 +186,13 @@ brasero, 6 px au-dessus du pied central), intensité par ambiance
 (jour 0,38 → nuit 1,0, référence nuit), affiché en **fondu écran**
 (`blend: screen`) dans l'éditeur pour qu'il éclaire le sol, les dalles
 et les objets proches comme dans la référence EoS (où le bassin est
-stable, la flamme seule frémissant). La **silhouette du brasero et de la
+stable, la flamme seule frémissant). **Tout brasero posé reçoit
+automatiquement sa lumière** : à chaque chargement, l'éditeur ajoute le
+bassin centré sur chaque brasero du layout enregistré dans le navigateur
+qui n'en a pas encore (migration `migrateLights`), et chaque nouvelle
+pose/duplication d'un brasero ajoute aussitôt son bassin — les braseros
+de la map émettent donc toujours leur lumière (déplacer le brasero et
+son bassin ensemble). La **silhouette du brasero et de la
 flamme est masquée** dans le bassin (tripode sombre, flamme vive non
 lavée), et le cœur jaune/blanc de l'ancienne flamme est entièrement
 retiré du sprite (seuil R>180 : c'était la tache sombre « rocher noir »
