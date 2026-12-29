@@ -1,0 +1,290 @@
+[
+ {
+  "id": "ectoplasma_stand",
+  "name": "Stand Ectoplasma",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/ectoplasma_stand.png",
+  "w": 123,
+  "h": 85
+ },
+ {
+  "id": "ectoplasma_comptoir",
+  "name": "Comptoir Ectoplasma",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/ectoplasma_comptoir.png",
+  "w": 95,
+  "h": 34
+ },
+ {
+  "id": "ectoplasma_caisse_gauche",
+  "name": "Caisse Ectoplasma (gauche)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/ectoplasma_caisse_gauche.png",
+  "w": 29,
+  "h": 29
+ },
+ {
+  "id": "ectoplasma_caisse_droite",
+  "name": "Caisse Ectoplasma (droite)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/ectoplasma_caisse_droite.png",
+  "w": 30,
+  "h": 29
+ },
+ {
+  "id": "corboss_stand",
+  "name": "Stand Corboss",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/corboss_stand.png",
+  "w": 123,
+  "h": 84
+ },
+ {
+  "id": "corboss_comptoir",
+  "name": "Comptoir Corboss",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/corboss_comptoir.png",
+  "w": 86,
+  "h": 35
+ },
+ {
+  "id": "corboss_caisse_gauche",
+  "name": "Caisse Corboss (gauche)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/corboss_caisse_gauche.png",
+  "w": 25,
+  "h": 25
+ },
+ {
+  "id": "corboss_caisse_droite",
+  "name": "Caisse Corboss (droite)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/corboss_caisse_droite.png",
+  "w": 25,
+  "h": 27
+ },
+ {
+  "id": "mimiqui_stand",
+  "name": "Stand Mimiqui",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/mimiqui_stand.png",
+  "w": 123,
+  "h": 86
+ },
+ {
+  "id": "mimiqui_comptoir",
+  "name": "Comptoir Mimiqui",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/mimiqui_comptoir.png",
+  "w": 93,
+  "h": 33
+ },
+ {
+  "id": "mimiqui_caisse_gauche",
+  "name": "Caisse Mimiqui (gauche)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/mimiqui_caisse_gauche.png",
+  "w": 29,
+  "h": 28
+ },
+ {
+  "id": "mimiqui_caisse_droite",
+  "name": "Caisse Mimiqui (droite)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/mimiqui_caisse_droite.png",
+  "w": 29,
+  "h": 26
+ },
+ {
+  "id": "brasero_haut_gauche",
+  "name": "Brasero (haut, gauche)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_haut_gauche.png",
+  "w": 31,
+  "h": 57
+ },
+ {
+  "id": "brasero_haut_droit",
+  "name": "Brasero (haut, droit)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_haut_droit.png",
+  "w": 30,
+  "h": 58
+ },
+ {
+  "id": "brasero_bas_gauche",
+  "name": "Brasero (bas, gauche)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_bas_gauche.png",
+  "w": 32,
+  "h": 58
+ },
+ {
+  "id": "brasero_bas_droit",
+  "name": "Brasero (bas, droit)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/brasero_bas_droit.png",
+  "w": 31,
+  "h": 57
+ },
+ {
+  "id": "halcyon_metano_01",
+  "name": "Plante + étagère (groupe de la planche)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_01.png",
+  "w": 88,
+  "h": 64
+ },
+ {
+  "id": "halcyon_metano_02",
+  "name": "Tonneaux (paire)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_02.png",
+  "w": 42,
+  "h": 45
+ },
+ {
+  "id": "halcyon_metano_03",
+  "name": "Plante en pot",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_03.png",
+  "w": 40,
+  "h": 54
+ },
+ {
+  "id": "halcyon_metano_04",
+  "name": "Comptoir long en bois",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_04.png",
+  "w": 129,
+  "h": 48
+ },
+ {
+  "id": "halcyon_metano_05",
+  "name": "Panneau chevalet",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_05.png",
+  "w": 35,
+  "h": 45
+ },
+ {
+  "id": "halcyon_metano_06",
+  "name": "Tapis vert",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_06.png",
+  "w": 96,
+  "h": 40
+ },
+ {
+  "id": "halcyon_metano_07",
+  "name": "Table ronde + gobelets",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_07.png",
+  "w": 46,
+  "h": 44
+ },
+ {
+  "id": "halcyon_metano_08",
+  "name": "Table ronde + gobelets (2)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_08.png",
+  "w": 45,
+  "h": 44
+ },
+ {
+  "id": "halcyon_metano_09",
+  "name": "Table ronde",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_09.png",
+  "w": 46,
+  "h": 44
+ },
+ {
+  "id": "halcyon_metano_10",
+  "name": "Table ronde (2)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_10.png",
+  "w": 46,
+  "h": 44
+ },
+ {
+  "id": "halcyon_metano_11",
+  "name": "Pile de caisses",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_11.png",
+  "w": 50,
+  "h": 56
+ },
+ {
+  "id": "halcyon_metano_12",
+  "name": "Table ronde + gobelets (3)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_12.png",
+  "w": 45,
+  "h": 44
+ },
+ {
+  "id": "halcyon_metano_13",
+  "name": "Petite plante",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_13.png",
+  "w": 27,
+  "h": 29
+ },
+ {
+  "id": "halcyon_metano_14",
+  "name": "Plante en pot (2)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_14.png",
+  "w": 40,
+  "h": 51
+ },
+ {
+  "id": "halcyon_metano_15",
+  "name": "Tapis rouge",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano_15.png",
+  "w": 56,
+  "h": 32
+ },
+ {
+  "id": "halcyon_metano-over_01",
+  "name": "Bandeau de comptoir Over (1)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano-over_01.png",
+  "w": 40,
+  "h": 10
+ },
+ {
+  "id": "halcyon_metano-over_02",
+  "name": "Bandeau de comptoir Over (2)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano-over_02.png",
+  "w": 40,
+  "h": 10
+ },
+ {
+  "id": "halcyon_metano-over_03",
+  "name": "Bandeau de comptoir Over (3)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano-over_03.png",
+  "w": 40,
+  "h": 10
+ },
+ {
+  "id": "halcyon_metano-over_04",
+  "name": "Étagère à bocaux (Over)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano-over_04.png",
+  "w": 121,
+  "h": 37
+ },
+ {
+  "id": "halcyon_metano-over_05",
+  "name": "Plante en pot (Over, bord de planche)",
+  "section": "Halcyon — Café Métano",
+  "src": "assets/mobilier/halcyon/halcyon_metano-over_05.png",
+  "w": 40,
+  "h": 52
+ }
+]
