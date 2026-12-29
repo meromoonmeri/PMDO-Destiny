@@ -529,81 +529,42 @@
  },
  {
   "id": "tapis_assorti_ectoplasma_tapislong",
-  "name": "Tapis long assorti stand Ectoplasma (violet)",
+  "name": "Tapis vert du stand Ectoplasma (violet)",
   "section": "Marché noir — tapis assortis aux stands",
   "src": "assets/mobilier/marche-noir/tapis_assorti_ectoplasma_tapislong.png",
-  "w": 132,
+  "w": 130,
   "h": 42,
   "type": "meuble",
   "col": null,
   "mode": "sol",
   "source_dir": "game/Content/Object/Guilde_Imm_tapis_48.dir",
-  "note": "Variante du tapis vert teintée aux couleurs du stand Ectoplasma (rotation de teinte 169°) et élargie d'1 colonne de pixels de chaque côté (bord répété) pour s'harmoniser avec le stand."
+  "note": "Recoloration simple du tapis vert (Guilde_Imm_tapis_48, 130×42 natif, sans élargissement) teintée aux couleurs du stand Ectoplasma (rotation de teinte 169°)."
  },
  {
   "id": "tapis_assorti_corboss_tapislong",
-  "name": "Tapis long assorti stand Corboss (bleu)",
+  "name": "Tapis vert du stand Corboss (bleu)",
   "section": "Marché noir — tapis assortis aux stands",
   "src": "assets/mobilier/marche-noir/tapis_assorti_corboss_tapislong.png",
-  "w": 132,
+  "w": 130,
   "h": 42,
   "type": "meuble",
   "col": null,
   "mode": "sol",
   "source_dir": "game/Content/Object/Guilde_Imm_tapis_48.dir",
-  "note": "Variante du tapis vert teintée aux couleurs du stand Corboss (rotation de teinte 104°) et élargie d'1 colonne de pixels de chaque côté (bord répété) pour s'harmoniser avec le stand."
+  "note": "Recoloration simple du tapis vert (Guilde_Imm_tapis_48, 130×42 natif, sans élargissement) teintée aux couleurs du stand Corboss (rotation de teinte 104°)."
  },
  {
   "id": "tapis_assorti_mimiqui_tapislong",
-  "name": "Tapis long assorti stand Mimikyu (doré)",
+  "name": "Tapis vert du stand Mimikyu (doré)",
   "section": "Marché noir — tapis assortis aux stands",
   "src": "assets/mobilier/marche-noir/tapis_assorti_mimiqui_tapislong.png",
-  "w": 132,
+  "w": 130,
   "h": 42,
   "type": "meuble",
   "col": null,
   "mode": "sol",
   "source_dir": "game/Content/Object/Guilde_Imm_tapis_48.dir",
-  "note": "Variante du tapis vert teintée aux couleurs du stand Mimikyu (rotation de teinte 305°) et élargie d'1 colonne de pixels de chaque côté (bord répété) pour s'harmoniser avec le stand."
- },
- {
-  "id": "tapis_assorti_ectoplasma_halcyonvert",
-  "name": "Tapis Halcyon assorti stand Ectoplasma (violet)",
-  "section": "Marché noir — tapis assortis aux stands",
-  "src": "assets/mobilier/marche-noir/tapis_assorti_ectoplasma_halcyonvert.png",
-  "w": 98,
-  "h": 40,
-  "type": "meuble",
-  "col": null,
-  "mode": "sol",
-  "source_dir": "version-validee-ambiances-vides/editeur/assets/mobilier/halcyon/halcyon_metano_06.png",
-  "note": "Variante du tapis vert teintée aux couleurs du stand Ectoplasma (rotation de teinte 169°) et élargie d'1 colonne de pixels de chaque côté (bord répété) pour s'harmoniser avec le stand."
- },
- {
-  "id": "tapis_assorti_corboss_halcyonvert",
-  "name": "Tapis Halcyon assorti stand Corboss (bleu)",
-  "section": "Marché noir — tapis assortis aux stands",
-  "src": "assets/mobilier/marche-noir/tapis_assorti_corboss_halcyonvert.png",
-  "w": 98,
-  "h": 40,
-  "type": "meuble",
-  "col": null,
-  "mode": "sol",
-  "source_dir": "version-validee-ambiances-vides/editeur/assets/mobilier/halcyon/halcyon_metano_06.png",
-  "note": "Variante du tapis vert teintée aux couleurs du stand Corboss (rotation de teinte 104°) et élargie d'1 colonne de pixels de chaque côté (bord répété) pour s'harmoniser avec le stand."
- },
- {
-  "id": "tapis_assorti_mimiqui_halcyonvert",
-  "name": "Tapis Halcyon assorti stand Mimikyu (doré)",
-  "section": "Marché noir — tapis assortis aux stands",
-  "src": "assets/mobilier/marche-noir/tapis_assorti_mimiqui_halcyonvert.png",
-  "w": 98,
-  "h": 40,
-  "type": "meuble",
-  "col": null,
-  "mode": "sol",
-  "source_dir": "version-validee-ambiances-vides/editeur/assets/mobilier/halcyon/halcyon_metano_06.png",
-  "note": "Variante du tapis vert teintée aux couleurs du stand Mimikyu (rotation de teinte 305°) et élargie d'1 colonne de pixels de chaque côté (bord répété) pour s'harmoniser avec le stand."
+  "note": "Recoloration simple du tapis vert (Guilde_Imm_tapis_48, 130×42 natif, sans élargissement) teintée aux couleurs du stand Mimikyu (rotation de teinte 305°)."
  },
  {
   "id": "ledian_dojo_objet_01",
@@ -909,6 +870,32 @@
   "mode": "overlay",
   "source_dir": "game/Content/Tile/Ledian_Dojo_Animated.tile",
   "note": "Extrait de la banque game/Content/Tile/Ledian_Dojo_Animated.tile (planche 1re frame, composante connexe) ; objet cuit en tuiles dans le ground ledian_dojo.rsground."
+ },
+ {
+  "id": "kingambit_dojo_source_eau",
+  "name": "Source d'eau du dojo Kingambit (animée)",
+  "section": "Dojo Kingambit — portail et source animés",
+  "src": "assets/mobilier/dojo-kingambit/kingambit_dojo_source_eau.png",
+  "w": 48,
+  "h": 88,
+  "type": "meuble",
+  "col": null,
+  "mode": "overlay",
+  "source_dir": "game/Content/Tile/Destiny_dojo_kingambit_sanctuaire.tile",
+  "note": "Animation 5 frames × 150 ms assemblée des cellules multi-frames du ground game/Data/Ground/dojo_kingambit_sanctuaire.rsground (banque game/Content/Tile/Destiny_dojo_kingambit_sanctuaire.tile, FrameLength 9 ticks)."
+ },
+ {
+  "id": "kingambit_dojo_portail",
+  "name": "Portail du dojo Kingambit (animé)",
+  "section": "Dojo Kingambit — portail et source animés",
+  "src": "assets/mobilier/dojo-kingambit/kingambit_dojo_portail.png",
+  "w": 72,
+  "h": 96,
+  "type": "meuble",
+  "col": null,
+  "mode": "overlay",
+  "source_dir": "game/Content/Tile/Destiny_dojo_kingambit_sanctuaire.tile",
+  "note": "Animation 5 frames × 150 ms assemblée des cellules multi-frames du ground game/Data/Ground/dojo_kingambit_sanctuaire.rsground (banque game/Content/Tile/Destiny_dojo_kingambit_sanctuaire.tile, FrameLength 9 ticks)."
  },
  {
   "id": "Guilde_Imm_pmu_banniere_parchemin_1",

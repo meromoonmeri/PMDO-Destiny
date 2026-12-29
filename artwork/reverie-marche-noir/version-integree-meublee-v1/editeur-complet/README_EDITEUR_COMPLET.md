@@ -6,14 +6,14 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (756 pièces plaçables)
+## Catalogue (755 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
 | Marché noir — PMDO Destiny 0.9.9 | 16 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
-| Marché noir — tapis assortis aux stands | 6 | Variantes teintées des grands tapis verts rectangulaires (voir ci-dessous) |
+| Marché noir — tapis assortis aux stands | 3 | Recolorisations simples du tapis vert `Guilde_Imm_tapis_48` (130×42 natif) aux couleurs des stands (voir ci-dessous) |
 | Dojo de Ledian — objets des banques | 20 | Objets extraits des banques de tuiles `Ledian_Dojo_*.tile` par segmentation (voir ci-dessous) |
 | PMU — Guilde nommé (Imm_pmu) | 33 | Objets décoratifs nommés de l'atelier Guilde |
 | PMU — Mobilier (Mob) | 128 | Banques PMU Destiny (sources originales) |
@@ -101,15 +101,31 @@ tailles sont celles des planches reconstruites (pixels natifs de la banque).
 
 ### Tapis assortis aux stands
 
-Les deux grands tapis verts rectangulaires (tapis long `Guilde_Imm_tapis_48`
-132 × 42 et tapis vert Halcyon 98 × 40, largeurs après élargissement) existent
-en **variantes teintées aux couleurs dominantes des stands** — violet
-Ectoplasma, bleu Corboss, doré Mimikyu — par rotation de teinte (le motif et
-la frange crème sont préservés), **élargies d'1 colonne de pixels de chaque
-côté** (pixel de bord répété) pour s'harmoniser avec la largeur des stands.
-Poser la variante assortie devant le stand correspondant ; les tapis verts
-d'origine restent au catalogue. Sans collision (`mode: "sol"`), donc toujours
-sous les meubles via les calques logiques.
+Le **tapis vert simple** (`Guilde_Imm_tapis_48`, 130 × 42 natif) existe en
+**3 recolorisations** aux couleurs dominantes des stands — violet Ectoplasma,
+bleu Corboss, doré Mimikyu — par simple rotation de teinte à taille native
+(même image, aucun élargissement ; le motif et la frange crème sont
+préservés). Poser la variante assortie devant le stand correspondant ; le
+tapis vert d'origine reste au catalogue (section PMU). Sans collision
+(`mode: "sol"`), donc toujours sous les meubles via les calques logiques.
+
+### Dojo Kingambit — portail et source animés (2)
+
+L'animation d'eau du dojo se trouve dans le ground
+`game/Data/Ground/dojo_kingambit_sanctuaire.rsground` (couche « Portail et
+source », banque `Destiny_dojo_kingambit_sanctuaire.tile`) : les clusters de
+cellules multi-frames (5 frames, `FrameLength` 9 ticks = 150 ms) sont rendus
+frame par frame et assemblés en **APNG** — l'éditeur les affiche en `<img>`,
+l'animation est donc native (aperçu, palette, pose) et les variantes
+d'ambiance sont teintées frame par frame.
+
+- **Source d'eau du dojo Kingambit (animée, 48 × 88)** : le bec en bambou
+  versant un filet d'eau ondulant dans un bassin de roche — les 5 frames
+  attendues (ondulation du filet).
+- **Portail du dojo Kingambit (animé, 72 × 96)** : la colonne lumineuse
+  verte de la même couche.
+
+Mode `overlay` (calque `premier_plan`), sans collision.
 
 ## Échelle des pièces (cohérence avec la map)
 

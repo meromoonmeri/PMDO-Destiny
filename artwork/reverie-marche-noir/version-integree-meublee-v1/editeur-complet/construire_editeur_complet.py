@@ -417,47 +417,35 @@ def _hue_rotate(im: Image.Image, delta_deg: float) -> Image.Image:
     return out
 
 
-def _widen_1px(im: Image.Image) -> Image.Image:
-    """Ajoute 1 colonne de pixels de chaque côté (pixel de bord répété)."""
-    a = np.pad(np.asarray(im), ((0, 0), (1, 1), (0, 0)), mode="edge")
-    return Image.fromarray(a, "RGBA")
-
-
 def tapis_assortis_entries(batch):
-    """Variantes des grands tapis verts rectangulaires teintées aux couleurs
-    dominantes des 3 stands du Marché noir (Ectoplasma violet, Corboss bleu,
-    Mimikyu doré) et élargies d'1 colonne de pixels de chaque côté, pour
-    s'harmoniser avec le stand devant lequel on les pose."""
+    """Recoloration simple du tapis vert (Guilde_Imm_tapis_48, 130×42 natif)
+    aux couleurs dominantes des 3 stands du Marché noir (Ectoplasma violet,
+    Corboss bleu, Mimikyu doré) : même image à taille native, seule la teinte
+    est tournée vers la couleur du stand (aucun élargissement)."""
     valide_cat = {e["id"]: e for e in json.loads((VALIDE_ED / "catalogue.json").read_text(encoding="utf-8"))}
     stands = [("ectoplasma", "Ectoplasma", "violet"), ("corboss", "Corboss", "bleu"),
               ("mimiqui", "Mimikyu", "doré")]
     stand_hue = {slug: _dominant_hue(Image.open(VALIDE_ED / valide_cat[f"{slug}_stand"]["src"]).convert("RGBA"))
                  for slug, _, _ in stands}
-    bases = []
-    im48 = trim_alpha(decode_dir_first_visible(read_repo(batch, "game/Content/Object/Guilde_Imm_tapis_48.dir")))
-    bases.append(("tapislong", "Tapis long", im48, "game/Content/Object/Guilde_Imm_tapis_48.dir"))
-    hsrc = valide_cat["halcyon_metano_06"]["src"]
-    bases.append(("halcyonvert", "Tapis Halcyon",
-                  Image.open(VALIDE_ED / hsrc).convert("RGBA"),
-                  f"version-validee-ambiances-vides/editeur/{hsrc}"))
+    source_dir = "game/Content/Object/Guilde_Imm_tapis_48.dir"
+    base_im = trim_alpha(decode_dir_first_visible(read_repo(batch, source_dir)))
+    base_hue = _dominant_hue(base_im)
     entries = []
-    for court, nom_base, base_im, source_dir in bases:
-        base_hue = _dominant_hue(base_im)
-        for slug, stand_nom, couleur in stands:
-            delta = (stand_hue[slug] - base_hue) % 360
-            im = _widen_1px(_hue_rotate(base_im, delta))
-            im.save(ASSETS / "mobilier" / "marche-noir" / f"tapis_assorti_{slug}_{court}.png", optimize=True)
-            entries.append({
-                "id": f"tapis_assorti_{slug}_{court}",
-                "name": f"{nom_base} assorti stand {stand_nom} ({couleur})",
-                "section": "Marché noir — tapis assortis aux stands",
-                "src": f"assets/mobilier/marche-noir/tapis_assorti_{slug}_{court}.png",
-                "w": im.width, "h": im.height, "type": "meuble", "col": None, "mode": "sol",
-                "source_dir": source_dir,
-                "note": (f"Variante du tapis vert teintée aux couleurs du stand {stand_nom} "
-                         f"(rotation de teinte {delta:.0f}°) et élargie d'1 colonne de pixels de "
-                         f"chaque côté (bord répété) pour s'harmoniser avec le stand."),
-            })
+    for slug, stand_nom, couleur in stands:
+        delta = (stand_hue[slug] - base_hue) % 360
+        im = _hue_rotate(base_im, delta)
+        im.save(ASSETS / "mobilier" / "marche-noir" / f"tapis_assorti_{slug}_tapislong.png", optimize=True)
+        entries.append({
+            "id": f"tapis_assorti_{slug}_tapislong",
+            "name": f"Tapis vert du stand {stand_nom} ({couleur})",
+            "section": "Marché noir — tapis assortis aux stands",
+            "src": f"assets/mobilier/marche-noir/tapis_assorti_{slug}_tapislong.png",
+            "w": im.width, "h": im.height, "type": "meuble", "col": None, "mode": "sol",
+            "source_dir": source_dir,
+            "note": (f"Recoloration simple du tapis vert (Guilde_Imm_tapis_48, "
+                     f"{base_im.width}×{base_im.height} natif, sans élargissement) teintée "
+                     f"aux couleurs du stand {stand_nom} (rotation de teinte {delta:.0f}°)."),
+        })
     return entries
 
 
@@ -575,6 +563,114 @@ def ledian_dojo_entries(batch):
                 "type": "meuble",
                 "col": None if mode_eff in ("overlay", "panneau", "sol") else collision_sol(im, mode_eff),
                 "mode": mode_eff, "source_dir": path, "note": " ".join(notes),
+            })
+    return entries
+
+
+def kingambit_dojo_entries(batch):
+    """Animations du dojo Kingambit (ground dojo_kingambit_sanctuaire,
+    couche « Portail et source », banque Destiny_dojo_kingambit_sanctuaire) :
+    les clusters de cellules multi-frames sont rendus sur toutes leurs
+    frames (5 frames, FrameLength 9 ticks = 150 ms) et assemblés en APNG —
+    l'éditeur les affiche en <img>, l'animation est donc native. La source
+    est le bec en bambou versant un filet d'eau dans un bassin de roche ;
+    le portail est la colonne lumineuse verte. Mode overlay (premier plan,
+    sans collision), comme les bois animés du dojo de Ledian."""
+    ground_path = "game/Data/Ground/dojo_kingambit_sanctuaire.rsground"
+    bank_path = "game/Content/Tile/Destiny_dojo_kingambit_sanctuaire.tile"
+    ground = json.loads(read_repo(batch, ground_path).decode("utf-8-sig"))
+    raw = read_repo(batch, bank_path)
+    tsize, n = struct.unpack_from("<ii", raw, 0)
+    bank = {}
+    for i in range(n):
+        tx, ty, off = struct.unpack_from("<iiq", raw, 8 + 16 * i)
+        ln = struct.unpack_from("<q", raw, off)[0]
+        bank.setdefault((tx, ty), Image.open(io.BytesIO(raw[off + 8:off + 8 + ln])).convert("RGBA"))
+    dest_dir = ASSETS / "mobilier" / "dojo-kingambit"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for layer in ground["Object"]["Layers"]:
+        cells = {}
+        frame_length = 9
+        for x, col in enumerate(layer["Tiles"]):
+            for y, cell in enumerate(col):
+                tl = cell.get("Layers") or []
+                if tl and tl[0].get("Frames") and len(tl[0]["Frames"]) > 1:
+                    cells[(x, y)] = tl[0]["Frames"]
+                    frame_length = int(tl[0].get("FrameLength", frame_length))
+        if not cells:
+            continue
+        dur_ms = max(1, round(frame_length * 1000 / 60))
+        seen, clusters = set(), []
+        for c0 in cells:
+            if c0 in seen:
+                continue
+            q = deque([c0])
+            seen.add(c0)
+            comp = []
+            while q:
+                cx, cy = q.popleft()
+                comp.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nb = (cx + dx, cy + dy)
+                    if nb in cells and nb not in seen:
+                        seen.add(nb)
+                        q.append(nb)
+            clusters.append(comp)
+        for comp in clusters:
+            if len(comp) < 4:
+                continue
+            nf = max(len(cells[c]) for c in comp)
+            xs = [c[0] for c in comp]
+            ys = [c[1] for c in comp]
+            x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+            W, H = (x1 - x0 + 1) * tsize, (y1 - y0 + 1) * tsize
+            frames = []
+            for f in range(nf):
+                fr_im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                for (x, y) in comp:
+                    frs = cells[(x, y)]
+                    fr = frs[f] if f < len(frs) else frs[-1]
+                    t = bank.get((fr["TexLoc"]["X"], fr["TexLoc"]["Y"]))
+                    if t is not None:
+                        fr_im.paste(t, ((x - x0) * tsize, (y - y0) * tsize), t)
+                frames.append(fr_im)
+            # Rognage à l'union alpha>0 de toutes les frames (même cadre).
+            union = np.zeros((H, W), bool)
+            for fr_im in frames:
+                union |= np.asarray(fr_im)[:, :, 3] > 0
+            yy, xx = np.where(union)
+            box = (int(xx.min()), int(yy.min()), int(xx.max()) + 1, int(yy.max()) + 1)
+            frames = [fr_im.crop(box) for fr_im in frames]
+            # Source (bleu dominant) vs portail (vert dominant), frame 0.
+            a0 = np.asarray(frames[0]).astype(int)
+            m0 = a0[:, :, 3] > 0
+            R, G, B = a0[:, :, 0], a0[:, :, 1], a0[:, :, 2]
+            blue = int((m0 & (B > R + 25) & (B >= G)).sum())
+            green = int((m0 & (G > R + 20) & (G >= B)).sum())
+            is_water = blue > green
+            eid = "kingambit_dojo_source_eau" if is_water else "kingambit_dojo_portail"
+            name = ("Source d'eau du dojo Kingambit (animée)" if is_water
+                    else "Portail du dojo Kingambit (animé)")
+            w0, h0 = frames[0].size
+            note_fit = ""
+            while frames[0].width * frames[0].height > 11000:
+                frames = [f.resize((max(1, f.width // 2), max(1, f.height // 2)), Image.NEAREST)
+                          for f in frames]
+                note_fit = (f"Réduite ×0,5 de {w0}×{h0} (cohérence d'échelle, "
+                            f"surface > 11 000 px).")
+            frames[0].save(dest_dir / f"{eid}.png", format="PNG", save_all=True,
+                           append_images=frames[1:], duration=dur_ms, loop=0, optimize=True)
+            entries.append({
+                "id": eid, "name": name,
+                "section": "Dojo Kingambit — portail et source animés",
+                "src": f"assets/mobilier/dojo-kingambit/{eid}.png",
+                "w": frames[0].width, "h": frames[0].height,
+                "type": "meuble", "col": None, "mode": "overlay",
+                "source_dir": bank_path,
+                "note": (f"Animation {nf} frames × {dur_ms} ms assemblée des cellules "
+                         f"multi-frames du ground {ground_path} (banque {bank_path}, "
+                         f"FrameLength {frame_length} ticks). {note_fit}").strip(),
             })
     return entries
 
@@ -1059,23 +1155,46 @@ AMBIANCE_GAINS = {"jour": (1.05, 1.02, 0.98), "aube": (1.07, 0.89, 0.96),
                   "crepuscule": (1.10, 0.85, 0.69), "nuit": (0.52, 0.62, 0.94)}
 
 
+def _teinte_array(arr, g):
+    m = arr[:, :, 3] > 0
+    out = arr.copy()
+    for c in range(3):
+        out[m, c] = np.clip(np.rint(arr[m, c] * g[c]), 0, 255)
+    return out
+
+
 def ecrire_variantes_ambiance(catalogue):
     """Teintes canoniques d'ambiance (multiplicateurs RVB de
     appliquer_ambiances_eau.py, pixels alpha>0 uniquement) écrites en
     variantes par ambiance : assets/amb/<ambiance>/<src sans assets/>.
     L'éditeur affiche/exporte la variante de l'ambiance courante pour chaque
-    objet — aucun filtre CSS approximatif."""
+    objet — aucun filtre CSS approximatif. Les pièces APNG animées sont
+    teintées frame par frame et ré-écrites en APNG (animation conservée)."""
     for e in catalogue:
-        arr = np.asarray(Image.open(HERE / e["src"]).convert("RGBA")).astype(np.float32)
         rel = e["src"][len("assets/"):]
-        m = arr[:, :, 3] > 0
+        src_im = Image.open(HERE / e["src"])
+        n = getattr(src_im, "n_frames", 1)
+        if n > 1:
+            frames, durs = [], []
+            for i in range(n):
+                src_im.seek(i)
+                frames.append(np.asarray(src_im.convert("RGBA")).astype(np.float32))
+                durs.append(src_im.info.get("duration", 100))
+            src_im.close()
+            for amb, g in AMBIANCE_GAINS.items():
+                tinted = [Image.fromarray(_teinte_array(fr, g).astype(np.uint8), "RGBA")
+                          for fr in frames]
+                dest = ASSETS / "amb" / amb / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                tinted[0].save(dest, format="PNG", save_all=True, append_images=tinted[1:],
+                               duration=durs, loop=0, optimize=True)
+            continue
+        arr = np.asarray(src_im.convert("RGBA")).astype(np.float32)
+        src_im.close()
         for amb, g in AMBIANCE_GAINS.items():
-            out = arr.copy()
-            for c in range(3):
-                out[m, c] = np.clip(np.rint(arr[m, c] * g[c]), 0, 255)
             dest = ASSETS / "amb" / amb / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            Image.fromarray(out.astype(np.uint8), "RGBA").save(dest, optimize=True)
+            Image.fromarray(_teinte_array(arr, g).astype(np.uint8), "RGBA").save(dest, optimize=True)
 
 
 def build_layout(poke_layout):
@@ -1115,6 +1234,7 @@ def main():
         pmu, skipped = pmu_entries(batch, manifest, imm_names, modeles)
         tapis_variants = tapis_assortis_entries(batch)
         dojo_entries = ledian_dojo_entries(batch)
+        kingambit_entries = kingambit_dojo_entries(batch)
         town, town_stems, town_missing = reverie_town_entries(batch)
         autres, autres_skipped = destiny_autres_entries(batch, town_stems)
         poke, poke_layout = pokemon_entries(batch, tree_set)
@@ -1127,6 +1247,7 @@ def main():
         catalogue.append(ancien)
     catalogue += tapis_variants
     catalogue += dojo_entries
+    catalogue += kingambit_entries
     catalogue += pmu
     catalogue += town
     catalogue += autres
