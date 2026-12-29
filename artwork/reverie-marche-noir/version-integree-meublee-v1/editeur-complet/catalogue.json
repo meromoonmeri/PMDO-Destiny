@@ -971,89 +971,89 @@
  },
  {
   "id": "brasero_haut_gauche_skytemple",
-  "name": "Brasero (haut, gauche) — de base 0.9.8 animé (flamme + lumière d'origine)",
+  "name": "Brasero (haut, gauche) — flamme Sky Temple animée (sans socle)",
   "section": "Marché noir — PMDO Destiny 0.9.9",
   "src": "assets/mobilier/marche-noir/brasero_haut_gauche_skytemple.gif",
   "w": 159,
-  "h": 109,
+  "h": 93,
   "type": "meuble",
   "col": {
    "x": 69,
-   "y": 59,
+   "y": 43,
    "w": 22,
    "h": 14
   },
   "mode": "bloc",
-  "source_dir": "Brasero de l'éditeur validé (même sprite, md5 identique) + poses de flamme échantillonnées dans les APNG v0.9.8 (assets/sources-098/)",
-  "note": "Brasero de base de la v0.9.8 : bol/tripode d'origine de l'éditeur, flamme ANIMÉE échantillonnée aux pixels natifs dans les APNG runtime de la v0.9.8 (nuit/crépuscule : 4 poses en cycle ; jour/aube dérivés des poses nuit), GIF 4 poses × 50 ms. AUCUN socle (seules les dalles, pièce séparée, dessous). La lumière qui émane est la pièce séparée lumiere_brasero_skytemple (halo 0.9.8 aplats alpha 27/20/13/7, crépuscule/nuit), pré-placée et rajoutée automatiquement par l'éditeur."
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny ; lumière : référence guilde EoS nuit",
+  "note": "Flamme EoS animée (4 poses natives, hauteur 32 px, GIF 4×150 ms) sur le bol débarrassé de sa flamme ; flamme émissive jamais teintée par les ambiances (vive la nuit comme la référence). AUCUN socle : le tripode pose à même le sol (seules les dalles, pièce séparée, dessous), minuscules ombres sous les pointes des pieds. La lumière du sol est la pièce séparée lumiere_brasero_skytemple (fondu écran, silhouette du brasero masquée), pré-placée avec ce brasero."
  },
  {
   "id": "brasero_haut_droit_skytemple",
-  "name": "Brasero (haut, droit) — de base 0.9.8 animé (flamme + lumière d'origine)",
+  "name": "Brasero (haut, droit) — flamme Sky Temple animée (sans socle)",
   "section": "Marché noir — PMDO Destiny 0.9.9",
   "src": "assets/mobilier/marche-noir/brasero_haut_droit_skytemple.gif",
   "w": 158,
-  "h": 110,
+  "h": 94,
   "type": "meuble",
   "col": {
    "x": 69,
-   "y": 60,
+   "y": 44,
    "w": 22,
    "h": 14
   },
   "mode": "bloc",
-  "source_dir": "Brasero de l'éditeur validé (même sprite, md5 identique) + poses de flamme échantillonnées dans les APNG v0.9.8 (assets/sources-098/)",
-  "note": "Brasero de base de la v0.9.8 : bol/tripode d'origine de l'éditeur, flamme ANIMÉE échantillonnée aux pixels natifs dans les APNG runtime de la v0.9.8 (nuit/crépuscule : 4 poses en cycle ; jour/aube dérivés des poses nuit), GIF 4 poses × 50 ms. AUCUN socle (seules les dalles, pièce séparée, dessous). La lumière qui émane est la pièce séparée lumiere_brasero_skytemple (halo 0.9.8 aplats alpha 27/20/13/7, crépuscule/nuit), pré-placée et rajoutée automatiquement par l'éditeur."
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny ; lumière : référence guilde EoS nuit",
+  "note": "Flamme EoS animée (4 poses natives, hauteur 32 px, GIF 4×150 ms) sur le bol débarrassé de sa flamme ; flamme émissive jamais teintée par les ambiances (vive la nuit comme la référence). AUCUN socle : le tripode pose à même le sol (seules les dalles, pièce séparée, dessous), minuscules ombres sous les pointes des pieds. La lumière du sol est la pièce séparée lumiere_brasero_skytemple (fondu écran, silhouette du brasero masquée), pré-placée avec ce brasero."
  },
  {
   "id": "brasero_bas_gauche_skytemple",
-  "name": "Brasero (bas, gauche) — de base 0.9.8 animé (flamme + lumière d'origine)",
+  "name": "Brasero (bas, gauche) — flamme Sky Temple animée (sans socle)",
   "section": "Marché noir — PMDO Destiny 0.9.9",
   "src": "assets/mobilier/marche-noir/brasero_bas_gauche_skytemple.gif",
   "w": 160,
-  "h": 110,
+  "h": 94,
   "type": "meuble",
   "col": {
    "x": 69,
-   "y": 60,
+   "y": 44,
    "w": 22,
    "h": 14
   },
   "mode": "bloc",
-  "source_dir": "Brasero de l'éditeur validé (même sprite, md5 identique) + poses de flamme échantillonnées dans les APNG v0.9.8 (assets/sources-098/)",
-  "note": "Brasero de base de la v0.9.8 : bol/tripode d'origine de l'éditeur, flamme ANIMÉE échantillonnée aux pixels natifs dans les APNG runtime de la v0.9.8 (nuit/crépuscule : 4 poses en cycle ; jour/aube dérivés des poses nuit), GIF 4 poses × 50 ms. AUCUN socle (seules les dalles, pièce séparée, dessous). La lumière qui émane est la pièce séparée lumiere_brasero_skytemple (halo 0.9.8 aplats alpha 27/20/13/7, crépuscule/nuit), pré-placée et rajoutée automatiquement par l'éditeur."
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny ; lumière : référence guilde EoS nuit",
+  "note": "Flamme EoS animée (4 poses natives, hauteur 32 px, GIF 4×150 ms) sur le bol débarrassé de sa flamme ; flamme émissive jamais teintée par les ambiances (vive la nuit comme la référence). AUCUN socle : le tripode pose à même le sol (seules les dalles, pièce séparée, dessous), minuscules ombres sous les pointes des pieds. La lumière du sol est la pièce séparée lumiere_brasero_skytemple (fondu écran, silhouette du brasero masquée), pré-placée avec ce brasero."
  },
  {
   "id": "brasero_bas_droit_skytemple",
-  "name": "Brasero (bas, droit) — de base 0.9.8 animé (flamme + lumière d'origine)",
+  "name": "Brasero (bas, droit) — flamme Sky Temple animée (sans socle)",
   "section": "Marché noir — PMDO Destiny 0.9.9",
   "src": "assets/mobilier/marche-noir/brasero_bas_droit_skytemple.gif",
   "w": 159,
-  "h": 109,
+  "h": 93,
   "type": "meuble",
   "col": {
    "x": 69,
-   "y": 59,
+   "y": 43,
    "w": 22,
    "h": 14
   },
   "mode": "bloc",
-  "source_dir": "Brasero de l'éditeur validé (même sprite, md5 identique) + poses de flamme échantillonnées dans les APNG v0.9.8 (assets/sources-098/)",
-  "note": "Brasero de base de la v0.9.8 : bol/tripode d'origine de l'éditeur, flamme ANIMÉE échantillonnée aux pixels natifs dans les APNG runtime de la v0.9.8 (nuit/crépuscule : 4 poses en cycle ; jour/aube dérivés des poses nuit), GIF 4 poses × 50 ms. AUCUN socle (seules les dalles, pièce séparée, dessous). La lumière qui émane est la pièce séparée lumiere_brasero_skytemple (halo 0.9.8 aplats alpha 27/20/13/7, crépuscule/nuit), pré-placée et rajoutée automatiquement par l'éditeur."
+  "source_dir": "Planche EoS Sky Temple (flammes « Fire animations » échantillonnées, assets/sources-skytemple/) + brasero Destiny ; lumière : référence guilde EoS nuit",
+  "note": "Flamme EoS animée (4 poses natives, hauteur 32 px, GIF 4×150 ms) sur le bol débarrassé de sa flamme ; flamme émissive jamais teintée par les ambiances (vive la nuit comme la référence). AUCUN socle : le tripode pose à même le sol (seules les dalles, pièce séparée, dessous), minuscules ombres sous les pointes des pieds. La lumière du sol est la pièce séparée lumiere_brasero_skytemple (fondu écran, silhouette du brasero masquée), pré-placée avec ce brasero."
  },
  {
   "id": "lumiere_brasero_skytemple",
-  "name": "Lumière de brasero 0.9.8 — halo crépuscule/nuit (à poser sur le brasero)",
+  "name": "Lumière de brasero Sky Temple — bassin chaud (fondu écran, à poser sur le brasero)",
   "section": "Marché noir — PMDO Destiny 0.9.9",
   "src": "assets/mobilier/marche-noir/lumiere_brasero_skytemple.png",
-  "w": 88,
-  "h": 56,
+  "w": 150,
+  "h": 84,
   "type": "meuble",
   "col": null,
   "mode": "overlay",
-  "blend": "normal",
-  "source_dir": "v0.9.8 : tools/refine_marche_noir_braseros.py (overlay_light) appliqué aux APNG crépuscule/nuit ; poses de flamme assets/sources-098/",
-  "note": "Halo de la v0.9.8 : aplats de 4 px (226,145,61), anneaux alpha 27/20/13/7, ellipse 72×46 au pied (empreinte du sprite exclue), uniquement crépuscule/nuit (jour 0,08, aube 0,3). À placer CENTRÉ sur un brasero (centre du halo = centre du brasero, 1 px au-dessus du pied central), pré-placée avec chaque brasero ; l'éditeur la rajoute automatiquement sur tout brasero posé/déplacé-retrouvé. Frémissement CSS léger en synchro avec les flammes dans l'aperçu (l'export PNG est fixe)."
+  "blend": "screen",
+  "source_dir": "Références : braseros de la guilde EoS la nuit + map du Marché noir (bassin chaud modéré à bord doux éclairant sol, rochers et tapis proches) ; forme/centre calqués sur les braseros Sky Temple du catalogue",
+  "note": "Bassin de lumière chaude (150×84, fondu continu à bord irrégulier, silhouette du brasero et de la flamme masquée pour ne pas les laver) à placer CENTRÉ sur un brasero Sky Temple (centre du bassin = centre du brasero, 6 px au-dessus du pied central). Affichée en fondu écran ANIMÉ dans l'éditeur (frémissement par paliers synchronisé avec les flammes, comme la lumière de la référence) : elle éclaire le sol, les dalles et les objets proches sans toucher au tripode sombre ni à la flamme. Intensité par ambiance (jour 0,38 → nuit 1,0, écrite dans assets/amb/). Pré-placée avec chaque brasero Sky Temple du layout ; à déplacer avec lui. Dans l'export PNG elle est dessinée en transparence normale."
  },
  {
   "id": "dalle_pierre_jaune",
