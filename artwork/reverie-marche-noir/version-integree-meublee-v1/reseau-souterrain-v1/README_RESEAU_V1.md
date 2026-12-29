@@ -97,3 +97,21 @@ gâchent le chemin… recommence ») :
   retour (184,32). BFS sud→nord 68 cases ; rendu moteur diff max 0 ;
   2880 tuiles uniques. **Non testé en jeu.**
 - Builder : `construire_carte_magenta_v5.py` ; candidat : `carte_v5/`.
+
+## v6 — bords fins en vue 3/4 PMD, entrée sud conservée
+Sur demande : pas de profondeur de mur — en perspective 3/4 PMD, on ne
+garde **que les bords** rocheux du couloir ; et l'**entrée sud reste
+libre** jusqu'à la bordure basse de la map.
+- Recomposition depuis la peinture v5 : sol (échantillon central du
+  brut, répété en miroir) jusqu'à 14 px des bords latéraux, liseré
+  rocheux de 14 px (échantillon de la bande rocheuse du brut) le long
+  des deux côtés ; plus aucune bande de mur épaisse.
+- La silhouette régulière v5 et l'entrée sud ouverte en bas sont
+  conservées telles quelles ; le linteau rocheux + ouverture sombre de
+  la sortie nord (24 px du haut) sont aussi conservés.
+- Fidélité indicative : sol 4,4 · roche 10,9 (seuil MD 35).
+- Connexions : Passage0 sud (160,552) ; Passage1 nord (160,24) ;
+  marqueurs entrance (184,528) / retour (184,40). BFS sud→nord
+  67 cases ; rendu moteur diff max 0 ; 1537 tuiles uniques.
+  **Non testé en jeu.**
+- Builder : `construire_carte_magenta_v6.py` ; candidat : `carte_v6/`.
