@@ -674,7 +674,7 @@ def build_html(catalogue, layout):
         "  .coll.poke{border-color:#00e5ff;background:rgba(0,229,255,.15)}\n"
         "  footer{padding:8px 16px;", label="css")
     rep('<p class="hint">Le layout d’origine du Marché noir est pré-chargé : déplacez ou supprimez librement, puis ajoutez les pièces Halcyon. <b>Échap</b> annule la pose en cours.</p>',
-        '<p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. <b>Échap</b> annule la pose en cours.</p>', label="hint")
+        '<p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. Les objets suivent des <b>calques logiques</b> (tapis sous les meubles, lumières au-dessus ; tri par profondeur) — boutons <b>Calque ↑/↓</b> pour forcer. <b>Échap</b> annule la pose en cours.</p>', label="hint")
     rep('<div id="paletteBody"></div>',
         '<input id="paletteSearch" type="search" placeholder="Rechercher : tapis, comptoir, caisse, table, mob 012, gengar…"><div id="paletteBody"></div>', label="search input")
     rep('<label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>',
@@ -689,7 +689,7 @@ def build_html(catalogue, layout):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -750,6 +750,17 @@ function collRect(it,d){
   return r;
 }
 function collWorld(it,d){ const r=collRect(it,d); return r?{x:it.x+r.x,y:it.y+r.y,w:r.w,h:r.h}:null; }
+const LAYERS=["sol","objets","premier_plan"];
+function defaultLayer(it){
+  const d=DEFS[it.id];
+  if(d.mode==="sol"||/tapis|paillasson/i.test(d.id+" "+(d.name||""))) return 0;
+  if(d.source_dir&&d.source_dir.includes("/BG/")) return 0;
+  if(d.id.includes("-over")||d.mode==="overlay") return 2;
+  return 1;
+}
+function layerOf(it){ return (it.extra&&typeof it.extra.layer==="number")?it.extra.layer:defaultLayer(it); }
+function setLayer(it,n){ it.extra=it.extra||{}; if(n===defaultLayer(it)) delete it.extra.layer; else it.extra.layer=n; }
+function drawOrder(){ return [...items].sort((a,b)=> (layerOf(a)-layerOf(b)) || ((a.y+a.h)-(b.y+b.h)) || (a.z-b.z)); }
 function renderItems(){'''
     rep("function renderItems(){", helpers, label="helpers+renderItems")
 
@@ -759,7 +770,7 @@ function renderItems(){'''
         label="coll div")
 
     rep('  const s=selected(); $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}`:"aucune";',
-        '  const s=selected(); const scw=s?collWorld(s,DEFS[s.id]):null; $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}${scw?` · collision x${scw.x}, y${scw.y} (${scw.w}×${scw.h})`:""}`:"aucune";',
+        '  const s=selected(); const scw=s?collWorld(s,DEFS[s.id]):null; $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}${scw?` · collision x${scw.x}, y${scw.y} (${scw.w}×${scw.h})`:""}${" · calque "+LAYERS[layerOf(s)]}`:"aucune";',
         label="selInfo")
 
     rep('$("gridChk").onchange=()=>applyStage();',
@@ -774,7 +785,7 @@ function renderItems(){'''
         label="btnDup extra")
 
     new_json = '''$("btnJSON").onclick=()=>{
-  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance},items:[...items].sort((a,b)=>a.z-b.z).map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
   setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
 };'''
@@ -785,6 +796,21 @@ function renderItems(){'''
         '  cx.filter="none";\n'
         '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }',
         label="png collisions")
+
+    # Calques logiques : sol (tapis, décors de sol, ciels) toujours sous les
+    # objets ; premier plan (bandeaux over, overlays/lumières) au-dessus ;
+    # entre les deux, tri par profondeur (bas de l'objet). Boutons Calque
+    # ↑/↓ = forcer le calque d'un objet (extra.layer, sinon auto).
+    rep("const sorted=[...items].sort((a,b)=>a.z-b.z);", "const sorted=drawOrder();", label="drawOrder renderItems")
+    rep("for(const it of sorted){", "for(let _oi=0;_oi<sorted.length;_oi++){ const it=sorted[_oi];", label="renderItems index")
+    rep("el.style.zIndex=it.z;", "el.style.zIndex=_oi;", label="renderItems zIndex")
+    rep("for(const it of [...items].sort((a,b)=>a.z-b.z)){", "for(const it of drawOrder()){", label="drawOrder PNG")
+    rep('<button id="btnFront">Devant</button>', '<button id="btnFront">Calque ↑</button>', label="btnFront label")
+    rep('<button id="btnBack">Derrière</button>', '<button id="btnBack">Calque ↓</button>', label="btnBack label")
+    rep('$("btnFront").onclick=()=>act(s=>{s.z=++maxZ;});',
+        '$("btnFront").onclick=()=>act(s=>{ setLayer(s,Math.min(2,layerOf(s)+1)); });', label="btnFront handler")
+    rep('$("btnBack").onclick=()=>act(s=>{ const min=Math.min(...items.map(i=>i.z)); s.z=min-1; });',
+        '$("btnBack").onclick=()=>act(s=>{ setLayer(s,Math.max(0,layerOf(s)-1)); });', label="btnBack handler")
 
     html = html.replace("400+ pièces plaçables", f"{len(catalogue)} pièces plaçables")
     return html

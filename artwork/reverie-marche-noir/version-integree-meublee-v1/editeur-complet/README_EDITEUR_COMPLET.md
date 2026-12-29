@@ -93,6 +93,25 @@ un tapis de sol extrait de l'ancien ground de cette même map, et ses tables
 internes (~50 px) sont déjà à l'échelle des autres tables. La table de banquet
 PMU (163 × 45) reste native aussi : longue mais basse, c'est du mobilier.
 
+## Calques logiques (ordre d'empilement)
+
+L'ordre d'affichage ne suit plus l'ordre de pose mais des **calques
+logiques**, pour qu'un tapis posé en dernier ne passe jamais devant un stand :
+
+- **Calque `sol`** (sous tout) : tapis et paillassons (champ `mode: "sol"` ou
+  nom), et les fonds de `game/Content/BG/` (ciels/nuages des falaises).
+- **Calque `objets`** (défaut) : meubles, Pokémon et décorations de sol,
+  **triés par profondeur** — l'objet dont le bas est le plus bas à l'écran
+  passe devant (un marchand reste ainsi derrière son comptoir, placé plus
+  haut).
+- **Calque `premier_plan`** (au-dessus) : bandeaux Halcyon « over » et
+  effets/lumières (`mode: "overlay"`).
+
+Les boutons **Calque ↑ / Calque ↓** forcent le calque d'un objet (sauvegardé
+en `extra.layer` ; revenir au calque automatique restaure le défaut). Le PNG
+exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
+(`sol`/`objets`/`premier_plan`) par objet, dans l'ordre de dessin.
+
 ## Collisions affichées et exportées
 
 Cases à cocher / rectangles sur la map (et sur le PNG exporté) :
@@ -135,7 +154,7 @@ de chaque PNJ se règle à l'intégration** (`.rsground`/scripts), pas ici.
   et un placement fait ici reste lisible par l'ancien éditeur (qui ignore les
   champs ajoutés `collision`/`npc` à l'export).
 - Décor palette chargé en paresseux (405 vignettes) ; la pose par clic/drag,
-  `Flip`, `Dup`, `Avant/Arrière`, `Suppr.`, `Zap` (ambiance) et les exports
+  `Flip`, `Dup`, `Calque ↑/↓` (voir ci-dessus), `Suppr.`, `Zap` (ambiance) et les exports
   JSON/PNG de l'éditeur validé sont inchangés.
 
 ## Reconstruction

@@ -61,7 +61,7 @@
 </header>
 <div class="layout">
   <aside id="palette">
-    <p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. <b>Échap</b> annule la pose en cours.</p>
+    <p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. Les objets suivent des <b>calques logiques</b> (tapis sous les meubles, lumières au-dessus ; tri par profondeur) — boutons <b>Calque ↑/↓</b> pour forcer. <b>Échap</b> annule la pose en cours.</p>
     <input id="paletteSearch" type="search" placeholder="Rechercher : tapis, comptoir, caisse, table, mob 012, gengar…"><div id="paletteBody"></div>
   </aside>
   <main>
@@ -84,8 +84,8 @@
     <div class="toolbar">
       <button id="btnFlip">Retourner</button>
       <button id="btnDup">Dupliquer</button>
-      <button id="btnFront">Devant</button>
-      <button id="btnBack">Derrière</button>
+      <button id="btnFront">Calque ↑</button>
+      <button id="btnBack">Calque ↓</button>
       <button id="btnDel">Supprimer</button>
       <button id="btnReset">Layout d’origine</button>
       <button id="btnClear">Tout effacer</button>
@@ -101,7 +101,7 @@
     </div>
   </main>
 </div>
-<footer><b>Éditeur complet (construit par construire_editeur_complet.py)</b> — Marché noir : éléments Destiny 0.9.9 du dépôt ; Halcyon : Café Métano ; <b>PMU : objets indépendants <code>game/Content/Object/Guilde_PMU_*.dir</code> et <code>Guilde_Imm_pmu_*.dir</code> de Destiny (banques PMU converties), décodés et recadrés au contenu</b> ; ancien tapis central extrait du calque Sol de l’ancien ground ; Pokémon : poses de face des sprites des PNJ (<code>Content/Chara</code>), pré-placés à leur position v1 avec leur collider réel (16×16, marchands 16×48). Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px (<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>
+<footer><b>Éditeur complet (construit par construire_editeur_complet.py)</b> — Marché noir : éléments Destiny 0.9.9 du dépôt ; Halcyon : Café Métano ; <b>PMU : objets indépendants <code>game/Content/Object/Guilde_PMU_*.dir</code> et <code>Guilde_Imm_pmu_*.dir</code> de Destiny (banques PMU converties), décodés et recadrés au contenu</b> ; ancien tapis central extrait du calque Sol de l’ancien ground ; Pokémon : poses de face des sprites des PNJ (<code>Content/Chara</code>), pré-placés à leur position v1 avec leur collider réel (16×16, marchands 16×48). Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px (<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>
 <script>
 "use strict";
 const W=672,H=448,GRID=8;
@@ -159,20 +159,31 @@ function collRect(it,d){
   return r;
 }
 function collWorld(it,d){ const r=collRect(it,d); return r?{x:it.x+r.x,y:it.y+r.y,w:r.w,h:r.h}:null; }
+const LAYERS=["sol","objets","premier_plan"];
+function defaultLayer(it){
+  const d=DEFS[it.id];
+  if(d.mode==="sol"||/tapis|paillasson/i.test(d.id+" "+(d.name||""))) return 0;
+  if(d.source_dir&&d.source_dir.includes("/BG/")) return 0;
+  if(d.id.includes("-over")||d.mode==="overlay") return 2;
+  return 1;
+}
+function layerOf(it){ return (it.extra&&typeof it.extra.layer==="number")?it.extra.layer:defaultLayer(it); }
+function setLayer(it,n){ it.extra=it.extra||{}; if(n===defaultLayer(it)) delete it.extra.layer; else it.extra.layer=n; }
+function drawOrder(){ return [...items].sort((a,b)=> (layerOf(a)-layerOf(b)) || ((a.y+a.h)-(b.y+b.h)) || (a.z-b.z)); }
 function renderItems(){
   itemsLayer.innerHTML="";
-  const sorted=[...items].sort((a,b)=>a.z-b.z);
-  for(const it of sorted){
+  const sorted=drawOrder();
+  for(let _oi=0;_oi<sorted.length;_oi++){ const it=sorted[_oi];
     const d=DEFS[it.id]; const el=document.createElement("div");
     el.className="placed"+(it.uid===selectedUid?" selected":""); el.dataset.uid=it.uid;
-    el.style.left=(it.x*scale)+"px"; el.style.top=(it.y*scale)+"px"; el.style.zIndex=it.z;
+    el.style.left=(it.x*scale)+"px"; el.style.top=(it.y*scale)+"px"; el.style.zIndex=_oi;
     el.innerHTML=`<img src="${d.src}" style="width:${it.w*scale}px;height:${it.h*scale}px;transform:scaleX(${it.flip?-1:1})">`;
     if(showCollOn()){ const cr=collRect(it,d); if(cr){ const c=document.createElement("div"); c.className="coll"+(d.type==="pokemon"?" poke":""); c.style.left=(cr.x*scale)+"px"; c.style.top=(cr.y*scale)+"px"; c.style.width=(cr.w*scale)+"px"; c.style.height=(cr.h*scale)+"px"; el.appendChild(c); } }
     el.addEventListener("pointerdown",ev=>startDrag(ev,it,el));
     itemsLayer.appendChild(el);
   }
   $("count").textContent=items.length;
-  const s=selected(); const scw=s?collWorld(s,DEFS[s.id]):null; $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}${scw?` · collision x${scw.x}, y${scw.y} (${scw.w}×${scw.h})`:""}`:"aucune";
+  const s=selected(); const scw=s?collWorld(s,DEFS[s.id]):null; $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}${scw?` · collision x${scw.x}, y${scw.y} (${scw.w}×${scw.h})`:""}${" · calque "+LAYERS[layerOf(s)]}`:"aucune";
 }
 function applyStage(){
   stage.style.width=(W*scale)+"px"; stage.style.height=(H*scale)+"px";
@@ -219,8 +230,8 @@ function startDrag(ev,it,el){
 function act(fn){ const s=selected(); if(!s){ setMsg("Sélectionnez d’abord un meuble posé sur la map."); return; } fn(s); renderItems(); saveLS(); }
 $("btnFlip").onclick=()=>act(s=>{s.flip=!s.flip;});
 $("btnDup").onclick=()=>act(s=>{ const ex=s.extra?{...s.extra,npc:null}:null; const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip,ex); items.push(n); selectedUid=n.uid; });
-$("btnFront").onclick=()=>act(s=>{s.z=++maxZ;});
-$("btnBack").onclick=()=>act(s=>{ const min=Math.min(...items.map(i=>i.z)); s.z=min-1; });
+$("btnFront").onclick=()=>act(s=>{ setLayer(s,Math.min(2,layerOf(s)+1)); });
+$("btnBack").onclick=()=>act(s=>{ setLayer(s,Math.max(0,layerOf(s)-1)); });
 $("btnDel").onclick=()=>act(s=>{ items=items.filter(i=>i.uid!==s.uid); selectedUid=null; });
 $("btnReset").onclick=()=>{ maxZ=0; uidSeq=1; items=defLayout().map(o=>mkItem(o.id,o.x,o.y,o.flip,o.extra)); selectedUid=null; renderItems(); saveLS(); setMsg("Layout d’origine du Marché noir rechargé (positions.json)."); };
 $("btnClear").onclick=()=>{ items=[]; selectedUid=null; renderItems(); saveLS(); setMsg("Map vidée. Cliquez un meuble de la palette pour recommencer."); };
@@ -244,7 +255,7 @@ window.addEventListener("keydown",ev=>{
 
 function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
 $("btnJSON").onclick=()=>{
-  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance},items:[...items].sort((a,b)=>a.z-b.z).map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
   setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
 };
@@ -253,7 +264,7 @@ $("btnPNG").onclick=async()=>{
   cx.imageSmoothingEnabled=false;
   cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}.png`),0,0);
   cx.filter=FILTERS[ambiance];
-  for(const it of [...items].sort((a,b)=>a.z-b.z)){
+  for(const it of drawOrder()){
     const im=await loadImg(DEFS[it.id].src);
     cx.save(); if(it.flip){ cx.translate(it.x+it.w,it.y); cx.scale(-1,1); cx.drawImage(im,0,0);} else cx.drawImage(im,it.x,it.y);
     cx.restore();
