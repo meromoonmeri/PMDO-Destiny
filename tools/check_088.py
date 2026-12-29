@@ -9,7 +9,7 @@ for d in ['base','game']:
   if b'AutoReviveEvent' in f.read_bytes():
    states=data(f)['Object']['ItemStates'];assert any('ReviveState' in x['$type'] and x['HPDenominator']>0 for x in states),f
 z=data('game/Data/Zone/reverie.json')['Object']['GroundMaps'];assert z==data('game/Data/Zone/index.idx')['Object']['reverie']['Grounds']
-for n in ['reverie_defile','reverie_marche_noir','reverie_lacets','dojo_kingambit_sanctuaire']+['ponton_sablefin_'+a for a in ['jour','aube','crepuscule','nuit']]:
+for n in ['reverie_defile','reverie_marche_noir','dojo_kingambit_sanctuaire']+['ponton_sablefin_'+a for a in ['jour','aube','crepuscule','nuit']]:
  assert n in z and data('game/Data/Ground/'+n+'.rsground')['Object']['AssetName']==n
  assert (r/'game/Data/Script/destiny/ground'/n/'init.lua').is_file()
 print('Destiny 0.9.0 : moteur, états de résurrection, zones et raccords déclarés OK')

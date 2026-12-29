@@ -20,7 +20,7 @@ GROUND = ROOT / 'game/Data/Ground'
 CARTES = (
     [f'falaise_promontoire_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')]
     + [f'rive_est_reverie_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')]
-    + ['reverie_marche_noir', 'reverie_defile', 'reverie_lacets']
+    + ['reverie_marche_noir', 'reverie_defile']
 )
 
 

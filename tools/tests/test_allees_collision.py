@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collisions des allées du Marché noir (défilé, lacets).
+"""Collisions des allées du Marché noir (défilé ; les lacets sont retirés en 1.0.0).
 
 Les grilles ont été dérivées du rendu dessiné (luminance des cases 8x8,
 seuil + composante connectée depuis l'entrée) : le couloir marchable suit
@@ -8,6 +8,7 @@ rectangulaire. On verrouille : Bounds sérialisés, cases des marqueurs et
 des PNJ libres, patrouilles sur cases libres, traversée complète du joueur
 (boîte 16x16) d'une extrémité à l'autre, bouches des passages atteignables.
 """
+import copy
 import json
 from collections import deque
 from pathlib import Path
@@ -55,9 +56,16 @@ def segment_cases(pa, pb):
     return cases
 
 
-def verifier(nom, entree, retour, pnj, segments, bouches):
+def verifier(nom, entree, retour, pnj, segments, bouches, grille_ouverte=False):
     obj = json.loads((GROUND / f'{nom}.rsground').read_text(encoding='utf-8-sig'))['Object']
     obstacles = obj['obstacles']
+    if grille_ouverte:
+        # Grille du défilé rouverte par la cinématique (SetObstacle) : la
+        # traversée complète se vérifie dans cet état (gx19-28, gy4-10 libérés).
+        obstacles = copy.deepcopy(obstacles)
+        for gx in range(19, 29):
+            for gy in range(4, 11):
+                obstacles[gx][gy]['Tags'] = 0
     for gx, colonne in enumerate(obstacles):
         for gy, cell in enumerate(colonne):
             assert cell.get('Bounds') == {'X': gx * 8, 'Y': gy * 8, 'Width': 8, 'Height': 8}, (nom, gx, gy)
@@ -77,26 +85,18 @@ def verifier(nom, entree, retour, pnj, segments, bouches):
 
 
 def test_allees():
+    # Défilé 1.0.0 (384x576) : entrée sud (200,528) -> retour nord via la
+    # grille rouverte par la cinématique ; gardes devant la grille. Le
+    # marqueur retour est en (180,40), hors du pas de 8 px depuis l'entrée :
+    # on vérifie le point de pas adjacent (184,40), dans la même zone libre.
     verifier(
-        'reverie_defile', entree=(32, 120), retour=(616, 120),
-        pnj=[(88, 140), (176, 140), (559, 120), (465, 120)],
-        segments=[((88, 140), (176, 140)), ((559, 120), (465, 120))],
+        'reverie_defile', entree=(200, 528), retour=(184, 40),
+        pnj=[(160, 104), (184, 104), (208, 104)],
+        segments=[((160, 104), (160, 104)), ((184, 104), (184, 104)), ((208, 104), (208, 104))],
         bouches=[
-            ([(x, y) for x in (0, 8) for y in range(80, 176, 8)], 'ouest (Passage0)'),
-            ([(656, y) for y in range(80, 176, 8)], 'est (Passage1)'),
-        ])
-    verifier(
-        'reverie_lacets', entree=(152, 32), retour=(152, 432),
-        pnj=[(152, 56), (128, 400)],
-        segments=[((152, 56), (152, 88)), ((152, 88), (144, 96)), ((144, 96), (144, 112)),
-                  ((144, 112), (112, 144)), ((112, 144), (112, 192)), ((112, 192), (144, 224)),
-                  ((144, 224), (152, 224)), ((128, 400), (128, 384)), ((128, 384), (168, 344)),
-                  ((168, 344), (200, 312)), ((200, 312), (200, 296)), ((200, 296), (176, 272)),
-                  ((176, 272), (152, 272))],
-        bouches=[
-            ([(x, 0) for x in range(128, 192, 8)], 'nord (Passage0)'),
-            ([(x, 464) for x in range(128, 192, 8)], 'sud (Passage1)'),
-        ])
+            ([(x, 544) for x in (184, 192, 200, 208)], 'sud (Passage0)'),
+            ([(184, 40)], 'nord grille ouverte (Passage1)'),
+        ], grille_ouverte=True)
 
 
 if __name__ == '__main__':

@@ -415,7 +415,9 @@ def test_chaine_scene_100() -> None:
     # mécanisme lourd), flag persistant appliqué à l'Init, segments libres.
     bloc_d = scene[scene.index('cinematic_defile = function'):scene.index('cinematic_marche = function')]
     assert 'ObjectSetAnim(grille, 5, 0, 15' in bloc_d
-    assert bloc_d.count('ScreenMover') == 2
+    assert bloc_d.count('ScreenMover') == 3
+    assert "SOUND:PlayBattleSE('EVT_CH02_Guild_Gate_Open')" in bloc_d
+    assert "SOUND:PlayBattleSE('_UNK_DUN_Clank')" in bloc_d
     assert "SOUND:PlayBattleSE('EVT_CH02_Guild_Gate_Open')" in bloc_d
     assert 'MarcheNoirGrilleOuverte = true' in bloc_d
     assert 'function m.ZoneGrille_Touch' in scene
@@ -437,6 +439,7 @@ def test_chaine_scene_100() -> None:
     assert "CreateCharacterFromCharData('CrocoribleGuide'" in bloc
     assert "MonsterID('krookodile'" in bloc
     assert "RemoveCharacter('CrocoribleGuide')" in bloc
+    assert "EVT_Emote_Confused" in bloc and "EVT_Emote_Sweatdrop" in bloc and "EVT_Emote_Exclaim" in bloc
     assert "MarcheNoirPremiereVisite = 'terminee'" in bloc
     pauses = [int(x) for x in re.findall(r'Respirer\((\d+)\)', bloc)]
     assert pauses and max(pauses) <= 30, pauses
