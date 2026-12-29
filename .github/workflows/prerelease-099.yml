@@ -1,0 +1,40 @@
+name: Preversion 0.9.9
+on:
+  push:
+    branches: ['publication/0.9.9']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: '52444260067'
+      TARGET: efce84e8d59316f7c357a505aa30bc21ff53fcb4
+    steps:
+      - name: Attendre la compilation reussie
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 150); do
+            s=$(gh api repos/$GH_REPO/actions/runs/$RUN_ID --jq .status)
+            [ "$s" = completed ] && break
+            sleep 30
+          done
+          [ "$(gh api repos/$GH_REPO/actions/runs/$RUN_ID --jq .conclusion)" = success ]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TARGET }}
+          sparse-checkout: docs
+      - name: Publier la preversion
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" -p 'PMDO-Destiny-*-Windows-x64' -D art
+          f=$(find art -name '*.zip' | head -n1)
+          if [ -z "$f" ]; then (cd art/*/ && zip -qr ../../PMDO-Destiny-Windows-x64-0.9.9.zip .); else mv "$f" PMDO-Destiny-Windows-x64-0.9.9.zip; fi
+          sha256sum PMDO-Destiny-Windows-x64-0.9.9.zip > PMDO-Destiny-Windows-x64-0.9.9.zip.sha256
+          gh release create v0.9.9 PMDO-Destiny-Windows-x64-0.9.9.zip PMDO-Destiny-Windows-x64-0.9.9.zip.sha256 \
+            --target "$TARGET" --prerelease --title 'Destiny 0.9.9 (préversion, non testée en jeu) : Marché noir' \
+            --notes-file docs/RELEASE_0.9.9.md
