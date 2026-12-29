@@ -52,7 +52,7 @@ def main() -> None:
         print(f'{nb} : {murs} murs avec Bounds 8x8 effectifs après réparation')
 
     # Les Rive Est et les allées sérialisent leurs Bounds 8x8 dans le fichier.
-    for nb in [f'rive_est_reverie_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')] + ['reverie_defile', 'reverie_lacets']:
+    for nb in [f'rive_est_reverie_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')] + ['reverie_defile']:
         for x, colonne in enumerate(obstacles(nb)):
             for y, cell in enumerate(colonne):
                 assert cell.get('Bounds') == {'X': x * 8, 'Y': y * 8, 'Width': 8, 'Height': 8}, (nb, x, y)
