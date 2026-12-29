@@ -103,8 +103,13 @@ function equipe_scene.Partenaire(x, y, direction)
   return acteur
 end
 
-function equipe_scene.Suivre(acteur, joueur)
+function equipe_scene.Suivre(acteur, joueur, restaurer_collision)
   if acteur == nil or joueur == nil then return end
+  -- Comportement habituel du projet : le suiveur reste non-bloquant
+  -- (CollisionDisabled posé par Partenaire), pour ne pas boucher les
+  -- couloirs étroits. Seule une cinématique qui rend la main sur une
+  -- carte ouverte demande la restauration explicite (3e argument).
+  if restaurer_collision == true then acteur.CollisionDisabled = false end
   AI:SetCharacterAI(acteur, 'origin.ai.ground_partner', joueur, acteur.Position)
   AI:EnableCharacterAI(acteur)
 end

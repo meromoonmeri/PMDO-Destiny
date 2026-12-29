@@ -330,15 +330,20 @@ end
 
 local enter_base = marche_noir.Enter
 function marche_noir.Enter(map)
-  local intro = SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirIntroEnCours == true
-  if intro and CH('PLAYER') ~= nil and (CH('Teammate1') or CH('Partner')) ~= nil then GAME:CutsceneMode(true) end
   enter_base(map)
   appliquer_ambiance(map, true)
+  -- Ne jamais armer CutsceneMode ici : premiere_arrivee le pose elle-même
+  -- après ses gardes (introduction en cours, héros et partenaire présents)
+  -- et le rabaisse dans tous les cas. Un true posé ici resterait actif si
+  -- premiere_arrivee sortait tôt (gardes ci-dessus non remplies).
   premiere_arrivee(map)
 end
 
 local game_load_base = marche_noir.GameLoad
 function marche_noir.GameLoad(map)
+  -- Le GameLoad de souterrain_scene appelle m.Init puis m.Enter : il
+  -- atteint donc le Enter ci-dessus (avec les mêmes gardes et la même
+  -- restauration inconditionnelle), sans CutsceneMode pré-armé.
   game_load_base(map)
   appliquer_ambiance(map, true)
 end

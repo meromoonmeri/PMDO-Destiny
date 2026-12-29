@@ -38,7 +38,7 @@ def test_market_runtime_four_ambiences_and_walkability() -> None:
     entry_source = MAP_SCRIPT_ENTRY.read_text(encoding='utf-8')
     assert "destiny.ground.reverie_marche_noir.init" in entry_source, 'le loader PMDO doit atteindre le script Destiny du GroundMap'
     assert "CH('Teammate1') or CH('Partner')" in scene_source, 'le banc d’essai peut appeler le partenaire Partner'
-    assert "(CH('Teammate1') or CH('Partner'))" in scene_source, 'le mode cinématique doit aussi accepter Partner'
+    assert "local partenaire = CH('Teammate1') or CH('Partner')" in scene_source, 'le mode cinématique doit aussi accepter Partner (repli dans premiere_arrivee)'
     assert "return 'crepuscule' end" in scene_source, 'la première arrivée doit forcer le crépuscule'
     assert 'Par ici… Restez près de moi, je vous conduis au marché noir.' in scene_source, 'Crocorible doit guider le duo, pas le saluer comme des inconnus'
     assert struct_tile_size() == 8
@@ -86,6 +86,10 @@ def test_market_runtime_four_ambiences_and_walkability() -> None:
         (range(50, 54), range(19, 22)),
         (range(29, 34), range(43, 46)),
         (range(50, 55), range(43, 46)),
+        # Pieds des trépieds du bas (centres x266 et x412, pieds y336-343) :
+        # sans cette rangée, on traversait les jambes du brasero par le nord.
+        (range(31, 35), range(42, 43)),
+        (range(50, 53), range(42, 43)),
     )
     for xs, ys in brazier_footprints:
         assert all(obstacles[gx][gy]['Tags'] for gx in xs for gy in ys), 'pied de brasero traversable'

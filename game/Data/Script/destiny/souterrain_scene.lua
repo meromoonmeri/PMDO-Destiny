@@ -20,6 +20,10 @@ function S.make(k,defs)
   map.EdgeView=RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
   for i,d in ipairs(defs) do actors[d[1]]={next=45*i,walk=false,target=5} end
   local hero=CH('PLAYER')
+  -- Une cinématique interrompue sur une autre carte peut avoir laissé
+  -- le héros sans collision : restaurer l'état normal à chaque entrée
+  -- dans ces cartes, y compris après un chargement de sauvegarde.
+  if hero then hero.CollisionDisabled=false end
   if hero and GAME:GetPlayerPartyCount()>1 then
    local team=require 'destiny.equipe_scene'
    local x,y=hero.Position.X,hero.Position.Y
