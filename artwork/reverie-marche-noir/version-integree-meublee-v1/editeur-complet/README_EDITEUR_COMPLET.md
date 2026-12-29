@@ -6,7 +6,7 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (405 pièces plaçables)
+## Catalogue (730 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
@@ -20,6 +20,10 @@ sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 | PMU — Décoratifs B (DecB) | 62 | Banques PMU Destiny |
 | PMU — Variantes Destiny | 10 | Variantes nommées de la Guilde Destiny (trône, orgue, comptoirs de services…) |
 | PMU — Autres objets .dir | 2 | Objets Guilde isolés |
+| Reverie Town — décorations des grounds | 20 | Objets `.dir` réellement référencés par les `Decorations` des grounds de la ville (voir section dédiée) |
+| Destiny — mobilier Guilde (hors PMU) | 196 | Autres `.dir` `Guilde_*` de `game/Content/Object/` |
+| Destiny — objets Quiz | 44 | `.dir` `Quiz_*` (auras, étoiles, rubans…) |
+| Destiny — effets et décors animés (.dir) | 65 | Reste des `.dir` Destiny (lumières DN1, Étang, Anima, Diary, feu de camp…) |
 | Pokémon — PNJ du Marché noir | 12 espèces | Sprites de face des PNJ du marché (voir ci-dessous) |
 
 Les 356 pièces PMU sont les **objets indépendants** du dépôt
@@ -30,15 +34,46 @@ viennent du manifeste de la banque PMU Destiny, de
 `Inventaire-sources-PMU.json` (noms atelier FR) et de `Modeles.txt`
 (étiquettes des gabarits Mob/Cpt/DecA/DecB).
 
+## Reverie Town et autres objets Destiny
+
+Les grounds de Réverie Town faits maison (carrefour, auberge, poste, maisons,
+pont, rive, lacets…) ne référencent **aucun** objet `.dir` : tout leur décor
+est cuit dans les banques de tuiles `Destiny_Reverie_*.tile`. Les seuls objets
+`.dir` réellement utilisés par la ville sont des **décorations animées**
+(`Decorations`/`AnimIndex` des grounds), relevées exhaustivement par le
+constructeur :
+
+- **Capitale** (`payload/WaterfallVillageCapital.rsground.gz`, la carte
+  Waterfall Village native intégrée) : `Flowers_Town_1`, `Flowers_Tropical_1`,
+  `Flowers_Tropical_2` (de `base/Content/Object/`) et `Grassy_Bag`
+  (de `game/Content/Object/`).
+- **Route des falaises** (`cliffdaytest` × 4 ambiances) : les ciels/nuages
+  `CLIFF_*` de `game/Content/BG/` (16 pièces ; `CLIFF_PICHU_NUIT_ASTRES` est
+  **entièrement transparent à la source** — aucun pixel, donc aucune pièce).
+
+Ces 20 décorations sont plaçables sans collision (ce sont des overlays de
+sol/ciel). Les ~170 autres `.dir` de `game/Content/BG/` (ciels de la Guilde,
+du promontoire, DN1, écrans Kingambit…) servent à d'autres cartes et ne sont
+**pas** inclus ici ; ils peuvent l'être sur demande.
+
+Le constructeur ajoute aussi **tous les autres `.dir` de
+`game/Content/Object/`** hors banques PMU (305 pièces, sections « Destiny —
+mobilier Guilde (hors PMU) », « Destiny — objets Quiz », « Destiny — effets
+et décors animés (.dir) »). Les planches multi-frames (98 objets animés :
+lumières DN1, auras Quiz, ombres de falaises…) sont réduites à leur **1ʳᵉ
+frame**. Les effets (lumière, glow, ondes, rayons, ombres, auras, ciels,
+nuages…) et les décors muraux (fenêtres, tentures…) sont sans collision ;
+les autres pièces ont une bande basse proposée comme les PMU.
+
 ## Échelle des pièces (cohérence avec la map)
 
-Toutes les pièces sont en **pixels natifs** du jeu, sauf 10 « coins de pièce »
-des banques PMU qui sont des vignettes multi-objets (rideaux de scène,
-intérieur complet, coin de chambre…) dont la surface dépassait celle d'un
-stand du marché (123 × 85 px, la référence d'échelle de la map). Ces 10 pièces
-sont réduites **×0,5 au plus proche voisin** (pixels nets) pour rester
-plaçables à l'échelle de la map ; leur taille native est conservée dans le
-champ `note` du catalogue :
+Toutes les pièces sont en **pixels natifs** du jeu, sauf celles dont la
+surface dépassait celle d'un stand du marché (123 × 85 px ≈ 10 455 px, la
+référence d'échelle de la map) : elles sont réduites par **×0,5 répétés au
+plus proche voisin** (pixels nets) jusqu'à ≤ 11 000 px de surface, et leur
+taille native est conservée dans le champ `note` du catalogue. Pour les
+banques PMU, il s'agit des 10 « coins de pièce » (vignettes multi-objets :
+rideaux de scène, intérieur complet, coin de chambre…) :
 
 | Pièce | Native | Réduite |
 |---|---|---|
@@ -111,6 +146,7 @@ python3 construire_editeur_complet.py   # depuis ce dossier obligatoirement
 
 Le script relit l'éditeur validé et les sources du dépôt (`git cat-file`),
 régénère `assets/mobilier/pmu/`, `assets/mobilier/ancien/`,
+`assets/mobilier/reverie-town/`, `assets/mobilier/destiny-autres/`,
 `assets/pokemon/`, `catalogue.json` et `index.html`. Ne pas l'exécuter depuis
 un autre emplacement du dossier (racine du dépôt déduite du chemin du script).
 

@@ -13,6 +13,12 @@ Ajouts :
   Inventaire-sources-PMU.json et Modeles.txt (PMU-Orientations).
   Collision au sol proposée (rectangle dans la bande basse, ou aucune pour
   tapis/décors muraux) — indicative, à valider à l'intégration.
+- Reverie Town : objets .dir réellement référencés par les Decorations des
+  grounds de la ville (capitale WaterfallVillageCapital du payload + falaises
+  cliffdaytest*/BG), sans collision ; plus tous les autres .dir Destiny de
+  game/Content/Object (Guilde hors PMU, Quiz, effets DN1/Etang/...) en
+  sections séparées. Planches animées multi-frames : 1re frame seulement.
+  Cohérence d'échelle : réduction x0.5 répétée tant que la surface > 11 000.
 - Ancien tapis central du Marché noir (tête de mort + tables + tabourets),
   extrait du calque Sol de l'ancien ground (ensemble, une pièce).
 - Sprites Pokémon des 13 PNJ du marché : espèce réelle lue dans le .rsground
@@ -28,6 +34,7 @@ README_EDITEUR_COMPLET.md (dans ce dossier).
 """
 from __future__ import annotations
 
+import gzip
 import io
 import json
 import re
@@ -47,6 +54,8 @@ VALIDE_ED = HERE.parent.parent / "version-validee-ambiances-vides" / "editeur"
 ASSETS = HERE / "assets"
 PMU_DIR = ASSETS / "mobilier" / "pmu"
 ANCIEN_DIR = ASSETS / "mobilier" / "ancien"
+REVERIE_DIR = ASSETS / "mobilier" / "reverie-town"
+AUTRES_DIR = ASSETS / "mobilier" / "destiny-autres"
 POKE_DIR = ASSETS / "pokemon"
 
 MARCHANDS_ESPECES = {"gengar", "honchkrow", "mimikyu"}
@@ -116,13 +125,17 @@ def unpremultiply(im: Image.Image) -> Image.Image:
 
 
 def decode_dir(raw: bytes) -> Image.Image:
+    """Décode un .dir : si la planche contient plusieurs frames (sw/sh =
+    taille d'une frame), on ne garde que la 1re (coin haut-gauche) AVANT la
+    désignation — les grosses planches (lumières DN1, auras Quiz, ciels)
+    font plusieurs milliers de pixels et ne doivent pas passer en float."""
     n = struct.unpack_from("<q", raw, 0)[0]
     png = raw[8:8 + n]
     sw, sh, rot, frames = struct.unpack_from("<4i", raw, 8 + n)
-    im = unpremultiply(Image.open(io.BytesIO(png)).convert("RGBA"))
+    im = Image.open(io.BytesIO(png)).convert("RGBA")
     if frames and frames > 1 and sw > 0 and sh > 0 and (im.width > sw or im.height > sh):
         im = im.crop((0, 0, sw, sh))
-    return im
+    return unpremultiply(im)
 
 
 def trim_alpha(im: Image.Image, thr: int = 0) -> Image.Image | None:
@@ -131,6 +144,23 @@ def trim_alpha(im: Image.Image, thr: int = 0) -> Image.Image | None:
     if len(xs) == 0:
         return None
     return im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+
+
+def decode_dir_first_visible(raw: bytes) -> Image.Image:
+    """Comme decode_dir, mais pour les planches multi-frames animées dont la
+    1re frame est vide (fondu d'entrée), retourne la 1re frame visible."""
+    n = struct.unpack_from("<q", raw, 0)[0]
+    sw, sh, rot, frames = struct.unpack_from("<4i", raw, 8 + n)
+    im = Image.open(io.BytesIO(raw[8:8 + n])).convert("RGBA")
+    if not frames or frames <= 1 or sw <= 0 or sh <= 0 or (im.width <= sw and im.height <= sh):
+        return unpremultiply(im)
+    cols = (im.width + sw - 1) // sw
+    for i in range(frames):
+        fx, fy = (i % cols) * sw, (i // cols) * sh
+        frame = unpremultiply(im.crop((fx, fy, fx + sw, fy + sh)))
+        if trim_alpha(frame) is not None:
+            return frame
+    return unpremultiply(im.crop((0, 0, sw, sh)))
 
 
 def collision_sol(im: Image.Image, mode: str | None) -> dict | None:
@@ -150,6 +180,33 @@ def collision_sol(im: Image.Image, mode: str | None) -> dict | None:
         y0 = max(0, int(ys.max()) - 15)
         return {"x": int(xs.min()), "y": y0, "w": int(xs.max() - xs.min() + 1), "h": int(ys.max() - y0 + 1)}
     return {"x": int(xs.min()), "y": int(h - band), "w": int(xs.max() - xs.min() + 1), "h": int(band)}
+
+
+def fit_surface_note(im: Image.Image, prefix: str, stem: str):
+    """Cohérence d'échelle avec la map validée : réduit par x0.5 répétés
+    (nearest, pixels nets) tant que la surface dépasse le seuil du stand de
+    référence (123x85 ~ 10 455 px ; seuil 11 000). Retourne (image, note|None)."""
+    ow, oh = im.width, im.height
+    n = 0
+    while im.width * im.height > 11000 and n < 8:
+        im = im.resize((max(1, round(im.width * 0.5)), max(1, round(im.height * 0.5))), Image.NEAREST)
+        n += 1
+    if n == 0:
+        return im, None
+    factor = 0.5 ** n
+    note = (f"{prefix}, native {ow}x{oh}, réduite x{factor:g} ({im.width}x{im.height}) "
+            f"pour rester cohérente avec le mobilier de la map (stand de référence 123x85).")
+    SCALED.append((stem, ow, oh, im.width, im.height))
+    return im, note
+
+
+def beautify(stem: str) -> str:
+    s = stem
+    for pfx in ("Guilde_", "Quiz_"):
+        if s.startswith(pfx):
+            s = s[len(pfx):]
+            break
+    return s.replace("_", " ").strip()
 
 
 # ---------------------------------------------------------------------- .chara
@@ -305,20 +362,9 @@ def pmu_entries(batch, manifest, imm_names, modeles):
             section = "PMU — Autres objets .dir"
             name = (dir_objects.get(stem, {}) or {}).get("name") or stem
             mode = "bloc"
-        # Cohérence d'échelle avec la map validée : le plus grand meuble de
-        # référence est le stand du marché (123x85, ~10 455 px). Les « coins
-        # de pièce » des banques PMU (vignettes multi-objets de 12 000 à
-        # 18 000 px de surface) sont réduits x0.5 (nearest, pixels nets) pour
-        # rester des pièces plaçables à l'échelle de la map ; la taille
-        # native est conservée dans la note. Le reste est en pixels natifs.
-        note = None
-        if im.width * im.height > 11000:
-            ow, oh = im.width, im.height
-            im = im.resize((max(1, round(ow * 0.5)), max(1, round(oh * 0.5))), Image.NEAREST)
-            note = (f"Pièce de scène des banques PMU, native {ow}x{oh}, réduite x0.5 "
-                    f"({im.width}x{im.height}) pour rester cohérente avec le mobilier "
-                    f"de la map (stand de référence 123x85).")
-            SCALED.append((stem, ow, oh, im.width, im.height))
+        # Cohérence d'échelle : les « coins de pièce » des banques PMU sont
+        # réduits (voir fit_surface_note) ; la taille native reste en note.
+        im, note = fit_surface_note(im, "Pièce de scène des banques PMU", stem)
         dest = PMU_DIR / f"{stem}.png"
         im.save(dest, optimize=True)
         entry = {
@@ -334,6 +380,126 @@ def pmu_entries(batch, manifest, imm_names, modeles):
              "PMU — Décoratifs A (DecA)", "PMU — Décoratifs B (DecB)", "PMU — Variantes Destiny",
              "PMU — Autres objets .dir"]
     entries.sort(key=lambda e: (order.index(e["section"]) if e["section"] in order else 99, e["id"]))
+    return entries, skipped
+
+
+# ---------------------------------------------------------- Reverie Town + autres
+def _animindex_names(raw: bytes) -> list[str]:
+    return sorted({m.decode("utf-8", "replace") for m in re.findall(rb'"AnimIndex":"([^"]+)"', raw)})
+
+
+def reverie_town_entries(batch):
+    """Objets .dir réellement référencés (Decorations/AnimIndex) par les
+    grounds de Réverie Town : la capitale (payload WaterfallVillageCapital :
+    fleurs Tropical/Town, sac Grassy_Bag) et la route des falaises
+    (cliffdaytest* : ciels/nuages CLIFF_* de game/Content/BG). Les autres
+    grounds reverie_* n'ont aucune décoration .dir (tout est en tuiles).
+    Décorations sans collision ; planches animées -> 1re frame."""
+    stem_path = {}
+    for d in ("game/Content/Object/", "game/Content/BG/", "base/Content/Object/"):
+        for pth in git_tree_paths(d):
+            if pth.endswith(".dir") and "~" not in pth:
+                stem_path.setdefault(Path(pth).stem, pth)
+    provenance = {}
+    payload = gzip.decompress(read_repo(batch, "payload/WaterfallVillageCapital.rsground.gz"))
+    for nm in _animindex_names(payload):
+        provenance[nm] = "référencé par les Decorations de WaterfallVillageCapital (capitale de Réverie Town)"
+    del payload
+    keys = ("reverie", "cliffdaytest", "crossroadreverie", "carrefour_falaises",
+            "pont_reverie", "rive_est", "sentier_boise")
+    for gp in git_tree_paths("game/Data/Ground/"):
+        if not gp.endswith(".rsground"):
+            continue
+        low = Path(gp).name.lower()
+        if not any(k in low for k in keys):
+            continue
+        for nm in _animindex_names(read_repo(batch, gp)):
+            provenance.setdefault(nm, f"référencé par les Decorations de {Path(gp).stem} (falaises de Réverie)")
+    entries, missing = [], []
+    for stem in sorted(provenance):
+        path = stem_path.get(stem)
+        if path is None:
+            missing.append(stem)
+            continue
+        try:
+            im = trim_alpha(decode_dir_first_visible(read_repo(batch, path)))
+        except Exception:
+            missing.append(stem)
+            continue
+        if im is None:
+            missing.append(stem)
+            continue
+        im, note_fit = fit_surface_note(im, "Décoration de Réverie Town", stem)
+        notes = [provenance[stem]]
+        if note_fit:
+            notes.append(note_fit)
+        im.save(REVERIE_DIR / f"{stem}.png", optimize=True)
+        entries.append({
+            "id": stem, "name": beautify(stem),
+            "section": "Reverie Town — décorations des grounds",
+            "src": f"assets/mobilier/reverie-town/{stem}.png", "w": im.width, "h": im.height,
+            "type": "meuble", "col": None, "mode": "decoration",
+            "source_dir": path, "note": " ".join(notes),
+        })
+    return entries, {e["id"] for e in entries}, missing
+
+
+OVERLAY_KW = ["lumiere", "glow", "rayon", "ondes", "ombre", "aura", "fond", "ciel",
+              "nuage", "sparkle", "reflet", "activation", "anima", "halo", "voile",
+              "pulsation", "lune", "etoile"]
+WALL_KW = ["fenetre", "tenture", "tableau", "panneau", "banniere", "tablette",
+           "miroir", "paroi", "arche", "echelle"]
+
+
+def destiny_autres_entries(batch, exclude_stems):
+    """Tous les .dir de game/Content/Object hors banques PMU et hors
+    décorations Reverie Town (Guilde hors PMU, Quiz, effets DN1/Etang/...).
+    Planches animées : 1re frame. Overlays (lumières, ondes, auras, ciels…)
+    et décors muraux : pas de collision ; reste : bande basse proposée."""
+    paths = [p for p in git_tree_paths("game/Content/Object/")
+             if p.endswith(".dir") and "~" not in p and "PMU" not in Path(p).name.upper()]
+    entries, skipped = [], []
+    for path in sorted(set(paths)):
+        stem = Path(path).stem
+        if stem in exclude_stems:
+            continue
+        try:
+            im = trim_alpha(decode_dir_first_visible(read_repo(batch, path)))
+        except Exception as e:
+            skipped.append((stem, str(e)[:100]))
+            continue
+        if im is None:
+            skipped.append((stem, "sprite vide"))
+            continue
+        low = stem.lower()
+        if stem.startswith("Guilde_"):
+            section = "Destiny — mobilier Guilde (hors PMU)"
+        elif stem.startswith("Quiz_"):
+            section = "Destiny — objets Quiz"
+        else:
+            section = "Destiny — effets et décors animés (.dir)"
+        if any(k in low for k in OVERLAY_KW):
+            mode = "overlay"
+        elif any(k in low for k in WALL_KW):
+            mode = "panneau"
+        elif "tapis" in low or "paillasson" in low:
+            mode = "sol"
+        else:
+            mode = "bloc"
+        im, note = fit_surface_note(im, "Objet Destiny", stem)
+        im.save(AUTRES_DIR / f"{stem}.png", optimize=True)
+        entry = {
+            "id": stem, "name": beautify(stem), "section": section,
+            "src": f"assets/mobilier/destiny-autres/{stem}.png", "w": im.width, "h": im.height,
+            "type": "meuble", "col": None if mode == "overlay" else collision_sol(im, mode),
+            "mode": mode, "source_dir": path,
+        }
+        if note:
+            entry["note"] = note
+        entries.append(entry)
+    order = ["Destiny — mobilier Guilde (hors PMU)", "Destiny — objets Quiz",
+             "Destiny — effets et décors animés (.dir)"]
+    entries.sort(key=lambda e: (order.index(e["section"]), e["id"]))
     return entries, skipped
 
 
@@ -523,17 +689,19 @@ def build_html(catalogue, layout):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "<b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
     # catalogue + layout
+    cat_json = json.dumps(catalogue, ensure_ascii=False, separators=(",", ":"))
     html, n = re.subn(r"const CATALOG = \[.*?\];\nconst DEFS",
-                      "const CATALOG = " + json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")) + ";\nconst DEFS",
+                      lambda m: "const CATALOG = " + cat_json + ";\nconst DEFS",
                       html, count=1, flags=re.S)
     assert n == 1, "patch CATALOG"
+    lay_json = json.dumps(layout, ensure_ascii=False, separators=(",", ":"))
     html, n = re.subn(r"const DEFAULT_LAYOUT=\[.*?\];",
-                      "const DEFAULT_LAYOUT=" + json.dumps(layout, ensure_ascii=False, separators=(",", ":")) + ";",
+                      lambda m: "const DEFAULT_LAYOUT=" + lay_json + ";",
                       html, count=1, flags=re.S)
     assert n == 1, "patch DEFAULT_LAYOUT"
 
@@ -618,6 +786,7 @@ function renderItems(){'''
         '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }',
         label="png collisions")
 
+    html = html.replace("400+ pièces plaçables", f"{len(catalogue)} pièces plaçables")
     return html
 
 
@@ -657,6 +826,8 @@ def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
     PMU_DIR.mkdir(parents=True, exist_ok=True)
     ANCIEN_DIR.mkdir(parents=True, exist_ok=True)
+    REVERIE_DIR.mkdir(parents=True, exist_ok=True)
+    AUTRES_DIR.mkdir(parents=True, exist_ok=True)
     POKE_DIR.mkdir(parents=True, exist_ok=True)
     copy_existing_assets()
 
@@ -665,6 +836,8 @@ def main():
         tree_set = set(git_tree_paths("game/Content/Chara/")) | set(git_tree_paths("base/Content/Chara/"))
         manifest, imm_names, modeles = load_manifests(batch)
         pmu, skipped = pmu_entries(batch, manifest, imm_names, modeles)
+        town, town_stems, town_missing = reverie_town_entries(batch)
+        autres, autres_skipped = destiny_autres_entries(batch, town_stems)
         poke, poke_layout = pokemon_entries(batch, tree_set)
     finally:
         batch.close()
@@ -674,6 +847,8 @@ def main():
     if ancien:
         catalogue.append(ancien)
     catalogue += pmu
+    catalogue += town
+    catalogue += autres
     catalogue += poke
 
     ids = [e["id"] for e in catalogue]
@@ -694,7 +869,9 @@ def main():
     for sec, n in counts.items():
         print(f"  {n:4d}  {sec}")
     print(f"PMU ignorés: {len(skipped)} {skipped[:5]}")
-    print(f"PMU réduits x0.5 (coherence d'echelle): {len(SCALED)}")
+    print(f"Reverie Town décorations: {len(town)} (introuvables: {town_missing})")
+    print(f"Autres objets Destiny: {len(autres)} (ignorés: {len(autres_skipped)} {autres_skipped[:3]})")
+    print(f"Pièces .dir réduites (coherence d'echelle): {len(SCALED)}")
     for stem, ow, oh, nw, nh in SCALED:
         print(f"  {stem}: {ow}x{oh} -> {nw}x{nh}")
     print(f"layout pré-chargé: {len(layout)} objets ({len(layout) - 12} Pokémon PNJ)")
@@ -703,3 +880,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
