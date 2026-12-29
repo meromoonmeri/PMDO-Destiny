@@ -765,7 +765,7 @@ def build_html(catalogue, layout):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est <b>animée</b> (APNG validé, 5 frames × 180 ms). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -826,6 +826,7 @@ function collRect(it,d){
   return r;
 }
 function collWorld(it,d){ const r=collRect(it,d); return r?{x:it.x+r.x,y:it.y+r.y,w:r.w,h:r.h}:null; }
+function srcAmb(d){ return d.src.replace("assets/","assets/amb/"+ambiance+"/"); }
 const LAYERS=["sol","objets","premier_plan"];
 function defaultLayer(it){
   const d=DEFS[it.id];
@@ -888,6 +889,32 @@ function renderItems(){'''
     rep('$("btnBack").onclick=()=>act(s=>{ const min=Math.min(...items.map(i=>i.z)); s.z=min-1; });',
         '$("btnBack").onclick=()=>act(s=>{ setLayer(s,Math.max(0,layerOf(s)-1)); });', label="btnBack handler")
 
+    # Eau animée (APNG validé en fond de map), teintes d'ambiance canoniques
+    # par variantes pré-teintées (assets/amb/), pose par-dessus les objets.
+    rep('const FILTERS={jour:"none",aube:"sepia(0.22) saturate(1.08) brightness(1.02)",crepuscule:"sepia(0.5) saturate(1.3) hue-rotate(-14deg) brightness(0.97)",nuit:"brightness(0.6) saturate(0.8) sepia(0.3) hue-rotate(168deg)"};',
+        'const FILTERS={jour:"none",aube:"none",crepuscule:"none",nuit:"none"}; // teinte canonique via variantes pré-teintées assets/amb/ (gains de appliquer_ambiances_eau.py)', label="FILTERS neutres")
+    rep('mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}.png`;',
+        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (5 frames x 180 ms)', label="map APNG")
+    rep('el.innerHTML=`<img src="${d.src}"',
+        'el.innerHTML=`<img src="${srcAmb(d)}"', label="renderItems srcAmb")
+    rep('ghostImg.src=def.src;', 'ghostImg.src=srcAmb(def);', label="ghost srcAmb")
+    rep('if(armedDef){ ghostImg.style.width=(armedDef.w*scale)+"px"; }',
+        'if(armedDef){ ghostImg.style.width=(armedDef.w*scale)+"px"; ghostImg.src=srcAmb(armedDef); }', label="ghost refresh ambiance")
+    rep('const im=await loadImg(DEFS[it.id].src);', 'const im=await loadImg(srcAmb(DEFS[it.id]));', label="PNG export srcAmb")
+    rep('function startDrag(ev,it,el){',
+        'function startDrag(ev,it,el){\n  if(armedDef) return; // pose en cours : laisser le clic atteindre la map (poser par-dessus)', label="startDrag guard")
+    rep('''  const s=snappedPos(ev,armedDef); const it=clampPos(mkItem(armedDef.id,s.x,s.y,false));
+  items.push(it); selectedUid=it.uid; renderItems(); saveLS();''',
+        '''  const s=snappedPos(ev,armedDef); const it=clampPos(mkItem(armedDef.id,s.x,s.y,false));
+  const uhEl=ev.target&&ev.target.closest?ev.target.closest(".placed"):null;
+  if(uhEl&&items.some(i=>i.uid===+uhEl.dataset.uid)){ it.extra=it.extra||{}; it.extra.layer=2; }
+  items.push(it); selectedUid=it.uid; renderItems(); saveLS();''', label="pose par-dessus (clic)")
+    rep('''  const s=snappedPos(ev,d); const it=clampPos(mkItem(d.id,s.x,s.y,false)); items.push(it); selectedUid=it.uid; renderItems(); saveLS();''',
+        '''  const s=snappedPos(ev,d); const it=clampPos(mkItem(d.id,s.x,s.y,false));
+  const uhEl2=ev.target&&ev.target.closest?ev.target.closest(".placed"):null;
+  if(uhEl2&&items.some(i=>i.uid===+uhEl2.dataset.uid)){ it.extra=it.extra||{}; it.extra.layer=2; }
+  items.push(it); selectedUid=it.uid; renderItems(); saveLS();''', label="pose par-dessus (drop)")
+
     html = html.replace("400+ pièces plaçables", f"{len(catalogue)} pièces plaçables")
     return html
 
@@ -901,6 +928,34 @@ def copy_existing_assets():
         for f in src.iterdir():
             if f.is_file():
                 shutil.copy2(f, dst / f.name)
+    # Maps APNG à eau animée (version validée, 5 frames x 180 ms) : l'éditeur
+    # les utilise comme fond, l'eau de la salle est donc animée en aperçu.
+    amb_dir = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
+    for f in amb_dir.glob("*_eau-animee.png"):
+        shutil.copy2(f, ASSETS / "maps" / f.name)
+
+
+AMBIANCE_GAINS = {"jour": (1.05, 1.02, 0.98), "aube": (1.07, 0.89, 0.96),
+                  "crepuscule": (1.10, 0.85, 0.69), "nuit": (0.52, 0.62, 0.94)}
+
+
+def ecrire_variantes_ambiance(catalogue):
+    """Teintes canoniques d'ambiance (multiplicateurs RVB de
+    appliquer_ambiances_eau.py, pixels alpha>0 uniquement) écrites en
+    variantes par ambiance : assets/amb/<ambiance>/<src sans assets/>.
+    L'éditeur affiche/exporte la variante de l'ambiance courante pour chaque
+    objet — aucun filtre CSS approximatif."""
+    for e in catalogue:
+        arr = np.asarray(Image.open(HERE / e["src"]).convert("RGBA")).astype(np.float32)
+        rel = e["src"][len("assets/"):]
+        m = arr[:, :, 3] > 0
+        for amb, g in AMBIANCE_GAINS.items():
+            out = arr.copy()
+            for c in range(3):
+                out[m, c] = np.clip(np.rint(arr[m, c] * g[c]), 0, 255)
+            dest = ASSETS / "amb" / amb / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            Image.fromarray(out.astype(np.uint8), "RGBA").save(dest, optimize=True)
 
 
 def build_layout(poke_layout):
@@ -964,6 +1019,7 @@ def main():
             assert (im.width, im.height) == (e["w"], e["h"]), f"taille incohérente {e['id']}: {im.size} vs {(e['w'], e['h'])}"
 
     layout = build_layout(poke_layout)
+    ecrire_variantes_ambiance(catalogue)
     (HERE / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "index.html").write_text(build_html(catalogue, layout), encoding="utf-8")
 

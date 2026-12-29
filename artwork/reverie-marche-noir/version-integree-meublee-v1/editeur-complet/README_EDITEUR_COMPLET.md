@@ -125,6 +125,27 @@ en `extra.layer` ; revenir au calque automatique restaure le défaut). Le PNG
 exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
 (`sol`/`objets`/`premier_plan`) par objet, dans l'ordre de dessin.
 
+## Eau animée, teintes d'ambiance, pose par-dessus
+
+- **Eau animée** : le fond de map est l'APNG validé de l'ambiance courante
+  (`assets/maps/reverie_marche_noir_<ambiance>_eau-animee.png`, 5 frames ×
+  180 ms) — l'eau de la salle est animée dans l'aperçu. L'export PNG prend
+  sa première frame.
+- **Teintes canoniques** : les filtres CSS approximatifs d'origine sont
+  désactivés. Chaque pièce existe en variantes pré-teintées
+  `assets/amb/<ambiance>/…`, calculées avec les multiplicateurs RVB
+  canoniques de `appliquer_ambiances_eau.py` (alpha > 0 uniquement) :
+  jour ×(1.05, 1.02, 0.98), aube ×(1.07, 0.89, 0.96),
+  crépuscule ×(1.10, 0.85, 0.69), nuit ×(0.52, 0.62, 0.94) — les mêmes que
+  ceux de l'intégration v1. Aperçu, fantôme de pose et export PNG utilisent
+  la variante de l'ambiance courante ; les vignettes de palette gardent les
+  originaux non teintés.
+- **Pose par-dessus** : avec une pièce armée, cliquer (ou déposer) sur un
+  objet déjà posé place la nouvelle pièce **par-dessus** (calque
+  `premier_plan` forcé, exporté en `layer`) au lieu de déplacer l'objet
+  cliqué — le déplacement des objets est suspendu pendant la pose. Un clic
+  sur le sol nu garde le calque automatique de la pièce.
+
 ## Collisions affichées et exportées
 
 Cases à cocher / rectangles sur la map (et sur le PNG exporté) :
@@ -179,7 +200,8 @@ python3 construire_editeur_complet.py   # depuis ce dossier obligatoirement
 Le script relit l'éditeur validé et les sources du dépôt (`git cat-file`),
 régénère `assets/mobilier/pmu/`, `assets/mobilier/ancien/`,
 `assets/mobilier/reverie-town/`, `assets/mobilier/destiny-autres/`,
-`assets/pokemon/`, `catalogue.json` et `index.html`. Ne pas l'exécuter depuis
+`assets/pokemon/`, les maps APNG à eau animée et les variantes teintées
+`assets/amb/<ambiance>/…`, puis `catalogue.json` et `index.html`. Ne pas l'exécuter depuis
 un autre emplacement du dossier (racine du dépôt déduite du chemin du script).
 
 **Non testé en jeu** (l'éditeur est un outil de placement ; l'intégration des
