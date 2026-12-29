@@ -106,6 +106,8 @@ local function regarder(a, b)
   end)
 end
 
+local chemin = require('destiny.chemin')
+
 local function premiere_arrivee(map)
   local d = SV.Destiny
   if d == nil or d.MarcheNoirIntroEnCours ~= true then return false end
@@ -115,209 +117,129 @@ local function premiere_arrivee(map)
   local partenaire = CH('Teammate1') or CH('Partner')
   if hero == nil or partenaire == nil then return false end
   local guide = CH('Crocorible')
-  local vendeurs = {
-    Corboss = CH('Corboss'), Ectoplasma = CH('Ectoplasma'),
-    Roublenard = CH('Roublenard'), Mimiqui = CH('Mimiqui'),
-  }
-  local habitants = {
-    Cornebre = CH('Cornebre'), Gloupti = CH('Gloupti'), Farfuret = CH('Farfuret'),
-    Scorvol = CH('Scorvol'), Tenefix = CH('Tenefix'),
-  }
-  local ai_a_restaurer = {}
-  for _, nom in ipairs({'Corboss', 'Ectoplasma', 'Roublenard', 'Mimiqui', 'Crocorible',
-    'Cornebre', 'Gloupti', 'Farfuret', 'Scorvol', 'Tenefix'}) do
-    local vendeur = nom == 'Crocorible' and guide or vendeurs[nom] or habitants[nom]
-    if vendeur ~= nil and vendeur.AIEnabled ~= false then
-      ai_a_restaurer[#ai_a_restaurer + 1] = vendeur
+  local corboss, ecto, mimi, roub = CH('Corboss'), CH('Ectoplasma'), CH('Mimiqui'), CH('Roublenard')
+  local cornebre, gloupti = CH('Cornebre'), CH('Gloupti')
+
+  local figes, blocs = {}, {}
+  for _, nom in ipairs({'Cornebre', 'Gloupti', 'Farfuret', 'Roublenard', 'Scorvol', 'Tenefix',
+    'Ectoplasma', 'Corboss', 'Mimiqui', 'CornebreGuet', 'Fouinar', 'Cradopaud', 'Miaouss', 'Crocorible'}) do
+    local c = CH(nom)
+    if c ~= nil then
+      if c.AIEnabled ~= false then figes[#figes + 1] = c end
+      if nom ~= 'Crocorible' then blocs[#blocs + 1] = {c.Position.X, c.Position.Y} end
     end
   end
 
-  -- Visite à la manière de Réverie Town : le héros, le partenaire et
-  -- Crocorible restent immobiles près de l'entrée et s'orientent vers
-  -- chaque étal pendant que la caméra effectue les travellings.
-  local function orienter_groupe(direction)
-    GROUND:CharAnimateTurnTo(hero, direction, 4)
-    GROUND:CharAnimateTurnTo(partenaire, direction, 4)
-    if guide ~= nil then
-      GROUND:CharAnimateTurnTo(guide, direction, 4)
+  -- Les trois marcheurs avancent ensemble, avec de petits décalages.
+  local function deplacer(g, h, p)
+    local taches = {}
+    for i, t in ipairs({{guide, g}, {hero, h}, {partenaire, p}}) do
+      if t[1] ~= nil then
+        taches[#taches + 1] = TASK:BranchCoroutine(function()
+          GAME:WaitFrames((i - 1) * 14)
+          chemin.Marcher(t[1], t[2], blocs, 1)
+        end)
+      end
     end
+    TASK:JoinCoroutines(taches)
   end
 
-  local function cadrer(cam_x, cam_y, duree)
-    GAME:MoveCamera(cam_x, cam_y, duree, false)
+  local function face(cible)
+    if cible == nil then return end
+    regarder(guide, cible)
+    regarder(partenaire, cible)
+    regarder(hero, cible)
+  end
+
+  local function plan(x, y, duree) GAME:MoveCamera(x, y, duree, false) end
+
+  local function dire(acteur, emotion, texte, pause)
+    if acteur == nil then return end
+    cinematique.Dire(acteur, emotion, texte, 'standard')
+    GAME:WaitFrames(pause or 10)
   end
 
   marche_noir.SetBusy(true)
   GAME:CutsceneMode(true)
   local ok, erreur = pcall(function()
     AI:DisableCharacterAI(partenaire)
-    for _, vendeur in ipairs(ai_a_restaurer) do AI:DisableCharacterAI(vendeur) end
-
-    -- Arrivée en deux temps : laisser le marché se révéler, puis accueillir le duo.
+    for _, c in ipairs(figes) do AI:DisableCharacterAI(c) end
     GROUND:TeleportTo(hero, 320, 384, Direction.Up)
     GROUND:TeleportTo(partenaire, 344, 384, Direction.Up)
-    cadrer(332, 360, 1)
-    GAME:WaitFrames(60)
-    cinematique.Emote(partenaire, 'exclaim', 'EVT_Emote_Exclaim_2')
-    GAME:WaitFrames(16)
-    parler(partenaire, 'Surprised', 'Oh… c’est donc ça, le marché noir ! Je m’attendais à une petite échoppe cachée, pas à tout un quartier.')
-    GROUND:CharAnimateTurnTo(hero, Direction.UpLeft, 4)
-    GAME:WaitFrames(12)
-    GROUND:CharAnimateTurnTo(hero, Direction.UpRight, 4)
-    penser(hero, 'Surprised', 'Il y a vraiment de tout, ici… et tout le monde a l’air de se connaître.')
-
-    if guide ~= nil then
-      GROUND:CharAnimateTurnTo(guide, Direction.Down, 4)
-      GAME:WaitFrames(12)
-      regarder(guide, partenaire)
-      parler(guide, 'Happy', 'Par ici… Restez près de moi, je vous conduis au marché noir. Je vais vous montrer les étals et les passages importants.')
-      regarder(partenaire, guide)
-      parler(partenaire, 'Happy', 'Volontiers ! On a entendu parler de l’endroit, mais on ne savait pas à quoi s’attendre.')
-      parler(guide, 'Normal', 'C’est souvent comme ça la première fois. Regardez bien autour de vous : ici, on peut vite se laisser distraire.')
-      GROUND:CharSetEmote(partenaire, 'question', 1)
-      parler(partenaire, 'Normal', 'Tu veux dire, par les étals ?')
-      regarder(guide, partenaire)
-      parler(guide, 'Happy', 'Par les étals, les rumeurs… et parfois par une caisse qui n’a rien demandé !')
-      parler(partenaire, 'Normal', 'Tout le monde a l’air de se connaître, même ceux qui se disputent.')
-      parler(guide, 'Happy', 'Ça fait partie des habitudes. Ici, ça crie un peu, puis ça finit par se régler autour d’un comptoir.')
-    end
-
-    -- Le premier plan prend le pouls du quartier sur la table de gauche.
-    orienter_groupe(Direction.UpLeft)
-    cadrer(256, 224, 140)
-    GAME:WaitFrames(24)
-    local cornebre = habitants.Cornebre
-    local gloupti = habitants.Gloupti
-    local farfuret = habitants.Farfuret
-    if cornebre ~= nil then
-      GROUND:CharSetEmote(cornebre, 'exclaim', 1)
-      parler(cornebre, 'Worried', 'La caisse de Corboss a éternué. Je te jure que je l’ai entendue !')
-    end
-    if gloupti ~= nil then
-      parler(gloupti, 'Happy', 'Si c’est la caisse de pommes, moi je veux bien enquêter.')
-    end
-    if farfuret ~= nil then
-      GROUND:CharSetEmote(farfuret, 'question', 1)
-      parler(farfuret, 'Worried', 'Le premier qui l’ouvre nettoie la salle !')
-    end
-    parler(partenaire, 'Surprised', 'Ils parlent vraiment tous de cette caisse ?')
-    if guide ~= nil then
-      parler(guide, 'Happy', 'Seulement depuis qu’elle a commencé à grincer. Allons d’abord voir le patron.')
-    end
-    GAME:WaitFrames(20)
-
-    -- 1. Corboss tient le comptoir central et veille aux règles du marché.
-    orienter_groupe(Direction.Up)
-    cadrer(336, 168, 120)
-    GAME:WaitFrames(20)
-    local corboss = vendeurs.Corboss
-    if corboss ~= nil then
-      GROUND:CharAnimateTurnTo(corboss, Direction.Down, 4)
-      parler(guide, 'Normal', 'Là-bas, c’est le comptoir de Corboss. C’est lui qui veille aux échanges et qui règle les histoires quand deux clients ne sont pas d’accord.')
-      parler(corboss, 'Happy', 'Tant qu’on se parle avant de s’énerver, ça se passe plutôt bien.')
-      parler(partenaire, 'Normal', 'Et si je veux juste regarder ?')
-      parler(corboss, 'Normal', 'Alors tu regardes. Personne n’a à acheter pour avoir le droit de faire un tour.')
-      parler(partenaire, 'Happy', 'Bon. Je peux donc regarder encore un peu avant de choisir.')
-      parler(corboss, 'Happy', 'Exactement. Les curieux sont les bienvenus aussi.')
-      parler(guide, 'Normal', 'Demande le prix, vérifie ce qu’on te propose, puis décide. C’est la règle la plus utile ici.')
-      GROUND:CharSetEmote(corboss, 'sweating', 1)
-      parler(corboss, 'Worried', 'Et les caisses fermées, on n’y touche pas. Même si un Cornebre raconte qu’elles éternuent.')
-      if cornebre ~= nil then
-        parler(cornebre, 'Worried', 'Mais je l’ai entendue !')
-      end
-      parler(partenaire, 'Surprised', 'D’accord… je vais éviter de lui poser des questions, à la caisse.')
-      GAME:WaitFrames(20)
-    end
-
-    -- 2. Ectoplasma renseigne sur les objets et les offres de son étal.
-    local ectoplasma = vendeurs.Ectoplasma
-    orienter_groupe(Direction.UpLeft)
-    cadrer(160, 184, 150)
-    GAME:WaitFrames(20)
-    if ectoplasma ~= nil then
-      GROUND:CharAnimateTurnTo(ectoplasma, Direction.Down, 4)
-      parler(partenaire, 'Surprised', 'Oh ! Regarde tout ce qu’il y a là. Je ne reconnais même pas la moitié de ces objets.')
-      parler(guide, 'Normal', 'Ectoplasma connaît bien les marchandises. Demande-lui à quoi sert un objet et compare les offres avant de choisir.')
-      parler(ectoplasma, 'Happy', 'C’est le bon réflexe. Ce qui est exposé est à vendre, mais demande avant de prendre : certains objets se ressemblent sans servir à la même chose.')
-      parler(partenaire, 'Normal', 'Et si je ne sais toujours pas lequel choisir ?')
-      parler(ectoplasma, 'Normal', 'Tu peux prendre ton temps. Je préfère répondre à trois questions plutôt que voir quelqu’un regretter son achat.')
-      parler(guide, 'Normal', 'Et si tu prépares une exploration, dis-le-lui. Il saura te montrer les objets qui peuvent t’être utiles.')
-      parler(partenaire, 'Happy', 'Je vais déjà essayer de comprendre ce qu’il y a sur l’étal !')
-      parler(guide, 'Happy', 'Tu vois ? Ici, on peut regarder sans se faire pousser vers la sortie… ni vers la caisse.')
-      parler(partenaire, 'Happy', 'Ça me plaît déjà, ce marché.')
-      penser(hero, 'Normal', 'Mieux vaut comprendre ce qu’on emporte avant de le mettre dans son sac.')
-      GAME:WaitFrames(20)
-    end
-
-    -- 3. Roublenard échange surtout des gemmes contre des cartes et des tuyaux.
-    local roublenard = vendeurs.Roublenard
-    orienter_groupe(Direction.UpRight)
-    cadrer(416, 192, 180)
-    GAME:WaitFrames(20)
-    local scorvol, tenefix = habitants.Scorvol, habitants.Tenefix
-    if roublenard ~= nil then
-      GROUND:CharAnimateTurnTo(roublenard, Direction.Down, 4)
-      parler(guide, 'Normal', 'De l’autre côté, c’est la table de Roublenard. Il échange des gemmes contre des plans et des renseignements sur les galeries.')
-      parler(partenaire, 'Surprised', 'Ah, c’est donc ça, les gemmes dont tout le monde parle ?')
-      parler(partenaire, 'Normal', 'On peut voir le plan avant de décider si on l’échange ?')
-      parler(roublenard, 'Happy', 'Bien sûr. Tu le regardes, tu me poses tes questions, et après seulement tu te décides.')
-      if scorvol ~= nil then
-        parler(scorvol, 'Worried', 'Tu pourrais au moins finir le plan avant de le vendre. Le mien s’arrête au milieu du lac !')
-      end
-      if tenefix ~= nil then
-        parler(tenefix, 'Normal', 'Et ma gemme est déjà dans sa poche. Je me demande comment il fait.')
-      end
-      parler(roublenard, 'Happy', 'Un bon plan, ça vaut une gemme… et un brouillon, ça vaut une discussion. C’est pour ça qu’on se met d’accord avant !')
-      parler(partenaire, 'Worried', 'Et si je ne suis pas sûr que le plan soit bon ?')
-      parler(guide, 'Normal', 'Tu demandes des détails. Si ça ne te convainc pas, tu gardes ta gemme.')
-      parler(roublenard, 'Normal', 'Voilà. Je préfère qu’on négocie avant plutôt qu’on se dispute après.')
-      penser(hero, 'Normal', 'Les gemmes ont l’air précieuses ici. Il faudra bien réfléchir avant d’en échanger une.')
-      GAME:WaitFrames(20)
-    end
-
-    -- 4. Mimiqui sert de repère et connaît les sorties du réseau souterrain.
-    local mimiqui = vendeurs.Mimiqui
-    orienter_groupe(Direction.UpRight)
-    cadrer(512, 184, 110)
-    GAME:WaitFrames(20)
-    if mimiqui ~= nil then
-      GROUND:CharAnimateTurnTo(mimiqui, Direction.Down, 4)
-      parler(guide, 'Normal', 'Et Mimiqui, lui, connaît tous les passages. Si vous cherchez la sortie ou si vous vous perdez, demandez-lui.')
-      parler(partenaire, 'Normal', 'Tu sais vraiment où mènent toutes les galeries ?')
-      parler(mimiqui, 'Happy', 'Je sais surtout comment retrouver la sortie. La galerie de gauche remonte vers Réverie.')
-      parler(mimiqui, 'Normal', 'Et l’entrée par laquelle vous êtes arrivés est juste au sud. Les galeries se ressemblent, alors gardez ces deux repères en tête.')
-      parler(partenaire, 'Worried', 'Et si je me trompe de chemin ?')
-      parler(mimiqui, 'Normal', 'Tu reviens me voir. Je ne bouge pas d’ici.')
-      parler(partenaire, 'Happy', 'D’accord. Ça, je devrais pouvoir m’en souvenir.')
-    end
-    GAME:WaitFrames(20)
-
-    -- Retour de la caméra sur le groupe resté près de l'entrée.
-    cadrer(332, 352, 170)
-    GAME:WaitFrames(20)
-    if guide ~= nil then
-      regarder(guide, partenaire)
-      regarder(partenaire, guide)
-      regarder(hero, guide)
-      parler(guide, 'Happy', 'Et voilà, vous avez vu l’essentiel. Le reste, vous le découvrirez en discutant avec les gens.')
-      GROUND:CharSetEmote(partenaire, 'sweating', 1)
-      parler(partenaire, 'Worried', 'Ça fait beaucoup à retenir d’un coup !')
-      parler(guide, 'Normal', 'Pas besoin de tout retenir. Pour les objets, Ectoplasma. Pour les chemins, Mimiqui. Et pour les échanges, tu prends ton temps.')
-      parler(partenaire, 'Happy', 'Ça, je peux retenir. Merci pour la visite !')
-      parler(guide, 'Happy', 'Avec plaisir. Regardez autant que vous voulez, et appelez-moi si vous avez besoin d’un coup de main.')
-    end
-    penser(hero, 'Happy', 'Je ne connais pas encore tous les recoins, mais je sais déjà par où commencer.')
-    GAME:WaitFrames(20)
-    GROUND:EntTurn(hero, Direction.Up)
-    GROUND:EntTurn(partenaire, Direction.Up)
-    UI:ResetSpeaker()
+    plan(340, 250, 1)
     GAME:WaitFrames(30)
+    plan(336, 360, 90)
+
+    cinematique.Emote(partenaire, 'exclaim', 'EVT_Emote_Exclaim_2')
+    dire(partenaire, 'Surprised', 'Attends… C’est ÇA, le marché noir ?', 6)
+    dire(partenaire, 'Normal', 'J’imaginais un type louche derrière une caisse. Pas tout un village !', 20)
+    face(guide)
+    regarder(guide, partenaire)
+    dire(guide, 'Happy', 'Il y a aussi un type louche derrière une caisse. Plusieurs, même.')
+    dire(guide, 'Normal', 'Par ici… Restez près de moi, je vous conduis au marché noir.')
+
+    plan(336, 232, 110)
+    deplacer({360, 200}, {312, 208}, {336, 216})
+    face(corboss)
+    regarder(corboss, partenaire)
+    dire(guide, 'Normal', 'Corboss. Si deux clients se disputent, c’est lui qu’on va voir.')
+    dire(corboss, 'Normal', 'Et quand j’arrive, bizarrement, ils sont déjà d’accord.', 20)
+    dire(partenaire, 'Worried', 'On… on peut juste regarder ?')
+    dire(corboss, 'Happy', 'Regarde tant que tu veux, petit. Touche pas aux caisses, c’est tout.')
+    if cornebre ~= nil then
+      plan(264, 212, 40)
+      cinematique.Emote(cornebre, 'exclaim', 'EVT_Emote_Exclaim_2')
+      dire(cornebre, 'Worried', 'Surtout celle du fond ! Elle a éternué !')
+      dire(corboss, 'Normal', '…C’est une caisse, Cornebre.', 30)
+    end
+
+    plan(184, 208, 80)
+    deplacer({200, 200}, {152, 208}, {176, 216})
+    face(ecto)
+    regarder(ecto, partenaire)
+    dire(ecto, 'Happy', 'Hé hé… Des nouveaux. J’adore les nouveaux.')
+    GROUND:CharSetEmote(partenaire, 'sweating', 1)
+    dire(partenaire, 'Worried', 'C’est censé me rassurer ?')
+    dire(ecto, 'Normal', 'Pas vraiment. Tiens, ça, par exemple. Tu sais ce que c’est ?', 6)
+    dire(partenaire, 'Normal', 'Euh… une graine ?')
+    dire(ecto, 'Happy', 'Perdu. Demande avant d’acheter, ça t’évitera des surprises.', 20)
+    if gloupti ~= nil then
+      regarder(gloupti, partenaire)
+      dire(gloupti, 'Happy', 'Moi, je l’ai goûtée. C’était pas une graine.')
+      dire(guide, 'Normal', 'On ne te demande pas, Gloupti.')
+    end
+
+    plan(472, 212, 110)
+    deplacer({464, 208}, {504, 208}, {456, 216})
+    face(mimi)
+    regarder(mimi, partenaire)
+    dire(mimi, 'Normal', 'Psst. Vous avez déjà l’air perdus.', 16)
+    dire(partenaire, 'Surprised', 'On vient d’arriver !')
+    dire(mimi, 'Happy', 'Justement. La galerie de gauche remonte à Réverie. Retenez au moins ça.')
+    dire(partenaire, 'Happy', 'Gauche, Réverie. Ça, je peux.')
+    if roub ~= nil then
+      plan(428, 216, 40)
+      dire(roub, 'Happy', 'Et pour le reste, j’ai un plan. Une petite gemme et il est à vous !')
+      dire(guide, 'Normal', 'Son plan s’arrête au milieu d’un lac.', 14)
+      dire(roub, 'Worried', 'Au milieu d’un très BEAU lac.', 24)
+    end
+
+    plan(336, 300, 100)
+    deplacer({344, 296}, {312, 296}, {376, 296})
+    regarder(guide, partenaire)
+    regarder(partenaire, guide)
+    regarder(hero, guide)
+    dire(guide, 'Happy', 'Voilà, vous connaissez les têtes. Le reste, ça s’apprend en traînant.')
+    dire(partenaire, 'Happy', 'Merci. Franchement, sans vous, j’aurais fait demi-tour.')
+    dire(guide, 'Normal', 'La prochaine fois, c’est vous qui ferez la visite.', 16)
+    penser(hero, 'Happy', 'Bizarre, bruyant… mais je crois que je vais revenir.')
+    UI:ResetSpeaker()
   end)
 
   UI:ResetSpeaker()
   if not ok then print('[Destiny] Première arrivée au Marché noir interrompue : ' .. tostring(erreur)) end
-  for _, vendeur in ipairs(ai_a_restaurer) do
-    pcall(function() AI:EnableCharacterAI(vendeur) end)
+  for _, c in ipairs(figes) do
+    pcall(function() AI:EnableCharacterAI(c) end)
   end
   d.MarcheNoirIntroEnCours = nil
   d.MarcheNoirVisite = true
@@ -334,7 +256,7 @@ function marche_noir.Enter(map)
   if intro and CH('PLAYER') ~= nil and (CH('Teammate1') or CH('Partner')) ~= nil then GAME:CutsceneMode(true) end
   enter_base(map)
   appliquer_ambiance(map, true)
-  premiere_arrivee(map)
+  if not pcall(premiere_arrivee, map) then GAME:CutsceneMode(false) end
 end
 
 local game_load_base = marche_noir.GameLoad

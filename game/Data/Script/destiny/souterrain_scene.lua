@@ -109,7 +109,13 @@ function S.make(k,defs)
      point='arrivee_sud'
     end
    end
-   GAME:EnterGroundMap('reverie',ids[dest],point)
+   local carte=ids[dest]
+   if carte=='reverie_marche_noir' then
+    local moment=SV.Destiny and SV.Destiny.MarcheNoirIntroEnCours and 'crepuscule' or require('destiny.meteo_reverie').Moment()
+    if moment~='aube' and moment~='crepuscule' and moment~='nuit' then moment='jour' end
+    carte=carte..'_'..moment
+   end
+   GAME:EnterGroundMap('reverie',carte,point)
   end
  end
  function m.Passage0_Touch(obj,hero) go(hero,-1) end

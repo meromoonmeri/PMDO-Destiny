@@ -104,6 +104,7 @@ function equipe_scene.Partenaire(x, y, direction)
 end
 
 function equipe_scene.Suivre(acteur, joueur)
+  if acteur ~= nil then acteur.CollisionDisabled = false end
   if acteur == nil or joueur == nil then return end
   AI:SetCharacterAI(acteur, 'origin.ai.ground_partner', joueur, acteur.Position)
   AI:EnableCharacterAI(acteur)

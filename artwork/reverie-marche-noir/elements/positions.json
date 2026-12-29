@@ -1,0 +1,50 @@
+{
+ "ectoplasma_stand": [
+  101,
+  77
+ ],
+ "ectoplasma_caisse_gauche": [
+  103,
+  148
+ ],
+ "ectoplasma_caisse_droite": [
+  194,
+  147
+ ],
+ "ectoplasma_comptoir": [
+  116,
+  161
+ ],
+ "corboss_stand": [
+  275,
+  67
+ ],
+ "corboss_caisse_gauche": [
+  284,
+  137
+ ],
+ "corboss_caisse_droite": [
+  364,
+  137
+ ],
+ "corboss_comptoir": [
+  293,
+  149
+ ],
+ "mimiqui_stand": [
+  460,
+  76
+ ],
+ "mimiqui_caisse_gauche": [
+  461,
+  148
+ ],
+ "mimiqui_caisse_droite": [
+  550,
+  148
+ ],
+ "mimiqui_comptoir": [
+  474,
+  161
+ ]
+}
