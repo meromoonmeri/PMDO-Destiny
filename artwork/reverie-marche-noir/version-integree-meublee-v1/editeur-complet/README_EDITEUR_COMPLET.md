@@ -10,7 +10,7 @@ sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
 | Section | Pièces | Source |
 |---|---|---|
-| Marché noir — PMDO Destiny 0.9.9 | 26 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros Sky Temple animés + leur pièce lumière (voir ci-dessous) |
+| Marché noir — PMDO Destiny 0.9.9 | 26 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros animés à flamme de base + leur bassin de lumière (voir ci-dessous) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Halcyon — Café Métano (Under/Fringe) | 7 | Banques `Metano_Town_Cafe_Objects_Under/Fringe.png` du dossier source Halcyon, segmentées et dédupliquées (cache `assets/sources-halcyon/`) |
 | Halcyon — Metano Town (banques Destiny) | 386 | Tous les objets des banques `Reverie_Town_*Objects*` / `Reverie_Cafe_*` / maisons `*_Home_Objects` de `game/Content/Tile/`, extraits par segmentation comme le dojo de Ledian (Under = sol, Over/Fringe/Rideau = premier plan) |
@@ -171,43 +171,43 @@ dans la pièce unique (sprite par-dessus) :
 - les **ombres de contact courtes sous chaque pied**, façon dojo de Ledian
   (le trépied repose sur un support, pas sur une ombre isolée) + ombre de pose.
 
-**Variantes Sky Temple (animées) — référence guilde EoS la nuit** :
-`brasero_…_skytemple` (GIF 4 × 150 ms, comme l'eau) — flamme EoS
-**échantillonnée aux pixels natifs** (hauteur 32 px), **émissive : jamais
-teintée par les ambiances** (vive orange/jaune même la nuit, comme les
-braseros de la guilde dans la référence), posée sur le bol sans sa flamme
-d'origine. **Aucun socle** : le tripode pose à même le sol (le « rocher
-noir » des versions précédentes est retiré ; minuscules ombres sous les
-pointes des pieds) — seules les dalles, pièce séparée, restent dessous.
+**Braseros animés — flamme de base qui bouge + lumière de la map de référence** :
+`brasero_…_skytemple` (ids historiques conservés) — bol et tripode d'origine
+de l'éditeur validé, **flamme animée des braseros de base** : les 4 poses
+**échantillonnées aux pixels natifs dans les APNG runtime de la v0.9.8**
+(cache `assets/sources-098/`, nuit/crépuscule extraits par différence au fond
+statique avec filtrage des pixels mélangés aux bords ; jour/aube dérivés par
+gains inverses), GIF **4 poses × 50 ms** — la flamme bouge bien, comme dans
+les versions précédentes de base (priorité) ; la lumière passe en second
+plan. **Aucun socle** : le tripode pose à même le sol (minuscules ombres sous
+les pointes des pieds) — seules les dalles, pièce séparée, restent dessous.
 
 La **lumière est une pièce séparée** `lumiere_brasero_skytemple`
-(150 × 84) : bassin chaud continu à bord irrégulier (centre sur le
-brasero, 6 px au-dessus du pied central), profil modéré à bord très
-doux calqué sur la map de référence (pas de zone crème brûlée),
-intensité par ambiance (jour 0,38 → nuit 1,0, référence nuit), affiché
-en **fondu écran animé** (`blend: screen`) dans l'éditeur : il **frémit
-par paliers en synchronisation avec les flammes** (animation CSS
-`lumiereBrasero`, cycle 600 ms = les 4 frames de flamme à 150 ms) et
-éclaire le sol, les dalles et les objets proches comme les références
-EoS / map. Dans l'export PNG (image fixe) la lumière est dessinée au
-facteur 1, sans le frémissement. **Tout brasero posé reçoit
-automatiquement sa lumière** : à chaque chargement, l'éditeur ajoute le
-bassin centré sur chaque brasero du layout enregistré dans le navigateur
-qui n'en a pas encore (migration `migrateLights`), et chaque nouvelle
-pose/duplication d'un brasero ajoute aussitôt son bassin — les braseros
-de la map émettent donc toujours leur lumière (déplacer le brasero et
-son bassin ensemble). La **silhouette du brasero et de la
-flamme est masquée** dans le bassin (tripode sombre, flamme vive non
-lavée), et le cœur jaune/blanc de l'ancienne flamme est entièrement
-retiré du sprite (seuil R>180 : c'était la tache sombre « rocher noir »
-visible la nuit). À placer centrée sur le brasero ;
-pré-placée avec chaque brasero dans le layout. Dans l'export PNG elle
-est dessinée en transparence normale (canvas).
+(150 × 84) : **même rendu que sur la map de référence (`image-5.png`)** —
+profil **mesuré** sur cette map (gain du sol autour des braseros : pic
+d'alpha écran ~0,27 au centre, épaules 0,25 à r=0,5 / 0,17 à r=0,7 / 0,085 à
+r=0,9, extinction vers r=1,4 sur ellipse 54 × 30 ; couleur ~(255,185,105)
+en fondu écran) — très loin de l'ancien bassin EoS (pic 125) jugé trop fort
+et rejeté. Intensité par ambiance (jour 0,38 → nuit 1,0), **frémissement
+CSS** doux dans l'aperçu éditeur (l'export PNG est le rendu fixe, facteur
+1). **Tout brasero posé reçoit automatiquement sa lumière** : à chaque
+chargement, l'éditeur ajoute/recentre le bassin sur chaque brasero du
+layout enregistré dans le navigateur (migration `migrateLights`, qui
+réaligne aussi les braseros des layouts EoS/0.9.8 de 16 px), et chaque
+nouvelle pose/duplication d'un brasero ajoute aussitôt son bassin — les
+braseros de la map émettent donc toujours leur lumière (déplacer le
+brasero et son bassin ensemble). La **silhouette du brasero et de la
+grande flamme de base est masquée** dans le bassin (tripode sombre,
+flamme vive non lavée), et le cœur jaune/blanc de l'ancienne flamme du
+sprite est entièrement retiré (seuil R>180). À placer centrée sur le
+brasero ; pré-placée avec chaque brasero dans le layout.
 
-Ce sont les variantes **Sky Temple** qui sont **pré-placées** dans le layout
-aux places de la 0.9.8 (centres x 260/414 en haut, 266/412 en bas) ; les
-braseros complets statiques restent au catalogue. Ils se déplacent, se
-retournent et se dupliquent comme n'importe quelle pièce.
+Ce sont ces variantes **animées à flamme de base** qui sont **pré-placées**
+dans le layout aux places de la 0.9.8 (centres x 260/414 en haut, 266/412
+en bas) ; les braseros complets statiques restent au catalogue. Ils se
+déplacent, se retournent et se dupliquent comme n'importe quelle pièce.
+Aperçus : `apercu_braseros_base_{jour,crepuscule,nuit}.png` (+ zooms),
+`apercu_lumiere_reference_map.gif` (nuit, flammes animées 50 ms).
 
 ### Dalles de pierre sous les braseros — assorties au sol + jaune (47 × 33)
 
