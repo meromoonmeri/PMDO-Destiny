@@ -778,12 +778,34 @@ def halcyon_town_entries(batch):
             idx += 1
             eid = f"metano_{tag}_{idx:02d}"
             im, note_fit = fit_surface_note(comp, "Objet Metano Town (Halcyon)", eid)
+            dalle_sol = False
+            if im.size == (47, 33):
+                _a = np.asarray(im).copy()
+                _cols = {tuple(int(v) for v in c) for c in _a.reshape(-1, 4)[_a.reshape(-1, 4)[:, 3] > 0][:, :3]}
+                if _cols == {(200, 168, 136), (192, 152, 96)}:
+                    # Anneau de petites dalles de pierre (placé sous les
+                    # braseros du Marché noir) : recoloré assorti au sol
+                    # (même méthode que le socle des braseros complets,
+                    # médiane du sable ×1,38 dessus / ×1,02 bord). Ids
+                    # inchangés : les anneaux déjà placés dans l'éditeur
+                    # se recolorent automatiquement au rechargement.
+                    _sand = _sol_median()
+                    _top = tuple(min(255, round(c * 1.38)) for c in _sand)
+                    _edge = tuple(min(255, round(c * 1.02)) for c in _sand)
+                    _m = _a[:, :, 3] > 0
+                    _lum = _a[:, :, 0].astype(int) + _a[:, :, 1].astype(int)
+                    _a[_m & (_lum >= 368)] = _top + (255,)
+                    _a[_m & (_lum < 368)] = _edge + (255,)
+                    im = Image.fromarray(_a, "RGBA")
+                    dalle_sol = True
             im.save(dest_dir / f"{eid}.png", optimize=True)
             notes = [f"Extrait de la banque {path} (planche 1re frame, composante connexe dédupliquée ; assets Halcyon Metano Town convertis dans Destiny)."]
             if note_fit:
                 notes.append(note_fit)
+            if dalle_sol:
+                notes.append(f"Anneau de petites dalles de pierre recoloré assorti au sol du Marché noir (dessus sable ×1,38, bord sable ×1,02 ; médiane du sable {_sand}) — pièce placée sous les braseros dans l'éditeur 8124 ; même pièce en jaune : dalle_pierre_jaune.")
             entries.append({
-                "id": eid, "name": f"Metano Town — {tag.replace('_', ' ')} {idx:02d}",
+                "id": eid, "name": f"Metano Town — {tag.replace('_', ' ')} {idx:02d}" + (" — dalles de pierre assorties au sol" if dalle_sol else ""),
                 "section": "Halcyon — Metano Town (banques Destiny)",
                 "src": f"assets/mobilier/halcyon-metano/{eid}.png",
                 "w": im.width, "h": im.height, "type": "meuble",
@@ -791,6 +813,33 @@ def halcyon_town_entries(batch):
                 "mode": mode, "source_dir": path, "note": " ".join(notes),
             })
     return entries
+
+def dalle_pierre_jaune_entry():
+    """Même anneau de dalles de pierre (47×33, metano_objects_under_25,
+    déjà recoloré assorti au sol dans le catalogue) en jaune : dessus
+    (238,204,92), bord (198,160,58), alpha et motif inchangés."""
+    src = ASSETS / "mobilier" / "halcyon-metano" / "metano_objects_under_25.png"
+    im = Image.open(src).convert("RGBA")
+    a = np.asarray(im).copy()
+    from collections import Counter
+    cols = Counter(map(tuple, a.reshape(-1, 4)[a.reshape(-1, 4)[:, 3] > 0][:, :3].tolist()))
+    (topc, _), (edgec, _) = cols.most_common(2)
+    a[(a[:, :, 0] == topc[0]) & (a[:, :, 1] == topc[1]) & (a[:, :, 2] == topc[2]) & (a[:, :, 3] > 0)] = (238, 204, 92, 255)
+    a[(a[:, :, 0] == edgec[0]) & (a[:, :, 1] == edgec[1]) & (a[:, :, 2] == edgec[2]) & (a[:, :, 3] > 0)] = (198, 160, 58, 255)
+    out = Image.fromarray(a, "RGBA")
+    out.save(ASSETS / "mobilier" / "marche-noir" / "dalle_pierre_jaune.png", optimize=True)
+    return {
+        "id": "dalle_pierre_jaune", "name": "Dalles de pierre (anneau 47×33) — jaune",
+        "section": "Marché noir — PMDO Destiny 0.9.9",
+        "src": "assets/mobilier/marche-noir/dalle_pierre_jaune.png",
+        "w": out.width, "h": out.height, "type": "meuble", "col": None, "mode": "sol",
+        "source_dir": "game/Content/Tile/Reverie_Town_Objects_Under.tile (metano_objects_under_25)",
+        "note": ("Anneau de petites dalles de pierre (47×33) des banques Metano Town, "
+                 "recoloré en jaune (dessus (238,204,92), bord (198,160,58)) ; "
+                 "la version assortie au sol est metano_objects_under_25 (et son doublon metano_objects_38). "
+                 "Calque sol, sans collision, à placer sous les braseros."),
+    }
+
 
 # Centre X et pied central (mêmes coordonnées que
 # tools/refine_marche_noir_braseros.py de la v0.9.8).
@@ -1348,7 +1397,7 @@ def build_html(catalogue, layout, eau_bassins=None):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complétés</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) au catalogue ; les variantes <b>Sky Temple animées</b> (flamme EoS échantillonnée sur la planche Sky Temple + bassin de lumière chaude au sol frémissant, GIF animé comme l’eau) sont pré-placées aux places de la 0.9.8. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complétés</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) au catalogue ; les variantes <b>Sky Temple animées</b> (flamme EoS échantillonnée sur la planche Sky Temple + bassin de lumière chaude au sol frémissant, GIF animé comme l’eau) sont pré-placées aux places de la 0.9.8, avec un <b>anneau de petites dalles de pierre assorties au sol</b> dessous (metano_objects_under_25/_38 recolorés, ids inchangés ; même anneau en <b>jaune</b> : dalle_pierre_jaune). <b>Sauvegarder la disposition (serveur 8124)</b> écrit la disposition exacte du navigateur dans <code>disposition_validee_8124.json</code> (POST api/disposition, servir_editeur_8124.py) ; repli : Exporter JSON. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -1448,10 +1497,21 @@ function renderItems(){'''
         '$("btnDup").onclick=()=>act(s=>{ const ex=s.extra?{...s.extra,npc:null}:null; const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip,ex); items.push(n); selectedUid=n.uid; });',
         label="btnDup extra")
 
-    new_json = '''$("btnJSON").onclick=()=>{
+    new_json = '''function exportPayload(){
   const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,fond_anime_apercu:`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.gif`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; }),collisions_libres:freeColls.map(f=>({x:f.x,y:f.y,largeur:f.w,hauteur:f.h}))};
+  return out;
+}
+$("btnJSON").onclick=()=>{
+  const out=exportPayload();
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
   setMsg(`JSON exporté : ${out.items.length} objets + ${out.collisions_libres.length} collisions libres (coordonnées natives + collisions monde en px).`);
+};
+$("btnSaveServer").onclick=async ()=>{
+  try{
+    const r=await fetch("api/disposition",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(exportPayload())});
+    const j=await r.json().catch(()=>({}));
+    setMsg(j.ok?`Disposition sauvegardée sur le serveur 8124 : ${j.count} objets + ${j.collisions_libres} collisions libres (disposition_validee_8124.json).`:`Sauvegarde serveur refusée : ${j.error||("HTTP "+r.status)} — utilisez « Exporter JSON » et joignez le fichier.`);
+  }catch(e){ setMsg("Sauvegarde serveur impossible ("+e+") — utilisez « Exporter JSON » et joignez le fichier placements_marche_noir.json."); }
 };'''
     html, n = re.subn(r'\$\("btnJSON"\)\.onclick=\(\)=>\{.*?\n\};', lambda m: new_json, html, count=1, flags=re.S)
     assert n == 1, "patch btnJSON"
@@ -1470,6 +1530,8 @@ function renderItems(){'''
     rep("for(const it of sorted){", "for(let _oi=0;_oi<sorted.length;_oi++){ const it=sorted[_oi];", label="renderItems index")
     rep("el.style.zIndex=it.z;", "el.style.zIndex=_oi;", label="renderItems zIndex")
     rep("for(const it of [...items].sort((a,b)=>a.z-b.z)){", "for(const it of drawOrder()){", label="drawOrder PNG")
+    rep('<button id="btnPNG" class="primary">Exporter PNG</button>',
+        '<button id="btnPNG" class="primary">Exporter PNG</button>\n      <button id="btnSaveServer" class="primary">Sauvegarder la disposition (serveur 8124)</button>', label="btnSaveServer html")
     rep('<button id="btnFront">Devant</button>', '<button id="btnFront">Calque ↑</button>', label="btnFront label")
     rep('<button id="btnBack">Derrière</button>', '<button id="btnBack">Calque ↓</button>', label="btnBack label")
     rep('$("btnFront").onclick=()=>act(s=>{s.z=++maxZ;});',
@@ -1773,7 +1835,7 @@ def ecrire_variantes_ambiance(catalogue):
             Image.fromarray(_teinte_array(arr, g).astype(np.uint8), "RGBA").save(dest, optimize=True)
 
 
-def build_layout(poke_layout, brasero_layout=()):
+def build_layout(poke_layout, brasero_layout=(), dalle_layout=()):
     # layout d'origine (12 meubles) + Pokémon : marchands insérés avant leur
     # comptoir (z inférieur -> le comptoir passe devant), autres PNJ à la fin.
     html_old = (VALIDE_ED / "index.html").read_text(encoding="utf-8")
@@ -1791,6 +1853,8 @@ def build_layout(poke_layout, brasero_layout=()):
     for npc, slug, pid, x, y, dirv, is_m in poke_layout:
         if not is_m:
             layout.append([pid, x, y, {"npc": npc, "dir": dirv}])
+    for entry in dalle_layout:
+        layout.append(entry)
     for entry in brasero_layout:
         layout.append(entry)
     return layout
@@ -1823,6 +1887,11 @@ def main():
 
     braseros_complets, _brasero_positions = braseros_complets_entries()
     braseros_sky, brasero_layout = braseros_skytemple_entries()
+    dalle_jaune = dalle_pierre_jaune_entry()
+    # Anneaux de dalles assorties au sol pré-placés sous les 4 braseros
+    # (centrés sur le pied central, devant les pieds latéraux).
+    dalle_layout = [["metano_objects_under_25", int(cx - 23), int(foot - 22)]
+                    for cx, foot in BRAZIERS_098.values()]
     catalogue = existing_entries()
     ancien = ancien_tapis()
     if ancien:
@@ -1832,6 +1901,7 @@ def main():
     catalogue += kingambit_entries
     catalogue += braseros_complets
     catalogue += braseros_sky
+    catalogue += [dalle_jaune]
     catalogue += town_halcyon
     catalogue += cafe_uf
     catalogue += pmu
@@ -1851,7 +1921,7 @@ def main():
         with Image.open(p) as im:
             assert (im.width, im.height) == (e["w"], e["h"]), f"taille incohérente {e['id']}: {im.size} vs {(e['w'], e['h'])}"
 
-    layout = build_layout(poke_layout, brasero_layout)
+    layout = build_layout(poke_layout, brasero_layout, dalle_layout)
     ecrire_variantes_ambiance(catalogue)
     (HERE / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "index.html").write_text(build_html(catalogue, layout, eau_bassins), encoding="utf-8")
@@ -1867,7 +1937,7 @@ def main():
     print(f"Pièces .dir réduites (coherence d'echelle): {len(SCALED)}")
     for stem, ow, oh, nw, nh in SCALED:
         print(f"  {stem}: {ow}x{oh} -> {nw}x{nh}")
-    print(f"layout pré-chargé: {len(layout)} objets ({len(layout) - len(brasero_layout) - 12} Pokémon PNJ, {len(brasero_layout)} braseros complets)")
+    print(f"layout pré-chargé: {len(layout)} objets ({len(poke_layout)} Pokémon PNJ, {len(brasero_layout)} braseros Sky Temple, {len(dalle_layout)} anneaux de dalles)")
     print("OK : éditeur complet construit dans", HERE)
 
 

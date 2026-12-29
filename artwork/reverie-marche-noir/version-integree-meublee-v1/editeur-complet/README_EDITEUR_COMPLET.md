@@ -6,11 +6,11 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (1156 pièces plaçables)
+## Catalogue (1157 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
-| Marché noir — PMDO Destiny 0.9.9 | 24 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros Sky Temple animés (voir ci-dessous) |
+| Marché noir — PMDO Destiny 0.9.9 | 25 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros Sky Temple animés (voir ci-dessous) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Halcyon — Café Métano (Under/Fringe) | 7 | Banques `Metano_Town_Cafe_Objects_Under/Fringe.png` du dossier source Halcyon, segmentées et dédupliquées (cache `assets/sources-halcyon/`) |
 | Halcyon — Metano Town (banques Destiny) | 386 | Tous les objets des banques `Reverie_Town_*Objects*` / `Reverie_Cafe_*` / maisons `*_Home_Objects` de `game/Content/Tile/`, extraits par segmentation comme le dojo de Ledian (Under = sol, Over/Fringe/Rideau = premier plan) |
@@ -185,6 +185,39 @@ Ce sont les variantes **Sky Temple** qui sont **pré-placées** dans le layout
 aux places de la 0.9.8 (centres x 260/414 en haut, 266/412 en bas) ; les
 braseros complets statiques restent au catalogue. Ils se déplacent, se
 retournent et se dupliquent comme n'importe quelle pièce.
+
+### Dalles de pierre sous les braseros — assorties au sol + jaune (47 × 33)
+
+L'**anneau de petites dalles de pierre** 47 × 33 des banques Metano Town
+(`metano_objects_under_25`, calque sol, et son doublon exact
+`metano_objects_38`, banque Objects) — celui placé sous les braseros dans
+l'éditeur 8124 — est **recoloré assorti au sol** : les deux seuls plats de
+la pièce (dessus (200,168,136), bord (192,152,96)) deviennent des dérivés
+de la médiane du sable de la map validée (×1,38 dessus, ×1,02 bord, même
+méthode que le socle des braseros complets). **Ids inchangés** : les
+anneaux déjà placés dans le navigateur se recolorent tout seuls au
+rechargement, sans toucher au layout sauvegardé côté navigateur.
+
+La **même pièce en jaune** (`dalle_pierre_jaune`, dessus (238,204,92),
+bord (198,160,58)) est ajoutée au catalogue (section Marché noir, calque
+sol, sans collision) pour placer des anneaux jaunes.
+
+Les 4 anneaux assortis sont **pré-placés en calque sol sous les braseros**
+du layout par défaut (centrés sur le pied central : x 237/391 en haut,
+243/389 en bas ; y 155/320) — layout pré-chargé : **33 objets**.
+
+### Disposition validée 8124 — sauvegarde serveur
+
+La map validée est celle servie sur le **port 8124** (`index.html` +
+`catalogue.json` de ce dossier). Le layout par défaut figé est aussi
+sauvegardé dans `disposition_validee_8124.json`. Pour figer la disposition
+**exacte vue dans le navigateur** (le layout du navigateur vit en
+`localStorage`, inaccessible depuis le serveur) : bouton
+**« Sauvegarder la disposition (serveur 8124) »** — l'éditeur POSTe son
+JSON d'export sur `api/disposition` et le serveur (`servir_editeur_8124.py`,
+qui remplace `python3 -m http.server 8124`) l'écrit tel quel dans
+`disposition_validee_8124.json`. Repli sans le serveur dédié : bouton
+« Exporter JSON » puis joindre `placements_marche_noir.json`.
 
 ## Échelle des pièces (cohérence avec la map)
 

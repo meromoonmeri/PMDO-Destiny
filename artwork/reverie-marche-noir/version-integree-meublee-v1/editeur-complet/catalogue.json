@@ -1042,6 +1042,19 @@
   "note": "Torche du Sky Temple (EoS) appliquée au brasero du Marché noir : flamme animée 4 poses échantillonnée aux pixels natifs, bassin de lumière chaude au sol frémissant en synchro, socle assorti au sable et ombres de contact comme le brasero complet. GIF animé."
  },
  {
+  "id": "dalle_pierre_jaune",
+  "name": "Dalles de pierre (anneau 47×33) — jaune",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/dalle_pierre_jaune.png",
+  "w": 47,
+  "h": 33,
+  "type": "meuble",
+  "col": null,
+  "mode": "sol",
+  "source_dir": "game/Content/Tile/Reverie_Town_Objects_Under.tile (metano_objects_under_25)",
+  "note": "Anneau de petites dalles de pierre (47×33) des banques Metano Town, recoloré en jaune (dessus (238,204,92), bord (198,160,58)) ; la version assortie au sol est metano_objects_under_25 (et son doublon metano_objects_38). Calque sol, sans collision, à placer sous les braseros."
+ },
+ {
   "id": "metano_objects_01",
   "name": "Metano Town — objects 01",
   "section": "Halcyon — Metano Town (banques Destiny)",
@@ -1709,7 +1722,7 @@
  },
  {
   "id": "metano_objects_38",
-  "name": "Metano Town — objects 38",
+  "name": "Metano Town — objects 38 — dalles de pierre assorties au sol",
   "section": "Halcyon — Metano Town (banques Destiny)",
   "src": "assets/mobilier/halcyon-metano/metano_objects_38.png",
   "w": 47,
@@ -1723,7 +1736,7 @@
   },
   "mode": "bloc",
   "source_dir": "game/Content/Tile/Reverie_Town_Objects.tile",
-  "note": "Extrait de la banque game/Content/Tile/Reverie_Town_Objects.tile (planche 1re frame, composante connexe dédupliquée ; assets Halcyon Metano Town convertis dans Destiny)."
+  "note": "Extrait de la banque game/Content/Tile/Reverie_Town_Objects.tile (planche 1re frame, composante connexe dédupliquée ; assets Halcyon Metano Town convertis dans Destiny). Anneau de petites dalles de pierre recoloré assorti au sol du Marché noir (dessus sable ×1,38, bord sable ×1,02 ; médiane du sable (128, 94, 47)) — pièce placée sous les braseros dans l'éditeur 8124 ; même pièce en jaune : dalle_pierre_jaune."
  },
  {
   "id": "metano_objects_39",
@@ -6413,7 +6426,7 @@
  },
  {
   "id": "metano_objects_under_25",
-  "name": "Metano Town — objects under 25",
+  "name": "Metano Town — objects under 25 — dalles de pierre assorties au sol",
   "section": "Halcyon — Metano Town (banques Destiny)",
   "src": "assets/mobilier/halcyon-metano/metano_objects_under_25.png",
   "w": 47,
@@ -6422,7 +6435,7 @@
   "col": null,
   "mode": "sol",
   "source_dir": "game/Content/Tile/Reverie_Town_Objects_Under.tile",
-  "note": "Extrait de la banque game/Content/Tile/Reverie_Town_Objects_Under.tile (planche 1re frame, composante connexe dédupliquée ; assets Halcyon Metano Town convertis dans Destiny)."
+  "note": "Extrait de la banque game/Content/Tile/Reverie_Town_Objects_Under.tile (planche 1re frame, composante connexe dédupliquée ; assets Halcyon Metano Town convertis dans Destiny). Anneau de petites dalles de pierre recoloré assorti au sol du Marché noir (dessus sable ×1,38, bord sable ×1,02 ; médiane du sable (128, 94, 47)) — pièce placée sous les braseros dans l'éditeur 8124 ; même pièce en jaune : dalle_pierre_jaune."
  },
  {
   "id": "metano_objects_under_26",
