@@ -6,12 +6,14 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (755 pièces plaçables)
+## Catalogue (1152 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
-| Marché noir — PMDO Destiny 0.9.9 | 16 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) |
+| Marché noir — PMDO Destiny 0.9.9 | 20 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière — voir ci-dessous) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
+| Halcyon — Café Métano (Under/Fringe) | 7 | Banques `Metano_Town_Cafe_Objects_Under/Fringe.png` du dossier source Halcyon, segmentées et dédupliquées (cache `assets/sources-halcyon/`) |
+| Halcyon — Metano Town (banques Destiny) | 386 | Tous les objets des banques `Reverie_Town_*Objects*` / `Reverie_Cafe_*` / maisons `*_Home_Objects` de `game/Content/Tile/`, extraits par segmentation comme le dojo de Ledian (Under = sol, Over/Fringe/Rideau = premier plan) |
 | Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
 | Marché noir — tapis assortis aux stands | 3 | Recolorisations simples du tapis vert 96×40 Halcyon (`halcyon_metano_06`, taille native) aux couleurs des stands (voir ci-dessous) |
 | Dojo de Ledian — objets des banques | 20 | Objets extraits des banques de tuiles `Ledian_Dojo_*.tile` par segmentation (voir ci-dessous) |
@@ -127,6 +129,52 @@ d'ambiance sont teintées frame par frame.
 
 Mode `overlay` (calque `premier_plan`), sans collision.
 
+
+### Halcyon complet — Metano Town, Café Under/Fringe (393 pièces)
+
+En plus des 20 pièces du Café Métano de l'éditeur validé, la liste inclut
+maintenant **tous les objets Metano Town / Halcyon** plaçables pour les
+comptoirs et le mobilier :
+
+- **Café Métano (Under/Fringe)** : les banques `Metano_Town_Cafe_Objects_Under.png`
+  (dessus de table, calque `sol` — 6 variantes dédupliquées) et
+  `Metano_Town_Cafe_Objects_Fringe.png` (frange de toit, `premier_plan` —
+  1 pièce) du dossier source Halcyon (`cafe_multietage_v1/references/`,
+  dépôt projet-creation-pmdo ; caches commitées dans
+  `assets/sources-halcyon/`, repli téléchargement public sans token).
+- **Metano Town (banques Destiny)** : les objets cuits dans les banques
+  `.tile` converties de Destiny (`Reverie_Town_Objects`,
+  `_Objects_Under`, `_Objects_Over`, `_Fringe`, `Reverie_Cafe_Inn_Objects`,
+  `Reverie_Cafe_Dojo`, `Reverie_Cafe_Kiosque`, `Reverie_Cafe_Qulbuto_Stand`,
+  `Reverie_Cafe_Rideau` et les six maisons `Reverie_Town_*_Home_Objects`),
+  extraits par segmentation en composantes connexes + déduplication au pixel
+  (même méthode que le dojo de Ledian) : **386 pièces uniques**. Under est
+  en calque `sol`, Over/Fringe/Rideau en `premier_plan`, le reste en objets
+  avec collision au sol proposée. Sont exclus : les sols (`Base`/`Floor`),
+  les planches complètes non découpables (`Reverie_Town_Cafe`,
+  `Reverie_Cafe_Salle/Accueil/Etage` : une seule composante = la feuille
+  entière) et `Reverie_Town_Cafe_Objects`, doublon en tuiles des 20 pièces
+  nommées du Café Métano déjà au catalogue.
+
+### Braseros complets — socle assorti au sol, ombre Ledian, lumière 0.9.8 (4)
+
+Les 4 braseros nus du catalogue gagnent une version
+`brasero_<haut|bas>_<gauche|droit>_complet` (~103 × 76 px) où sont cuits,
+dans la pièce unique (sprite par-dessus) :
+
+- la **lueur chaude de la v0.9.8** (`tools/refine_marche_noir_braseros.py` :
+  aplats de 4 px, anneaux alpha 27/20/13/7 autour du pied central, hors
+  empreinte du sprite) et l'adoucissement des hautes lumières de flamme ;
+- le **socle de pierre recoloré assorti au sol** : les facettes de la 0.9.8
+  étaient gris foncé ; elles sont ici dérivées de la teinte médiane du sable
+  de la map validée (échantillonnée aux facteurs 0,57–0,90) ;
+- les **ombres de contact courtes sous chaque pied**, façon dojo de Ledian
+  (le trépied repose sur un support, pas sur une ombre isolée) + ombre de pose.
+
+Les 4 braseros complets sont **pré-placés** dans le layout aux places de la
+0.9.8 (centres x 260/414 en haut, 266/412 en bas) ; ils se déplacent,
+se retournent et se dupliquent comme n'importe quelle pièce.
+
 ## Échelle des pièces (cohérence avec la map)
 
 Toutes les pièces sont en **pixels natifs** du jeu, sauf celles dont la
@@ -232,13 +280,37 @@ Cases à cocher / rectangles sur la map (et sur le PNG exporté) :
   est à valider/ajuster à l'intégration (BFS + test en jeu).*
 - **Cyan** : collision du Pokémon (16 × 16 px ; marchands Ectoplasma, Corboss,
   Mimiqui : 16 × 48 px, comme dans le `.rsground`).
+- **Jaune en tirets pendant le tracé** : aperçu du rectangle en cours.
+- **Rouge en tirets** : collision **libre** posée sur la map.
+
+**Placer les collisions** (boutons de la barre d'outils, grille 8 px si le
+magnétisme est actif, Échap annule) :
+
+- **« Placer une collision libre »** : glissez un rectangle sur la map pour
+  poser une zone bloquée autonome (rocher, mur…). Elle se déplace au glisser,
+  se sélectionne au clic, `Suppr` la retire ; changement de layout/tout
+  effacer les efface aussi.
+- **« Tracer la collision de l’objet »** : sélectionnez un objet posé, puis
+  glissez le rectangle de *sa* collision sur la map (stockée en
+  `extra.col`, repère local de l'objet, retournement géré) — remplace la
+  collision proposée à l'affichage comme à l'export.
+- **« Collision auto »** : restaure la collision proposée de l'objet
+  sélectionné (efface le tracé).
+
+Les collisions libres sont sauvegardées avec le layout (`localStorage`) et
+exportées en **`collisions_libres`** dans le JSON ; elles sont aussi
+dessinées en tirets rouges sur le PNG exporté (quand « Collisions » est
+coché). Limite actuelles : pas de redimensionnement aux poignées (retracer
+remplace), pas de déplacement des libres aux flèches (glisser uniquement).
 
 L'export `placements_marche_noir.json` (même format qu'avant, enrichi) donne
 pour chaque objet : `x`, `y` (coin haut-gauche, grille 8 px), `retourne`, `z`,
 `fichier`, `largeur`/`hauteur`, **`type`** (`meuble`/`pokemon`), **`collision`**
 (rectangle monde en px, ou `null`) ; pour les Pokémon : **`espece`** (slug),
 **`dex`** (n° Pokédex), **`collider`** (16 × 16 ou 16 × 48), **`npc`** (nom du
-PNJ si la pièce vient du pré-chargement).
+PNJ si la pièce vient du pré-chargement). Le champ racine **`collisions_libres`**
+liste les rectangles libres tracés sur la map (`x`, `y`, `largeur`, `hauteur`
+en px monde).
 
 ## Pokémon PNJ pré-placés
 

@@ -44,6 +44,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import urllib.request
 from collections import deque
 from pathlib import Path
 
@@ -676,6 +677,237 @@ def kingambit_dojo_entries(batch):
     return entries
 
 
+
+# ---------------------------------------------------------- Halcyon / Metano Town
+HALCYON_SRC_DIR = ASSETS / "sources-halcyon"
+HALCYON_REPO_RAW = ("https://raw.githubusercontent.com/meromoonmeri/"
+                    "projet-creation-pmdo/main/source/cafe_multietage_v1/references/")
+
+def _halcyon_bank_png(fname):
+    """Banque PNG Halcyon (Café Métano) : cache local assets/sources-halcyon,
+    sinon téléchargement public du dépôt projet-creation (sans token)."""
+    dest = HALCYON_SRC_DIR / fname
+    if not dest.is_file():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(HALCYON_REPO_RAW + fname, timeout=60) as r:
+            dest.write_bytes(r.read())
+    return Image.open(dest).convert("RGBA")
+
+def halcyon_cafe_under_fringe_entries():
+    """Complète les 20 pièces du Café Métano (Objects/Over, éditeur validé)
+    avec les banques du même dossier source restées de côté jusque-là :
+    Objects_Under (dessus de table, calque sol) et Objects_Fringe
+    (frange de toit, premier plan), découpées en composantes connexes
+    dédupliquées comme les pièces Ledian."""
+    import hashlib
+    dest_dir = ASSETS / "mobilier" / "halcyon-metano"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    banks = [
+        ("Metano_Town_Cafe_Objects_Under.png", "under", "sol", "Dessus de table (Under)"),
+        ("Metano_Town_Cafe_Objects_Fringe.png", "fringe", "overlay", "Frange de toit (Fringe)"),
+    ]
+    entries = []
+    for fname, tag, mode, label in banks:
+        seen, idx = set(), 0
+        for comp in _bank_components(_halcyon_bank_png(fname)):
+            hsh = hashlib.md5(np.asarray(comp).tobytes()).hexdigest()
+            if hsh in seen:
+                continue
+            seen.add(hsh)
+            idx += 1
+            eid = f"halcyon_metano_{tag}_{idx:02d}"
+            comp.save(dest_dir / f"{eid}.png", optimize=True)
+            entries.append({
+                "id": eid, "name": f"Café Métano — {label} {idx:02d}",
+                "section": "Halcyon — Café Métano (Under/Fringe)",
+                "src": f"assets/mobilier/halcyon-metano/{eid}.png",
+                "w": comp.width, "h": comp.height, "type": "meuble",
+                "col": None, "mode": mode,
+                "source_dir": ("Palikadude/Halcyon via meromoonmeri/projet-creation-pmdo "
+                               f"source/cafe_multietage_v1/references/{fname} "
+                               "(banque segmentée en composantes connexes, dédupliquée)"),
+            })
+    return entries
+
+TOWN_BANKS = [
+    # (banque Destiny .tile, étiquette courte, mode calque éditeur)
+    ("Reverie_Town_Objects", "objects", "bloc"),
+    ("Reverie_Town_Objects_Under", "objects_under", "sol"),
+    ("Reverie_Town_Objects_Over", "objects_over", "overlay"),
+    ("Reverie_Town_Fringe", "fringe", "overlay"),
+    ("Reverie_Cafe_Inn_Objects", "cafe_inn", "bloc"),
+    ("Reverie_Cafe_Dojo", "cafe_dojo", "bloc"),
+    ("Reverie_Cafe_Kiosque", "cafe_kiosque", "bloc"),
+    ("Reverie_Cafe_Qulbuto_Stand", "cafe_qulbuto", "bloc"),
+    ("Reverie_Cafe_Rideau", "cafe_rideau", "overlay"),
+    ("Reverie_Town_Electric_Home_Objects", "home_electric", "bloc"),
+    ("Reverie_Town_Fire_Home_Objects", "home_fire", "bloc"),
+    ("Reverie_Town_Grass_Home_Objects", "home_grass", "bloc"),
+    ("Reverie_Town_Normal_Home_Objects", "home_normal", "bloc"),
+    ("Reverie_Town_Rock_Home_Objects", "home_rock", "bloc"),
+    ("Reverie_Town_Water_Home_Objects", "home_water", "bloc"),
+]
+
+def halcyon_town_entries(batch):
+    """Tous les objets Metano Town / Halcyon des banques Destiny converties
+    (Réverie Town + Café + maisons), extraits comme ceux du dojo de Ledian :
+    planche de 1re frame, composantes connexes, déduplication au pixel.
+    Under = calque sol, Over/Fringe/Rideau = premier plan, reste = objets
+    avec collision au sol proposée. Les banques « planche complète »
+    (Reverie_Town_Cafe, Reverie_Cafe_Salle/Accueil/Etage : une seule
+    composante = la feuille entière) et les sols (Base/Floor) sont exclues.
+    La banque Café Objects de l'éditeur validé (20 pièces nommées) est déjà
+    au catalogue : Reverie_Town_Cafe_Objects (même feuille) n'est pas redoublée."""
+    import hashlib
+    dest_dir = ASSETS / "mobilier" / "halcyon-metano"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for bank_stem, tag, mode in TOWN_BANKS:
+        path = f"game/Content/Tile/{bank_stem}.tile"
+        try:
+            sheet_img = _bank_first_frame_sheet(read_repo(batch, path))
+        except Exception as e:
+            print(f"banque Metano Town ignorée ({bank_stem}): {e}")
+            continue
+        seen, idx = set(), 0
+        for comp in _bank_components(sheet_img):
+            hsh = hashlib.md5(np.asarray(comp).tobytes()).hexdigest()
+            if hsh in seen:
+                continue
+            seen.add(hsh)
+            idx += 1
+            eid = f"metano_{tag}_{idx:02d}"
+            im, note_fit = fit_surface_note(comp, "Objet Metano Town (Halcyon)", eid)
+            im.save(dest_dir / f"{eid}.png", optimize=True)
+            notes = [f"Extrait de la banque {path} (planche 1re frame, composante connexe dédupliquée ; assets Halcyon Metano Town convertis dans Destiny)."]
+            if note_fit:
+                notes.append(note_fit)
+            entries.append({
+                "id": eid, "name": f"Metano Town — {tag.replace('_', ' ')} {idx:02d}",
+                "section": "Halcyon — Metano Town (banques Destiny)",
+                "src": f"assets/mobilier/halcyon-metano/{eid}.png",
+                "w": im.width, "h": im.height, "type": "meuble",
+                "col": None if mode in ("sol", "overlay") else collision_sol(im, mode),
+                "mode": mode, "source_dir": path, "note": " ".join(notes),
+            })
+    return entries
+
+# Centre X et pied central (mêmes coordonnées que
+# tools/refine_marche_noir_braseros.py de la v0.9.8).
+BRAZIERS_098 = {
+    "haut_gauche": (260, 177),
+    "haut_droit": (414, 177),
+    "bas_gauche": (266, 342),
+    "bas_droit": (412, 342),
+}
+BRASERO_PAD_X, BRASERO_PAD_B = 36, 18
+
+def _sol_median():
+    """Teinte médiane du sable de la map validée (jour), pour assortir le
+    socle de pierre des braseros à la couleur du sol."""
+    p = VALIDE_ED / "assets" / "maps" / "reverie_marche_noir_jour.png"
+    if not p.is_file():
+        return (176, 138, 88)
+    a = np.asarray(Image.open(p).convert("RGBA"))[370:435, 280:400]
+    m = a[:, :, 3] > 200
+    if not m.any():
+        return (176, 138, 88)
+    med = np.median(a[m][:, :3], axis=0)
+    return tuple(int(round(v)) for v in med)
+
+def braseros_complets_entries():
+    """Braseros du Marché noir complétés façon v0.9.8 + dojo de Ledian :
+    lueur chaude pixelisée de refine_marche_noir_braseros.py (v0.9.8, aplats
+    de 4 px, anneaux alpha 27/20/13/7, hors empreinte du sprite), socle de
+    pierre recoloré assorti au sable de la map (les facettes v0.9.8 étaient
+    gris foncé), ombres de contact courtes sous chaque pied (modèle Ledian :
+    le trépied repose sur un support, pas une ombre isolée), hautes lumières
+    de flamme adoucies comme en 0.9.8. Le tout est cuit dans une pièce
+    unique (sprite par-dessus), livrée en plus des braseros nus du catalogue.
+    Retourne (entrées, positions layout (id,x,y) aux places 0.9.8)."""
+    from PIL import ImageDraw
+    sand = _sol_median()
+    def scaled(f):
+        return tuple(min(255, max(0, round(c * f))) for c in sand) + (255,)
+    slab_base, slab_low, slab_top = scaled(0.66), scaled(0.57), scaled(0.75)
+    facet_l, facet_m = scaled(0.90), scaled(0.80)
+    facet_d1, facet_d2 = scaled(0.60), scaled(0.64)
+    shadow_c, contact_side, contact_ctr = (20, 14, 7, 82), (29, 19, 10, 100), (25, 16, 8, 118)
+    noms = {"haut_gauche": "Brasero (haut, gauche)", "haut_droit": "Brasero (haut, droit)",
+            "bas_gauche": "Brasero (bas, gauche)", "bas_droit": "Brasero (bas, droit)"}
+    entries, positions = [], []
+    for suffix, (cx_map, foot_map) in BRAZIERS_098.items():
+        pid = f"brasero_{suffix}"
+        sprite_path = ASSETS / "mobilier" / "marche-noir" / f"{pid}.png"
+        sprite = Image.open(sprite_path).convert("RGBA")
+        # Adoucissement des hautes lumières de flamme (comme v0.9.8).
+        arr = np.asarray(sprite).astype(np.float32)
+        r_, g_, b_ = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+        hot = (arr[:, :, 3] > 0) & (r_ > 150) & (g_ > 35) & (b_ < 100) & (r_ > g_ * 0.80)
+        arr[hot, 0] *= 0.94
+        arr[hot, 1] *= 0.94
+        arr[hot, 2] *= 0.92
+        sprite = Image.fromarray(arr.astype(np.uint8), "RGBA")
+        w, h = sprite.size
+        cx = (w - 1) // 2
+        cy = h - 4
+        side_y = h - 10
+        left_x, right_x = cx - 9, cx + 9
+        W2, H2 = w + 2 * BRASERO_PAD_X, h + BRASERO_PAD_B
+        cx2, cy2 = cx + BRASERO_PAD_X, cy
+        # 1) Lueur 0.9.8 (hors rectangle du sprite).
+        halo = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(halo)
+        gx0 = ((cx2 - 36) // 4) * 4
+        gy0 = ((cy2 - 16) // 4) * 4
+        for yy in range(gy0, cy2 + 17, 4):
+            for xx in range(gx0, cx2 + 36, 4):
+                mx, my = xx + 2, yy + 2
+                nx = abs(mx - cx2) / 36.0
+                ny = abs(my - (cy2 - 1)) / 23.0
+                rr = nx * nx + ny * ny
+                if rr >= 1.0 or (BRASERO_PAD_X <= xx + 4 and xx < BRASERO_PAD_X + w and yy < h):
+                    continue
+                al = 27 if rr < 0.20 else 20 if rr < 0.48 else 13 if rr < 0.76 else 7
+                hd.rectangle((xx, yy, xx + 3, yy + 3), fill=(226, 145, 61, al))
+        out = halo
+        # 2) Socle assorti au sol + ombre de pose.
+        lay = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        d.polygon([(cx2 - 10, cy2 + 2), (cx2 - 7, cy2 + 1), (cx2 + 8, cy2 + 1), (cx2 + 11, cy2 + 3), (cx2 + 7, cy2 + 5), (cx2 - 8, cy2 + 5)], fill=shadow_c)
+        d.polygon([(cx2 - 13, cy2 - 6), (cx2 - 10, cy2 - 8), (cx2 + 9, cy2 - 8), (cx2 + 13, cy2 - 5), (cx2 + 12, cy2 + 1), (cx2 + 8, cy2 + 3), (cx2 - 9, cy2 + 3), (cx2 - 13, cy2 + 1)], fill=slab_base)
+        d.polygon([(cx2 - 12, cy2 - 2), (cx2 + 12, cy2 - 2), (cx2 + 12, cy2 + 1), (cx2 + 8, cy2 + 3), (cx2 - 9, cy2 + 3), (cx2 - 13, cy2 + 1)], fill=slab_low)
+        d.polygon([(cx2 - 11, cy2 - 6), (cx2 - 9, cy2 - 7), (cx2 + 8, cy2 - 7), (cx2 + 11, cy2 - 5), (cx2 + 10, cy2 - 1), (cx2 + 7, cy2), (cx2 - 8, cy2), (cx2 - 11, cy2 - 2)], fill=slab_top)
+        d.polygon([(cx2 - 8, cy2 - 6), (cx2 - 4, cy2 - 7), (cx2 - 2, cy2 - 5), (cx2 - 6, cy2 - 4)], fill=facet_l)
+        d.rectangle((cx2 + 2, cy2 - 6, cx2 + 6, cy2 - 5), fill=facet_m)
+        d.rectangle((cx2 - 5, cy2 - 2, cx2 - 2, cy2 - 1), fill=facet_d1)
+        d.rectangle((cx2 + 5, cy2 - 2, cx2 + 8, cy2 - 1), fill=facet_d2)
+        out = Image.alpha_composite(out, lay)
+        # 3) Ombres de contact sous chaque pied (modèle dojo de Ledian).
+        lay2 = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
+        d2 = ImageDraw.Draw(lay2)
+        d2.rectangle((left_x + BRASERO_PAD_X - 1, side_y + 1, left_x + BRASERO_PAD_X + 1, side_y + 1), fill=contact_side)
+        d2.rectangle((cx2 - 1, cy2 + 1, cx2 + 1, cy2 + 2), fill=contact_ctr)
+        d2.rectangle((right_x + BRASERO_PAD_X - 1, side_y + 1, right_x + BRASERO_PAD_X + 1, side_y + 1), fill=contact_side)
+        out = Image.alpha_composite(out, lay2)
+        # 4) Sprite (métal et flamme) par-dessus le socle.
+        out.paste(sprite, (BRASERO_PAD_X, 0), sprite)
+        eid = f"{pid}_complet"
+        out.save(ASSETS / "mobilier" / "marche-noir" / f"{eid}.png", optimize=True)
+        col0 = collision_sol(Image.open(sprite_path).convert("RGBA"), "bloc")
+        col = {"x": col0["x"] + BRASERO_PAD_X, "y": col0["y"], "w": col0["w"], "h": col0["h"]} if col0 else None
+        entries.append({
+            "id": eid, "name": f"{noms[suffix]} — socle assorti, ombre et lumière",
+            "section": "Marché noir — PMDO Destiny 0.9.9",
+            "src": f"assets/mobilier/marche-noir/{eid}.png",
+            "w": out.width, "h": out.height, "type": "meuble", "col": col, "mode": "bloc",
+            "source_dir": "game/Content/Tile/Destiny_reverie_marche_noir.tile (brasero) + tools/refine_marche_noir_braseros.py (v0.9.8)",
+            "note": (f"Lueur chaude, socle de pierre et ombres de contact cuits dans la pièce (méthode v0.9.8, modèle dojo de Ledian) ; "
+                     f"socle recoloré assorti au sable de la map (médiane RVB {sand}), au lieu des facettes grises de la 0.9.8."),
+        })
+        positions.append([eid, int(cx_map - cx - BRASERO_PAD_X), int(foot_map - cy)])
+    return entries, positions
+
 # ---------------------------------------------------------- Reverie Town + autres
 def _animindex_names(raw: bytes) -> list[str]:
     return sorted({m.decode("utf-8", "replace") for m in re.findall(rb'"AnimIndex":"([^"]+)"', raw)})
@@ -945,6 +1177,9 @@ def existing_entries() -> list[dict]:
 
 
 # ------------------------------------------------------------------------ HTML
+TRACE_JS = 'function setCollMode(m){ collMode=m; const bf=$("btnCollFree"),bt=$("btnCollTrace"); if(bf)bf.classList.toggle("on",m==="libre"); if(bt)bt.classList.toggle("on",m==="objet"); if(m){ const c=$("collChk"); if(c)c.checked=true; renderItems(); } }\nfunction startCollTrace(ev){\n  const p0=nativePos(ev); const a={x:snapV(p0.x),y:snapV(p0.y)};\n  const pv=document.createElement("div"); pv.id="collPreview"; stage.appendChild(pv);\n  let r=null;\n  function move(e){ const p=nativePos(e); const b={x:snapV(p.x),y:snapV(p.y)};\n    r={x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(b.x-a.x),h:Math.abs(b.y-a.y)};\n    pv.style.left=(r.x*scale)+"px"; pv.style.top=(r.y*scale)+"px"; pv.style.width=Math.max(1,r.w*scale)+"px"; pv.style.height=Math.max(1,r.h*scale)+"px"; }\n  function up(){ window.removeEventListener("pointermove",move); window.removeEventListener("pointerup",up); pv.remove();\n    const mode=collMode, uid=collTraceUid; setCollMode(null); collTraceUid=null;\n    if(!r||r.w<8||r.h<8){ setMsg("Collision trop petite (8 px min) — tracé annulé."); return; }\n    if(mode==="objet"){ const it=items.find(i=>i.uid===uid); if(!it){ setMsg("Objet introuvable — tracé annulé."); return; }\n      let lx=r.x-it.x, ly=r.y-it.y; if(it.flip) lx=it.w-(lx+r.w);\n      it.extra=it.extra||{}; it.extra.col={x:lx,y:ly,w:r.w,h:r.h}; selectedUid=it.uid; selectedFree=null;\n      renderItems(); saveLS(); setMsg(`Collision de « ${DEFS[it.id].name} » tracée : x${r.x}, y${r.y} (${r.w}×${r.h} px monde), exportée dans le JSON.`); return; }\n    const fc={uid:freeSeq++,x:r.x,y:r.y,w:r.w,h:r.h}; freeColls.push(fc); selectedFree=fc.uid; selectedUid=null;\n    renderItems(); saveLS(); setMsg(`Collision libre posée : x${r.x}, y${r.y} (${r.w}×${r.h} px). Glissez-la pour déplacer, Suppr pour la retirer.`); }\n  window.addEventListener("pointermove",move); window.addEventListener("pointerup",up);\n}\nstage.addEventListener("pointerdown",ev=>{ if(collMode){ ev.preventDefault(); startCollTrace(ev); } });\nfunction startDragFree(ev,fc){\n  if(collMode||armedDef) return;\n  ev.preventDefault(); ev.stopPropagation(); selectedFree=fc.uid; selectedUid=null; renderItems();\n  const start=nativePos(ev), ox=fc.x, oy=fc.y;\n  function move(e){ const p=nativePos(e); fc.x=Math.max(-fc.w+8,Math.min(W-8,snapV(ox+(p.x-start.x)))); fc.y=Math.max(-fc.h+8,Math.min(H-8,snapV(oy+(p.y-start.y)))); renderItems(); }\n  function up(){ window.removeEventListener("pointermove",move); window.removeEventListener("pointerup",up); saveLS(); }\n  window.addEventListener("pointermove",move); window.addEventListener("pointerup",up);\n}\n$("btnDel").onclick=()=>{ const s=selected(); if(s){ items=items.filter(i=>i.uid!==s.uid); selectedUid=null; renderItems(); saveLS(); } else if(selectedFree!=null){ freeColls=freeColls.filter(f=>f.uid!==selectedFree); selectedFree=null; renderItems(); saveLS(); setMsg("Collision libre retirée."); } else setMsg("Sélectionnez d’abord un meuble posé ou une collision libre."); };\n$("btnCollFree").onclick=()=>{ if(collMode==="libre"){ setCollMode(null); setMsg(""); return; } arm(null); collTraceUid=null; setCollMode("libre"); setMsg("Collision libre : glissez un rectangle sur la map (Échap pour annuler)."); };\n$("btnCollTrace").onclick=()=>{ if(collMode==="objet"){ setCollMode(null); collTraceUid=null; setMsg(""); return; } const s=selected(); if(!s){ setMsg("Sélectionnez d’abord un objet posé, puis lancez « Tracer la collision de l’objet »."); return; } arm(null); collTraceUid=s.uid; setCollMode("objet"); setMsg(`Tracez la collision de « ${DEFS[s.id].name} » : glissez un rectangle sur la map (Échap pour annuler).`); };\n$("btnCollAuto").onclick=()=>act(s=>{ if(s.extra&&s.extra.col) delete s.extra.col; setMsg(`Collision automatique restaurée pour « ${DEFS[s.id].name} ».`); });'
+
+
 def build_html(catalogue, layout, eau_bassins=None):
     html = (VALIDE_ED / "index.html").read_text(encoding="utf-8")
     orig = html
@@ -964,10 +1199,10 @@ def build_html(catalogue, layout, eau_bassins=None):
     rep("  footer{padding:8px 16px;",
         "  #paletteSearch{width:100%;padding:8px 10px;margin:2px 0 10px;background:#171310;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-size:13px}\n"
         "  .coll{position:absolute;border:2px solid rgba(255,59,48,.95);background:rgba(255,59,48,.18);pointer-events:none;z-index:5000}\n"
-        "  .coll.poke{border-color:#00e5ff;background:rgba(0,229,255,.15)}\n"
+        "  .coll.poke{border-color:#00e5ff;background:rgba(0,229,255,.15)}\n  .coll.free{border-style:dashed;cursor:move;pointer-events:auto}\n  .coll.free.sel{outline:2px solid #fff}\n  #collPreview{position:absolute;border:2px dashed #ffd60a;background:rgba(255,214,10,.15);pointer-events:none;z-index:6000;display:none}\n"
         "  footer{padding:8px 16px;", label="css")
     rep('<p class="hint">Le layout d’origine du Marché noir est pré-chargé : déplacez ou supprimez librement, puis ajoutez les pièces Halcyon. <b>Échap</b> annule la pose en cours.</p>',
-        '<p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. Les objets suivent des <b>calques logiques</b> (tapis sous les meubles, lumières au-dessus ; tri par profondeur) — boutons <b>Calque ↑/↓</b> pour forcer. <b>Échap</b> annule la pose en cours.</p>', label="hint")
+        '<p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. Les objets suivent des <b>calques logiques</b> (tapis sous les meubles, lumières au-dessus ; tri par profondeur) — boutons <b>Calque ↑/↓</b> pour forcer. Boutons <b>Placer une collision libre</b> / <b>Tracer la collision de l’objet</b> : glissez un rectangle sur la map (8 px si magnétisme actif) ; la libre se déplace au glisser, <b>Suppr</b> la retire. <b>Échap</b> annule la pose en cours.</p>', label="hint")
     rep('<div id="paletteBody"></div>',
         '<input id="paletteSearch" type="search" placeholder="Rechercher : tapis, comptoir, caisse, table, mob 012, gengar…"><div id="paletteBody"></div>', label="search input")
     rep('<label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>',
@@ -982,7 +1217,7 @@ def build_html(catalogue, layout, eau_bassins=None):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complets</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) pré-placés aux places de la 0.9.8. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -1005,9 +1240,9 @@ def build_html(catalogue, layout, eau_bassins=None):
     rep("function mkItem(id,x,y,flip){ const d=DEFS[id]; return {uid:uidSeq++,id,x,y,flip:!!flip,z:++maxZ,w:d.w,h:d.h}; }",
         "function mkItem(id,x,y,flip,extra){ const d=DEFS[id]; const it={uid:uidSeq++,id,x,y,flip:!!flip,z:++maxZ,w:d.w,h:d.h}; if(extra)it.extra=extra; return it; }", label="mkItem")
     rep('function saveLS(){ try{ localStorage.setItem("marcheNoirEditorV1",JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z})=>({id,x,y,flip,z}))})); }catch(e){} }',
-        'function saveLS(){ try{ const payload=JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z,extra})=>({id,x,y,flip,z,...(extra?{extra}:{})}))}); localStorage.setItem("marcheNoirEditorV2Complet",payload); localStorage.setItem("marcheNoirEditorV1",payload); }catch(e){} }', label="saveLS")
+        'function saveLS(){ try{ const payload=JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z,extra})=>({id,x,y,flip,z,...(extra?{extra}:{})})),collisionsLibres:freeColls.map(f=>({x:f.x,y:f.y,w:f.w,h:f.h}))}); localStorage.setItem("marcheNoirEditorV2Complet",payload); localStorage.setItem("marcheNoirEditorV1",payload); }catch(e){} }', label="saveLS")
     rep('function loadLS(){ try{ const s=JSON.parse(localStorage.getItem("marcheNoirEditorV1")); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); return true; } }catch(e){} return false; }',
-        'function loadLS(){ try{ const raw=localStorage.getItem("marcheNoirEditorV2Complet")||localStorage.getItem("marcheNoirEditorV1"); const s=JSON.parse(raw); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip,i.extra||null); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); return true; } }catch(e){} return false; }', label="loadLS")
+        'function loadLS(){ try{ const raw=localStorage.getItem("marcheNoirEditorV2Complet")||localStorage.getItem("marcheNoirEditorV1"); const s=JSON.parse(raw); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip,i.extra||null); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); freeColls=(s.collisionsLibres||[]).filter(f=>f&&f.w>0&&f.h>0).map(f=>({uid:freeSeq++,x:f.x|0,y:f.y|0,w:f.w|0,h:f.h|0})); selectedFree=null; return true; } }catch(e){} return false; }', label="loadLS")
 
     # renderPalette remplacée (recherche + vignettes paresseuses + étiquette collision)
     new_palette = '''function normTxt(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,""); }
@@ -1037,9 +1272,11 @@ function renderPalette(){
     assert n == 1, "patch renderPalette"
 
     helpers = '''function showCollOn(){ const c=$("collChk"); return c?c.checked:true; }
+let freeColls=[],freeSeq=1,selectedFree=null,collMode=null,collTraceUid=null;
 function collRect(it,d){
   let r=null;
-  if(d.type==="pokemon"&&d.poke){ r={x:Math.round((it.w-d.poke.w)/2),y:it.h-d.poke.h,w:d.poke.w,h:d.poke.h}; }
+  if(it.extra&&it.extra.col){ r={x:it.extra.col.x,y:it.extra.col.y,w:it.extra.col.w,h:it.extra.col.h}; }
+  else if(d.type==="pokemon"&&d.poke){ r={x:Math.round((it.w-d.poke.w)/2),y:it.h-d.poke.h,w:d.poke.w,h:d.poke.h}; }
   else if(d.col){ r={x:d.col.x,y:d.col.y,w:d.col.w,h:d.col.h}; }
   if(r&&it.flip){ r={x:it.w-(r.x+r.w),y:r.y,w:r.w,h:r.h}; }
   return r;
@@ -1081,9 +1318,9 @@ function renderItems(){'''
         label="btnDup extra")
 
     new_json = '''$("btnJSON").onclick=()=>{
-  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,fond_anime_apercu:`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.gif`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,fond_anime_apercu:`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.gif`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; }),collisions_libres:freeColls.map(f=>({x:f.x,y:f.y,largeur:f.w,hauteur:f.h}))};
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
-  setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
+  setMsg(`JSON exporté : ${out.items.length} objets + ${out.collisions_libres.length} collisions libres (coordonnées natives + collisions monde en px).`);
 };'''
     html, n = re.subn(r'\$\("btnJSON"\)\.onclick=\(\)=>\{.*?\n\};', lambda m: new_json, html, count=1, flags=re.S)
     assert n == 1, "patch btnJSON"
@@ -1091,7 +1328,7 @@ function renderItems(){'''
     rep('  cx.filter="none";',
         '  if(!_eauDone){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.gif`),0,0); _eauDone=true; } // aucun objet au-dessus du sol : calque eau en dernier\n'
         '  cx.filter="none";\n'
-        '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }',
+        '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } for(const f of freeColls){ cx.strokeStyle="#ff3b30"; cx.lineWidth=2; cx.setLineDash([5,3]); cx.strokeRect(f.x,f.y,f.w,f.h); cx.setLineDash([]); } } }',
         label="png collisions")
 
     # Calques logiques : sol (tapis, décors de sol, ciels) toujours sous les
@@ -1142,7 +1379,7 @@ function renderItems(){'''
         'if(armedDef){ ghostImg.style.width=(armedDef.w*scale)+"px"; ghostImg.src=srcAmb(armedDef); }', label="ghost refresh ambiance")
     rep('const im=await loadImg(DEFS[it.id].src);', 'const im=await loadImg(srcAmb(DEFS[it.id]));', label="PNG export srcAmb")
     rep('function startDrag(ev,it,el){',
-        'function startDrag(ev,it,el){\n  if(armedDef) return; // pose en cours : laisser le clic atteindre la map (poser par-dessus)', label="startDrag guard")
+        'function startDrag(ev,it,el){\n  if(armedDef) return; // pose en cours : laisser le clic atteindre la map (poser par-dessus)\n  if(collMode) return; // tracé de collision en cours : laisser le glisser définir le rectangle', label="startDrag guard")
     rep('''  const s=snappedPos(ev,armedDef); const it=clampPos(mkItem(armedDef.id,s.x,s.y,false));
   items.push(it); selectedUid=it.uid; renderItems(); saveLS();''',
         '''  const s=snappedPos(ev,armedDef); const it=clampPos(mkItem(armedDef.id,s.x,s.y,false));
@@ -1154,6 +1391,27 @@ function renderItems(){'''
   const uhEl2=ev.target&&ev.target.closest?ev.target.closest(".placed"):null;
   if(uhEl2&&items.some(i=>i.uid===+uhEl2.dataset.uid)){ it.extra=it.extra||{}; it.extra.layer=2; }
   items.push(it); selectedUid=it.uid; renderItems(); saveLS();''', label="pose par-dessus (drop)")
+
+
+    # Collisions plaçables : boutons + tracé au glisser (libre ou par objet).
+    rep('<button id="btnDel">Supprimer</button>',
+        '<button id="btnDel">Supprimer</button>\n      <button id="btnCollFree">Placer une collision libre</button>\n      <button id="btnCollTrace">Tracer la collision de l’objet</button>\n      <button id="btnCollAuto">Collision auto</button>', label="btnColl buttons")
+    rep('$("btnDel").onclick=()=>act(s=>{ items=items.filter(i=>i.uid!==s.uid); selectedUid=null; });',
+        TRACE_JS, label="btnDel + trace handlers")
+    rep('selectedUid=null; renderItems(); saveLS(); setMsg("Layout d’origine du Marché noir rechargé (positions.json).");',
+        'selectedUid=null; freeColls=[]; selectedFree=null; renderItems(); saveLS(); setMsg("Layout d’origine du Marché noir rechargé (positions.json, collisions libres effacées).");', label="btnReset free")
+    rep('$("btnClear").onclick=()=>{ items=[]; selectedUid=null; renderItems(); saveLS();',
+        '$("btnClear").onclick=()=>{ items=[]; selectedUid=null; freeColls=[]; selectedFree=null; renderItems(); saveLS();', label="btnClear free")
+    rep('if(ev.key==="Escape"&&armedDef){ arm(null); return; }',
+        'if(ev.key==="Escape"&&collMode){ setCollMode(null); collTraceUid=null; setMsg("Tracé de collision annulé."); return; }\n  if(ev.key==="Escape"&&armedDef){ arm(null); return; }', label="escape coll")
+    rep('  const s=selected(); if(!s) return;',
+        '  if(!selected()&&selectedFree!=null&&(ev.key==="Delete"||ev.key==="Backspace")){ freeColls=freeColls.filter(f=>f.uid!==selectedFree); selectedFree=null; renderItems(); saveLS(); setMsg("Collision libre retirée."); return; }\n  const s=selected(); if(!s) return;', label="keydown free del")
+    rep('function arm(def){ armedDef=def;',
+        'function arm(def){ armedDef=def; if(def){ setCollMode(null); collTraceUid=null; }', label="arm clears collMode")
+    rep('LAYERS[layerOf(s)]}`:"aucune";',
+        'LAYERS[layerOf(s)]}`:(selectedFree!=null?`collision libre #${selectedFree} — glissez pour déplacer, Suppr pour retirer`:"aucune");', label="selInfo free")
+    rep('  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length;',
+        '  if(showCollOn()){ for(const fc of freeColls){ const c=document.createElement("div"); c.className="coll free"+(fc.uid===selectedFree?" sel":""); c.style.left=(fc.x*scale)+"px"; c.style.top=(fc.y*scale)+"px"; c.style.width=(fc.w*scale)+"px"; c.style.height=(fc.h*scale)+"px"; c.style.zIndex=9000; c.addEventListener("pointerdown",ev=>startDragFree(ev,fc)); itemsLayer.appendChild(c); } }\n  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length;', label="render free colls")
 
     html = html.replace("400+ pièces plaçables", f"{len(catalogue)} pièces plaçables")
     return html
@@ -1379,7 +1637,7 @@ def ecrire_variantes_ambiance(catalogue):
             Image.fromarray(_teinte_array(arr, g).astype(np.uint8), "RGBA").save(dest, optimize=True)
 
 
-def build_layout(poke_layout):
+def build_layout(poke_layout, brasero_layout=()):
     # layout d'origine (12 meubles) + Pokémon : marchands insérés avant leur
     # comptoir (z inférieur -> le comptoir passe devant), autres PNJ à la fin.
     html_old = (VALIDE_ED / "index.html").read_text(encoding="utf-8")
@@ -1397,6 +1655,8 @@ def build_layout(poke_layout):
     for npc, slug, pid, x, y, dirv, is_m in poke_layout:
         if not is_m:
             layout.append([pid, x, y, {"npc": npc, "dir": dirv}])
+    for entry in brasero_layout:
+        layout.append(entry)
     return layout
 
 
@@ -1417,12 +1677,15 @@ def main():
         tapis_variants = tapis_assortis_entries(batch)
         dojo_entries = ledian_dojo_entries(batch)
         kingambit_entries = kingambit_dojo_entries(batch)
+        town_halcyon = halcyon_town_entries(batch)
+        cafe_uf = halcyon_cafe_under_fringe_entries()
         town, town_stems, town_missing = reverie_town_entries(batch)
         autres, autres_skipped = destiny_autres_entries(batch, town_stems)
         poke, poke_layout = pokemon_entries(batch, tree_set)
     finally:
         batch.close()
 
+    braseros_complets, brasero_layout = braseros_complets_entries()
     catalogue = existing_entries()
     ancien = ancien_tapis()
     if ancien:
@@ -1430,6 +1693,9 @@ def main():
     catalogue += tapis_variants
     catalogue += dojo_entries
     catalogue += kingambit_entries
+    catalogue += braseros_complets
+    catalogue += town_halcyon
+    catalogue += cafe_uf
     catalogue += pmu
     catalogue += town
     catalogue += autres
@@ -1447,7 +1713,7 @@ def main():
         with Image.open(p) as im:
             assert (im.width, im.height) == (e["w"], e["h"]), f"taille incohérente {e['id']}: {im.size} vs {(e['w'], e['h'])}"
 
-    layout = build_layout(poke_layout)
+    layout = build_layout(poke_layout, brasero_layout)
     ecrire_variantes_ambiance(catalogue)
     (HERE / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "index.html").write_text(build_html(catalogue, layout, eau_bassins), encoding="utf-8")
@@ -1463,7 +1729,7 @@ def main():
     print(f"Pièces .dir réduites (coherence d'echelle): {len(SCALED)}")
     for stem, ow, oh, nw, nh in SCALED:
         print(f"  {stem}: {ow}x{oh} -> {nw}x{nh}")
-    print(f"layout pré-chargé: {len(layout)} objets ({len(layout) - 12} Pokémon PNJ)")
+    print(f"layout pré-chargé: {len(layout)} objets ({len(layout) - len(brasero_layout) - 12} Pokémon PNJ, {len(brasero_layout)} braseros complets)")
     print("OK : éditeur complet construit dans", HERE)
 
 
