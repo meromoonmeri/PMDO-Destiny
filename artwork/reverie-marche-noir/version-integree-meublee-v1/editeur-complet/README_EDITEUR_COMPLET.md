@@ -176,10 +176,17 @@ exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
 
 ## Eau animée, teintes d'ambiance, pose par-dessus
 
-- **Eau animée** : le fond de map est l'APNG validé de l'ambiance courante
-  (`assets/maps/reverie_marche_noir_<ambiance>_eau-animee.png`, 5 frames ×
-  180 ms) — l'eau de la salle est animée dans l'aperçu. L'export PNG prend
-  sa première frame.
+- **Eau animée** : le fond de map est l'APNG de l'ambiance courante
+  (`assets/maps/reverie_marche_noir_<ambiance>_eau-animee.png`), **régénéré
+  en boucle parfaite dans le style de la source du dojo Kingambit**
+  (`generer_eau_bassins()` dans le builder : ondulation des chutes qui
+  descend — 3 px/frame, λ 15 px — anneaux sortants depuis l'impact, écume
+  et scintillements de bord, tous en harmoniques entiers, 5 frames ×
+  150 ms ; aucune déformation de texture). Le **tilesheet** des 5 frames
+  (zone animée, ambiance jour) est écrit dans
+  `version-integree-meublee-v1/tilesheet_eau_bassins.png`. L'export PNG
+  prend la première frame. (Les APNG validés d'origine, procéduraux avec
+  un saut de boucle frame 4 → frame 0, ne sont plus copiés.)
 - **Teintes canoniques** : les filtres CSS approximatifs d'origine sont
   désactivés. Chaque pièce existe en variantes pré-teintées
   `assets/amb/<ambiance>/…`, calculées avec les multiplicateurs RVB

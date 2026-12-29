@@ -1110,7 +1110,7 @@ function renderItems(){'''
     rep('const FILTERS={jour:"none",aube:"sepia(0.22) saturate(1.08) brightness(1.02)",crepuscule:"sepia(0.5) saturate(1.3) hue-rotate(-14deg) brightness(0.97)",nuit:"brightness(0.6) saturate(0.8) sepia(0.3) hue-rotate(168deg)"};',
         'const FILTERS={jour:"none",aube:"none",crepuscule:"none",nuit:"none"}; // teinte canonique via variantes pré-teintées assets/amb/ (gains de appliquer_ambiances_eau.py)', label="FILTERS neutres")
     rep('mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}.png`;',
-        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (5 frames x 180 ms)', label="map APNG")
+        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // APNG : eau animée (5 frames x 150 ms, boucle parfaite style dojo Kingambit)', label="map APNG")
     rep('el.innerHTML=`<img src="${d.src}"',
         'el.innerHTML=`<img src="${srcAmb(d)}"', label="renderItems srcAmb")
     rep('ghostImg.src=def.src;', 'ghostImg.src=srcAmb(def);', label="ghost srcAmb")
@@ -1144,11 +1144,97 @@ def copy_existing_assets():
         for f in src.iterdir():
             if f.is_file():
                 shutil.copy2(f, dst / f.name)
-    # Maps APNG à eau animée (version validée, 5 frames x 180 ms) : l'éditeur
-    # les utilise comme fond, l'eau de la salle est donc animée en aperçu.
-    amb_dir = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
-    for f in amb_dir.glob("*_eau-animee.png"):
-        shutil.copy2(f, ASSETS / "maps" / f.name)
+    # Les APNG à eau animée ne sont plus copiés tels quels depuis la version
+    # validée : ils sont régénérés en boucle parfaite par generer_eau_bassins().
+
+
+def generer_eau_bassins():
+    """Eau animée des bassins du Marché noir, reconstruite dans le style de
+    la source du dojo Kingambit (ground dojo_kingambit_sanctuaire : filet qui
+    ondule en descendant, remous du bassin, 5 frames x 150 ms) et adaptée à
+    la géométrie de nos deux chutes+bassins : modulation lumineuse seule (pas
+    de déformation de texture), ondulation des chutes défilant vers le bas
+    (3 px/frame, lambda 15 px), anneaux sortants depuis l'impact, ecume et
+    scintillements de bord — tous en harmoniques entiers de 2pi t/5, donc
+    boucle mathématiquement parfaite (frame t=5 identique a frame t=0).
+    Écrit les APNG par ambiance dans assets/maps/ et le tilesheet (zone
+    animée, ambiance jour, lecture ligne par ligne) dans le dossier parent."""
+    amb_src = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
+    N, DUR = 5, 150
+    jour = Image.open(amb_src / "reverie_marche_noir_jour.png").convert("RGBA")
+    W, H = jour.size
+    a = np.asarray(jour).astype(int)
+    R, G, B, AL = a[:, :, 0], a[:, :, 1], a[:, :, 2], a[:, :, 3]
+    win = np.zeros((H, W), bool)
+    win[: int(0.24 * H), int(0.43 * W): int(0.57 * W)] = True
+    mask = (B > R + 22) & (B >= G - 8) & (R < 165) & (AL > 127) & ~win
+    mask[int(0.45 * H):, :] = False
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    h1 = np.mod(np.sin(xx * 12.9898 + yy * 78.233) * 43758.5453, 1.0)
+    h2 = np.mod(np.sin(xx * 26.651 + yy * 11.317) * 24634.6345, 1.0)
+    sides = []
+    for x0, x1 in ((0, W // 2), (W // 2, W)):
+        m_side = np.zeros_like(mask)
+        m_side[:, x0:x1] = mask[:, x0:x1]
+        ys_s, _ = np.where(m_side)
+        y_lo, y_hi = int(ys_s.min()), int(ys_s.max())
+        pool0 = m_side & (yy >= y_lo + 0.60 * (y_hi - y_lo))
+        pys, pxs = np.where(pool0)
+        pool_top = int(pys.min())
+        cx = float(pxs.mean())
+        stream = m_side & (yy < pool_top)
+        pool = m_side & (yy >= pool_top - 3)
+        interior = pool.copy()
+        for dy, dx in ((2, 0), (-2, 0), (0, 2), (0, -2)):
+            interior &= np.roll(pool, (dy, dx), axis=(0, 1))
+        glint = pool & ~interior & (h1 > 0.965)
+        dist = np.sqrt((xx - cx) ** 2 + (yy - (pool_top + 3)) ** 2)
+        sides.append(dict(stream=stream, pool=pool, glint=glint, d=dist))
+
+    def facteur(t):
+        ph = 2 * np.pi * 2 * t / N
+        fac = np.ones((H, W), np.float32)
+        for s in sides:
+            ond = np.sin(2 * np.pi * (yy - 3 * t) / 15.0 + 0.7 * np.sin(0.10 * xx))
+            ond2 = np.sin(2 * np.pi * (yy - 3 * t) / 7.5 + 1.2 * np.sin(0.23 * xx + 1.7))
+            ecume_f = np.sin(2 * np.pi * (yy - 3 * t) / 5.0 + 2.0 * np.sin(0.31 * xx)) ** 6
+            f_chute = 1.0 + 0.11 * ond + 0.05 * ond2 + 0.13 * ecume_f
+            fac[s["stream"]] *= f_chute[s["stream"]]
+            d = s["d"]
+            anneaux = 1.0 + 0.07 * np.sin(0.5 * d - ph)
+            ecume_b = 1.0 + 0.18 * np.exp(-d / 7.0) * (
+                0.5 + 0.5 * np.sin(0.9 * d - ph + 0.8 * np.sin(0.4 * xx)))
+            fac[s["pool"]] *= (anneaux * ecume_b)[s["pool"]]
+            scint = 1.0 + 0.22 * (0.5 + 0.5 * np.sin(ph + h2 * 2 * np.pi))
+            fac[s["glint"]] *= scint[s["glint"]]
+        return fac
+
+    jour_frames = None
+    for amb in ("jour", "aube", "crepuscule", "nuit"):
+        base = Image.open(amb_src / f"reverie_marche_noir_{amb}.png").convert("RGBA")
+        arr = np.asarray(base).astype(np.float32)
+        frames = []
+        for t in range(N):
+            out = arr.copy()
+            f = facteur(t)
+            out[mask, :3] = np.clip(arr[mask, :3] * f[mask, None], 0, 255)
+            frames.append(Image.fromarray(out.astype(np.uint8), "RGBA"))
+        dest = ASSETS / "maps" / f"reverie_marche_noir_{amb}_eau-animee.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        frames[0].save(dest, format="PNG", save_all=True, append_images=frames[1:],
+                       duration=DUR, loop=0, optimize=True)
+        if amb == "jour":
+            jour_frames = frames
+    # Tilesheet : zone animée (5 frames, ambiance jour), lecture ligne par ligne.
+    ys_m, xs_m = np.where(mask)
+    zx0, zx1 = int(xs_m.min()), int(xs_m.max()) + 1
+    zy0, zy1 = int(ys_m.min()), int(ys_m.max()) + 1
+    zw, zh = zx1 - zx0, zy1 - zy0
+    sheet = Image.new("RGBA", (zw * N + 4 * (N - 1), zh), (18, 18, 22, 255))
+    for i, fr_im in enumerate(jour_frames):
+        crop = fr_im.crop((zx0, zy0, zx1, zy1))
+        sheet.paste(crop, (i * (zw + 4), 0), crop)
+    sheet.save(HERE.parent / "tilesheet_eau_bassins.png", optimize=True)
 
 
 AMBIANCE_GAINS = {"jour": (1.05, 1.02, 0.98), "aube": (1.07, 0.89, 0.96),
@@ -1226,6 +1312,7 @@ def main():
     AUTRES_DIR.mkdir(parents=True, exist_ok=True)
     POKE_DIR.mkdir(parents=True, exist_ok=True)
     copy_existing_assets()
+    generer_eau_bassins()
 
     batch = Batch(ROOT)
     try:
