@@ -1013,21 +1013,20 @@ def braseros_skytemple_entries():
     theta = np.arctan2(dyl, dxl)
     rmod = 1.0 + 0.10 * np.sin(3 * theta + 1.7) + 0.05 * np.sin(7 * theta + 0.6)
     rr_l = (dxl / rmod) ** 2 + (dyl / rmod) ** 2
-    al_l = 200 * np.clip(1 - rr_l, 0, 1) ** 0.85
-    al_l[(rr_l > 0.5) & (rr_l < 1.0)] = np.round(al_l[(rr_l > 0.5) & (rr_l < 1.0)] / 12.0) * 12.0
+    al_l = 125 * np.clip(1 - rr_l, 0, 1) ** 1.3  # profil doux de la référence (map) : pas de zone crème brûlée, bord fondu
     d_core = ((xx_l - LCX) / 24.0) ** 2 + ((yy_l - (LCY - 14)) / 22.0) ** 2
-    al_l = np.clip(al_l + 45 * np.clip(1 - d_core, 0, 1) ** 1.4, 0, 222)
+    al_l = np.clip(al_l + 25 * np.clip(1 - d_core, 0, 1) ** 1.4, 0, 140)
     light_mask = np.zeros((LH, LW), bool)  # silhouette brasero+flamme (remplie dans la boucle)
     light_strengths = {"jour": 0.38, "aube": 0.58, "crepuscule": 0.82, "nuit": 1.0}
 
     def write_light():
         al = al_l.copy()
         al[light_mask] = 0
-        core = np.clip(al / 222.0, 0, 1)
+        core = np.clip(al / 140.0, 0, 1)
         warm = np.zeros((LH, LW, 3), float)
         warm[:, :, 0] = 255
-        warm[:, :, 1] = 150 + 12 * core
-        warm[:, :, 2] = 82 + 12 * core
+        warm[:, :, 1] = 168 + 10 * core
+        warm[:, :, 2] = 84 + 12 * core
         def light_image(strength):
             a = np.zeros((LH, LW, 4), np.uint8)
             a[:, :, :3] = warm.astype(np.uint8)
@@ -1130,11 +1129,12 @@ def braseros_skytemple_entries():
         "section": "Marché noir — PMDO Destiny 0.9.9",
         "src": "assets/mobilier/marche-noir/lumiere_brasero_skytemple.png",
         "w": LW, "h": LH, "type": "meuble", "col": None, "mode": "overlay", "blend": "screen",
-        "source_dir": "Référence EoS : braseros de la guilde la nuit (bassin de lumière chaud stable éclairant sol et rochers proches) ; forme/centre calqués sur les braseros Sky Temple du catalogue",
+        "source_dir": "Références : braseros de la guilde EoS la nuit + map du Marché noir (bassin chaud modéré à bord doux éclairant sol, rochers et tapis proches) ; forme/centre calqués sur les braseros Sky Temple du catalogue",
         "note": ("Bassin de lumière chaude (150×84, fondu continu à bord irrégulier, silhouette du brasero et de la flamme "
                  "masquée pour ne pas les laver) à placer CENTRÉ sur un brasero Sky Temple (centre du bassin = centre du "
-                 "brasero, 6 px au-dessus du pied central). Affichée en fondu écran dans l'éditeur : elle éclaire le sol, "
-                 "les dalles et les objets proches sans toucher au tripode sombre ni à la flamme, comme la référence EoS. "
+                 "brasero, 6 px au-dessus du pied central). Affichée en fondu écran ANIMÉ dans l'éditeur (frémissement "
+                 "par paliers synchronisé avec les flammes, comme la lumière de la référence) : elle éclaire le sol, "
+                 "les dalles et les objets proches sans toucher au tripode sombre ni à la flamme. "
                  "Intensité par ambiance (jour 0,38 → nuit 1,0, écrite dans assets/amb/). Pré-placée avec chaque brasero "
                  "Sky Temple du layout ; à déplacer avec lui. Dans l'export PNG elle est dessinée en transparence normale."),
     }
@@ -1449,7 +1449,7 @@ def build_html(catalogue, layout, eau_bassins=None):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complétés</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) au catalogue ; les variantes <b>Sky Temple animées</b> (flamme EoS échantillonnée, émissive non teintée la nuit, <b>sans socle</b> : tripode à même le sol) sont pré-placées aux places de la 0.9.8, avec un <b>anneau de petites dalles de pierre assorties au sol</b> dessous et leur <b>bassin de lumière chaude séparé en fondu écran</b> (<code>lumiere_brasero_skytemple</code> : éclaire sol, dalles et objets proches comme la référence EoS de la guilde la nuit) (metano_objects_under_25/_38 recolorés, ids inchangés ; même anneau en <b>jaune</b> : dalle_pierre_jaune). <b>Sauvegarder la disposition (serveur 8124)</b> écrit la disposition exacte du navigateur dans <code>disposition_validee_8124.json</code> (POST api/disposition, servir_editeur_8124.py) ; repli : Exporter JSON. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), affiché sur un <b>calque séparé</b> entre le sol et les objets, sur le fond de map sans eau — pour les 4 ambiances (également cuit dans le fond animé APNG/GIF de l'aperçu) ; décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Collisions plaçables</b> : boutons « Placer une collision libre » (rectangle libre sur la map) et « Tracer la collision de l’objet » (remplace la proposée pour l’objet sélectionné ; « Collision auto » la restaure) — grille 8 px si le magnétisme est actif ; les libres sont exportées en <code>collisions_libres</code> et dessinées en tirets sur le PNG. <b>Braseros complétés</b> (socle assorti au sol, ombre de contact façon dojo de Ledian, lueur 0.9.8) au catalogue ; les variantes <b>Sky Temple animées</b> (flamme EoS échantillonnée, émissive non teintée la nuit, <b>sans socle</b> : tripode à même le sol) sont pré-placées aux places de la 0.9.8, avec un <b>anneau de petites dalles de pierre assorties au sol</b> dessous et leur <b>bassin de lumière chaude séparé en fondu écran animé</b> (<code>lumiere_brasero_skytemple</code> : frémit en synchro avec les flammes et éclaire sol, dalles et objets proches, profil de la map de référence) (metano_objects_under_25/_38 recolorés, ids inchangés ; même anneau en <b>jaune</b> : dalle_pierre_jaune). <b>Sauvegarder la disposition (serveur 8124)</b> écrit la disposition exacte du navigateur dans <code>disposition_validee_8124.json</code> (POST api/disposition, servir_editeur_8124.py) ; repli : Exporter JSON. <b>Halcyon complet</b> : Café Métano Under/Fringe + toutes les banques Metano Town Destiny (Objects/Under/Over/Fringe, Inn, Dojo, Kiosque, Qulbuto, Rideau, maisons). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -1620,7 +1620,9 @@ $("btnSaveServer").onclick=async ()=>{
     rep('el.innerHTML=`<img src="${d.src}"',
         'el.innerHTML=`<img src="${srcAmb(d)}"', label="renderItems srcAmb")
     rep('el.style.zIndex=_oi;',
-        'el.style.zIndex=_oi;\n    if(d.blend) el.style.mixBlendMode=d.blend; // ex. lumière de brasero : fondu écran sur sol + objets proches', label="blend screen renderItems")
+        'el.style.zIndex=_oi;\n    if(d.blend){ el.style.mixBlendMode=d.blend; el.style.animation="lumiereBrasero .6s steps(1,end) infinite"; } // lumière de brasero : fondu écran animé (frémissement synchro flammes)', label="blend screen animé renderItems")
+    rep("  #paletteSearch{width:100%;padding:8px 10px;",
+        "  @keyframes lumiereBrasero{0%{opacity:1;transform:scale(1)}25%{opacity:.84;transform:scale(1.015)}50%{opacity:.95;transform:scale(.995)}75%{opacity:.78;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}\n  #paletteSearch{width:100%;padding:8px 10px;", label="keyframes lumiereBrasero")
     rep('ghostImg.src=def.src;', 'ghostImg.src=srcAmb(def);', label="ghost srcAmb")
     rep('if(armedDef){ ghostImg.style.width=(armedDef.w*scale)+"px"; }',
         'if(armedDef){ ghostImg.style.width=(armedDef.w*scale)+"px"; ghostImg.src=srcAmb(armedDef); }', label="ghost refresh ambiance")

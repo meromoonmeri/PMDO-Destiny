@@ -181,12 +181,16 @@ noir » des versions précédentes est retiré ; minuscules ombres sous les
 pointes des pieds) — seules les dalles, pièce séparée, restent dessous.
 
 La **lumière est une pièce séparée** `lumiere_brasero_skytemple`
-(156 × 92) : bassin chaud continu à bord irrégulier (centre sur le
-brasero, 6 px au-dessus du pied central), intensité par ambiance
-(jour 0,38 → nuit 1,0, référence nuit), affiché en **fondu écran**
-(`blend: screen`) dans l'éditeur pour qu'il éclaire le sol, les dalles
-et les objets proches comme dans la référence EoS (où le bassin est
-stable, la flamme seule frémissant). **Tout brasero posé reçoit
+(150 × 84) : bassin chaud continu à bord irrégulier (centre sur le
+brasero, 6 px au-dessus du pied central), profil modéré à bord très
+doux calqué sur la map de référence (pas de zone crème brûlée),
+intensité par ambiance (jour 0,38 → nuit 1,0, référence nuit), affiché
+en **fondu écran animé** (`blend: screen`) dans l'éditeur : il **frémit
+par paliers en synchronisation avec les flammes** (animation CSS
+`lumiereBrasero`, cycle 600 ms = les 4 frames de flamme à 150 ms) et
+éclaire le sol, les dalles et les objets proches comme les références
+EoS / map. Dans l'export PNG (image fixe) la lumière est dessinée au
+facteur 1, sans le frémissement. **Tout brasero posé reçoit
 automatiquement sa lumière** : à chaque chargement, l'éditeur ajoute le
 bassin centré sur chaque brasero du layout enregistré dans le navigateur
 qui n'en a pas encore (migration `migrateLights`), et chaque nouvelle
