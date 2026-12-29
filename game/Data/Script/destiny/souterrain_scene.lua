@@ -106,14 +106,23 @@ function S.make(k,defs)
    GAME:EnterGroundMap('falaise_promontoire',target,'entrance')
   else
    local point = delta==1 and 'entrance' or 'retour'
+   local cible=ids[dest]
    if dest==2 then
     SV.Destiny=SV.Destiny or {}
     if not SV.Destiny.MarcheNoirVisite then
      SV.Destiny.MarcheNoirIntroEnCours=true
      point='arrivee_sud'
     end
+    -- Mission 2 : le marché est joué sur sa variante d'ambiance du moment
+    -- (repli sur crépuscule pendant la première arrivée, cf. meteo).
+    local ok_m,meteo=pcall(require,'destiny.meteo_reverie')
+    if ok_m and meteo and meteo.CarteMarcheNoir then
+     cible=meteo.CarteMarcheNoir()
+    elseif SV.Destiny.MarcheNoirIntroEnCours==true then
+     cible='reverie_marche_noir_crepuscule'
+    end
    end
-   GAME:EnterGroundMap('reverie',ids[dest],point)
+   GAME:EnterGroundMap('reverie',cible,point)
   end
  end
  function m.Passage0_Touch(obj,hero) go(hero,-1) end

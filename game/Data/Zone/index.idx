@@ -310,7 +310,11 @@
         "pont_reverie_crepuscule",
         "rive_est_reverie_crepuscule",
         "pont_reverie_nuit",
-        "rive_est_reverie_nuit"
+        "rive_est_reverie_nuit",
+        "reverie_marche_noir_jour",
+        "reverie_marche_noir_aube",
+        "reverie_marche_noir_crepuscule",
+        "reverie_marche_noir_nuit"
       ],
       "Maps": [],
       "Name": {

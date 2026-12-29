@@ -16,9 +16,10 @@ Ce script, de façon reproductible :
   à l'identique (JSON compact, ensure_ascii=False, BOM éventuel conservé) ;
 - vérifie après écriture que seuls des Bounds ont été ajoutés.
 
-Portée volontairement limitée aux trois cartes du réseau souterrain
-(un même make() dans souterrain_scene), dont le format est stable en
-aller-retour. Les ponts pont_reverie_* (autre format d'écriture, autre
+Portée : les trois cartes du réseau souterrain (un même make() dans
+souterrain_scene) et les 4 variantes d'ambiance du marché (Mission 2,
+dérivées du premier par tools/install_marche_noir_4_grounds.py, Bounds déjà
+présents), dont le format est stable en aller-retour. Les ponts pont_reverie_* (autre format d'écriture, autre
 route) présentent le même défaut mesuré mais demandent leur propre
 migration de format avant réparation — voir le rapport de mission.
 
@@ -34,6 +35,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GROUNDS = (
     'reverie_marche_noir',
+    'reverie_marche_noir_aube',
+    'reverie_marche_noir_jour',
+    'reverie_marche_noir_crepuscule',
+    'reverie_marche_noir_nuit',
     'reverie_defile',
     'reverie_lacets',
 )

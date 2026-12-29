@@ -40,6 +40,12 @@ local cartes_promontoire = {
   crepuscule = 'falaise_promontoire_crepuscule',
   nuit = 'falaise_promontoire_nuit',
 }
+local cartes_marche_noir = {
+  jour = 'reverie_marche_noir_jour',
+  aube = 'reverie_marche_noir_aube',
+  crepuscule = 'reverie_marche_noir_crepuscule',
+  nuit = 'reverie_marche_noir_nuit',
+}
 local cartes_reveil = {
   jour = 'zrv2_zone_reveil_jour',
   aube = 'zrv2_zone_reveil_aube',
@@ -118,6 +124,17 @@ end
 
 function meteo.CartePromontoire()
   return cartes_promontoire[meteo.Moment()] or 'falaise_promontoire_jour'
+end
+
+function meteo.CarteMarcheNoir()
+  -- La première arrivée au marché noir est scénarisée au crépuscule
+  -- (voir destiny.marche_noir_scene.moment_actuel) : tant que l'intro est
+  -- en cours, c'est toujours la variante crépuscule qui est visée.
+  local d = SV ~= nil and SV.Destiny or nil
+  if d ~= nil and d.MarcheNoirIntroEnCours == true then
+    return 'reverie_marche_noir_crepuscule'
+  end
+  return cartes_marche_noir[meteo.Moment()] or 'reverie_marche_noir_jour'
 end
 
 function meteo.CarteReveil()
