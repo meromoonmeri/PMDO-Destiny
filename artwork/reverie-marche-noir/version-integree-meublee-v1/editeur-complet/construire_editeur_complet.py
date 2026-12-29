@@ -1173,22 +1173,22 @@ def copy_existing_assets():
 
 
 def generer_eau_bassins():
-    """Eau des bassins : l'eau est RETIRÉE du fond de map et remplacée par
-    son propre calque, composé tuile par tuile (8x8 natives, aucun
-    rééchantillonnage) à partir de l'animation native de la source du dojo
-    Kingambit (kingambit_dojo_source_eau.png, 5 frames x 150 ms, assemblée
-    des cellules multi-frames du ground dojo_kingambit_sanctuaire).
+    """Eau des bassins : l'ancienne eau statique est d'abord retirée du fond
+    de map via un MASQUE (bleu franc dilaté de 3 px, pour emporter aussi le
+    contour sombre/reflets de l'eau d'origine), puis la texture et le design
+    de la source du dojo Kingambit sont récupérés par ÉCHANTILLONNAGE de ses
+    tuiles natives 8x8 (aucun rééchantillonnage, aucun pixel interpolé) et
+    replacés sur le layout des deux bassins sur un calque séparé.
 
     - Fond sans eau : assets/maps/reverie_marche_noir_<amb>_sans-eau.png
-      (masque d'eau de la map validée comblé par diffusion des pixels de
-      roche/sol voisins ; le calque eau le recouvre ensuite exactement).
+      (masque dilaté comblé par diffusion des pixels de roche voisins).
     - Calque eau : assets/maps/calque_eau_kingambit_<amb>.png (APNG
-      transparent pleine map). Chaque cellule 8x8 de nos deux bassins
-      (chute + pool, silhouette exacte de la map validée) reçoit une tuile
-      native de la source Kingambit choisie selon sa région (filet pour la
-      chute, bassin tourbillonnant pour le pool), les 5 frames restant
-      synchronisées comme dans le dojo. Teinte par ambiance = gains
-      canoniques appliqués au calque seul.
+      transparent pleine map, silhouette = masque dilaté de 1 px). Chaque
+      cellule 8x8 échantillonne la tuile Kingambit de la même région
+      (filet pour la chute, bassin tourbillonnant pour le pool ;
+      kingambit_dojo_source_eau.png, 5 frames x 150 ms du ground
+      dojo_kingambit_sanctuaire), frames synchronisées comme dans le dojo.
+      Teinte par ambiance = gains canoniques appliqués au calque seul.
     Retourne les boîtes px des deux bassins (pour le JSON de l'éditeur)."""
     amb_src = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
     src_path = ASSETS / "mobilier" / "dojo-kingambit" / "kingambit_dojo_source_eau.png"
@@ -1220,6 +1220,24 @@ def generer_eau_bassins():
         bassins.append((int(xs.min()) + x0, int(ys.min()),
                         int(xs.max()) + x0, int(ys.max())))
     assert bassins == [(216, 25, 272, 130), (417, 24, 473, 130)], bassins
+
+    def dilate(m, it):
+        for _ in range(it):
+            m = (m | np.roll(m, 1, 0) | np.roll(m, -1, 0)
+                 | np.roll(m, 1, 1) | np.roll(m, -1, 1))
+        return m
+
+    # Retrait de l'ancienne eau : masque dilaté de 3 px (bleu + contour).
+    # Calque échantillonné : silhouette dilatée de 1 px seulement, pour
+    # recouvrir le contour sombre sans déborder sur le rebord de roche.
+    mask_remove = dilate(mask, 3)
+    mask_water = dilate(mask, 1)
+    bassins_water = []
+    for x0, x1 in ((0, W // 2), (W // 2, W)):
+        ys, xs = np.where(mask_water[:, x0:x1])
+        bassins_water.append((int(xs.min()) + x0, int(ys.min()),
+                              int(xs.max()) + x0, int(ys.max())))
+    assert bassins_water == [(215, 24, 273, 131), (416, 23, 474, 131)], bassins_water
 
     def blue_cell(arr):
         return (arr[:, :, 2] > arr[:, :, 0] + 15) & (arr[:, :, 2] >= arr[:, :, 1] - 20) & (arr[:, :, 3] > 127)
@@ -1271,10 +1289,10 @@ def generer_eau_bassins():
 
     yy = np.arange(H)
 
-    def combler(arr):
-        """Fond sans eau : diffusion des pixels connus dans le masque d'eau."""
-        work = np.where((~mask)[..., None], arr.astype(np.float32), 0.0)
-        kn = ~mask
+    def combler(arr, fill_mask):
+        """Fond sans eau : diffusion des pixels connus dans le masque donné."""
+        work = np.where((~fill_mask)[..., None], arr.astype(np.float32), 0.0)
+        kn = ~fill_mask
         for _ in range(90):
             if kn.all():
                 break
@@ -1293,15 +1311,15 @@ def generer_eau_bassins():
     layers = []
     for f in range(n_src):
         layer = np.zeros((H, W, 4), np.uint8)
-        for (bx0, by0, bx1, by1) in bassins:
+        for (bx0, by0, bx1, by1) in bassins_water:
             cx0, cy0 = bx0 // 8, by0 // 8
             cx1, cy1 = bx1 // 8, by1 // 8
-            widths = mask[by0:by1 + 1, bx0:bx1 + 1].sum(axis=1)
+            widths = mask_water[by0:by1 + 1, bx0:bx1 + 1].sum(axis=1)
             pool_rows = np.where(widths >= 24)[0]
             pool_top_cell = cy0 + (int(pool_rows.min()) // 8 if len(pool_rows) else (by1 - by0) - 24)
             for cy in range(cy0, cy1 + 1):
                 for cx in range(cx0, cx1 + 1):
-                    cm = mask[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8]
+                    cm = mask_water[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8]
                     if not cm.any():
                         continue
                     tys, txs = np.where(cm)
@@ -1339,10 +1357,11 @@ def generer_eau_bassins():
         stale.unlink()
     for stale_name in ("tilesheet_eau_bassins.png", "apercu_bassin_tilesheet.png"):
         (HERE.parent / stale_name).unlink(missing_ok=True)
+    shutil.rmtree(ASSETS / "eau-generee", ignore_errors=True)  # essais générés abandonnés : texture Kingambit échantillonnée
 
     for amb, g in AMBIANCE_GAINS.items():
         base = Image.open(amb_src / f"reverie_marche_noir_{amb}.png").convert("RGBA")
-        combler(np.asarray(base)).save(ASSETS / "maps" / f"reverie_marche_noir_{amb}_sans-eau.png", optimize=True)
+        combler(np.asarray(base), mask_remove).save(ASSETS / "maps" / f"reverie_marche_noir_{amb}_sans-eau.png", optimize=True)
         base.close()
         frames = [Image.fromarray(_teinte_array(lay.astype(np.float32), g).astype(np.uint8), "RGBA")
                   for lay in layers]

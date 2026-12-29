@@ -176,25 +176,29 @@ exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
 
 ## Eau animée, teintes d'ambiance, pose par-dessus
 
-- **Eau = calque séparé, animation native Kingambit** : l'eau est
-  **retirée du fond de map** (`assets/maps/reverie_marche_noir_<ambiance>_sans-eau.png`,
-  masque d'eau comblé par diffusion des pixels de roche voisins) puis
-  **replacée sur son propre calque** (`assets/maps/calque_eau_kingambit_<ambiance>.png`,
-  APNG transparent pleine map, **5 frames × 150 ms**), affiché entre le
-  calque `sol` et les `objets` (export PNG idem ; le JSON exporte
-  `map.eau` avec les boîtes px des deux bassins). Le calque est composé
-  **tuile par tuile (8×8 natives, aucun rééchantillonnage)** à partir de
-  l'animation de la **source du dojo Kingambit**
+- **Eau = calque séparé, texture Kingambit échantillonnée** : avant tout
+  placement, l'ancienne eau statique est **retirée du fond de map via un
+  masque** (bleu franc de la map validée **dilaté de 3 px** — il emporte
+  aussi contours sombres et reflets de l'eau d'origine — comblé par
+  diffusion des pixels de roche voisins :
+  `assets/maps/reverie_marche_noir_<ambiance>_sans-eau.png`, 0 px bleu
+  résiduel dans le masque, vérifié ×4 ambiances). La texture et le design
+  de l'eau sont ensuite **récupérés par échantillonnage des tuiles
+  natives 8×8 de la source du dojo Kingambit**
   (`kingambit_dojo_source_eau`, cellules multi-frames du ground
-  `dojo_kingambit_sanctuaire`) : chaque cellule de nos bassins (silhouette
-  exacte de la map validée) reçoit la tuile de la même région — filet pour
-  la chute, bassin tourbillonnant pour le pool — frames synchronisées
-  comme dans le dojo, boucle parfaite. Vérifié : calque couvrant 2734/2734
-  px du masque d'eau, 0 px hors masque, sur les 4 ambiances (teinte =
-  gains canoniques appliqués au calque seul). Aperçu animé zoomé :
-  `version-integree-meublee-v1/apercu_bassins_kingambit.png`. (Les
-  générations précédentes — APNG fond complet et banques procédurales —
-  sont supprimées par le builder.)
+  `dojo_kingambit_sanctuaire`, aucun rééchantillonnage) et replacés sur
+  le layout des bassins, sur **leur propre calque**
+  (`assets/maps/calque_eau_kingambit_<ambiance>.png`, APNG transparent
+  pleine map, **5 frames × 150 ms synchronisées** comme dans le dojo),
+  affiché entre `sol` et `objets` (export PNG idem ; le JSON exporte
+  `map.eau` avec les boîtes px des deux bassins). Chaque cellule de la
+  silhouette (masque dilaté de 1 px) échantillonne la tuile de sa région
+  — filet pour la chute, bassin tourbillonnant pour le pool. Vérifié :
+  calque couvrant 3360/3360 px de la silhouette, 0 px hors silhouette,
+  ×4 ambiances (teinte = gains canoniques appliqués au calque seul).
+  Aperçu animé zoomé : `version-integree-meublee-v1/apercu_bassins_kingambit.png`.
+  (Les générations précédentes — APNG fond complet, banques procédurales
+  et essais générés — sont supprimées par le builder.)
 - **Teintes canoniques** : les filtres CSS approximatifs d'origine sont
   désactivés. Chaque pièce existe en variantes pré-teintées
   `assets/amb/<ambiance>/…`, calculées avec les multiplicateurs RVB
