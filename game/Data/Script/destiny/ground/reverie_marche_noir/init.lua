@@ -210,7 +210,7 @@ local function premiere_arrivee(map)
     end
 
     plan(472, 212, 110)
-    deplacer({464, 208}, {504, 208}, {456, 216})
+    deplacer({456, 208}, {504, 208}, {456, 232})
     face(mimi)
     regarder(mimi, partenaire)
     dire(mimi, 'Normal', 'Psst. Vous avez déjà l’air perdus.', 16)

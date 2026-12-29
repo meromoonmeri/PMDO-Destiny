@@ -17,11 +17,15 @@ local function libre(map, blocs, x, y)
 end
 
 local function visible(map, blocs, a, b)
-  local n = math.max(1, math.ceil(math.max(math.abs(b[1] - a[1]), math.abs(b[2] - a[2])) / 2))
+  -- Un pas par pixel, arrondi des deux côtés : aucun coin n'est rogné.
+  local n = math.max(1, math.ceil(math.max(math.abs(b[1] - a[1]), math.abs(b[2] - a[2]))))
   for i = 0, n do
-    local x = math.floor(a[1] + (b[1] - a[1]) * i / n + 0.5)
-    local y = math.floor(a[2] + (b[2] - a[2]) * i / n + 0.5)
-    if not libre(map, blocs, x, y) then return false end
+    local x = a[1] + (b[1] - a[1]) * i / n
+    local y = a[2] + (b[2] - a[2]) * i / n
+    if not (libre(map, blocs, math.floor(x), math.floor(y))
+      and libre(map, blocs, math.ceil(x), math.ceil(y))
+      and libre(map, blocs, math.floor(x), math.ceil(y))
+      and libre(map, blocs, math.ceil(x), math.floor(y))) then return false end
   end
   return true
 end
