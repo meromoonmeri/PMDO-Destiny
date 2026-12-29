@@ -131,7 +131,7 @@ function S.make(k,defs)
  -- à travers les étals), et les fait visiter en file indienne pendant
  -- qu'Ectoplasma reste à son comptoir. Mise en scène alignée sur le guide
  -- Palika et les scènes validées : mouvements parallèles désynchronisés
- -- de 6 frames, caméra panoramique à vitesse constante (horizontale
+ -- de 6 frames (jamais multiples de 4), caméra panoramique à vitesse constante (horizontale
  -- d'abord), pauses courtes de 10 à 30 frames, gestes d'arrière-plan
  -- (guet, Gloupti, Farfuret, Roublenard, Scorvol) au moment où le groupe
  -- les remarque. Aucun téléport pendant l'action, aucune collision
@@ -269,21 +269,21 @@ function S.make(k,defs)
     cinematique.Respirer(14)
     executer_en_parallele({
       function()
-        marcher(corb, 208, 208, 1.25)
+        marcher(corb, 208, 208, 1.5)
         cinematique.TournerGroupe({{corb, Direction.Down, 0, 5}})
         GAME:WaitFrames(18)
         geste_bg(gloupti, Direction.Up, 0, 'happy')
         cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-        marcher(corb, 176, 208, 1.25)
-        marcher(corb, 176, 216, 1)
+        marcher(corb, 168, 208, 1.5)
+        marcher(corb, 168, 216, 1)
         cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
       end,
       function()
-        GAME:WaitFrames(10)
+        GAME:WaitFrames(6)
         cinematique.TournerGroupe({{partenaire, Direction.Right, 0, 4}})
       end,
       function()
-        GAME:WaitFrames(16)
+        GAME:WaitFrames(18)
         cinematique.TournerGroupe({{hero, Direction.Right, 0, 4}})
       end,
     })
@@ -329,8 +329,8 @@ function S.make(k,defs)
     executer_en_parallele({
       function() panoramique(272, 216, 1) end,
       function()
-        marcher(corb, 176, 208, 1.25)
-        marcher(corb, 288, 208, 1.25)
+        marcher(corb, 168, 208, 1.5)
+        marcher(corb, 288, 208, 1.5)
         cinematique.TournerGroupe({{corb, Direction.Right, 0, 4}})
       end,
       function()
@@ -340,7 +340,7 @@ function S.make(k,defs)
         cinematique.TournerGroupe({{partenaire, Direction.Right, 0, 4}})
       end,
       function()
-        GAME:WaitFrames(12)
+        GAME:WaitFrames(18)
         marcher(hero, 128, 208, 1)
         marcher(hero, 224, 208, 1)
         cinematique.TournerGroupe({{hero, Direction.Right, 0, 4}})
@@ -357,7 +357,7 @@ function S.make(k,defs)
     cinematique.TournerGroupe({
       {corb, Direction.Down, 0, 4},
       {partenaire, Direction.DownRight, 6, 4},
-      {hero, Direction.Down, 12, 4},
+      {hero, Direction.Down, 18, 4},
     })
     cinematique.Respirer(20)
     dire_marche(partenaire, hero, 'Surprised', 'Ces caisses sentent la baie...\net autre chose.')
@@ -370,7 +370,7 @@ function S.make(k,defs)
     cinematique.TournerGroupe({
       {corb, Direction.Right, 0, 4},
       {partenaire, Direction.Right, 6, 4},
-      {hero, Direction.Right, 12, 4},
+      {hero, Direction.Right, 18, 4},
     })
     executer_en_parallele({
       function() geste_bg(roublenard, Direction.Left, 0, 'happy') end,
@@ -416,7 +416,7 @@ function S.make(k,defs)
       function()
         GAME:WaitFrames(18)
         cinematique.TournerGroupe({{corb, Direction.Left, 0, 4}})
-        marcher(corb, 251, 208, 1.25)
+        marcher(corb, 251, 208, 1.5)
         cinematique.TournerGroupe({{corb, Direction.Down, 0, 4}})
       end,
     })
