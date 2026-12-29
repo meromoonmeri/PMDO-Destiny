@@ -176,29 +176,28 @@ exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
 
 ## Eau animée, teintes d'ambiance, pose par-dessus
 
-- **Eau = calque séparé, texture Kingambit échantillonnée** : avant tout
-  placement, l'ancienne eau statique est **retirée du fond de map via un
-  masque** (bleu franc de la map validée **dilaté de 3 px** — il emporte
-  aussi contours sombres et reflets de l'eau d'origine — comblé par
-  diffusion des pixels de roche voisins :
+- **Eau = calque séparé, animation native de l'ancienne map** : avant tout
+  placement, l'eau statique des maps validées est **retirée du fond via un
+  masque** (bleu franc **dilaté de 3 px** — il emporte aussi contours
+  sombres et reflets — comblé par diffusion des pixels de roche voisins :
   `assets/maps/reverie_marche_noir_<ambiance>_sans-eau.png`, 0 px bleu
-  résiduel dans le masque, vérifié ×4 ambiances). La texture et le design
-  de l'eau sont ensuite **récupérés par échantillonnage des tuiles
-  natives 8×8 de la source du dojo Kingambit**
-  (`kingambit_dojo_source_eau`, cellules multi-frames du ground
-  `dojo_kingambit_sanctuaire`, aucun rééchantillonnage) et replacés sur
-  le layout des bassins, sur **leur propre calque**
-  (`assets/maps/calque_eau_kingambit_<ambiance>.png`, APNG transparent
-  pleine map, **5 frames × 150 ms synchronisées** comme dans le dojo),
-  affiché entre `sol` et `objets` (export PNG idem ; le JSON exporte
-  `map.eau` avec les boîtes px des deux bassins). Chaque cellule de la
-  silhouette (masque dilaté de 1 px) échantillonne la tuile de sa région
-  — filet pour la chute, bassin tourbillonnant pour le pool. Vérifié :
-  calque couvrant 3360/3360 px de la silhouette, 0 px hors silhouette,
-  ×4 ambiances (teinte = gains canoniques appliqués au calque seul).
-  Aperçu animé zoomé : `version-integree-meublee-v1/apercu_bassins_kingambit.png`.
-  (Les générations précédentes — APNG fond complet, banques procédurales
-  et essais générés — sont supprimées par le builder.)
+  résiduel dans le masque, vérifié ×4 ambiances). L'animation des bassins
+  est ensuite celle du **calque Eau natif de l'ancienne map du Marché noir**
+  (ground `reverie_marche_noir`, banque `Destiny_reverie_marche_noir` :
+  **5 frames × 150 ms**, rendu cellule par cellule comme le moteur, aucun
+  rééchantillonnage). Vérifié par hash : ces frames sont **identiques au
+  pixel près entre les tags v0.9.6, v0.9.7 et HEAD**, et leurs cellules
+  (x27–34 / x52–59) tombent exactement sur nos deux bassins. Le calque
+  (`assets/maps/calque_eau_<ambiance>.png`, APNG transparent pleine map,
+  teinte = gains canoniques appliqués au calque seul) s'affiche entre
+  `sol` et `objets` (export PNG idem ; le JSON exporte `map.eau` avec les
+  boîtes px des deux bassins). Vérifié : canaux alpha du calque identiques
+  à ceux de l'ancien calque Eau, frame par frame. Aperçu animé zoomé :
+  `version-integree-meublee-v1/apercu_bassins_ancienne_eau.png`. (Les
+  générations précédentes — APNG fond complet, banques procédurales,
+  échantillonnage Kingambit et essais générés — sont supprimées par le
+  builder ; la pièce catalogue `kingambit_dojo_source_eau` reste un meuble
+  plaçable ordinaire.)
 - **Teintes canoniques** : les filtres CSS approximatifs d'origine sont
   désactivés. Chaque pièce existe en variantes pré-teintées
   `assets/amb/<ambiance>/…`, calculées avec les multiplicateurs RVB

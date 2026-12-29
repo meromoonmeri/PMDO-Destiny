@@ -982,7 +982,7 @@ def build_html(catalogue, layout, eau_bassins=None):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est un <b>calque séparé</b> (« eau », entre le sol et les objets) : le fond de map est <b>sans eau</b> et l'animation est celle de la <b>source du dojo Kingambit</b> (tuiles 8×8 natives, 5 frames × 150 ms), calée sur les deux bassins de la salle. Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est un <b>calque séparé</b> (« eau », entre le sol et les objets) : le fond de map est <b>sans eau</b> et l'animation est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), calée sur les deux bassins de la salle. Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -1081,7 +1081,7 @@ function renderItems(){'''
         label="btnDup extra")
 
     new_json = '''$("btnJSON").onclick=()=>{
-  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_kingambit_${ambiance}.png`,animation:"native source dojo Kingambit (tuiles 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.png`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
   setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
 };'''
@@ -1089,7 +1089,7 @@ function renderItems(){'''
     assert n == 1, "patch btnJSON"
 
     rep('  cx.filter="none";',
-        '  if(!_eauDone){ cx.drawImage(await loadImg(`assets/maps/calque_eau_kingambit_${ambiance}.png`),0,0); _eauDone=true; } // aucun objet au-dessus du sol : calque eau en dernier\n'
+        '  if(!_eauDone){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.png`),0,0); _eauDone=true; } // aucun objet au-dessus du sol : calque eau en dernier\n'
         '  cx.filter="none";\n'
         '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }',
         label="png collisions")
@@ -1119,12 +1119,12 @@ function renderItems(){'''
         '  #mapImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}\n'
         '  #waterImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;user-select:none;-webkit-user-drag:none}', label="CSS waterImg")
     rep('<div id="stage"><img id="mapImg" alt="Map du Marché noir">',
-        '<div id="stage"><img id="mapImg" alt="Map du Marché noir"><img id="waterImg" alt="Calque eau animée (source du dojo Kingambit)">', label="stage waterImg")
+        '<div id="stage"><img id="mapImg" alt="Map du Marché noir"><img id="waterImg" alt="Calque eau animée (ancienne map du Marché noir)">', label="stage waterImg")
     rep('const stage=$("stage"),mapImg=$("mapImg"),',
         'const stage=$("stage"),mapImg=$("mapImg"),waterImg=$("waterImg"),', label="const waterImg")
     rep('mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}.png`;',
         'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`; // fond sans eau\n'
-        '  waterImg.src=`assets/maps/calque_eau_kingambit_${ambiance}.png`; // calque eau séparé : animation native Kingambit (5x150 ms)', label="map sans eau + calque eau")
+        '  waterImg.src=`assets/maps/calque_eau_${ambiance}.png`; // calque eau séparé : Eau natif ancienne map Marché noir (5x150 ms)', label="map sans eau + calque eau")
     rep('  $("count").textContent=items.length;',
         '  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length; // calque eau : au-dessus du sol, sous les objets\n'
         '  $("count").textContent=items.length;', label="waterImg zIndex")
@@ -1133,7 +1133,7 @@ function renderItems(){'''
     rep('  for(const it of drawOrder()){\n    const im=await loadImg(DEFS[it.id].src);',
         '  let _eauDone=false;\n'
         '  for(const it of drawOrder()){\n'
-        '    if(!_eauDone&&layerOf(it)>0){ cx.drawImage(await loadImg(`assets/maps/calque_eau_kingambit_${ambiance}.png`),0,0); _eauDone=true; } // calque eau entre sol et objets\n'
+        '    if(!_eauDone&&layerOf(it)>0){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.png`),0,0); _eauDone=true; } // calque eau entre sol et objets\n'
         '    const im=await loadImg(DEFS[it.id].src);', label="PNG calque eau")
     rep('el.innerHTML=`<img src="${d.src}"',
         'el.innerHTML=`<img src="${srcAmb(d)}"', label="renderItems srcAmb")
@@ -1175,35 +1175,22 @@ def copy_existing_assets():
 def generer_eau_bassins():
     """Eau des bassins : l'ancienne eau statique est d'abord retirée du fond
     de map via un MASQUE (bleu franc dilaté de 3 px, pour emporter aussi le
-    contour sombre/reflets de l'eau d'origine), puis la texture et le design
-    de la source du dojo Kingambit sont récupérés par ÉCHANTILLONNAGE de ses
-    tuiles natives 8x8 (aucun rééchantillonnage, aucun pixel interpolé) et
-    replacés sur le layout des deux bassins sur un calque séparé.
+    contour sombre/reflets de l'eau d'origine), puis l'animation des bassins
+    est récupérée telle quelle sur le calque Eau NATIF de l'ancienne map du
+    Marché noir (ground reverie_marche_noir, banque
+    Destiny_reverie_marche_noir — frames vérifiées identiques au pixel près
+    entre les tags v0.9.6, v0.9.7 et HEAD). Ses cellules 8x8 tombent
+    exactement sur nos deux bassins (x27-34 et x52-59, 5 frames x 150 ms) :
+    aucun échantillonnage ni rééchantillonnage, le calque est rendu cellule
+    par cellule comme le moteur.
 
     - Fond sans eau : assets/maps/reverie_marche_noir_<amb>_sans-eau.png
       (masque dilaté comblé par diffusion des pixels de roche voisins).
-    - Calque eau : assets/maps/calque_eau_kingambit_<amb>.png (APNG
-      transparent pleine map, silhouette = masque dilaté de 1 px). Chaque
-      cellule 8x8 échantillonne la tuile Kingambit de la même région
-      (filet pour la chute, bassin tourbillonnant pour le pool ;
-      kingambit_dojo_source_eau.png, 5 frames x 150 ms du ground
-      dojo_kingambit_sanctuaire), frames synchronisées comme dans le dojo.
-      Teinte par ambiance = gains canoniques appliqués au calque seul.
+    - Calque eau : assets/maps/calque_eau_<amb>.png (APNG transparent pleine
+      map = le calque Eau de l'ancienne map, teinté par ambiance avec les
+      gains canoniques appliqués au calque seul).
     Retourne les boîtes px des deux bassins (pour le JSON de l'éditeur)."""
     amb_src = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
-    src_path = ASSETS / "mobilier" / "dojo-kingambit" / "kingambit_dojo_source_eau.png"
-    assert src_path.is_file(), f"source Kingambit absente: {src_path} (lancer kingambit_dojo_entries avant)"
-    sim = Image.open(src_path)
-    n_src = getattr(sim, "n_frames", 1)
-    assert n_src == 5 and sim.size == (48, 88), f"source inattendue: {sim.size}, {n_src} frames"
-    S = []
-    for i in range(n_src):
-        sim.seek(i)
-        S.append(np.asarray(sim.convert("RGBA")).astype(int))
-    S = np.stack(S)
-    dur_ms = int(sim.info.get("duration", 150))
-    sim.close()
-
     jour = Image.open(amb_src / "reverie_marche_noir_jour.png").convert("RGBA")
     W, H = jour.size
     a = np.asarray(jour).astype(int)
@@ -1213,7 +1200,6 @@ def generer_eau_bassins():
     mask = (B > R + 22) & (B >= G - 8) & (R < 165) & (AL > 127) & ~win
     mask[int(0.45 * H):, :] = False
 
-    # Deux bassins = composantes des moitiés gauche/droite de la map.
     bassins = []
     for x0, x1 in ((0, W // 2), (W // 2, W)):
         ys, xs = np.where(mask[:, x0:x1])
@@ -1227,67 +1213,49 @@ def generer_eau_bassins():
                  | np.roll(m, 1, 1) | np.roll(m, -1, 1))
         return m
 
-    # Retrait de l'ancienne eau : masque dilaté de 3 px (bleu + contour).
-    # Calque échantillonné : silhouette dilatée de 1 px seulement, pour
-    # recouvrir le contour sombre sans déborder sur le rebord de roche.
     mask_remove = dilate(mask, 3)
-    mask_water = dilate(mask, 1)
-    bassins_water = []
-    for x0, x1 in ((0, W // 2), (W // 2, W)):
-        ys, xs = np.where(mask_water[:, x0:x1])
-        bassins_water.append((int(xs.min()) + x0, int(ys.min()),
-                              int(xs.max()) + x0, int(ys.max())))
-    assert bassins_water == [(215, 24, 273, 131), (416, 23, 474, 131)], bassins_water
 
-    def blue_cell(arr):
-        return (arr[:, :, 2] > arr[:, :, 0] + 15) & (arr[:, :, 2] >= arr[:, :, 1] - 20) & (arr[:, :, 3] > 127)
-
-    def filled_tile(f, sx, sy):
-        """Tuile native 8x8 : seuls les pixels d'eau (B>=R-12) sont gardés,
-        les autres (roche de la source) sont comblés par le pixel d'eau le
-        plus proche dans la tuile — aucun pixel n'est interpolé ni déplacé
-        hors de sa tuile (décalage horizontal local seulement, voir plus bas)."""
-        t = S[f, sy * 8:(sy + 1) * 8, sx * 8:(sx + 1) * 8].copy()
-        keep = (t[:, :, 3] > 127) & (t[:, :, 2] >= t[:, :, 0] - 12)
-        if not keep.any():
-            keep = t[:, :, 3] > 127
-        out, known = t.copy(), keep.copy()
-        for _ in range(8):
-            if known.all():
-                break
-            nxt, nk = out.copy(), known.copy()
-            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                sh = np.roll(known, (dy, dx), axis=(0, 1))
-                shp = np.roll(out, (dy, dx), axis=(0, 1))
-                take = sh & ~known
-                nxt[take] = shp[take]
-                nk |= take
-            out, known = nxt, nk
-        out[:, :, 3] = 255
-        return out
-
-    tiles = {(f, sx, sy): filled_tile(f, sx, sy)
-             for f in range(n_src) for sy in range(11) for sx in range(6)}
-    cents = {}
-    for sy in range(11):
-        for sx in range(6):
-            bm = blue_cell(S[0, sy * 8:(sy + 1) * 8, sx * 8:(sx + 1) * 8])
-            ys, xs = np.where(bm)
-            cents[(sx, sy)] = (float(xs.mean()), int(len(xs))) if len(xs) else (3.5, 0)
-
-    def shifted(tile, dx):
-        if dx == 0:
-            return tile
-        out = np.zeros_like(tile)
-        if dx > 0:
-            out[:, dx:] = tile[:, :8 - dx]
-            out[:, :dx] = out[:, dx:dx + 1]
-        else:
-            out[:, :8 + dx] = tile[:, -dx:]
-            out[:, 8 + dx:] = out[:, 7 + dx:8 + dx]
-        return out
-
-    yy = np.arange(H)
+    # --- Calque Eau natif de l'ancienne map (rendu cellule par cellule) ---
+    batch = Batch(ROOT)
+    try:
+        ground = json.loads(read_repo(
+            batch, "game/Data/Ground/reverie_marche_noir.rsground").decode("utf-8-sig"))["Object"]
+        raw = read_repo(batch, "game/Content/Tile/Destiny_reverie_marche_noir.tile")
+    finally:
+        batch.close()
+    tsize, nb = struct.unpack_from("<ii", raw, 0)
+    bank = {}
+    for i in range(nb):
+        tx, ty, off = struct.unpack_from("<iiq", raw, 8 + 16 * i)
+        ln = struct.unpack_from("<q", raw, off)[0]
+        bank.setdefault((tx, ty), Image.open(io.BytesIO(raw[off + 8:off + 8 + ln])).convert("RGBA"))
+    cell = int(ground.get("TexSize") or 1) * 8
+    eau_layer = next(l for l in ground["Layers"] if l.get("Name") == "Eau")
+    tiles = eau_layer["Tiles"]
+    assert (len(tiles) * cell, len(tiles[0]) * cell) == (W, H), (len(tiles), len(tiles[0]), cell)
+    n_frames, frame_length = 1, 9
+    for col in tiles:
+        for c in col:
+            for sub in c.get("Layers") or []:
+                frs = sub.get("Frames") or []
+                n_frames = max(n_frames, len(frs))
+                if frs:
+                    frame_length = int(sub.get("FrameLength", frame_length))
+    dur_ms = max(1, round(frame_length * 1000 / 60))
+    layers = []
+    for f in range(n_frames):
+        canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for x, col in enumerate(tiles):
+            for y, c in enumerate(col):
+                for sub in c.get("Layers") or []:
+                    frs = sub.get("Frames") or []
+                    if not frs:
+                        continue
+                    fr = frs[f % len(frs)]
+                    t = bank.get((int(fr["TexLoc"]["X"]), int(fr["TexLoc"]["Y"])))
+                    if t is not None:
+                        canvas.paste(t, (x * cell, y * cell), t)
+        layers.append(np.asarray(canvas))
 
     def combler(arr, fill_mask):
         """Fond sans eau : diffusion des pixels connus dans le masque donné."""
@@ -1308,64 +1276,26 @@ def generer_eau_bassins():
             kn |= new
         return Image.fromarray(np.clip(np.rint(work), 0, 255).astype(np.uint8), "RGBA")
 
-    layers = []
-    for f in range(n_src):
-        layer = np.zeros((H, W, 4), np.uint8)
-        for (bx0, by0, bx1, by1) in bassins_water:
-            cx0, cy0 = bx0 // 8, by0 // 8
-            cx1, cy1 = bx1 // 8, by1 // 8
-            widths = mask_water[by0:by1 + 1, bx0:bx1 + 1].sum(axis=1)
-            pool_rows = np.where(widths >= 24)[0]
-            pool_top_cell = cy0 + (int(pool_rows.min()) // 8 if len(pool_rows) else (by1 - by0) - 24)
-            for cy in range(cy0, cy1 + 1):
-                for cx in range(cx0, cx1 + 1):
-                    cm = mask_water[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8]
-                    if not cm.any():
-                        continue
-                    tys, txs = np.where(cm)
-                    tcx = float(txs.mean())
-                    if cy < pool_top_cell:
-                        rel = (cy - cy0) / max(1, pool_top_cell - cy0)
-                        sy = int(min(7, rel * 8))
-                        best = None
-                        for sx in range(3):
-                            scx, cnt = cents[(sx, sy)]
-                            if not cnt:
-                                continue
-                            dx = max(-4, min(4, int(round(tcx - scx))))
-                            score = abs(scx + dx - tcx) + (0 if cnt >= 16 else 2)
-                            if best is None or score < best[0]:
-                                best = (score, sx, dx)
-                        sx, dx = (best[1], best[2]) if best else (1, 0)
-                    else:
-                        rx = (cx - cx0) / max(1, cx1 - cx0)
-                        ry = (cy - pool_top_cell) / max(1, cy1 - pool_top_cell)
-                        sx, sy = 2 + min(3, int(rx * 4)), 7 + min(3, int(ry * 4))
-                        scx, cnt = cents[(sx, sy)]
-                        dx = max(-3, min(3, int(round(tcx - scx)))) if cnt else 0
-                    tile = shifted(tiles[(f, sx, sy)], dx)
-                    sub = layer[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8]
-                    sub[cm] = tile[cm]
-                    layer[cy * 8:(cy + 1) * 8, cx * 8:(cx + 1) * 8] = sub
-        layers.append(layer)
-
-    # Nettoyage des anciennes générations (APNG fond complet + banques
-    # procédurales) pour ne pas servir un mélange de deux systèmes d'eau.
+    # Nettoyage des générations précédentes (échantillonnage Kingambit,
+    # APNG fond complet, banques procédurales, essais générés).
     for stale in (ASSETS / "maps").glob("*_eau-animee.png"):
+        stale.unlink()
+    for stale in (ASSETS / "maps").glob("calque_eau_kingambit_*.png"):
         stale.unlink()
     for stale in HERE.parent.glob("tilesheet_eau_bassins*.tile"):
         stale.unlink()
     for stale_name in ("tilesheet_eau_bassins.png", "apercu_bassin_tilesheet.png"):
         (HERE.parent / stale_name).unlink(missing_ok=True)
-    shutil.rmtree(ASSETS / "eau-generee", ignore_errors=True)  # essais générés abandonnés : texture Kingambit échantillonnée
+    shutil.rmtree(ASSETS / "eau-generee", ignore_errors=True)
 
     for amb, g in AMBIANCE_GAINS.items():
         base = Image.open(amb_src / f"reverie_marche_noir_{amb}.png").convert("RGBA")
-        combler(np.asarray(base), mask_remove).save(ASSETS / "maps" / f"reverie_marche_noir_{amb}_sans-eau.png", optimize=True)
+        combler(np.asarray(base), mask_remove).save(
+            ASSETS / "maps" / f"reverie_marche_noir_{amb}_sans-eau.png", optimize=True)
         base.close()
         frames = [Image.fromarray(_teinte_array(lay.astype(np.float32), g).astype(np.uint8), "RGBA")
                   for lay in layers]
-        frames[0].save(ASSETS / "maps" / f"calque_eau_kingambit_{amb}.png", format="PNG",
+        frames[0].save(ASSETS / "maps" / f"calque_eau_{amb}.png", format="PNG",
                        save_all=True, append_images=frames[1:], duration=dur_ms, loop=0,
                        optimize=True)
     return [{"x": bx0, "y": by0, "largeur": bx1 - bx0 + 1, "hauteur": by1 - by0 + 1}
@@ -1474,8 +1404,8 @@ def main():
     catalogue += autres
     catalogue += poke
 
-    # Eau : générée APRÈS kingambit_dojo_entries (elle compose ses tuiles
-    # natives) — fond sans eau + calque eau Kingambit séparé par ambiance.
+    # Eau : fond sans eau (masque dilaté) + calque Eau natif de l'ancienne map
+    # du Marché noir, rendu cellule par cellule, par ambiance.
     eau_bassins = generer_eau_bassins()
 
     ids = [e["id"] for e in catalogue]
