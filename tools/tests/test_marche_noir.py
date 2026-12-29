@@ -24,6 +24,20 @@ MOODS = ('jour', 'aube', 'crepuscule', 'nuit')
 CADENCE = {'jour': 9, 'aube': 9, 'crepuscule': 3, 'nuit': 3}
 
 
+# Rectangles (px) des stands reconstruits en Mission 3 : les bustes et
+# comptoirs peints dans les tuiles y ont été remplacés par le fond de
+# grotte ; les objets .dir posés par-dessus ne font pas partie du rendu
+# de tuiles comparé aux previews sources.
+STALL_RECTS_PX = ((88, 64, 224, 192), (280, 48, 400, 168), (464, 64, 624, 192))
+
+
+def mask_stalls(image):
+    image = image.copy()
+    for x0, y0, x1, y1 in STALL_RECTS_PX:
+        image.paste(Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0)), (x0, y0))
+    return image
+
+
 def render_mood(ground_obj: dict, mood: str, tick: int = 0):
     copy_obj = copy.deepcopy(ground_obj)
     layer_index = MOODS.index(mood)
@@ -64,12 +78,12 @@ def test_market_runtime_four_ambiences_and_walkability() -> None:
         expected0 = source.convert('RGBA').copy()
         rendered0, orphans = render_mood(ground, mood, 0)
         assert orphans == 0, f'tuile manquante pour {mood}'
-        assert ImageChops.difference(rendered0.convert('RGBA'), expected0).getbbox() is None, f'rendu {mood} différent du preview'
+        assert ImageChops.difference(mask_stalls(rendered0.convert('RGBA')), mask_stalls(expected0)).getbbox() is None, f'rendu {mood} différent du preview'
         source.seek(1)
         expected1 = source.convert('RGBA').copy()
         rendered1, orphans = render_mood(ground, mood, CADENCE[mood] * 120)
         assert orphans == 0
-        assert ImageChops.difference(rendered1.convert('RGBA'), expected1).getbbox() is None, f'animation {mood} différente du preview'
+        assert ImageChops.difference(mask_stalls(rendered1.convert('RGBA')), mask_stalls(expected1)).getbbox() is None, f'animation {mood} différente du preview'
 
     # Vérifie que les espaces transparents autour de la salle ne deviennent
     # jamais des cases franchissables.
@@ -133,17 +147,20 @@ def test_market_runtime_four_ambiences_and_walkability() -> None:
         return not any(x < bx + bw and x + 16 > bx and y < by + bh and y + 16 > by
                        for bx, by, bw, bh in blocks)
 
-    # Les trois vendeurs sont placés côté visiteurs, immédiatement au sud de
-    # leur comptoir, tournés vers l’allée et sur des cases réellement libres.
-    marchands = {name: ((152, 176), (328, 160), (504, 176))[i]
+    # Mission 3 : les trois marchands sont masqués derrière leur buste
+    # (objet indépendant, sur tapis, derrière le comptoir PMU) ; leur
+    # MapChar reste l'acteur des dialogues. Le joueur interagit depuis
+    # la case libre au sud du comptoir.
+    marchands = {name: ((152, 136), (328, 112), (528, 136))[i]
                  for i, name in enumerate(('Ectoplasma', 'Corboss', 'Mimiqui'))}
+    interactions = {'Ectoplasma': (152, 192), 'Corboss': (328, 176), 'Mimiqui': (528, 192)}
     for name, expected in marchands.items():
         merchant = next(c for c in entities['MapChars'] if c['EntName'] == name)
         position = merchant['serializationLoc']
         assert (position['X'], position['Y']) == expected
-        assert merchant['serializationDir'] == 0, f'{name} ne fait pas face aux visiteurs'
-        assert free(position['X'], position['Y']), f'{name} est dans le comptoir / une case bloquée'
-        assert free(position['X'], position['Y'] + 16), f'case d’interaction inaccessible devant {name}'
+        assert merchant['serializationDir'] == 0, f'{name} doit regarder vers le sud (comptoir)'
+        assert not free(position['X'], position['Y']), f'{name} devrait être en zone bloquée derrière son comptoir'
+        assert free(*interactions[name]), f'case d’interaction inaccessible devant le comptoir de {name}'
 
     markers = {m['EntName']: m for m in entities['Markers']}
     start = (markers['entrance']['Collider']['X'], markers['entrance']['Collider']['Y'])
@@ -187,6 +204,11 @@ def test_market_runtime_four_ambiences_and_walkability() -> None:
     assert guide['serializationLoc'] == {'X': 344, 'Y': 352} and free(344, 352), 'Crocorible doit accueillir le groupe près de l’entrée'
     assert (344, 352) in depuis_sud, 'Crocorible doit être accessible depuis l’entrée sud'
     for character in entities['MapChars']:
+        # Mission 3 : les trois marchands sont derrière leur comptoir
+        # (zone bloquée, interaction au toucher du comptoir) ; les autres
+        # habitants doivent rester joignables depuis l'allée.
+        if character['EntName'] in ('Ectoplasma', 'Corboss', 'Mimiqui'):
+            continue
         npc = character['serializationLoc']
         close = any(max(0, abs(x - npc['X']) - 16) + max(0, abs(y - npc['Y']) - 16) <= 24
                     for x, y in visited)
@@ -225,13 +247,33 @@ def test_four_ambiance_grounds_mission2() -> None:
         assert obj['obstacles'] == legacy['obstacles'], f'{mood}: obstacles (Tags/Bounds) différents du source'
         assert obj['Entities'] == legacy['Entities'], f'{mood}: entités/passages/marqueurs différents du source'
 
+        # Mission 3 : tapis + buste + comptoir indépendants par marchand.
+        objets = {o['EntName']: o for o in obj['Entities'][0]['GroundObjects']}
+        for vendeur in ('Ectoplasma', 'Corboss', 'Mimikyu'):
+            comptoir = objets[f'Comptoir{vendeur}']
+            assert comptoir['triggerType'] == 2 and comptoir['Passable'] is False, f'{vendeur}: comptoir tactile bloquant attendu'
+            assert comptoir['ObjectAnim']['AnimIndex'].startswith('Guilde_PMU_Cpt_')
+            buste = objets[f'Buste{vendeur}']
+            assert buste['triggerType'] == 0 and buste['Passable'] is False
+            assert buste['ObjectAnim']['AnimIndex'] == f'Destiny_Marche_Buste_{vendeur}'
+            tapis = objets[f'Tapis{vendeur}']
+            assert tapis['Passable'] is True and 'tapis_embleme' in tapis['ObjectAnim']['AnimIndex']
+        # Les .dir des bustes suivent le format projet (PNG prémultiplié + w,h,0,1).
+        import struct as _struct
+        for vendeur in ('Ectoplasma', 'Corboss', 'Mimikyu'):
+            raw = (ROOT / f'game/Content/Object/Destiny_Marche_Buste_{vendeur}.dir').read_bytes()
+            n = _struct.unpack_from('<q', raw)[0]
+            assert len(raw) == 8 + n + 16
+            w, h, d, f = _struct.unpack_from('<iiii', raw, 8 + n)
+            assert (w, d, f) == (123, 0, 1) and h > 0
+
         for tick, frame in ((0, 0), (CADENCE[mood] * 120, 1)):
             source = Image.open(SOURCE / f'{mood}.png')
             source.seek(frame)
             expected = source.convert('RGBA').copy()
             rendered, orphans = renderer.rendu(renderer.prepare(copy.deepcopy(obj)), tick)
             assert orphans == 0, f'tuile manquante pour {mood}'
-            assert ImageChops.difference(rendered.convert('RGBA'), expected).getbbox() is None, \
+            assert ImageChops.difference(mask_stalls(rendered.convert('RGBA')), mask_stalls(expected)).getbbox() is None, \
                 f'rendu {mood} (variante) différent du preview'
 
     # Scripts : module partagé, entrées Destiny + loaders origin, gardes M1.

@@ -473,6 +473,22 @@ end
     end
   end
 
+  -- Comptoirs PMU (Mission 3) : toucher le comptoir depuis le sud
+  -- déclenche le dialogue du marchand (son MapChar, masqué derrière le
+  -- buste, reste l'acteur du dialogue et de la cinématique).
+  local function brancher_comptoir(nom_comptoir, nom_vendeur)
+    marche_noir[nom_comptoir .. '_Touch'] = function(obj, hero)
+      if hero ~= nil and hero.EntName ~= 'PLAYER' then return end
+      if marche_noir.IsBusy() then return end
+      local vendeur = CH(nom_vendeur)
+      local action = marche_noir[nom_vendeur .. '_Action']
+      if vendeur ~= nil and action ~= nil then action(vendeur, hero) end
+    end
+  end
+  brancher_comptoir('ComptoirEctoplasma', 'Ectoplasma')
+  brancher_comptoir('ComptoirCorboss', 'Corboss')
+  brancher_comptoir('ComptoirMimikyu', 'Mimiqui')
+
   return marche_noir
 end
 

@@ -1,4 +1,4 @@
-# Missions 1 et 2 — Marché noir (base tag v0.9.8)
+# Missions 1 à 3 — Marché noir (base tag v0.9.8)
 
 Branche : `mission1-mission2-marche-noir` (depuis le tag `v0.9.8`, commit `8dd052d`).
 Ne pas fusionner dans `main` sans test en jeu (voir « Non testé en jeu »).
@@ -109,5 +109,41 @@ repli de compatibilité. Les cartes jouées sont désormais
 - Changement de moment (`MomentScenario`) pendant la visite du marché.
 - Ponts `pont_reverie_*` : toujours sans Bounds (migration séparée requise).
 
-Missions 3 (stands indépendants), 4 (pixels parasites) et 5 (cinématique)
-non entamées par cette branche.
+## Mission 3 — stands indépendants, marchands sur tapis derrière le comptoir
+
+Sur le modèle des comptoirs Kecleon de Réverie Town et des objets PMU du
+dépôt (correction de l'auteur : les marchands sont sur un tapis derrière le
+stand, le joueur interagit en venant devant) :
+
+- Les bustes peints dans les tuiles et les comptoirs d'origine sont retirés
+  du fond : chaque rectangle de stand (`tools/install_marche_noir_stands_m3.py`,
+  reproductible et idempotent) est reconstruit en miroir depuis les bandes
+  de grotte opaques voisines, ligne par ligne. Les tuiles hors rectangles
+  sont inchangées ; les obstacles ne sont pas modifiés.
+- Par marchand (Ectoplasma, Corboss, Mimikyu), 3 objets indépendants,
+  déplaçables dans l'éditeur :
+  * tapis à emblème PMU (`Guilde_Imm_tapis_embleme_*`, déjà au dépôt) ;
+  * buste frontal en objet `Destiny_Marche_Buste_*` (nouveaux `.dir`
+    emballés depuis les PNG fournis par l'auteur, format projet vérifié) ;
+  * comptoir PMU `Guilde_PMU_Cpt_*` (déjà au dépôt), tactile : le toucher
+    depuis le sud déclenche le dialogue du marchand
+    (`brancher_comptoir` dans `destiny/marche_noir_scene.lua`).
+- Les MapChars des marchands sont repositionnés derrière leur buste :
+  masqués par le sprite du buste, ils restent les acteurs des dialogues
+  (portrait par espèce) et de la cinématique d'arrivée.
+- Même traitement sur les 5 grounds (legacy + 4 variantes) ; les objets
+  sont statiques, l'ambiance reste portée par les tuiles et l'effet moteur.
+
+Validation fichiers : aperçus composites jour/nuit relus visuellement
+(marchands sur tapis, comptoirs devant, fond sans trou) ;
+`tools/tests/test_marche_noir.py` vert (rendus masquant les rectangles
+reconstruits, obstacles inchangés, objets et format `.dir` vérifiés) ;
+harnais Lua mocké 20/20 (dont toucher de comptoir → dialogue).
+**À tester en jeu** : le rendu réel des objets (ancrage/DrawOffset,
+ordre de dessin buste/comptoir, masquage des marchands), l'interaction
+au toucher du comptoir, et la cinématique de première arrivée face aux
+nouveaux stands. Le remplissage miroir du fond est une reconstruction
+v1 à polir dans l'éditeur si besoin. Braseros, tables et la table de
+Roublenard restent en tuiles (phase suivante).
+
+Missions 4 (pixels parasites) et 5 (cinématique) non entamées par cette branche.
