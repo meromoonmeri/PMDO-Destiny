@@ -6,11 +6,11 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (1157 pièces plaçables)
+## Catalogue (1158 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
-| Marché noir — PMDO Destiny 0.9.9 | 25 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros Sky Temple animés (voir ci-dessous) |
+| Marché noir — PMDO Destiny 0.9.9 | 26 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros Sky Temple animés + leur pièce lumière (voir ci-dessous) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Halcyon — Café Métano (Under/Fringe) | 7 | Banques `Metano_Town_Cafe_Objects_Under/Fringe.png` du dossier source Halcyon, segmentées et dédupliquées (cache `assets/sources-halcyon/`) |
 | Halcyon — Metano Town (banques Destiny) | 386 | Tous les objets des banques `Reverie_Town_*Objects*` / `Reverie_Cafe_*` / maisons `*_Home_Objects` de `game/Content/Tile/`, extraits par segmentation comme le dojo de Ledian (Under = sol, Over/Fringe/Rideau = premier plan) |
@@ -171,15 +171,28 @@ dans la pièce unique (sprite par-dessus) :
 - les **ombres de contact courtes sous chaque pied**, façon dojo de Ledian
   (le trépied repose sur un support, pas sur une ombre isolée) + ombre de pose.
 
-**Variantes Sky Temple (animées)** : `brasero_…_skytemple` (GIF 4 × 150 ms,
-comme l'eau, pour s'animer dans l'aperçu) — flamme EoS **échantillonnée aux
-pixels natifs** sur la planche « Fire animations » du Sky Temple (4 poses
-natives 22-27 px, `assets/sources-skytemple/`, posées sur le bol sans sa
-flamme d'origine), **bassin de lumière chaude au sol façon torche EoS**
-(ellipse 120 × 60 px, fondu continu rendu en trame ordonnée 1 px : le GIF
-n'a qu'une transparence 1 bit, l'alpha continu y disparaîtrait), scintillement
-synchronisé flamme/lumière ; socle assorti et ombres de contact comme les
-complets.
+**Variantes Sky Temple (animées) — référence guilde EoS la nuit** :
+`brasero_…_skytemple` (GIF 4 × 150 ms, comme l'eau) — flamme EoS
+**échantillonnée aux pixels natifs** (hauteur 32 px), **émissive : jamais
+teintée par les ambiances** (vive orange/jaune même la nuit, comme les
+braseros de la guilde dans la référence), posée sur le bol sans sa flamme
+d'origine. **Aucun socle** : le tripode pose à même le sol (le « rocher
+noir » des versions précédentes est retiré ; minuscules ombres sous les
+pointes des pieds) — seules les dalles, pièce séparée, restent dessous.
+
+La **lumière est une pièce séparée** `lumiere_brasero_skytemple`
+(156 × 92) : bassin chaud continu à bord irrégulier (centre sur le
+brasero, 6 px au-dessus du pied central), intensité par ambiance
+(jour 0,38 → nuit 1,0, référence nuit), affiché en **fondu écran**
+(`blend: screen`) dans l'éditeur pour qu'il éclaire le sol, les dalles
+et les objets proches comme dans la référence EoS (où le bassin est
+stable, la flamme seule frémissant). La **silhouette du brasero et de la
+flamme est masquée** dans le bassin (tripode sombre, flamme vive non
+lavée), et le cœur jaune/blanc de l'ancienne flamme est entièrement
+retiré du sprite (seuil R>180 : c'était la tache sombre « rocher noir »
+visible la nuit). À placer centrée sur le brasero ;
+pré-placée avec chaque brasero dans le layout. Dans l'export PNG elle
+est dessinée en transparence normale (canvas).
 
 Ce sont les variantes **Sky Temple** qui sont **pré-placées** dans le layout
 aux places de la 0.9.8 (centres x 260/414 en haut, 266/412 en bas) ; les
@@ -204,7 +217,8 @@ sol, sans collision) pour placer des anneaux jaunes.
 
 Les 4 anneaux assortis sont **pré-placés en calque sol sous les braseros**
 du layout par défaut (centrés sur le pied central : x 237/391 en haut,
-243/389 en bas ; y 155/320) — layout pré-chargé : **33 objets**.
+243/389 en bas ; y 155/320), avec leur bassin de lumière par-dessus —
+layout pré-chargé : **37 objets**.
 
 ### Disposition validée 8124 — sauvegarde serveur
 
