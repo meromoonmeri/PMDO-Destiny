@@ -6,13 +6,14 @@ Extension de l'éditeur de placement validé
 `index.html` via un serveur statique local (ex. `python3 -m http.server`),
 sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
-## Catalogue (730 pièces plaçables)
+## Catalogue (736 pièces plaçables)
 
 | Section | Pièces | Source |
 |---|---|---|
 | Marché noir — PMDO Destiny 0.9.9 | 16 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) |
 | Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
 | Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
+| Marché noir — tapis assortis aux stands | 6 | Variantes teintées des grands tapis verts rectangulaires (voir ci-dessous) |
 | PMU — Guilde nommé (Imm_pmu) | 33 | Objets décoratifs nommés de l'atelier Guilde |
 | PMU — Mobilier (Mob) | 128 | Banques PMU Destiny (sources originales) |
 | PMU — Comptoirs (Cpt) | 41 | Banques PMU Destiny |
@@ -64,6 +65,18 @@ lumières DN1, auras Quiz, ombres de falaises…) sont réduites à leur **1ʳ�
 frame**. Les effets (lumière, glow, ondes, rayons, ombres, auras, ciels,
 nuages…) et les décors muraux (fenêtres, tentures…) sont sans collision ;
 les autres pièces ont une bande basse proposée comme les PMU.
+
+### Tapis assortis aux stands
+
+Les deux grands tapis verts rectangulaires (tapis long `Guilde_Imm_tapis_48`
+132 × 42 et tapis vert Halcyon 98 × 40, largeurs après élargissement) existent
+en **variantes teintées aux couleurs dominantes des stands** — violet
+Ectoplasma, bleu Corboss, doré Mimikyu — par rotation de teinte (le motif et
+la frange crème sont préservés), **élargies d'1 colonne de pixels de chaque
+côté** (pixel de bord répété) pour s'harmoniser avec la largeur des stands.
+Poser la variante assortie devant le stand correspondant ; les tapis verts
+d'origine restent au catalogue. Sans collision (`mode: "sol"`), donc toujours
+sous les meubles via les calques logiques.
 
 ## Échelle des pièces (cohérence avec la map)
 

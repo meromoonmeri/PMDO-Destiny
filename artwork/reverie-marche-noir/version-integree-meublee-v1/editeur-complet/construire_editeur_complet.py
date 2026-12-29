@@ -383,6 +383,82 @@ def pmu_entries(batch, manifest, imm_names, modeles):
     return entries, skipped
 
 
+def _dominant_hue(im: Image.Image) -> float:
+    """Teinte (0-360) de la couleur saturée médiane des pixels opaques."""
+    a = np.asarray(im.convert("RGBA")).astype(int)
+    m = a[:, :, 3] > 200
+    px = a[m][:, :3]
+    if len(px) == 0:
+        return 0.0
+    mx, mn = px.max(axis=1), px.min(axis=1)
+    sel = px[(mx - mn) > 60]
+    if len(sel) == 0:
+        sel = px
+    r, g, b = [x / 255.0 for x in np.median(sel, axis=0)]
+    mxc, mnc = max(r, g, b), min(r, g, b)
+    if mxc == mnc:
+        return 0.0
+    d = mxc - mnc
+    if mxc == r:
+        return (60 * ((g - b) / d) + 360) % 360
+    if mxc == g:
+        return 60 * ((b - r) / d) + 120
+    return 60 * ((r - g) / d) + 240
+
+
+def _hue_rotate(im: Image.Image, delta_deg: float) -> Image.Image:
+    """Rotation de teinte HSV (préserve saturation, valeur et alpha)."""
+    hsv = np.asarray(im.convert("HSV")).astype(int)
+    hsv[:, :, 0] = (hsv[:, :, 0] + round(delta_deg * 255 / 360)) % 256
+    out = Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGBA")
+    out.putalpha(im.getchannel("A"))
+    return out
+
+
+def _widen_1px(im: Image.Image) -> Image.Image:
+    """Ajoute 1 colonne de pixels de chaque côté (pixel de bord répété)."""
+    a = np.pad(np.asarray(im), ((0, 0), (1, 1), (0, 0)), mode="edge")
+    return Image.fromarray(a, "RGBA")
+
+
+def tapis_assortis_entries(batch):
+    """Variantes des grands tapis verts rectangulaires teintées aux couleurs
+    dominantes des 3 stands du Marché noir (Ectoplasma violet, Corboss bleu,
+    Mimikyu doré) et élargies d'1 colonne de pixels de chaque côté, pour
+    s'harmoniser avec le stand devant lequel on les pose."""
+    valide_cat = {e["id"]: e for e in json.loads((VALIDE_ED / "catalogue.json").read_text(encoding="utf-8"))}
+    stands = [("ectoplasma", "Ectoplasma", "violet"), ("corboss", "Corboss", "bleu"),
+              ("mimiqui", "Mimikyu", "doré")]
+    stand_hue = {slug: _dominant_hue(Image.open(VALIDE_ED / valide_cat[f"{slug}_stand"]["src"]).convert("RGBA"))
+                 for slug, _, _ in stands}
+    bases = []
+    im48 = trim_alpha(decode_dir_first_visible(read_repo(batch, "game/Content/Object/Guilde_Imm_tapis_48.dir")))
+    bases.append(("tapislong", "Tapis long", im48, "game/Content/Object/Guilde_Imm_tapis_48.dir"))
+    hsrc = valide_cat["halcyon_metano_06"]["src"]
+    bases.append(("halcyonvert", "Tapis Halcyon",
+                  Image.open(VALIDE_ED / hsrc).convert("RGBA"),
+                  f"version-validee-ambiances-vides/editeur/{hsrc}"))
+    entries = []
+    for court, nom_base, base_im, source_dir in bases:
+        base_hue = _dominant_hue(base_im)
+        for slug, stand_nom, couleur in stands:
+            delta = (stand_hue[slug] - base_hue) % 360
+            im = _widen_1px(_hue_rotate(base_im, delta))
+            im.save(ASSETS / "mobilier" / "marche-noir" / f"tapis_assorti_{slug}_{court}.png", optimize=True)
+            entries.append({
+                "id": f"tapis_assorti_{slug}_{court}",
+                "name": f"{nom_base} assorti stand {stand_nom} ({couleur})",
+                "section": "Marché noir — tapis assortis aux stands",
+                "src": f"assets/mobilier/marche-noir/tapis_assorti_{slug}_{court}.png",
+                "w": im.width, "h": im.height, "type": "meuble", "col": None, "mode": "sol",
+                "source_dir": source_dir,
+                "note": (f"Variante du tapis vert teintée aux couleurs du stand {stand_nom} "
+                         f"(rotation de teinte {delta:.0f}°) et élargie d'1 colonne de pixels de "
+                         f"chaque côté (bord répété) pour s'harmoniser avec le stand."),
+            })
+    return entries
+
+
 # ---------------------------------------------------------- Reverie Town + autres
 def _animindex_names(raw: bytes) -> list[str]:
     return sorted({m.decode("utf-8", "replace") for m in re.findall(rb'"AnimIndex":"([^"]+)"', raw)})
@@ -862,6 +938,7 @@ def main():
         tree_set = set(git_tree_paths("game/Content/Chara/")) | set(git_tree_paths("base/Content/Chara/"))
         manifest, imm_names, modeles = load_manifests(batch)
         pmu, skipped = pmu_entries(batch, manifest, imm_names, modeles)
+        tapis_variants = tapis_assortis_entries(batch)
         town, town_stems, town_missing = reverie_town_entries(batch)
         autres, autres_skipped = destiny_autres_entries(batch, town_stems)
         poke, poke_layout = pokemon_entries(batch, tree_set)
@@ -872,6 +949,7 @@ def main():
     ancien = ancien_tapis()
     if ancien:
         catalogue.append(ancien)
+    catalogue += tapis_variants
     catalogue += pmu
     catalogue += town
     catalogue += autres
