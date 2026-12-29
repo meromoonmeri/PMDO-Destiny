@@ -37,7 +37,6 @@
   #stage{position:relative;margin:0 auto}
   #stage.armed{cursor:crosshair}
   #mapImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}
-  #waterImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;user-select:none;-webkit-user-drag:none}
   #gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px)}
   #itemsLayer{position:absolute;inset:0}
   .placed{position:absolute;touch-action:none}
@@ -93,7 +92,7 @@
       <button id="btnJSON" class="primary">Exporter JSON</button>
       <button id="btnPNG" class="primary">Exporter PNG</button>
     </div>
-    <div id="stageWrap"><div id="stage"><img id="mapImg" alt="Map du Marché noir"><img id="waterImg" alt="Calque eau animée (ancienne map du Marché noir)"><div id="gridOverlay"></div><div id="itemsLayer"></div><div id="ghost"><img alt=""></div></div></div>
+    <div id="stageWrap"><div id="stage"><img id="mapImg" alt="Map du Marché noir"><div id="gridOverlay"></div><div id="itemsLayer"></div><div id="ghost"><img alt=""></div></div></div>
     <div class="statusbar">
       <span>Curseur : <b id="coords">—</b></span>
       <span>Sélection : <b id="selInfo">aucune</b></span>
@@ -102,7 +101,7 @@
     </div>
   </main>
 </div>
-<footer><b>Éditeur complet (construit par construire_editeur_complet.py)</b> — Marché noir : éléments Destiny 0.9.9 du dépôt ; Halcyon : Café Métano ; <b>PMU : objets indépendants <code>game/Content/Object/Guilde_PMU_*.dir</code> et <code>Guilde_Imm_pmu_*.dir</code> de Destiny (banques PMU converties), décodés et recadrés au contenu</b> ; ancien tapis central extrait du calque Sol de l’ancien ground ; Pokémon : poses de face des sprites des PNJ (<code>Content/Chara</code>), pré-placés à leur position v1 avec leur collider réel (16×16, marchands 16×48). Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px (<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est un <b>calque séparé</b> (« eau », entre le sol et les objets) : le fond de map est <b>sans eau</b> et l'animation est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), calée sur les deux bassins de la salle. Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>
+<footer><b>Éditeur complet (construit par construire_editeur_complet.py)</b> — Marché noir : éléments Destiny 0.9.9 du dépôt ; Halcyon : Café Métano ; <b>PMU : objets indépendants <code>game/Content/Object/Guilde_PMU_*.dir</code> et <code>Guilde_Imm_pmu_*.dir</code> de Destiny (banques PMU converties), décodés et recadrés au contenu</b> ; ancien tapis central extrait du calque Sol de l’ancien ground ; Pokémon : poses de face des sprites des PNJ (<code>Content/Chara</code>), pré-placés à leur position v1 avec leur collider réel (16×16, marchands 16×48). Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px (<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), appliqué au fond de map de l'aperçu (fond sans eau + ce calque cuit dans le fond animé) ; le calque séparé reste généré en asset pour le runtime et décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>
 <script>
 "use strict";
 const W=672,H=448,GRID=8;
@@ -114,7 +113,7 @@ const FILTERS={jour:"none",aube:"none",crepuscule:"none",nuit:"none"}; // teinte
 const DEFAULT_LAYOUT=[["ectoplasma_stand",101,77],["ectoplasma_caisse_gauche",103,148],["ectoplasma_caisse_droite",194,147],["pokemon_gengar",156,178,{"npc":"Ectoplasma","dir":0}],["ectoplasma_comptoir",116,161],["corboss_stand",275,67],["corboss_caisse_gauche",284,137],["corboss_caisse_droite",364,137],["pokemon_honchkrow",326,169,{"npc":"Corboss","dir":0}],["corboss_comptoir",293,149],["mimiqui_stand",460,76],["mimiqui_caisse_gauche",461,148],["mimiqui_caisse_droite",550,148],["pokemon_mimikyu",511,174,{"npc":"Mimiqui","dir":0}],["mimiqui_comptoir",474,161],["pokemon_murkrow",252,202,{"npc":"Cornebre","dir":0}],["pokemon_gulpin",230,220,{"npc":"Gloupti","dir":6}],["pokemon_sneasel",247,238,{"npc":"Farfuret","dir":4}],["pokemon_thievul",398,196,{"npc":"Roublenard","dir":0}],["pokemon_gliscor",416,210,{"npc":"Scorvol","dir":2}],["pokemon_sableye",394,241,{"npc":"Tenefix","dir":4}],["pokemon_murkrow",118,266,{"npc":"CornebreGuet","dir":7}],["pokemon_furret",151,328,{"npc":"Fouinar","dir":3}],["pokemon_croagunk",508,237,{"npc":"Cradopaud","dir":3}],["pokemon_meowth",494,228,{"npc":"Miaouss","dir":7}]];
 let scale=2, ambiance="jour", snap=true, items=[], selectedUid=null, armedDef=null, uidSeq=1, maxZ=0;
 const $=id=>document.getElementById(id);
-const stage=$("stage"),mapImg=$("mapImg"),waterImg=$("waterImg"),itemsLayer=$("itemsLayer"),gridOv=$("gridOverlay"),ghost=$("ghost"),ghostImg=ghost.querySelector("img");
+const stage=$("stage"),mapImg=$("mapImg"),itemsLayer=$("itemsLayer"),gridOv=$("gridOverlay"),ghost=$("ghost"),ghostImg=ghost.querySelector("img");
 
 function defLayout(){ return DEFAULT_LAYOUT.map(([id,x,y,extra])=>({id,x,y,flip:false,extra:extra||null})); }
 function mkItem(id,x,y,flip,extra){ const d=DEFS[id]; const it={uid:uidSeq++,id,x,y,flip:!!flip,z:++maxZ,w:d.w,h:d.h}; if(extra)it.extra=extra; return it; }
@@ -185,14 +184,12 @@ function renderItems(){
     el.addEventListener("pointerdown",ev=>startDrag(ev,it,el));
     itemsLayer.appendChild(el);
   }
-  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length; // calque eau : au-dessus du sol, sous les objets
   $("count").textContent=items.length;
   const s=selected(); const scw=s?collWorld(s,DEFS[s.id]):null; $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}${scw?` · collision x${scw.x}, y${scw.y} (${scw.w}×${scw.h})`:""}${" · calque "+LAYERS[layerOf(s)]}`:"aucune";
 }
 function applyStage(){
   stage.style.width=(W*scale)+"px"; stage.style.height=(H*scale)+"px";
-  mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`; // fond sans eau
-  waterImg.src=`assets/maps/calque_eau_${ambiance}.png`; // calque eau séparé : Eau natif ancienne map Marché noir (5x150 ms)
+  mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // fond de map apercu : Eau natif ancienne map Marche noir cuit (5x150 ms)
   itemsLayer.style.filter=FILTERS[ambiance];
   gridOv.style.backgroundSize=`${GRID*scale}px ${GRID*scale}px`;
   gridOv.style.display=$("gridChk").checked?"block":"none";
@@ -266,23 +263,20 @@ window.addEventListener("keydown",ev=>{
 
 function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
 $("btnJSON").onclick=()=>{
-  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.png`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,fond_anime_apercu:`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.png`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
   setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
 };
 $("btnPNG").onclick=async()=>{
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const cx=cv.getContext("2d");
   cx.imageSmoothingEnabled=false;
-  cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`),0,0);
+  cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`),0,0);
   cx.filter=FILTERS[ambiance];
-  let _eauDone=false;
   for(const it of drawOrder()){
-    if(!_eauDone&&layerOf(it)>0){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.png`),0,0); _eauDone=true; } // calque eau entre sol et objets
     const im=await loadImg(srcAmb(DEFS[it.id]));
     cx.save(); if(it.flip){ cx.translate(it.x+it.w,it.y); cx.scale(-1,1); cx.drawImage(im,0,0);} else cx.drawImage(im,it.x,it.y);
     cx.restore();
   }
-  if(!_eauDone){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.png`),0,0); _eauDone=true; } // aucun objet au-dessus du sol : calque eau en dernier
   cx.filter="none";
   if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }
   cv.toBlob(bl=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=`marche_noir_${ambiance}_meuble.png`; a.click(); URL.revokeObjectURL(a.href); setMsg("PNG 672 × 448 exporté (teinte des meubles approximée via le filtre d’ambiance)."); },"image/png");

@@ -187,13 +187,19 @@ exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
   **5 frames × 150 ms**, rendu cellule par cellule comme le moteur, aucun
   rééchantillonnage). Vérifié par hash : ces frames sont **identiques au
   pixel près entre les tags v0.9.6, v0.9.7 et HEAD**, et leurs cellules
-  (x27–34 / x52–59) tombent exactement sur nos deux bassins. Le calque
-  (`assets/maps/calque_eau_<ambiance>.png`, APNG transparent pleine map,
-  teinte = gains canoniques appliqués au calque seul) s'affiche entre
-  `sol` et `objets` (export PNG idem ; le JSON exporte `map.eau` avec les
-  boîtes px des deux bassins). Vérifié : canaux alpha du calque identiques
-  à ceux de l'ancien calque Eau, frame par frame. Aperçu animé zoomé :
-  `version-integree-meublee-v1/apercu_bassins_ancienne_eau.png`. (Les
+  (x27–34 / x52–59) tombent exactement sur nos deux bassins. L'animation
+  est **appliquée à la map de l'aperçu** : le fond affiché par l'éditeur
+  est le fond sans eau avec ce calque Eau cuit dedans
+  (`assets/maps/reverie_marche_noir_<ambiance>_eau-animee.png`, APNG
+  5 × 150 ms ; l'export PNG prend sa 1re frame). Le calque séparé
+  (`assets/maps/calque_eau_<ambiance>.png`, APNG transparent pleine map)
+  reste généré pour le runtime et décrit dans le JSON (`map.eau`, avec
+  les boîtes px des deux bassins) ; teinte = gains canoniques appliqués
+  au calque seul. Vérifié : canaux alpha du calque identiques à ceux de
+  l'ancien calque Eau, frame par frame, et fond animé == fond sans eau +
+  calque. Aperçus animés : map complète
+  (`version-integree-meublee-v1/apercu_map_complete_animee.png`) et zoom
+  des bassins (`apercu_bassins_ancienne_eau.png`). (Les
   générations précédentes — APNG fond complet, banques procédurales,
   échantillonnage Kingambit et essais générés — sont supprimées par le
   builder ; la pièce catalogue `kingambit_dojo_source_eau` reste un meuble

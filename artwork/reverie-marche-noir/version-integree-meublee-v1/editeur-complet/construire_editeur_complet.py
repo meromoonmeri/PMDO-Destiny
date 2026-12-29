@@ -982,7 +982,7 @@ def build_html(catalogue, layout, eau_bassins=None):
                   "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
                   "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
                   "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
-                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est un <b>calque séparé</b> (« eau », entre le sol et les objets) : le fond de map est <b>sans eau</b> et l'animation est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), calée sur les deux bassins de la salle. Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  "Objets de Réverie Town (décorations des grounds de la capitale et des falaises) et autres .dir Destiny (Guilde hors PMU, Quiz, effets) inclus au catalogue. <b>Calques logiques</b> : sol (tapis, décors de sol, ciels) toujours sous les meubles, premier plan (bandeaux « over », lumières/effets) au-dessus, objets et Pokémon triés par profondeur (bas de l'objet devant) ; boutons <b>Calque ↑/↓</b> pour forcer le calque d'un objet (exporté en <code>layer</code>). L'eau de la salle est le <b>calque Eau natif de l'ancienne map du Marché noir</b> (0.9.6/0.9.7, cellules 8×8, 5 frames × 150 ms), appliqué au fond de map de l'aperçu (fond sans eau + ce calque cuit dans le fond animé) ; le calque séparé reste généré en asset pour le runtime et décrit dans le JSON (<code>map.eau</code>). Les objets sont teintés par ambiance avec les <b>gains canoniques</b> du générateur de maps validé (variantes pré-teintées `assets/amb/`, aucun filtre CSS approximatif). Cliquer un objet déjà posé avec une pièce armée pose la nouvelle pièce <b>par-dessus</b> (premier plan). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
                   html, count=1, flags=re.S)
     assert html != orig and "Éditeur complet (construit" in html, "patch footer"
 
@@ -1081,7 +1081,7 @@ function renderItems(){'''
         label="btnDup extra")
 
     new_json = '''$("btnJSON").onclick=()=>{
-  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.png`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance,fond_sans_eau:`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`,fond_anime_apercu:`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`,eau:{calque:"eau",fichier:`assets/maps/calque_eau_${ambiance}.png`,animation:"calque Eau natif ancienne map Marche noir (tags v0.9.6/v0.9.7, cellules 8x8, 5 frames x 150 ms)",bassins:EAU_BASSINS}},items:drawOrder().map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,layer:LAYERS[layerOf(i)],collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
   setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
 };'''
@@ -1089,7 +1089,6 @@ function renderItems(){'''
     assert n == 1, "patch btnJSON"
 
     rep('  cx.filter="none";',
-        '  if(!_eauDone){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.png`),0,0); _eauDone=true; } // aucun objet au-dessus du sol : calque eau en dernier\n'
         '  cx.filter="none";\n'
         '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }',
         label="png collisions")
@@ -1109,32 +1108,17 @@ function renderItems(){'''
     rep('$("btnBack").onclick=()=>act(s=>{ const min=Math.min(...items.map(i=>i.z)); s.z=min-1; });',
         '$("btnBack").onclick=()=>act(s=>{ setLayer(s,Math.max(0,layerOf(s)-1)); });', label="btnBack handler")
 
-    # Eau : fond SANS eau + calque eau séparé (animation native de la source
-    # du dojo Kingambit, tuiles 8x8, 5 frames x 150 ms), calé entre le sol
-    # et les objets. Teintes canoniques par variantes pré-teintées
-    # (assets/amb/), pose par-dessus les objets.
+    # Eau : fond de map de l'aperçu avec l'animation Eau native de l'ancienne
+    # map Marché noir cuite dans le fond (5 frames x 150 ms) ; le calque eau
+    # séparé reste généré en asset (calque_eau_<amb>.png) pour le runtime et
+    # décrit dans le JSON (map.eau). Teintes canoniques par variantes
+    # pré-teintées (assets/amb/), pose par-dessus les objets.
     rep('const FILTERS={jour:"none",aube:"sepia(0.22) saturate(1.08) brightness(1.02)",crepuscule:"sepia(0.5) saturate(1.3) hue-rotate(-14deg) brightness(0.97)",nuit:"brightness(0.6) saturate(0.8) sepia(0.3) hue-rotate(168deg)"};',
         'const FILTERS={jour:"none",aube:"none",crepuscule:"none",nuit:"none"}; // teinte canonique via variantes pré-teintées assets/amb/ (gains de appliquer_ambiances_eau.py)', label="FILTERS neutres")
-    rep('  #mapImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}',
-        '  #mapImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}\n'
-        '  #waterImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;user-select:none;-webkit-user-drag:none}', label="CSS waterImg")
-    rep('<div id="stage"><img id="mapImg" alt="Map du Marché noir">',
-        '<div id="stage"><img id="mapImg" alt="Map du Marché noir"><img id="waterImg" alt="Calque eau animée (ancienne map du Marché noir)">', label="stage waterImg")
-    rep('const stage=$("stage"),mapImg=$("mapImg"),',
-        'const stage=$("stage"),mapImg=$("mapImg"),waterImg=$("waterImg"),', label="const waterImg")
     rep('mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}.png`;',
-        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`; // fond sans eau\n'
-        '  waterImg.src=`assets/maps/calque_eau_${ambiance}.png`; // calque eau séparé : Eau natif ancienne map Marché noir (5x150 ms)', label="map sans eau + calque eau")
-    rep('  $("count").textContent=items.length;',
-        '  if(waterImg) waterImg.style.zIndex=sorted.filter(i=>layerOf(i)===0).length; // calque eau : au-dessus du sol, sous les objets\n'
-        '  $("count").textContent=items.length;', label="waterImg zIndex")
+        'mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`; // fond de map apercu : Eau natif ancienne map Marche noir cuit (5x150 ms)', label="map fond animé")
     rep('cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}.png`),0,0);',
-        'cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}_sans-eau.png`),0,0);', label="PNG fond sans eau")
-    rep('  for(const it of drawOrder()){\n    const im=await loadImg(DEFS[it.id].src);',
-        '  let _eauDone=false;\n'
-        '  for(const it of drawOrder()){\n'
-        '    if(!_eauDone&&layerOf(it)>0){ cx.drawImage(await loadImg(`assets/maps/calque_eau_${ambiance}.png`),0,0); _eauDone=true; } // calque eau entre sol et objets\n'
-        '    const im=await loadImg(DEFS[it.id].src);', label="PNG calque eau")
+        'cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}_eau-animee.png`),0,0);', label="PNG fond animé")
     rep('el.innerHTML=`<img src="${d.src}"',
         'el.innerHTML=`<img src="${srcAmb(d)}"', label="renderItems srcAmb")
     rep('ghostImg.src=def.src;', 'ghostImg.src=srcAmb(def);', label="ghost srcAmb")
@@ -1188,7 +1172,9 @@ def generer_eau_bassins():
       (masque dilaté comblé par diffusion des pixels de roche voisins).
     - Calque eau : assets/maps/calque_eau_<amb>.png (APNG transparent pleine
       map = le calque Eau de l'ancienne map, teinté par ambiance avec les
-      gains canoniques appliqués au calque seul).
+      gains canoniques appliqués au calque seul), et sa version cuite dans
+      le fond sans eau (reverie_marche_noir_<amb>_eau-animee.png) : c'est le
+      fond de map affiché par l'aperçu de l'éditeur.
     Retourne les boîtes px des deux bassins (pour le JSON de l'éditeur)."""
     amb_src = HERE.parent.parent / "version-validee-ambiances-vides" / "ambiances"
     jour = Image.open(amb_src / "reverie_marche_noir_jour.png").convert("RGBA")
@@ -1290,14 +1276,26 @@ def generer_eau_bassins():
 
     for amb, g in AMBIANCE_GAINS.items():
         base = Image.open(amb_src / f"reverie_marche_noir_{amb}.png").convert("RGBA")
-        combler(np.asarray(base), mask_remove).save(
-            ASSETS / "maps" / f"reverie_marche_noir_{amb}_sans-eau.png", optimize=True)
+        sans_im = combler(np.asarray(base), mask_remove)
+        sans_im.save(ASSETS / "maps" / f"reverie_marche_noir_{amb}_sans-eau.png", optimize=True)
         base.close()
         frames = [Image.fromarray(_teinte_array(lay.astype(np.float32), g).astype(np.uint8), "RGBA")
                   for lay in layers]
         frames[0].save(ASSETS / "maps" / f"calque_eau_{amb}.png", format="PNG",
                        save_all=True, append_images=frames[1:], duration=dur_ms, loop=0,
                        optimize=True)
+        # Fond de map de l'aperçu : le calque Eau natif cuit dans le fond
+        # sans eau (l'animation est appliquée à la map elle-même).
+        sans_f = np.asarray(sans_im).astype(np.float32)
+        baked = []
+        for fr in frames:
+            fa = np.asarray(fr).astype(np.float32)
+            al = fa[:, :, 3:4] / 255.0
+            baked.append(Image.fromarray(
+                np.clip(np.rint(sans_f * (1 - al) + fa * al), 0, 255).astype(np.uint8), "RGBA"))
+        baked[0].save(ASSETS / "maps" / f"reverie_marche_noir_{amb}_eau-animee.png",
+                      format="PNG", save_all=True, append_images=baked[1:],
+                      duration=dur_ms, loop=0, optimize=True)
     return [{"x": bx0, "y": by0, "largeur": bx1 - bx0 + 1, "hauteur": by1 - by0 + 1}
             for (bx0, by0, bx1, by1) in bassins]
 
