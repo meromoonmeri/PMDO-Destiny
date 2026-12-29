@@ -77,3 +77,23 @@ vers le Marché noir. Aucun cristal.
   2053 tuiles uniques. **Non testé en jeu.**
 - Builder : `construire_carte_magenta_v4.py` ; candidat : `carte_v4/`.
 - L'approche « grotte isolée sur magenta » (v3) est abandonnée.
+
+## v5 — recommencée propre : droite régulière, chemin dégagé
+Sur demande (« encore brouillon… défauts de dimension… des trucs qui
+gâchent le chemin… recommence ») :
+- Génération v6 (`bruts/carte_tunnel_magenta_brute_v6.png`) avec une
+  planche **texture seule** en référence (sol + roche du Marché noir,
+  sans forme à copier) : couloir **vertical droit, largeur constante,
+  sol entièrement vide**, bandes rocheuses régulières parallèles,
+  magenta pur dehors. (La génération v5 intermédiaire, en S avec
+  racines, est rejetée et non commitée.)
+- Même chaîne MD que v4 (key §3, classify §5, down_class §6, palette
+  commune) + **régularisation de la silhouette** : centre et largeur
+  lissés par rangée, largeur bridée à ±8 % de la médiane (intersection
+  avec les pixels d'origine uniquement).
+- Fidélité indicative : sol 10,4 · roche 17,8 — les deux sous le seuil 35.
+- Connexions : Passage0 sud (160,552) ; Passage1 nord (160,16) sur
+  l'ouverture sombre de sortie ; marqueurs entrance (184,528) /
+  retour (184,32). BFS sud→nord 68 cases ; rendu moteur diff max 0 ;
+  2880 tuiles uniques. **Non testé en jeu.**
+- Builder : `construire_carte_magenta_v5.py` ; candidat : `carte_v5/`.
