@@ -54,3 +54,26 @@ comme source des pixels de bouche/cristaux).
 Le candidat porte l'asset `reverie_defile`, déjà présent sur la branche
 sœur `fix/collisions-cartes-rive-marche` (forme horizontale actuelle).
 Décider à la fusion s'il remplace le défilé actuel ou prend un autre nom.
+
+## v4 — carte directement sur fond magenta (ardoise actuelle)
+Sur demande : pas de sprite de grotte isolé ; la **map complète** est
+générée sur magenta pur (hors tunnel = magenta), puis le magenta est
+retiré (§3 `key()`) pour isoler le tunnel. La sortie nord n'est pas une
+grotte en monticule : le chemin atteint la bordure haute et continue
+vers le Marché noir. Aucun cristal.
+
+- Brut : `bruts/carte_tunnel_magenta_brute.png` (848×1264, portrait),
+  références lacets actuel + salle brute Marché noir.
+- Détourage §3 exact -> `bruts/carte_tunnel_detouree_apercu.png` (sur noir).
+- §5 classification sol/roche(bordure)/sombre ; §6 down_class 2×2 sans
+  mélange (848×1264 -> 424×632) puis resize uniforme 384×576 ;
+  palette commune (208 Marché noir + 48 sprite), sans dither.
+- Fidélité indicative (§8) : sol 23,7 · roche 37,2 (seuil MD 35 :
+  roche légèrement au-dessus, limite publiée).
+- Connexions : Passage0 sud (160,552) -> village ; Passage1 nord
+  (188,24) au seuil de sortie -> reverie_marche_noir ; marqueurs
+  entrance (184,528, dir. nord) / retour (212,40, dir. sud).
+- Vérifs : BFS sud→nord 67 cases ; rendu moteur diff max 0 ;
+  2053 tuiles uniques. **Non testé en jeu.**
+- Builder : `construire_carte_magenta_v4.py` ; candidat : `carte_v4/`.
+- L'approche « grotte isolée sur magenta » (v3) est abandonnée.
