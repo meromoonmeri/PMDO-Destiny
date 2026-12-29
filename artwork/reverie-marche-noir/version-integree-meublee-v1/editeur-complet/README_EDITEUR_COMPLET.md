@@ -1,0 +1,91 @@
+# Éditeur complet — Marché noir (mobilier + PMU + Pokémon)
+
+Extension de l'éditeur de placement validé
+(`version-validee-ambiances-vides/editeur/`, **inchangé**), construite par
+`construire_editeur_complet.py` depuis ce même dossier-source. Ouvrir
+`index.html` via un serveur statique local (ex. `python3 -m http.server`),
+sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
+
+## Catalogue (405 pièces plaçables)
+
+| Section | Pièces | Source |
+|---|---|---|
+| Marché noir — PMDO Destiny 0.9.9 | 16 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) |
+| Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
+| Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
+| PMU — Guilde nommé (Imm_pmu) | 33 | Objets décoratifs nommés de l'atelier Guilde |
+| PMU — Mobilier (Mob) | 128 | Banques PMU Destiny (sources originales) |
+| PMU — Comptoirs (Cpt) | 41 | Banques PMU Destiny |
+| PMU — Décoratifs A (DecA) | 80 | Banques PMU Destiny |
+| PMU — Décoratifs B (DecB) | 62 | Banques PMU Destiny |
+| PMU — Variantes Destiny | 10 | Variantes nommées de la Guilde Destiny (trône, orgue, comptoirs de services…) |
+| PMU — Autres objets .dir | 2 | Objets Guilde isolés |
+| Pokémon — PNJ du Marché noir | 12 espèces | Sprites de face des PNJ du marché (voir ci-dessous) |
+
+Les 356 pièces PMU sont les **objets indépendants** du dépôt
+(`game/Content/Object/Guilde_PMU_*.dir` et `Guilde_Imm_pmu_*.dir`), décodés en
+PNG détourés (recadrés au contenu, désignation prémultipliée inversée) — ce ne
+sont **pas** les feuilles de tuiles 8 px des banques `.tile`. Les noms affichés
+viennent du manifeste de la banque PMU Destiny, de
+`Inventaire-sources-PMU.json` (noms atelier FR) et de `Modeles.txt`
+(étiquettes des gabarits Mob/Cpt/DecA/DecB).
+
+## Collisions affichées et exportées
+
+Cases à cocher / rectangles sur la map (et sur le PNG exporté) :
+
+- **Rouge** : collision au sol d'un meuble. Pour le mobilier Marché noir :
+  stand = bande basse 16 px, caisse/comptoir = boîte complète (règle v1).
+  Pour les PMU : rectangle proposé automatiquement dans la bande basse du
+  sprite (241 pièces) ; **aucune collision** pour les tapis, panneaux, drapeaux
+  et décors muraux (115 pièces). *Proposition indicative : tout rectangle PMU
+  est à valider/ajuster à l'intégration (BFS + test en jeu).*
+- **Cyan** : collision du Pokémon (16 × 16 px ; marchands Ectoplasma, Corboss,
+  Mimiqui : 16 × 48 px, comme dans le `.rsground`).
+
+L'export `placements_marche_noir.json` (même format qu'avant, enrichi) donne
+pour chaque objet : `x`, `y` (coin haut-gauche, grille 8 px), `retourne`, `z`,
+`fichier`, `largeur`/`hauteur`, **`type`** (`meuble`/`pokemon`), **`collision`**
+(rectangle monde en px, ou `null`) ; pour les Pokémon : **`espece`** (slug),
+**`dex`** (n° Pokédex), **`collider`** (16 × 16 ou 16 × 48), **`npc`** (nom du
+PNJ si la pièce vient du pré-chargement).
+
+## Pokémon PNJ pré-placés
+
+Les 13 PNJ du marché sont pré-placés à leur position v1 (alignés pied sur leur
+case d'origine, marchands insérés juste avant leur comptoir dans l'ordre z),
+avec des sprites de **face** extraits de leur `.chara` (pose Idle, direction
+avant, 1ʳᵉ frame, recadrée) : Cornèbre, Gloupti, Farfuret, Roublenard, Scorvol,
+Ténéfix, Ectoplasma, Corboss, Mimiqui, Cornèbre (guetteur), Fouinar, Cradopaud,
+Miaouss. L'espèce de chaque PNJ est celle du `.rsground`
+(`Data.BaseForm.Species`) — p. ex. Corboss = Corboss (`honchkrow`, n° 430).
+Les sprites sont tous en pose de face dans l'éditeur : **la direction définitive
+de chaque PNJ se règle à l'intégration** (`.rsground`/scripts), pas ici.
+
+## Recherche, sauvegarde, compatibilité
+
+- Champ de recherche en tête de palette (nom, id, espèce, n° de gabarit :
+  « mob 012 », « tapis », « gengar »…).
+- Sauvegarde automatique dans `localStorage` clé **`marcheNoirEditorV2Complet`** ;
+  l'ancienne clé `marcheNoirEditorV1` est aussi **écrite** (même contenu) et
+  **lue en repli** : un placement fait dans l'ancien éditeur est repris tel quel,
+  et un placement fait ici reste lisible par l'ancien éditeur (qui ignore les
+  champs ajoutés `collision`/`npc` à l'export).
+- Décor palette chargé en paresseux (405 vignettes) ; la pose par clic/drag,
+  `Flip`, `Dup`, `Avant/Arrière`, `Suppr.`, `Zap` (ambiance) et les exports
+  JSON/PNG de l'éditeur validé sont inchangés.
+
+## Reconstruction
+
+```bash
+python3 construire_editeur_complet.py   # depuis ce dossier obligatoirement
+```
+
+Le script relit l'éditeur validé et les sources du dépôt (`git cat-file`),
+régénère `assets/mobilier/pmu/`, `assets/mobilier/ancien/`,
+`assets/pokemon/`, `catalogue.json` et `index.html`. Ne pas l'exécuter depuis
+un autre emplacement du dossier (racine du dépôt déduite du chemin du script).
+
+**Non testé en jeu** (l'éditeur est un outil de placement ; l'intégration des
+nouveaux placements — collisions PMU, directions PNJ, braseros — restera à
+valider en jeu comme en v1).

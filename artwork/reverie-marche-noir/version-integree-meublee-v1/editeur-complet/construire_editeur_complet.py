@@ -1,0 +1,684 @@
+#!/usr/bin/env python3
+"""Construit l'éditeur COMPLET du Marché noir (mobilier + PMU + Pokémon/collisions).
+
+Base : l'éditeur validé (../version-validee-ambiances-vides/editeur/), copié et
+étendu — l'original n'est pas modifié. Le nouvel éditeur garde les mêmes id de
+pièces et lit l'ancien localStorage (marcheNoirEditorV1) en repli du nouveau
+(marcheNoirEditorV2Complet) : les placements déjà faits sont repris.
+
+Ajouts :
+- Banques PMU Destiny : les 356 objets indépendants game/Content/Object/
+  Guilde_PMU_*.dir + Guilde_Imm_pmu_*.dir, décodés en PNG détourés (recadrés
+  au contenu), nommés via Destiny_PMU_Guilde_Manifest.json,
+  Inventaire-sources-PMU.json et Modeles.txt (PMU-Orientations).
+  Collision au sol proposée (rectangle dans la bande basse, ou aucune pour
+  tapis/décors muraux) — indicative, à valider à l'intégration.
+- Ancien tapis central du Marché noir (tête de mort + tables + tabourets),
+  extrait du calque Sol de l'ancien ground (ensemble, une pièce).
+- Sprites Pokémon des 13 PNJ du marché : espèce réelle lue dans le .rsground
+  (Data.BaseForm.Species), pose de face extraite du .chara (groupe Idle,
+  direction avant, 1re frame, recadrée), pré-placés à leur position v1 avec
+  leur collider réel (16x16, marchands 16x48). Orientation de face pour tous :
+  la direction définitive se règle dans le script/.rsground à l'intégration.
+
+Les fichiers du dépôt sont lus via `git cat-file --batch` (HEAD:<path>) quand
+ils ne sont pas matérialisés localement (checkout sparse/partial).
+Sorties : index.html, catalogue.json, assets/{maps,mobilier,pokemon}/,
+README_EDITEUR_COMPLET.md (dans ce dossier).
+"""
+from __future__ import annotations
+
+import io
+import json
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+VALIDE_ED = HERE.parent.parent / "version-validee-ambiances-vides" / "editeur"
+ASSETS = HERE / "assets"
+PMU_DIR = ASSETS / "mobilier" / "pmu"
+ANCIEN_DIR = ASSETS / "mobilier" / "ancien"
+POKE_DIR = ASSETS / "pokemon"
+
+MARCHANDS_ESPECES = {"gengar", "honchkrow", "mimikyu"}
+VARIANT_NAMES = {
+    1: "Cheminée à portrait", 2: "Grande bibliothèque à corniche", 3: "Lit à baldaquin",
+    4: "Trône royal", 5: "Orgue de guilde", 6: "Grande armoire", 7: "Comptoir de la Réserve",
+    8: "Comptoir de l'Oracle", 9: "Comptoir des Techniques", 10: "Comptoir de la Banque",
+}
+WALL_MODES = {"sol", "panneau", "drapeau", "toile", "miroir", "paroi", "arche", "echelle"}
+
+
+# ------------------------------------------------------------------- git util
+class Batch:
+    def __init__(self, root: Path):
+        self.p = subprocess.Popen(["git", "cat-file", "--batch"], cwd=root,
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def get(self, revpath: str) -> bytes:
+        self.p.stdin.write((revpath + "\n").encode())
+        self.p.stdin.flush()
+        header = self.p.stdout.readline().decode().strip()
+        parts = header.split()
+        if len(parts) < 3 or parts[1] == "missing":
+            raise KeyError(f"{revpath} -> {header}")
+        size = int(parts[2])
+        data = b""
+        while len(data) < size:
+            chunk = self.p.stdout.read(size - len(data))
+            if not chunk:
+                raise IOError(f"cat-file tronqué pour {revpath}")
+            data += chunk
+        self.p.stdout.read(1)  # LF de fin d'entrée
+        return data
+
+    def close(self):
+        try:
+            self.p.stdin.close()
+            self.p.wait(timeout=10)
+        except Exception:
+            self.p.kill()
+
+
+def git_tree_paths(prefix: str) -> list[str]:
+    out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", prefix],
+                         cwd=ROOT, capture_output=True, check=True, text=True).stdout
+    return [l for l in out.splitlines() if l]
+
+
+def read_repo(batch: Batch, path: str) -> bytes:
+    local = ROOT / path
+    if local.is_file() and local.stat().st_size > 0:
+        return local.read_bytes()
+    return batch.get(f"HEAD:{path}")
+
+
+# ------------------------------------------------------------------ decoding
+def unpremultiply(im: Image.Image) -> Image.Image:
+    a = np.asarray(im).astype(np.float32)
+    al = a[:, :, 3]
+    keep = al > 0
+    out = a.copy()
+    if np.any(keep) and np.all(a[keep, :3] <= al[keep, None] + 1):
+        out[keep, :3] = np.clip(np.rint(a[keep, :3] * 255.0 / al[keep, None]), 0, 255)
+    out[al == 0] = 0
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+
+
+def decode_dir(raw: bytes) -> Image.Image:
+    n = struct.unpack_from("<q", raw, 0)[0]
+    png = raw[8:8 + n]
+    sw, sh, rot, frames = struct.unpack_from("<4i", raw, 8 + n)
+    im = unpremultiply(Image.open(io.BytesIO(png)).convert("RGBA"))
+    if frames and frames > 1 and sw > 0 and sh > 0 and (im.width > sw or im.height > sh):
+        im = im.crop((0, 0, sw, sh))
+    return im
+
+
+def trim_alpha(im: Image.Image, thr: int = 0) -> Image.Image | None:
+    a = np.asarray(im)[:, :, 3]
+    ys, xs = np.where(a > thr)
+    if len(xs) == 0:
+        return None
+    return im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+
+
+def collision_sol(im: Image.Image, mode: str | None) -> dict | None:
+    """Rectangle de collision au sol proposé (bande basse), None si décor/tapis."""
+    if mode in WALL_MODES:
+        return None
+    a = np.asarray(im)[:, :, 3]
+    h, w = a.shape
+    band = max(8, min(24, round(h * 0.25)))
+    sub = a[h - band:h, :] > 10
+    ys, xs = np.where(sub)
+    if len(xs) == 0:
+        sub = a > 10
+        ys, xs = np.where(sub)
+        if len(xs) == 0:
+            return None
+        y0 = max(0, int(ys.max()) - 15)
+        return {"x": int(xs.min()), "y": y0, "w": int(xs.max() - xs.min() + 1), "h": int(ys.max() - y0 + 1)}
+    return {"x": int(xs.min()), "y": int(h - band), "w": int(xs.max() - xs.min() + 1), "h": int(band)}
+
+
+# ---------------------------------------------------------------------- .chara
+def _rd(fmt, data, pos):
+    n = struct.calcsize(fmt)
+    v = struct.unpack_from(fmt, data, pos)
+    return (v[0] if len(v) == 1 else v), pos + n
+
+
+def _read_node(data, pos=0):
+    (position, count), pos = _rd("<qi", data, pos)
+    kids = {}
+    for _ in range(count):
+        key, pos = _rd("<i", data, pos)
+        sub, pos = _read_node(data, pos)
+        kids[key] = sub
+    return {"pos": position, "kids": kids}, pos
+
+
+def _walk(node):
+    yield node
+    for k in sorted(node["kids"]):
+        yield from _walk(node["kids"][k])
+
+
+def _parse_blob(blob):
+    pos = 0
+    length, pos = _rd("<q", blob, pos)
+    png = blob[pos:pos + length]
+    pos += length
+    image = Image.open(io.BytesIO(png)).convert("RGBA")
+    (tw, th), pos = _rd("<ii", blob, pos)
+    (_shadow, offcount), pos = _rd("<ii", blob, pos)
+    pos += offcount * 32
+    keycount, pos = _rd("<i", blob, pos)
+    groups = {}
+    for _ in range(keycount):
+        (ft, internal, copyof), pos = _rd("<iii", blob, pos)
+        g = {"internal": internal, "copy": copyof, "seqs": []}
+        if copyof <= -1:
+            (_r, _h, _ret, seqcount), pos = _rd("<iiii", blob, pos)
+            for _s in range(seqcount):
+                fc, pos = _rd("<i", blob, pos)
+                frames = []
+                for _f in range(fc):
+                    (fx, fy, dur), pos = _rd("<iii", blob, pos)
+                    flip, pos = _rd("?", blob, pos)
+                    (ox, oy, sx, sy), pos = _rd("<iiii", blob, pos)
+                    frames.append((fx, fy, dur, bool(flip), ox, oy, sx, sy))
+                g["seqs"].append(frames)
+        groups[ft] = g
+    return {"image": image, "tw": tw, "th": th, "groups": groups}
+
+
+def pokemon_sprite(raw_chara: bytes) -> Image.Image | None:
+    """Pose de face : groupe FrameType 0 (Idle), séquence 0 (avant), 1re frame."""
+    root, _hdr = _read_node(raw_chara)
+    positions = sorted({nd["pos"] for nd in _walk(root) if nd["pos"]})
+    for i, p in enumerate(positions):
+        end = positions[i + 1] if i + 1 < len(positions) else len(raw_chara)
+        try:
+            d = _parse_blob(raw_chara[p:end])
+        except Exception:
+            continue
+        g = d["groups"].get(0)
+        if not g or g["copy"] > -1 or not g["seqs"] or not g["seqs"][0]:
+            # repli : premier groupe réel avec des séquences
+            g = next((x for x in d["groups"].values() if x["copy"] <= -1 and x["seqs"] and x["seqs"][0]), None)
+            if not g:
+                continue
+        fx, fy, _dur, flip, _ox, _oy, _sx, _sy = g["seqs"][0][0]
+        atlas = unpremultiply(d["image"])
+        tile = atlas.crop((fx * d["tw"], fy * d["th"], fx * d["tw"] + d["tw"], fy * d["th"] + d["th"]))
+        if flip:
+            tile = tile.transpose(Image.FLIP_LEFT_RIGHT)
+        trimmed = trim_alpha(tile)
+        if trimmed is not None:
+            return trimmed
+    return None
+
+
+# ------------------------------------------------------------------ manifests
+def load_manifests(batch):
+    man = json.loads(read_repo(batch, "art/guilde_destiny_reseau/banque_pmu_destiny/Destiny_PMU_Guilde_Manifest.json").decode("utf-8-sig"))
+    inv = json.loads(read_repo(batch, "docs/atelier-destiny/Guilde/PMU-Orientations/Inventaire-sources-PMU.json").decode("utf-8-sig"))
+    modeles = {}
+    txt = read_repo(batch, "docs/atelier-destiny/Guilde/PMU-Orientations/Sources/Modeles.txt").decode("utf-8-sig")
+    for line in txt.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("|")
+        if len(parts) >= 3 and parts[0].strip().isdigit():
+            modeles[int(parts[0])] = (parts[1].strip(), parts[2].strip())
+    imm_names = {o["id"]: o.get("nom_atelier", "") for o in inv.get("objets", [])}
+    return man, imm_names, modeles
+
+
+def mode_from_name(rest: str, prefix_mode: str | None) -> str:
+    if prefix_mode:
+        return prefix_mode
+    if rest.startswith(("tapis_", "paillasson_")):
+        return "sol"
+    if rest.startswith(("panneau_", "tableau_")):
+        return "panneau"
+    if rest.startswith("banniere_"):
+        return "drapeau"
+    if rest.startswith("caisse_"):
+        return "caisse"
+    if rest.startswith("coffre"):
+        return "coffre"
+    if rest.startswith("table_rondin_"):
+        return "souche"
+    specific = {"buches_bois": "pile", "fourneau_cuisine": "foyer", "lit_fourrure": "coussin",
+                "table_banquet_seule": "banquet"}
+    return specific.get(rest, "bloc")
+
+
+def pmu_entries(batch, manifest, imm_names, modeles):
+    paths = [p for p in git_tree_paths("game/Content/Object/") if "~" not in p and "PMU" in Path(p).name.upper()]
+    paths = sorted(set(paths))
+    dir_objects = manifest.get("dir_objects", {})
+    entries, skipped = [], []
+    for path in paths:
+        stem = Path(path).stem
+        try:
+            raw = read_repo(batch, path)
+            im = trim_alpha(decode_dir(raw))
+        except Exception as e:
+            skipped.append((stem, str(e)[:120]))
+            continue
+        if im is None:
+            skipped.append((stem, "sprite vide"))
+            continue
+        # --- famille / nom / mode ---
+        m_var = re.match(r"Guilde_PMU_Variante_0*(\d+)_", stem)
+        m_num = re.match(r"Guilde_PMU_(Mob|Cpt|DecA|DecB)_0*(\d+)$", stem)
+        if stem.startswith("Guilde_Imm_pmu_"):
+            rest = stem[len("Guilde_Imm_pmu_"):]
+            section = "PMU — Guilde nommé (Imm_pmu)"
+            name = imm_names.get(stem) or rest.replace("_", " ")
+            mode = mode_from_name(rest, None)
+        elif m_var:
+            section = "PMU — Variantes Destiny"
+            name = VARIANT_NAMES.get(int(m_var.group(1)), stem)
+            mode = "kiosque" if int(m_var.group(1)) >= 7 else "bloc"
+        elif m_num:
+            fam, num = m_num.group(1), int(m_num.group(2))
+            section = {"Mob": "PMU — Mobilier (Mob)", "Cpt": "PMU — Comptoirs (Cpt)",
+                       "DecA": "PMU — Décoratifs A (DecA)", "DecB": "PMU — Décoratifs B (DecB)"}[fam]
+            label, mode = modeles.get(num, (stem, "bloc"))
+            name = f"{label} ({fam} {num:03d})"
+        else:
+            section = "PMU — Autres objets .dir"
+            name = (dir_objects.get(stem, {}) or {}).get("name") or stem
+            mode = "bloc"
+        dest = PMU_DIR / f"{stem}.png"
+        im.save(dest, optimize=True)
+        entries.append({
+            "id": stem, "name": name, "section": section,
+            "src": f"assets/mobilier/pmu/{stem}.png", "w": im.width, "h": im.height,
+            "type": "meuble", "col": collision_sol(im, mode), "mode": mode,
+            "source_dir": f"game/Content/Object/{stem}.dir",
+        })
+    order = ["PMU — Guilde nommé (Imm_pmu)", "PMU — Mobilier (Mob)", "PMU — Comptoirs (Cpt)",
+             "PMU — Décoratifs A (DecA)", "PMU — Décoratifs B (DecB)", "PMU — Variantes Destiny",
+             "PMU — Autres objets .dir"]
+    entries.sort(key=lambda e: (order.index(e["section"]) if e["section"] in order else 99, e["id"]))
+    return entries, skipped
+
+
+# ------------------------------------------------------------------ ancien tapis
+def ancien_tapis() -> dict | None:
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import render_ground_moteur as moteur
+        obj = moteur.charge("reverie_marche_noir")
+        sol = moteur._calque(obj, obj["Layers"][0], 8, 672, 448, 0)
+    except Exception as e:
+        print("ancien tapis ignoré (rendu ancien ground impossible):", e)
+        return None
+    crop_box = (188, 180, 478, 312)
+    crop = sol.crop(crop_box)
+    a = np.asarray(crop).astype(int)
+    red = (a[:, :, 0] > 90) & (a[:, :, 0] - a[:, :, 1] > 35) & (a[:, :, 0] - a[:, :, 2] > 25) & (a[:, :, 3] > 150)
+    h, w = red.shape
+    # plus grande composante connexe du rouge du tapis
+    seen = np.zeros_like(red)
+    best = []
+    for y in range(h):
+        for x in range(w):
+            if red[y, x] and not seen[y, x]:
+                comp = []
+                q = deque([(y, x)])
+                seen[y, x] = True
+                while q:
+                    cy, cx = q.pop()
+                    comp.append((cy, cx))
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= nx < w and 0 <= ny < h and red[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            q.append((ny, nx))
+                if len(comp) > len(best):
+                    best = comp
+    main = np.zeros_like(red)
+    for cy, cx in best:
+        main[cy, cx] = True
+    # trous = intérieur de l'ovale non atteint depuis la bordure
+    reach = np.zeros_like(red)
+    q = deque()
+    for x in range(w):
+        for y in (0, h - 1):
+            if not main[y, x] and not reach[y, x]:
+                reach[y, x] = True
+                q.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if not main[y, x] and not reach[y, x]:
+                reach[y, x] = True
+                q.append((y, x))
+    while q:
+        cy, cx = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = cy + dy, cx + dx
+            if 0 <= nx < w and 0 <= ny < h and not main[ny, nx] and not reach[ny, nx]:
+                reach[ny, nx] = True
+                q.append((ny, nx))
+    filled = ~reach
+
+    def dilate(m, iters=2):
+        for _ in range(iters):
+            d = m.copy()
+            d[1:, :] |= m[:-1, :]
+            d[:-1, :] |= m[1:, :]
+            d[:, 1:] |= m[:, :-1]
+            d[:, :-1] |= m[:, 1:]
+            m = d
+        return m
+
+    mask = filled | (red & dilate(filled, 3))
+    out = np.asarray(crop).copy()
+    out[~mask] = 0
+    im = trim_alpha(Image.fromarray(out, "RGBA"))
+    if im is None:
+        return None
+    im.save(ANCIEN_DIR / "ancien_tapis_central.png", optimize=True)
+    return {
+        "id": "ancien_tapis_central", "name": "Ancien tapis central + tables et tabourets (ensemble)",
+        "section": "Marché noir — ancien sol (extrait)", "src": "assets/mobilier/ancien/ancien_tapis_central.png",
+        "w": im.width, "h": im.height, "type": "meuble", "col": None, "mode": "sol",
+        "source_dir": "game/Data/Ground/reverie_marche_noir.rsground (calque Sol, extrait)",
+        "note": "Tapis ovale à tête de mort avec ses deux tables et ses tabourets, une seule pièce ; collision non définie (tapis).",
+    }
+
+
+# ---------------------------------------------------------------------- Pokémon
+def pokemon_entries(batch, tree_set):
+    ground = json.loads(read_repo(batch, "game/Data/Ground/reverie_marche_noir.rsground").decode("utf-8-sig"))
+    chars = ground["Object"]["Entities"][0]["MapChars"]
+    v1 = json.loads((HERE.parent / "collisions_marche_noir.json").read_text(encoding="utf-8"))
+    npc_pos = v1["pnj"]
+    by_slug: dict[str, dict] = {}
+    layout_pokemon = []  # (npc, slug, entry_id, img_x, img_y, dir, is_merchant)
+    for c in chars:
+        slug = c["Data"]["BaseForm"]["Species"]
+        npc = c["EntName"]
+        loc = npc_pos[npc]
+        coll_h = loc["boite_h"]
+        if slug not in by_slug:
+            mon = json.loads(read_repo(batch, f"base/Data/Monster/{slug}.json").decode("utf-8-sig"))["Object"]
+            dex = mon["IndexNum"]
+            fr = mon["Name"]["LocalTexts"].get("fr", mon["Name"]["DefaultText"])
+            game_path = f"game/Content/Chara/{dex}.chara"
+            base_path = f"base/Content/Chara/{dex}.chara"
+            path = game_path if game_path in tree_set else base_path
+            sprite = pokemon_sprite(read_repo(batch, path))
+            if sprite is None:
+                raise RuntimeError(f"sprite introuvable pour {slug} ({dex}, {path})")
+            dest = POKE_DIR / f"{slug}.png"
+            sprite.save(dest, optimize=True)
+            entry = {
+                "id": f"pokemon_{slug}", "name": f"{fr} ({slug})",
+                "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+                "src": f"assets/pokemon/{slug}.png", "w": sprite.width, "h": sprite.height,
+                "type": "pokemon", "espece": slug, "dex": dex,
+                "poke": {"w": 16, "h": 48 if slug in MARCHANDS_ESPECES else 16},
+                "source_dir": path,
+            }
+            by_slug[slug] = entry
+        e = by_slug[slug]
+        img_x = int(round(loc["x"] + 8 - e["w"] / 2))
+        img_y = int(loc["y"] + coll_h - e["h"])
+        layout_pokemon.append((npc, slug, e["id"], img_x, img_y, int(c.get("serializationDir", 0)), slug in MARCHANDS_ESPECES))
+    return list(by_slug.values()), layout_pokemon
+
+
+# ------------------------------------------------------------------ existant 36
+def existing_entries() -> list[dict]:
+    cat = json.loads((VALIDE_ED / "catalogue.json").read_text(encoding="utf-8"))
+    out = []
+    for d in cat:
+        im = Image.open(VALIDE_ED / d["src"]).convert("RGBA")
+        pid = d["id"]
+        if pid.endswith("_stand"):
+            col = {"x": 0, "y": d["h"] - 16, "w": d["w"], "h": 16}
+        elif pid.endswith("_comptoir") or "_caisse_" in pid:
+            col = {"x": 0, "y": 0, "w": d["w"], "h": d["h"]}
+        elif "tapis" in pid or "-over_" in pid:
+            col = None
+        else:
+            col = collision_sol(im, "bloc")
+        e = dict(d)
+        e["type"] = "meuble"
+        e["col"] = col
+        out.append(e)
+    return out
+
+
+# ------------------------------------------------------------------------ HTML
+def build_html(catalogue, layout):
+    html = (VALIDE_ED / "index.html").read_text(encoding="utf-8")
+    orig = html
+
+    def rep(old, new, count=1, label=""):
+        nonlocal html
+        n = html.count(old)
+        assert n == count, f"patch {label or old[:60]!r}: trouvé {n}, attendu {count}"
+        html = html.replace(old, new)
+
+    rep("<title>Éditeur — Marché noir : placer le mobilier</title>",
+        "<title>Éditeur complet — Marché noir : mobilier PMU + Marché noir + Pokémon</title>", label="title")
+    rep("<h1>Éditeur — Marché noir : placer l’immobilier</h1>",
+        "<h1>Éditeur complet — Marché noir : placer mobilier et Pokémon</h1>", label="h1")
+    rep("Nouvelle map isolée 672 × 448 (grille 8 px) · mobilier récupéré de la dernière version PMDO Destiny 0.9.9 (Marché noir) et d’Halcyon (Café Métano). Cliquez un meuble dans la palette, puis cliquez la map pour le poser. Glissez les meubles pour les déplacer.",
+        "Map validée 672 × 448 (grille 8 px) · <b>400+ pièces plaçables</b> : Marché noir Destiny 0.9.9, Halcyon Café Métano, banques PMU Destiny (objets .dir) et sprites Pokémon des PNJ avec leur collision. Cliquez une pièce dans la palette (recherche disponible), puis cliquez la map pour la poser.", label="header p")
+    rep("  footer{padding:8px 16px;",
+        "  #paletteSearch{width:100%;padding:8px 10px;margin:2px 0 10px;background:#171310;color:var(--txt);border:1px solid var(--line);border-radius:8px;font-size:13px}\n"
+        "  .coll{position:absolute;border:2px solid rgba(255,59,48,.95);background:rgba(255,59,48,.18);pointer-events:none;z-index:5000}\n"
+        "  .coll.poke{border-color:#00e5ff;background:rgba(0,229,255,.15)}\n"
+        "  footer{padding:8px 16px;", label="css")
+    rep('<p class="hint">Le layout d’origine du Marché noir est pré-chargé : déplacez ou supprimez librement, puis ajoutez les pièces Halcyon. <b>Échap</b> annule la pose en cours.</p>',
+        '<p class="hint">Layout d’origine + Pokémon PNJ pré-chargés : déplacez-les librement. Cherchez dans la palette (« tapis », « comptoir », « mob 012 », un nom Pokémon…). Rectangle <b>rouge</b> = collision du meuble, <b>cyan</b> = collision du Pokémon. <b>Échap</b> annule la pose en cours.</p>', label="hint")
+    rep('<div id="paletteBody"></div>',
+        '<input id="paletteSearch" type="search" placeholder="Rechercher : tapis, comptoir, caisse, table, mob 012, gengar…"><div id="paletteBody"></div>', label="search input")
+    rep('<label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>',
+        '<label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>\n      <label class="chk"><input type="checkbox" id="collChk" checked> Collisions</label>', label="collChk")
+    rep("<span>Meubles posés : <b id=\"count\">0</b></span>", "<span>Objets posés : <b id=\"count\">0</b></span>", label="count label")
+    html = re.sub(r"<footer>.*?</footer>",
+                  "<footer><b>Éditeur complet (construit par construire_editeur_complet.py)</b> — Marché noir : éléments Destiny 0.9.9 du dépôt ; "
+                  "Halcyon : Café Métano ; <b>PMU : objets indépendants <code>game/Content/Object/Guilde_PMU_*.dir</code> et "
+                  "<code>Guilde_Imm_pmu_*.dir</code> de Destiny (banques PMU converties), décodés et recadrés au contenu</b> ; "
+                  "ancien tapis central extrait du calque Sol de l’ancien ground ; Pokémon : poses de face des sprites des PNJ "
+                  "(<code>Content/Chara</code>), pré-placés à leur position v1 avec leur collider réel (16×16, marchands 16×48). "
+                  "Les collisions des meubles PMU sont proposées automatiquement (bande basse ; aucune pour tapis/décors muraux) : "
+                  "indicatives, à ajuster à l’intégration. L’export JSON donne, par objet : coordonnées natives, collision monde en px "
+                  "(<code>collision</code>), et pour les Pokémon l’espèce, le n° Pokédex, le <code>collider</code> et le nom de PNJ si pré-placé. "
+                  "<b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.</footer>",
+                  html, count=1, flags=re.S)
+    assert html != orig and "Éditeur complet (construit" in html, "patch footer"
+
+    # catalogue + layout
+    html, n = re.subn(r"const CATALOG = \[.*?\];\nconst DEFS",
+                      "const CATALOG = " + json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")) + ";\nconst DEFS",
+                      html, count=1, flags=re.S)
+    assert n == 1, "patch CATALOG"
+    html, n = re.subn(r"const DEFAULT_LAYOUT=\[.*?\];",
+                      "const DEFAULT_LAYOUT=" + json.dumps(layout, ensure_ascii=False, separators=(",", ":")) + ";",
+                      html, count=1, flags=re.S)
+    assert n == 1, "patch DEFAULT_LAYOUT"
+
+    rep("function defLayout(){ return DEFAULT_LAYOUT.map(([id,x,y])=>({id,x,y,flip:false})); }",
+        "function defLayout(){ return DEFAULT_LAYOUT.map(([id,x,y,extra])=>({id,x,y,flip:false,extra:extra||null})); }", label="defLayout")
+    rep("function mkItem(id,x,y,flip){ const d=DEFS[id]; return {uid:uidSeq++,id,x,y,flip:!!flip,z:++maxZ,w:d.w,h:d.h}; }",
+        "function mkItem(id,x,y,flip,extra){ const d=DEFS[id]; const it={uid:uidSeq++,id,x,y,flip:!!flip,z:++maxZ,w:d.w,h:d.h}; if(extra)it.extra=extra; return it; }", label="mkItem")
+    rep('function saveLS(){ try{ localStorage.setItem("marcheNoirEditorV1",JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z})=>({id,x,y,flip,z}))})); }catch(e){} }',
+        'function saveLS(){ try{ const payload=JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z,extra})=>({id,x,y,flip,z,...(extra?{extra}:{})}))}); localStorage.setItem("marcheNoirEditorV2Complet",payload); localStorage.setItem("marcheNoirEditorV1",payload); }catch(e){} }', label="saveLS")
+    rep('function loadLS(){ try{ const s=JSON.parse(localStorage.getItem("marcheNoirEditorV1")); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); return true; } }catch(e){} return false; }',
+        'function loadLS(){ try{ const raw=localStorage.getItem("marcheNoirEditorV2Complet")||localStorage.getItem("marcheNoirEditorV1"); const s=JSON.parse(raw); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip,i.extra||null); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); return true; } }catch(e){} return false; }', label="loadLS")
+
+    # renderPalette remplacée (recherche + vignettes paresseuses + étiquette collision)
+    new_palette = '''function normTxt(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,""); }
+function renderPalette(){
+  const body=$("paletteBody"); body.innerHTML="";
+  const q=normTxt(($("paletteSearch")&&$("paletteSearch").value)||"").trim();
+  const sections=[...new Set(CATALOG.map(d=>d.section))];
+  let shown=0;
+  for(const sec of sections){
+    const list=CATALOG.filter(x=>x.section===sec&&(!q||normTxt(x.name+" "+x.id+" "+x.section+" "+(x.espece||"")+" "+(x.dex||"")).includes(q)));
+    if(!list.length) continue;
+    const h=document.createElement("h2"); h.textContent=sec+" ("+list.length+")"; body.appendChild(h);
+    for(const d of list){
+      shown++;
+      const b=document.createElement("button"); b.className="item"+(armedDef&&armedDef.id===d.id?" armed":""); b.draggable=true; b.dataset.id=d.id;
+      const tag=d.type==="pokemon"?`Pokémon · collision ${d.poke.w}×${d.poke.h}`:(d.col?"collision au sol":"sans collision (tapis/décor)");
+      b.innerHTML=`<span class="thumb"><img loading="lazy" src="${d.src}" alt=""></span><span><span class="nm">${d.name}</span><br><span class="sz">${d.w} × ${d.h} px · ${tag}</span></span>`;
+      b.addEventListener("click",()=>{ arm(armedDef&&armedDef.id===d.id?null:d); });
+      b.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text/plain",d.id); e.dataTransfer.effectAllowed="copy"; });
+      body.appendChild(b);
+    }
+  }
+  if(q&&!shown){ const p=document.createElement("p"); p.className="hint"; p.textContent="Aucune pièce ne correspond à « "+q+" ». Essayez « tapis », « comptoir », « caisse », « table », « mob 012 »…"; body.appendChild(p); }
+}
+'''
+    html, n = re.subn(r"function renderPalette\(\).*?\n}\nfunction arm\(", lambda m: new_palette + "function arm(", html, count=1, flags=re.S)
+    assert n == 1, "patch renderPalette"
+
+    helpers = '''function showCollOn(){ const c=$("collChk"); return c?c.checked:true; }
+function collRect(it,d){
+  let r=null;
+  if(d.type==="pokemon"&&d.poke){ r={x:Math.round((it.w-d.poke.w)/2),y:it.h-d.poke.h,w:d.poke.w,h:d.poke.h}; }
+  else if(d.col){ r={x:d.col.x,y:d.col.y,w:d.col.w,h:d.col.h}; }
+  if(r&&it.flip){ r={x:it.w-(r.x+r.w),y:r.y,w:r.w,h:r.h}; }
+  return r;
+}
+function collWorld(it,d){ const r=collRect(it,d); return r?{x:it.x+r.x,y:it.y+r.y,w:r.w,h:r.h}:null; }
+function renderItems(){'''
+    rep("function renderItems(){", helpers, label="helpers+renderItems")
+
+    rep('    el.innerHTML=`<img src="${d.src}" style="width:${it.w*scale}px;height:${it.h*scale}px;transform:scaleX(${it.flip?-1:1})">`;',
+        '    el.innerHTML=`<img src="${d.src}" style="width:${it.w*scale}px;height:${it.h*scale}px;transform:scaleX(${it.flip?-1:1})">`;\n'
+        '    if(showCollOn()){ const cr=collRect(it,d); if(cr){ const c=document.createElement("div"); c.className="coll"+(d.type==="pokemon"?" poke":""); c.style.left=(cr.x*scale)+"px"; c.style.top=(cr.y*scale)+"px"; c.style.width=(cr.w*scale)+"px"; c.style.height=(cr.h*scale)+"px"; el.appendChild(c); } }',
+        label="coll div")
+
+    rep('  const s=selected(); $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}`:"aucune";',
+        '  const s=selected(); const scw=s?collWorld(s,DEFS[s.id]):null; $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}${scw?` · collision x${scw.x}, y${scw.y} (${scw.w}×${scw.h})`:""}`:"aucune";',
+        label="selInfo")
+
+    rep('$("gridChk").onchange=()=>applyStage();',
+        '$("gridChk").onchange=()=>applyStage();\n$("collChk").onchange=()=>renderItems();\n$("paletteSearch").addEventListener("input",()=>renderPalette());',
+        label="listeners")
+
+    rep('defLayout().map(([id,x,y])=>mkItem(id,x,y,false))',
+        'defLayout().map(o=>mkItem(o.id,o.x,o.y,o.flip,o.extra))', count=2, label="defLayout usages")
+
+    rep('$("btnDup").onclick=()=>act(s=>{ const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip); items.push(n); selectedUid=n.uid; });',
+        '$("btnDup").onclick=()=>act(s=>{ const ex=s.extra?{...s.extra,npc:null}:null; const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip,ex); items.push(n); selectedUid=n.uid; });',
+        label="btnDup extra")
+
+    new_json = '''$("btnJSON").onclick=()=>{
+  const out={source:"Editeur complet Marche noir — Marche noir Destiny 0.9.9 + Halcyon Cafe Metano + banques PMU Destiny (objets .dir) + sprites Pokemon des PNJ",map:{largeur:W,hauteur:H,grille:8,ambiance},items:[...items].sort((a,b)=>a.z-b.z).map(i=>{ const d=DEFS[i.id]; const cw=collWorld(i,d); const o={nom:d.name,id:d.id,type:d.type||"meuble",fichier:d.src.replace("assets/mobilier/",""),fichier_complet:d.src,section:d.section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z,collision:cw?{x:cw.x,y:cw.y,largeur:cw.w,hauteur:cw.h}:null}; if(d.type==="pokemon"){ o.espece=d.espece||null; o.dex=d.dex||null; o.collider=cw; o.npc=(i.extra&&i.extra.npc)||null; } else if(i.extra&&i.extra.npc){ o.npc=i.extra.npc; } return o; })};
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
+  setMsg(`JSON exporté : ${out.items.length} objets (coordonnées natives + collisions monde en px).`);
+};'''
+    html, n = re.subn(r'\$\("btnJSON"\)\.onclick=\(\)=>\{.*?\n\};', lambda m: new_json, html, count=1, flags=re.S)
+    assert n == 1, "patch btnJSON"
+
+    rep('  cx.filter="none";',
+        '  cx.filter="none";\n'
+        '  if($("collChk")&&$("collChk").checked){ for(const it of items){ const cw=collWorld(it,DEFS[it.id]); if(cw){ cx.strokeStyle=DEFS[it.id].type==="pokemon"?"#00e5ff":"#ff3b30"; cx.lineWidth=2; cx.strokeRect(cw.x,cw.y,cw.w,cw.h); } } }',
+        label="png collisions")
+
+    return html
+
+
+# ------------------------------------------------------------------------- main
+def copy_existing_assets():
+    for sub in ("maps", "mobilier/marche-noir", "mobilier/halcyon"):
+        src = VALIDE_ED / "assets" / sub
+        dst = ASSETS / sub
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in src.iterdir():
+            if f.is_file():
+                shutil.copy2(f, dst / f.name)
+
+
+def build_layout(poke_layout):
+    # layout d'origine (12 meubles) + Pokémon : marchands insérés avant leur
+    # comptoir (z inférieur -> le comptoir passe devant), autres PNJ à la fin.
+    html_old = (VALIDE_ED / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"const DEFAULT_LAYOUT=\[(.*?)\];", html_old, re.S)
+    furn = [[pid, int(x), int(y)] for pid, x, y in re.findall(r'\["([^"]+)",(\d+),(\d+)\]', m.group(1))]
+    merchants = {npc: (pid, x, y, dirv) for npc, slug, pid, x, y, dirv, is_m in poke_layout if is_m}
+    shop_of = {"ectoplasma_comptoir": "Ectoplasma", "corboss_comptoir": "Corboss", "mimiqui_comptoir": "Mimiqui"}
+    layout = []
+    for entry in furn:
+        if entry[0] in shop_of:
+            npc = shop_of[entry[0]]
+            pid, x, y, dirv = merchants[npc]
+            layout.append([pid, x, y, {"npc": npc, "dir": dirv}])
+        layout.append(entry)
+    for npc, slug, pid, x, y, dirv, is_m in poke_layout:
+        if not is_m:
+            layout.append([pid, x, y, {"npc": npc, "dir": dirv}])
+    return layout
+
+
+def main():
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    PMU_DIR.mkdir(parents=True, exist_ok=True)
+    ANCIEN_DIR.mkdir(parents=True, exist_ok=True)
+    POKE_DIR.mkdir(parents=True, exist_ok=True)
+    copy_existing_assets()
+
+    batch = Batch(ROOT)
+    try:
+        tree_set = set(git_tree_paths("game/Content/Chara/")) | set(git_tree_paths("base/Content/Chara/"))
+        manifest, imm_names, modeles = load_manifests(batch)
+        pmu, skipped = pmu_entries(batch, manifest, imm_names, modeles)
+        poke, poke_layout = pokemon_entries(batch, tree_set)
+    finally:
+        batch.close()
+
+    catalogue = existing_entries()
+    ancien = ancien_tapis()
+    if ancien:
+        catalogue.append(ancien)
+    catalogue += pmu
+    catalogue += poke
+
+    ids = [e["id"] for e in catalogue]
+    assert len(ids) == len(set(ids)), "id en double dans le catalogue"
+    for e in catalogue:
+        p = HERE / e["src"]
+        assert p.is_file(), f"source manquante: {e['src']}"
+        with Image.open(p) as im:
+            assert (im.width, im.height) == (e["w"], e["h"]), f"taille incohérente {e['id']}: {im.size} vs {(e['w'], e['h'])}"
+
+    layout = build_layout(poke_layout)
+    (HERE / "catalogue.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=1), encoding="utf-8")
+    (HERE / "index.html").write_text(build_html(catalogue, layout), encoding="utf-8")
+
+    from collections import Counter
+    counts = Counter(e["section"] for e in catalogue)
+    print(f"catalogue: {len(catalogue)} pièces")
+    for sec, n in counts.items():
+        print(f"  {n:4d}  {sec}")
+    print(f"PMU ignorés: {len(skipped)} {skipped[:5]}")
+    print(f"layout pré-chargé: {len(layout)} objets ({len(layout) - 12} Pokémon PNJ)")
+    print("OK : éditeur complet construit dans", HERE)
+
+
+if __name__ == "__main__":
+    main()

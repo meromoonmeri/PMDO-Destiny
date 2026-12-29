@@ -171,3 +171,13 @@ python3 tools/tests/test_marche_noir_integration.py
   ci-dessus en tiennent compte mais un contrôle visuel en jeu reste requis
   (notamment les stands qui mordent sur les bassins aux coins).
 - `fix_marhtile_marche_noir.py --check` : échec préexistant décrit plus haut.
+
+## Éditeur complet (replacement)
+
+`editeur-complet/` (même dossier, voir `README_EDITEUR_COMPLET.md`) : l'éditeur
+validé étendu aux 356 objets PMU Destiny, à l'ancien tapis central extrait de
+l'ancien sol, et aux sprites des 13 PNJ (espèces réelles du `.rsground`,
+collider affiché 16×16 / marchands 16×48), avec collisions des meubles
+affichées/exportées et recherche dans la palette. À utiliser pour placer les
+braseros et tout nouvel immobilier, puis réexporter
+`placements_marche_noir.json` à réintégrer. Non testé en jeu.
