@@ -11,6 +11,17 @@
  },
  "items": [
   {
+   "id": "ombre_brasero_couloir_0",
+   "nom": "Ombre portée du brasero (auto)",
+   "x": 257,
+   "y": 159,
+   "largeur": 56,
+   "hauteur": 20,
+   "z": -0.001,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
    "id": "ledian_dojo_anime_objet_02_anime",
    "nom": "Objet du dojo de Ledian 02 — premier plan — flamme animée",
    "x": 270,
@@ -18,6 +29,17 @@
    "largeur": 36,
    "hauteur": 62,
    "z": 0,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "ombre_brasero_couloir_1",
+   "nom": "Ombre portée du brasero (auto)",
+   "x": 81,
+   "y": 159,
+   "largeur": 56,
+   "hauteur": 20,
+   "z": 0.999,
    "calque": "Sol",
    "collision_cellules": []
   },

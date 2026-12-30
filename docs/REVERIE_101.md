@@ -21,6 +21,11 @@
   au **modèle d'affichage fidèle de l'éditeur** (pile prémultipliée
   base → portail → objets → fondu `#tint` → filtre CSS du groupe
   `#scene`), tuiles du portail résolues sur la pile complète.
+  **Ombres portées des braseros** : aplat pixel 56×20 à quatre
+  niveaux d'alpha (aucun dégradé ni flou), généré par
+  `generer_ombre_brasero.py` et ajouté automatiquement sous chaque
+  brasero par l'éditeur et la cuisson, sans toucher à la disposition
+  ni aux collisions (mode `sol`).
   Preuve moteur : sol + portail à 0 px (jour) / ≤31 px à ±1 LSB
   (autres ambiances), frames de flammes à 0 px, 0 damier.
 - **Cinématique du portail câblée** sur le patron Halcyon/Marché

@@ -103,6 +103,38 @@ BAK_SUFFIX = ".avant-couloir-2026-12-30.bak"
 # Décalages de frames des brasiers animés (même convention que l'éditeur).
 FLAME_OFFSETS = {"haut_gauche": 0, "haut_droit": 2, "bas_gauche": 4, "bas_droit": 3}
 
+# Ombre portée des braseros (référence joueur : capture du brasero avec son
+# ombre brune sous la coupe). Aplat pixel 56x20 à 4 niveaux d'alpha, AUCUN
+# dégradé/flou : généré par generer_ombre_brasero.py. L'ombre est ajoutée
+# automatiquement sous chaque brasero (mode "sol" : aucune collision),
+# juste avant lui dans l'ordre de la pile, à l'identique dans l'éditeur.
+OMBRE_SRC = "assets/couloir-base/ombre_brasero_couloir.png"
+OMBRE_W, OMBRE_H = 56, 20
+OMBRE_DX, OMBRE_DY = -3, -6   # centre : (centre_piece + DX*s, pieds + DY*s)
+BRASERO_PREFIXES = ("brasero_", "ledian_dojo_anime_objet_02", "Guilde_PMU_DecB_294")
+
+
+def est_brasero(ident: str) -> bool:
+    return any(ident.startswith(p) for p in BRASERO_PREFIXES)
+
+
+def piece_ombre(base: dict, it: dict, numero: int) -> dict:
+    """Pièce 'sol' de l'ombre, au ras du pied du brasero (centre éditeur)."""
+    s = base["scale"]
+    ombre = load_frames(ED / OMBRE_SRC)[0]
+    sw, sh = max(1, round(OMBRE_W * s)), max(1, round(OMBRE_H * s))
+    if (sw, sh) != ombre.size:
+        ombre = ombre.resize((sw, sh), Image.NEAREST)
+    cx = it["x"] + OMBRE_DX * s
+    cy = it["y"] + base["h"] / 2 + OMBRE_DY * s
+    return {"id": f"ombre_brasero_couloir_{numero}",
+            "nom": "Ombre portée du brasero (auto)",
+            "x": int(round(cx - sw / 2)), "y": int(round(cy - sh / 2)),
+            "w": sw, "h": sh, "scale": s, "flip": False,
+            "z": base["z"] - 0.001, "src": OMBRE_SRC, "mode": "sol",
+            "blend": None, "col": None, "type": None,
+            "frames": [ombre], "offset": 0}
+
 # Dialogues génériques des PNJ au clic (éditables ici, régénérés à chaque
 # cuisson dans couloir_pnj_data.lua). Ton aligné sur le Marché noir.
 DIALOGUES_ESPECE = {
@@ -147,7 +179,7 @@ def cells_of(x: int, y: int, w: int, h: int) -> list[tuple[int, int]]:
 # ------------------------------------------------------------------ entrées
 def charge_disposition(path: Path, catalogue: dict) -> tuple[list[dict], list[dict], dict]:
     doc = json.loads(path.read_text(encoding="utf-8"))
-    pieces, pnj = [], []
+    pieces, pnj, ombres = [], [], []
     for z, it in enumerate(doc.get("items", [])):
         e = catalogue.get(it["id"])
         if e is None:
@@ -186,6 +218,9 @@ def charge_disposition(path: Path, catalogue: dict) -> tuple[list[dict], list[di
                     break
             base.update({"frames": frames, "offset": off})
             pieces.append(base)
+            if est_brasero(it["id"]):   # ombre au sol, SOUS ce brasero
+                ombres.append(piece_ombre(base, it, len(ombres)))
+    pieces.extend(ombres)
     pieces.sort(key=lambda p: p["z"])
     return pieces, pnj, doc
 

@@ -157,6 +157,15 @@
     ledian_dojo_anime_objet_03: "ledian_dojo_anime_objet_03_anime", ledian_dojo_anime_objet_04: "ledian_dojo_anime_objet_04_anime"
   };
   function flameAnimId(id){ return FLAME_ANIM[id] || id; }
+  // Ombre portée des braseros : meme aplat pixel que la cuisson (generer_ombre_brasero.py),
+  // ajoutee automatiquement SOUS le brasero, aucun flou / degrade.
+  var OMBRE_SRC = "assets/couloir-base/ombre_brasero_couloir.png";
+  var OMBRE_W = 56, OMBRE_H = 20, OMBRE_DX = -3, OMBRE_DY = -6;
+  var BRASERO_PREFIXES = ["brasero_", "ledian_dojo_anime_objet_02", "Guilde_PMU_DecB_294"];
+  function estBrasero(id){
+    for (var i = 0; i < BRASERO_PREFIXES.length; i++) if (id.indexOf(BRASERO_PREFIXES[i]) === 0) return true;
+    return false;
+  }
   var DIR_LABELS = ["Bas", "Bas-droite", "Droite", "Haut-droite", "Haut", "Haut-gauche", "Gauche", "Bas-gauche"];
   var scene = document.getElementById("scene");
   var baseImg = document.getElementById("baseImg");
@@ -239,6 +248,22 @@
       div.className = "item" + (it.uid === state.sel ? " sel" : "");
       div.dataset.uid = it.uid;
       var wpx = dw * it.scale, hpx = dh * it.scale;
+      if (estBrasero(it.id)) {
+        var sw = OMBRE_W * it.scale, shh = OMBRE_H * it.scale;
+        var cx = it.x + OMBRE_DX * it.scale;
+        var cy = it.y + hpx / 2 + OMBRE_DY * it.scale;
+        var omb = document.createElement("div");
+        omb.className = "item";
+        omb.style.pointerEvents = "none";
+        omb.style.width = (sw * viewScale) + "px";
+        omb.style.left = ((cx - sw / 2) * viewScale) + "px";
+        omb.style.top = ((cy - shh / 2) * viewScale) + "px";
+        omb.style.zIndex = idx + 1;
+        var oi = document.createElement("img");
+        oi.src = OMBRE_SRC; oi.alt = "";
+        omb.appendChild(oi);
+        itemsLayer.appendChild(omb);   // avant le brasero : dessous dans la pile
+      }
       div.style.width = (wpx * viewScale) + "px";
       div.style.left = ((it.x - wpx / 2) * viewScale) + "px";
       div.style.top = ((it.y - hpx / 2) * viewScale) + "px";
