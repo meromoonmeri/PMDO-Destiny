@@ -34,7 +34,11 @@ VALIDE = HERE.parent / "version-validee-ambiances-vides"
 OLD_GROUND = ROOT / "game/Data/Ground/reverie_marche_noir.rsground"
 OLD_INIT = ROOT / "game/Data/Script/destiny/ground/reverie_marche_noir/init.lua"
 EDITEUR124 = HERE / "editeur-complet"
-DISPO124 = EDITEUR124 / "disposition_validee_8124.json"
+# Les candidats runtime_8124/ et placements_marche_noir_8124.json sont les
+# sorties historiques de la disposition 37 items figée en 1.0.0. La
+# disposition courante de l'éditeur (42 items) est la source du recuit v3
+# 1.0.1 ; ce vérificateur de candidats doit donc lire le snapshot figé.
+DISPO124 = EDITEUR124 / "disposition_validee_8124_v100.json"
 SCENE = ROOT / "game/Data/Script/destiny/souterrain_scene.lua"
 AMBIANCES = ["jour", "aube", "crepuscule", "nuit"]
 NX, NY = 84, 56

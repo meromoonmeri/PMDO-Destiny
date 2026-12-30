@@ -260,11 +260,18 @@ def main() -> None:
                 durs.append(im.info.get("duration", 100))
             print(f"  animé : {p['id']} — {n} frames, durées {durs} ms (couche : {'Sol' if p['layer']==0 else 'Premier'})")
         im.close()
-    blocked = ci.grille_base()
-    for cs in empreintes(pieces).values():
-        for gx, gy in cs:
-            blocked[gy, gx] = True
-    print(f"cellules bloquées : {int(blocked.sum())}/{NX * NY}")
+    # La v3 ne recuit que le RENDU : la grille de collisions jouable validée
+    # en 1.0.0 (référence 8124 + couloir sud libéré + ancien couloir ouest
+    # scellé) est conservée à l'identique. Une dérivation depuis grille_base()
+    # bloquait 1441 cellules supplémentaires et rendait la salle impraticable.
+    doc_c = json.loads((HERE / "collisions_marche_noir_8124.json").read_text(encoding="utf-8"))
+    blocked = np.array([[c == "1" for c in row] for row in doc_c["grille"]])
+    blocked[50:56, 40:44] = False
+    for gy in (27, 28):
+        blocked[gy, 1:11] = True
+    blocked[29, 4:11] = True
+    assert blocked.shape == (NY, NX)
+    print(f"cellules bloquées (grille 1.0.0 inchangée) : {int(blocked.sum())}/{NX * NY}")
 
     OUT_RT.mkdir(parents=True, exist_ok=True)
     avant = OUT_RT / "avant-v2"

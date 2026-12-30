@@ -174,8 +174,16 @@ def main() -> None:
                     errors.append(f'Zone {zone_path.stem} declares missing ground: {g}')
         # Une seule copie d’édition, volontairement absente des zones jouables.
         editor_only_grounds = {'WaterfallVillageCapital_Dev', 'reverie_centre_Dev', 'reverie_nord_Dev', 'reverie_residentiel_Dev', 'reverie_etang_Dev'}
+        # Variantes d'ambiance cuites en 1.0.1 (Marché noir v3 + couloir) :
+        # candidats de rendu pour les 4 ambiances, jamais déclarés dans une
+        # zone. Leur AssetName désigne la planche/le ground de base partagé et
+        # le script d'init est celui du ground jouable, pas un script par
+        # variante. Les contrôles structurels ci-dessous restent intégraux.
+        ambiance_variant_grounds = {
+            f'reverie_marche_noir_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')
+        } | {f'reverie_couloir_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')}
         for stem in grounds_on_disk:
-            if stem not in declared and stem not in editor_only_grounds:
+            if stem not in declared and stem not in editor_only_grounds | ambiance_variant_grounds:
                 errors.append(f'Undeclared ground on disk: {stem}')
         for stem in editor_only_grounds & declared.keys():
             errors.append(f'Editor-only ground declared in playable zone: {stem}')
@@ -188,7 +196,7 @@ def main() -> None:
         for stem, path in sorted(grounds_on_disk.items()):
             doc = json.loads(path.read_text(encoding='utf-8-sig'))
             obj = doc.get('Object', {})
-            if obj.get('AssetName') != stem:
+            if obj.get('AssetName') != stem and stem not in ambiance_variant_grounds:
                 errors.append(f'Ground AssetName mismatch: {stem}')
             for req_key in ('BlankBG', 'rand', 'Background', 'Layers', 'Decorations', 'Entities', 'obstacles', 'Status'):
                 if obj.get(req_key) is None:
@@ -206,7 +214,7 @@ def main() -> None:
             if bad_fl:
                 errors.append(f'Ground {stem} has {bad_fl} TileLayer(s) with non-positive FrameLength')
             script = ROOT / 'game/Data/Script/destiny/ground' / stem / 'init.lua'
-            if not script.is_file():
+            if not script.is_file() and stem not in ambiance_variant_grounds:
                 errors.append(f'Missing ground script: game/Data/Script/destiny/ground/{stem}/init.lua')
         tile_files = {p.stem: p for p in (ROOT / 'game/Content/Tile').glob('*.tile')}
         tile_index_path = ROOT / 'game/Content/Tile/index.idx'

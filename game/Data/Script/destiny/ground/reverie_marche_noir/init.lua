@@ -1,16 +1,16 @@
 require 'origin.common'
 return require('destiny.souterrain_scene').make(2,{
-{"Cornebre","Hé ! Psst ! Viens voir, j’ai trouvé un truc de ouf !",251,208,251,208},
-{"Gloupti","Encore une caisse ? Si y’a des pommes dedans, je m’en occupe !",232,224,232,224},
-{"Farfuret","Le premier qui ouvre la caisse, il nettoie toute la salle !",251,248,251,248},
-{"Roublenard","Une gemme contre mon plan ? Affaire conclue ?",397,208,397,208},
-{"Scorvol","Euh… pourquoi le plan s’arrête en plein milieu du lac ?",424,224,424,224},
-{"Tenefix","Et pourquoi ma gemme, elle est déjà dans ta poche, hein ?",397,248,397,248},
-{"Ectoplasma","Bienvenue au marché ! Ici, les bonnes affaires se trouvent dans l’ombre !",128,128,128,128},
-{"Corboss","Ici, on pose pas de questions sur les caisses. Compris ?",328,104,328,104},
-{"Mimiqui","Psst… par la galerie à gauche, on arrive direct à Rêverie !",536,128,536,128},
-{"CornebreGuet","Tu vois le tonneau ? Ce matin, il était vide. Là, il ronfle !",118,272,118,272},
-{"Fouinar","Chut chut ! Je cherche la caisse qui sent la baie Oran… pas celle qui sent les pieds !",152,336,152,336},
-{"Cradopaud","Miaouss veut me vendre un double des clés. Sauf que c’est MOI qui ai changé la serrure !",512,240,512,240},
-{"Miaouss","Bon… la clé tourne pas. Mais regarde-moi cette finition, trop belle !",494,230,494,230}
+{"Cornebre","La caisse de Corboss a éternué. Je te jure que je l’ai entendue !",256,200,256,200},
+{"Gloupti","Si c’est la caisse de pommes, je veux bien enquêter.",232,224,232,224},
+{"Farfuret","Le premier qui ouvre cette caisse nettoie la salle !",248,240,248,240},
+{"Roublenard","Une gemme contre le plan du passage. Marché conclu ?",400,200,400,200},
+{"Scorvol","Pourquoi son plan s’arrête au milieu du lac ?",416,208,416,208},
+{"Tenefix","Et pourquoi ma gemme est déjà dans sa poche ?",392,240,392,240},
+{"Ectoplasma","Bienvenue ! Les bonnes affaires se font dans l’ombre.",152,152,152,152},
+{"Corboss","Ici, on ne pose pas de questions sur les caisses.",328,136,328,136},
+{"Mimiqui","Psst… La galerie de gauche mène à Rêverie.",512,152,512,152},
+{"CornebreGuet", "Tu vois le tonneau, là ? Il était vide ce matin. Maintenant, il ronfle.", 120,264,120,264},
+{"Fouinar", "Chut ! Je cherche la caisse qui sent la Baie Oran… pas celle qui sent les pieds.", 152,328,152,328},
+{"Cradopaud", "Miaouss me propose un double des clés. Il a oublié que c’est moi qui ai changé la serrure.", 512,240,512,240},
+{"Miaouss", "Bon, la clé ne tourne pas. Mais regarde un peu cette finition !", 496,232,496,232}
 })

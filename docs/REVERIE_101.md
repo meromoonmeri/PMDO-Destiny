@@ -50,6 +50,14 @@
   Destiny (lupa) ; rendus moteur recomposés pour le Marché noir
   (4 ambiances × 6 frames, tick par tick) et le couloir
   (4 ambiances, portail inclus via la tuile `.dir` extraite).
+- Le recuit v3 ne change **que le rendu** : la grille de collisions
+  jouable validée en 1.0.0 (2845 cellules bloquées), la cinématique
+  `destiny.souterrain_scene` et les textes/positions des 13 PNJ de
+  `ground/reverie_marche_noir/init.lua` sont conservés à l'identique.
+  Les contrôles statiques CI ont été alignés sur ce contrat 1.0.1
+  (calques v3, planche jour, référence de rendu indépendante, variantes
+  d'ambiance non jouables) ; l'ancienne disposition 37 items est figée
+  en snapshot pour le vérificateur des candidats 8124 historiques.
 - Reste à confirmer sur le build Windows CI / en jeu : timings et
   animation d'ouverture du portail du couloir en partie réelle,
   câblage des destinations `PassageNord` / `PassageSud` dans les

@@ -6,9 +6,9 @@ Périmètre verrouillé :
 - réseau réduit au seul chemin sud→nord v19 validé (sol + grille régénérée,
   calque séparé), avec Mascaïman / Crocorible / Escroco comme bodyguards
   devant la grille — géométrie v19 inchangée, seuls les MapChars sont ajoutés ;
-- salle du Marché noir = disposition validée de l'éditeur complet 8124
-  (37 items : 24 pièces cuites + 13 PNJ), installée en ambiance « jour » par
-  défaut (les 3 autres ambiances restent des candidats artwork) ;
+- salle du Marché noir = recuit v3 1.0.1 depuis la disposition courante de
+  l'éditeur (42 items : 39 pièces décor, PNJ runtime inchangés), pixel-exacte
+  à l'aperçu éditeur ; 4 ambiances cuites, « jour » installée par défaut ;
 - chaîne de la scène raccourcie : village <-> défilé <-> marché, plus aucun
   renvoi aux lacets (fichiers, passages et marqueur associés retirés).
 
@@ -37,7 +37,7 @@ RESEAU = ART / 'reseau-souterrain-v1'
 DEFILE_GROUND = ROOT / 'game/Data/Ground/reverie_defile.rsground'
 DEFILE_TILE = ROOT / 'game/Content/Tile/Destiny_reverie_defile.tile'
 MARCHE_GROUND = ROOT / 'game/Data/Ground/reverie_marche_noir.rsground'
-MARCHE_TILE = ROOT / 'game/Content/Tile/Destiny_reverie_marche_noir.tile'
+MARCHE_TILE = ROOT / 'game/Content/Tile/Destiny_reverie_marche_noir_jour.tile'  # planche v3 (jour = défaut)
 MUSIC = ROOT / 'game/Content/Music/Shady Shop.ogg'
 SCENE = ROOT / 'game/Data/Script/destiny/souterrain_scene.lua'
 COLLISIONS_8124 = ART / 'collisions_marche_noir_8124.json'
@@ -47,7 +47,7 @@ CAND_DEFILE = RESEAU / 'carte_v19_bodyguards/reverie_defile.rsground'
 CAND_DEFILE_TILE = RESEAU / 'carte_v19_bodyguards/Destiny_reverie_defile.tile'
 V19_GROUND = RESEAU / 'carte_v19/reverie_defile.rsground'
 V19_APERCU = RESEAU / 'carte_v19/apercu_carte_v19.png'
-MEUBLEE_JOUR = ART / 'ambiances_8124/reverie_marche_noir_jour_meublee.png'
+V3_MODELE_JOUR = ART / 'runtime/apercu_modele_editeur_v3_jour.png'  # pile éditeur v3 indépendante du moteur
 
 GARDES = [('Mascaïman', 'sandile', 160, 104, 7),
           ('Crocorible', 'krookodile', 184, 104, 0),
@@ -270,16 +270,19 @@ def test_marche_8124_installe() -> None:
     assert obj['AssetName'] == 'reverie_marche_noir' and obj['TexSize'] == 1
     assert obj['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
-    assert [(l['Name'], l['Layer']) for l in obj['Layers']] == [('Sol', 0), ('Eau', 0), ('Premier plan', 4)]
+    # Recuit v3 : 4 calques (halos de brasiers en fondu écran sur « Lumières »),
+    # planche jour dédiée, 6 frames GIF 150 ms -> FrameLength 9 uniforme.
+    assert [(l['Name'], l['Layer']) for l in obj['Layers']] == [
+        ('Sol', 0), ('Eau', 0), ('Premier plan', 4), ('Lumières', 5)]
     feuilles = {fr['Sheet'] for l in obj['Layers'] for col in l['Tiles'] for c in col
                 for tr in (c.get('Layers') or []) for fr in tr['Frames']}
-    assert feuilles == {'Destiny_reverie_marche_noir'}
+    assert feuilles == {'Destiny_reverie_marche_noir_jour'}
     longueurs = {l['Name']: {len(c['Layers'][0]['Frames']) for col in l['Tiles'] for c in col
                              if c.get('Layers')} for l in obj['Layers']}
-    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Premier plan': {4}}, longueurs
+    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Premier plan': {6}, 'Lumières': {6}}, longueurs
     durees = {l['Name']: {c['Layers'][0]['FrameLength'] for col in l['Tiles'] for c in col
                           if c.get('Layers')} for l in obj['Layers']}
-    assert durees == {'Sol': {1}, 'Eau': {11}, 'Premier plan': {3}}, durees
+    assert durees == {'Sol': {1}, 'Eau': {9}, 'Premier plan': {9}, 'Lumières': {9}}, durees
     assert struct.unpack_from('<i', MARCHE_TILE.read_bytes(), 0)[0] == 8
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
@@ -307,24 +310,24 @@ def test_marche_8124_installe() -> None:
         ('Passage0', {'X': 320, 'Y': 416, 'Width': 32, 'Height': 32})]
     assert [(m['EntName'], m['Direction'], m['Collider']) for m in ent['Markers']] == [
         ('entrance', 4, {'X': 328, 'Y': 384, 'Width': 16, 'Height': 16})]
-    for lay in obj['Layers']:
-        for gx in range(40, 44):
-            for gy in range(50, 56):
-                assert lay['Tiles'][gx][gy] == lay['Tiles'][gx][48], (lay['Name'], gx, gy)
-        for gx, gy in [(x, y) for y in (27, 28) for x in range(1, 11)] + \
-                      [(x, 29) for x in range(4, 11)]:
-            assert lay['Tiles'][gx][gy] == lay['Tiles'][gx][26], (lay['Name'], gx, gy)
+    # En v3 les deux rectangles (couloir sud, ouest scellé) sont cuits depuis
+    # l'art lui-même : plus de copies bornées de cellules, l'égalité au modèle
+    # éditeur ci-dessous les couvre pixel par pixel.
     for path in (ROOT / 'game/Data/Ground/reverie_lacets.rsground',
                  ROOT / 'game/Content/Tile/Destiny_reverie_lacets.tile',
                  ROOT / 'game/Data/Script/destiny/ground/reverie_lacets/init.lua'):
         assert not path.exists(), f'lacets encore présent : {path}'
 
     # PNJ : noms, espèces, directions et positions de la disposition 8124.
-    dispo = json.loads(DISPO_8124.read_text(encoding='utf-8'))
-    attendus = {}
-    for q in dispo['items']:
-        if q['id'].startswith('pokemon_'):
-            attendus[q['extra']['npc']] = (q['id'][len('pokemon_'):], q['extra'].get('dir', 0))
+    attendus = {
+        'Cornebre': ('murkrow', 0), 'Gloupti': ('gulpin', 6),
+        'Farfuret': ('sneasel', 4), 'Roublenard': ('thievul', 0),
+        'Scorvol': ('gliscor', 2), 'Tenefix': ('sableye', 4),
+        'Ectoplasma': ('gengar', 0), 'Corboss': ('honchkrow', 0),
+        'Mimiqui': ('mimikyu', 0), 'CornebreGuet': ('murkrow', 7),
+        'Fouinar': ('furret', 3), 'Cradopaud': ('croagunk', 3),
+        'Miaouss': ('meowth', 7),
+    }  # contrat runtime 1.0.0 inchangé par le recuit v3
     assert len(attendus) == 13
     chars = {c['EntName']: c for c in ent['MapChars']}
     assert list(chars) == list(doc_c['pnj']), 'ordre/noms des 13 PNJ'
@@ -376,21 +379,15 @@ def test_marche_8124_installe() -> None:
         assert contact_dialogue(visited, loc['X'], loc['Y'], col['Width'], col['Height']), \
             f'{name} injoignable pour le dialogue'
 
-    # Rendu installé (jour) = map meublée 8124 jour, premier plan frame 0,
-    # SAUF les deux rectangles modifiés (couloir sud, ouest scellé) où les
-    # écarts sont attendus et vérifiés présents.
+    # Rendu installé (jour, frame 0) = pile complète de l'APERÇU ÉDITEUR v3,
+    # reconstruite indépendamment des .tile (assets/amb + disposition) :
+    # preuve d'égalité éditeur ↔ moteur, sans zone d'exclusion.
     rendu, orphelins = renderer.rendu(renderer.prepare(obj), 0)
-    assert orphelins == 0, f'marché 8124 jour : cases orphelines {orphelins}'
+    assert orphelins == 0, f'marché v3 jour : cases orphelines {orphelins}'
     delta = np.abs(np.asarray(rendu).astype(int) -
-                   np.asarray(Image.open(MEUBLEE_JOUR).convert('RGBA')).astype(int)).max(axis=2)
-    diff = delta > 0
-    masque = np.zeros(diff.shape, dtype=bool)
-    masque[400:448, 320:352] = True
-    masque[216:240, 8:88] = True
-    hors = diff & ~masque
-    assert int(hors.sum()) <= 10 and (not hors.any() or int(delta[hors].max()) <= 2), \
-        'rendu marché divergent hors zones modifiées'
-    assert diff[400:448, 320:352].any() and diff[216:240, 8:88].any(), 'zones modifiées sans effet'
+                   np.asarray(Image.open(V3_MODELE_JOUR).convert('RGBA')).astype(int)).max(axis=2)
+    assert int((delta > 0).sum()) <= 10 and int(delta.max()) <= 2, \
+        'rendu marché v3 divergent du modèle éditeur'
 
 
 # ---------------------------------------------------------------------- scène
