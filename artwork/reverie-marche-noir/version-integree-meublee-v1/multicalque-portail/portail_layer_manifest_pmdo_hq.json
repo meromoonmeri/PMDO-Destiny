@@ -1,0 +1,70 @@
+{
+ "kind": "couloir-antechambre-pmdo-hq",
+ "methode": "enhancement pleine resolution (contraste local x1.5 detail, saturation x1.16) -> BOX 2x2",
+ "canvas": {
+  "w": 384,
+  "h": 672,
+  "tuiles": [
+   16,
+   28
+  ]
+ },
+ "base": "base_sans_portail_pmdo_hq.png",
+ "anchor_seuil": {
+  "x": 192,
+  "y": 128
+ },
+ "layers": {
+  "ferme": {
+   "file": "portail_ferme_pmdo_hq.png",
+   "artwork_rect": {
+    "x": 144,
+    "y": 48,
+    "w": 96,
+    "h": 88
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 4
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 44
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 84
+   }
+  },
+  "ouvert": {
+   "file": "portail_ouvert_pmdo_hq.png",
+   "artwork_rect": {
+    "x": 144,
+    "y": 48,
+    "w": 96,
+    "h": 88
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 4
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 44
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 84
+   }
+  }
+ },
+ "notes": "Composition pixel-identique au pack BOX ; rects/origines alignes 8px inchanges."
+}

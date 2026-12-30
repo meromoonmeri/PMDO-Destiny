@@ -1,0 +1,70 @@
+{
+ "kind": "couloir-antechambre-pmdo-net",
+ "methode": "nearest-neighbor 768->384 (pixels sources exacts, zero melange de couleurs)",
+ "canvas": {
+  "w": 384,
+  "h": 672,
+  "tuiles": [
+   16,
+   28
+  ]
+ },
+ "base": "base_sans_portail_pmdo_net.png",
+ "anchor_seuil": {
+  "x": 192,
+  "y": 128
+ },
+ "layers": {
+  "ferme": {
+   "file": "portail_ferme_pmdo_net.png",
+   "artwork_rect": {
+    "x": 144,
+    "y": 48,
+    "w": 96,
+    "h": 88
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 4
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 44
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 84
+   }
+  },
+  "ouvert": {
+   "file": "portail_ouvert_pmdo_net.png",
+   "artwork_rect": {
+    "x": 144,
+    "y": 48,
+    "w": 96,
+    "h": 88
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 4
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 44
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 84
+   }
+  }
+ },
+ "notes": "Geometrie identique au pack box (rects/origines alignes 8px, alpha base binarise >=128) ; seul le reechantillonnage change."
+}

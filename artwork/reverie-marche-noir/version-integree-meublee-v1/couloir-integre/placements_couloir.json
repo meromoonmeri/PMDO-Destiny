@@ -1,0 +1,1674 @@
+{
+ "source": "Editeur couloir — disposition serveur (disposition_couloir.json), portail affiche : 'ferme' (cuisson : portail fermé au depart, ouverture par la cinématique)",
+ "map": {
+  "largeur": 384,
+  "hauteur": 672,
+  "grille": 8,
+  "spawn": [
+   192,
+   624
+  ]
+ },
+ "items": [
+  {
+   "id": "ledian_dojo_anime_objet_02_anime",
+   "nom": "Objet du dojo de Ledian 02 — premier plan — flamme animée",
+   "x": 270,
+   "y": 113,
+   "largeur": 36,
+   "hauteur": 62,
+   "z": 0,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "ledian_dojo_anime_objet_02_anime",
+   "nom": "Objet du dojo de Ledian 02 — premier plan — flamme animée",
+   "x": 94,
+   "y": 113,
+   "largeur": 36,
+   "hauteur": 62,
+   "z": 1,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "metano_objects_38",
+   "nom": "Metano Town — objects 38 — dalles de pierre assorties au sol",
+   "x": 168,
+   "y": 136,
+   "largeur": 47,
+   "hauteur": 33,
+   "z": 2,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     23,
+     21
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     26,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_02",
+   "nom": "Objet du dojo de Ledian 02",
+   "x": 270,
+   "y": 366,
+   "largeur": 37,
+   "hauteur": 35,
+   "z": 3,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     33,
+     49
+    ],
+    [
+     33,
+     50
+    ],
+    [
+     34,
+     49
+    ],
+    [
+     34,
+     50
+    ],
+    [
+     35,
+     49
+    ],
+    [
+     35,
+     50
+    ],
+    [
+     36,
+     49
+    ],
+    [
+     36,
+     50
+    ],
+    [
+     37,
+     49
+    ],
+    [
+     37,
+     50
+    ],
+    [
+     38,
+     49
+    ],
+    [
+     38,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_03",
+   "nom": "Objet du dojo de Ledian 03",
+   "x": 184,
+   "y": 330,
+   "largeur": 16,
+   "hauteur": 13,
+   "z": 4,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     21,
+     56
+    ],
+    [
+     21,
+     57
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     22,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_03",
+   "nom": "Objet du dojo de Ledian 03",
+   "x": 256,
+   "y": 234,
+   "largeur": 16,
+   "hauteur": 13,
+   "z": 5,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     21,
+     56
+    ],
+    [
+     21,
+     57
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     22,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_03",
+   "nom": "Objet du dojo de Ledian 03",
+   "x": 112,
+   "y": 186,
+   "largeur": 16,
+   "hauteur": 13,
+   "z": 6,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     21,
+     56
+    ],
+    [
+     21,
+     57
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     22,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_03",
+   "nom": "Objet du dojo de Ledian 03",
+   "x": 184,
+   "y": 570,
+   "largeur": 16,
+   "hauteur": 13,
+   "z": 7,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     21,
+     56
+    ],
+    [
+     21,
+     57
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     22,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_01",
+   "nom": "Objet du dojo de Ledian 01",
+   "x": 283,
+   "y": 308,
+   "largeur": 10,
+   "hauteur": 9,
+   "z": 8,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     35,
+     38
+    ],
+    [
+     35,
+     39
+    ],
+    [
+     36,
+     38
+    ],
+    [
+     36,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_over_objet_02",
+   "nom": "Objet du dojo de Ledian 02 — premier plan",
+   "x": 136,
+   "y": 257,
+   "largeur": 16,
+   "hauteur": 14,
+   "z": 9,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "ledian_dojo_objet_10",
+   "nom": "Objet du dojo de Ledian 10",
+   "x": 68,
+   "y": 360,
+   "largeur": 23,
+   "hauteur": 31,
+   "z": 10,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     8,
+     47
+    ],
+    [
+     8,
+     48
+    ],
+    [
+     9,
+     47
+    ],
+    [
+     9,
+     48
+    ],
+    [
+     10,
+     47
+    ],
+    [
+     10,
+     48
+    ],
+    [
+     11,
+     47
+    ],
+    [
+     11,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "metano_objects_185",
+   "nom": "Metano Town — objects 185",
+   "x": 300,
+   "y": 354,
+   "largeur": 24,
+   "hauteur": 29,
+   "z": 11,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     11,
+     26
+    ],
+    [
+     11,
+     27
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     12,
+     27
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     13,
+     27
+    ],
+    [
+     14,
+     26
+    ],
+    [
+     14,
+     27
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_lierre_mural_02",
+   "nom": "Imm lierre mural 02",
+   "x": 128,
+   "y": 18,
+   "largeur": 32,
+   "hauteur": 60,
+   "z": 12,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     16,
+     7
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     16,
+     9
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     17,
+     8
+    ],
+    [
+     17,
+     9
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     19,
+     7
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     19,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_lierre_mural_01",
+   "nom": "Imm lierre mural 01",
+   "x": 224,
+   "y": 18,
+   "largeur": 32,
+   "hauteur": 60,
+   "z": 13,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     28,
+     7
+    ],
+    [
+     28,
+     8
+    ],
+    [
+     28,
+     9
+    ],
+    [
+     29,
+     7
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     29,
+     9
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     30,
+     9
+    ],
+    [
+     31,
+     7
+    ],
+    [
+     31,
+     8
+    ],
+    [
+     31,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_27",
+   "nom": "Imm objet 27",
+   "x": 75,
+   "y": 146,
+   "largeur": 26,
+   "hauteur": 27,
+   "z": 14,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     9,
+     20
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     12,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_25",
+   "nom": "Imm objet 25",
+   "x": 90,
+   "y": 386,
+   "largeur": 27,
+   "hauteur": 27,
+   "z": 15,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     12,
+     50
+    ],
+    [
+     12,
+     51
+    ],
+    [
+     13,
+     50
+    ],
+    [
+     13,
+     51
+    ],
+    [
+     14,
+     50
+    ],
+    [
+     14,
+     51
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_pmu_banniere_parchemin_2",
+   "nom": "Bannière parchemin II",
+   "x": 290,
+   "y": 225,
+   "largeur": 43,
+   "hauteur": 62,
+   "z": 16,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     36,
+     28
+    ],
+    [
+     37,
+     28
+    ],
+    [
+     38,
+     28
+    ],
+    [
+     36,
+     29
+    ],
+    [
+     37,
+     29
+    ],
+    [
+     38,
+     29
+    ],
+    [
+     39,
+     29
+    ],
+    [
+     40,
+     29
+    ],
+    [
+     36,
+     30
+    ],
+    [
+     37,
+     30
+    ],
+    [
+     38,
+     30
+    ],
+    [
+     39,
+     30
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     36,
+     31
+    ],
+    [
+     37,
+     31
+    ],
+    [
+     38,
+     31
+    ],
+    [
+     39,
+     31
+    ],
+    [
+     40,
+     31
+    ],
+    [
+     36,
+     32
+    ],
+    [
+     37,
+     32
+    ],
+    [
+     38,
+     32
+    ],
+    [
+     39,
+     32
+    ],
+    [
+     40,
+     32
+    ],
+    [
+     36,
+     33
+    ],
+    [
+     37,
+     33
+    ],
+    [
+     38,
+     33
+    ],
+    [
+     39,
+     33
+    ],
+    [
+     40,
+     33
+    ],
+    [
+     37,
+     34
+    ],
+    [
+     38,
+     34
+    ],
+    [
+     39,
+     34
+    ],
+    [
+     40,
+     34
+    ]
+   ]
+  },
+  {
+   "id": "metano_objects_97",
+   "nom": "Metano Town — objects 97",
+   "x": 88,
+   "y": 266,
+   "largeur": 48,
+   "hauteur": 44,
+   "z": 17,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     11,
+     37
+    ],
+    [
+     11,
+     38
+    ],
+    [
+     12,
+     37
+    ],
+    [
+     12,
+     38
+    ],
+    [
+     13,
+     37
+    ],
+    [
+     13,
+     38
+    ],
+    [
+     14,
+     37
+    ],
+    [
+     14,
+     38
+    ],
+    [
+     15,
+     37
+    ],
+    [
+     15,
+     38
+    ],
+    [
+     16,
+     37
+    ],
+    [
+     16,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_06",
+   "nom": "Objet du dojo de Ledian 06",
+   "x": 164,
+   "y": 188,
+   "largeur": 56,
+   "hauteur": 40,
+   "z": 18,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "metano_objects_106",
+   "nom": "Metano Town — objects 106",
+   "x": 105,
+   "y": 248,
+   "largeur": 14,
+   "hauteur": 16,
+   "z": 19,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     9,
+     36
+    ],
+    [
+     10,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "metano_objects_106",
+   "nom": "Metano Town — objects 106",
+   "x": 105,
+   "y": 320,
+   "largeur": 14,
+   "hauteur": 16,
+   "z": 20,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     9,
+     36
+    ],
+    [
+     10,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_over_objet_03",
+   "nom": "Objet du dojo de Ledian 03 — premier plan",
+   "x": 251,
+   "y": 364,
+   "largeur": 10,
+   "hauteur": 9,
+   "z": 21,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "metano_objects_36",
+   "nom": "Metano Town — objects 36",
+   "x": 284,
+   "y": 322,
+   "largeur": 39,
+   "hauteur": 28,
+   "z": 22,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     35,
+     42
+    ],
+    [
+     35,
+     43
+    ],
+    [
+     36,
+     42
+    ],
+    [
+     36,
+     43
+    ],
+    [
+     37,
+     42
+    ],
+    [
+     37,
+     43
+    ],
+    [
+     38,
+     42
+    ],
+    [
+     38,
+     43
+    ],
+    [
+     39,
+     42
+    ],
+    [
+     39,
+     43
+    ],
+    [
+     40,
+     42
+    ],
+    [
+     40,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_PMU_DecA_204",
+   "nom": "Ornement de lames croisées I (DecA 204)",
+   "x": 114,
+   "y": 380,
+   "largeur": 43,
+   "hauteur": 41,
+   "z": 25,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "Guilde_Imm_pmu_panneau_bois_double",
+   "nom": "Panneau en bois double",
+   "x": 128,
+   "y": 116,
+   "largeur": 48,
+   "hauteur": 39,
+   "z": 26,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "Guilde_PMU_DecA_205",
+   "nom": "Ornement de lames croisées II (DecA 205)",
+   "x": 226,
+   "y": 380,
+   "largeur": 43,
+   "hauteur": 41,
+   "z": 27,
+   "calque": "Sol",
+   "collision_cellules": []
+  },
+  {
+   "id": "metano_objects_106",
+   "nom": "Metano Town — objects 106",
+   "x": 145,
+   "y": 280,
+   "largeur": 14,
+   "hauteur": 16,
+   "z": 28,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     9,
+     36
+    ],
+    [
+     10,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "metano_objects_185",
+   "nom": "Metano Town — objects 185",
+   "x": 92,
+   "y": 194,
+   "largeur": 24,
+   "hauteur": 29,
+   "z": 29,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     11,
+     26
+    ],
+    [
+     11,
+     27
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     12,
+     27
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     13,
+     27
+    ],
+    [
+     14,
+     26
+    ],
+    [
+     14,
+     27
+    ]
+   ]
+  },
+  {
+   "id": "metano_objects_106",
+   "nom": "Metano Town — objects 106",
+   "x": 73,
+   "y": 280,
+   "largeur": 14,
+   "hauteur": 16,
+   "z": 35,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     9,
+     36
+    ],
+    [
+     10,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_diary_red_closing",
+   "nom": "Imm diary red closing",
+   "x": 103,
+   "y": 282,
+   "largeur": 18,
+   "hauteur": 13,
+   "z": 37,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     12,
+     35
+    ],
+    [
+     12,
+     36
+    ],
+    [
+     13,
+     35
+    ],
+    [
+     13,
+     36
+    ],
+    [
+     14,
+     35
+    ],
+    [
+     14,
+     36
+    ],
+    [
+     15,
+     35
+    ],
+    [
+     15,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_food",
+   "nom": "Imm food",
+   "x": 105,
+   "y": 266,
+   "largeur": 14,
+   "hauteur": 13,
+   "z": 38,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     13,
+     33
+    ],
+    [
+     13,
+     34
+    ],
+    [
+     14,
+     33
+    ],
+    [
+     14,
+     34
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_26",
+   "nom": "Imm objet 26",
+   "x": 262,
+   "y": 338,
+   "largeur": 36,
+   "hauteur": 27,
+   "z": 39,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     33,
+     44
+    ],
+    [
+     33,
+     45
+    ],
+    [
+     34,
+     44
+    ],
+    [
+     34,
+     45
+    ],
+    [
+     35,
+     44
+    ],
+    [
+     35,
+     45
+    ],
+    [
+     36,
+     44
+    ],
+    [
+     36,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_39",
+   "nom": "Imm objet 39",
+   "x": 245,
+   "y": 144,
+   "largeur": 54,
+   "hauteur": 80,
+   "z": 40,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     32,
+     25
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     32,
+     27
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     33,
+     26
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     34,
+     26
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     35,
+     25
+    ],
+    [
+     35,
+     26
+    ],
+    [
+     35,
+     27
+    ],
+    [
+     36,
+     25
+    ],
+    [
+     36,
+     26
+    ],
+    [
+     36,
+     27
+    ],
+    [
+     37,
+     25
+    ],
+    [
+     37,
+     26
+    ],
+    [
+     37,
+     27
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_50",
+   "nom": "Imm objet 50",
+   "x": 74,
+   "y": 238,
+   "largeur": 28,
+   "hauteur": 21,
+   "z": 41,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     9,
+     31
+    ],
+    [
+     9,
+     32
+    ],
+    [
+     10,
+     31
+    ],
+    [
+     10,
+     32
+    ],
+    [
+     11,
+     31
+    ],
+    [
+     11,
+     32
+    ],
+    [
+     12,
+     31
+    ],
+    [
+     12,
+     32
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_62",
+   "nom": "Imm objet 62",
+   "x": 226,
+   "y": 124,
+   "largeur": 28,
+   "hauteur": 25,
+   "z": 42,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     28,
+     17
+    ],
+    [
+     28,
+     18
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     29,
+     18
+    ],
+    [
+     30,
+     17
+    ],
+    [
+     30,
+     18
+    ],
+    [
+     31,
+     17
+    ],
+    [
+     31,
+     18
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_29",
+   "nom": "Imm objet 29",
+   "x": 72,
+   "y": 328,
+   "largeur": 32,
+   "hauteur": 31,
+   "z": 43,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     10,
+     43
+    ],
+    [
+     10,
+     44
+    ],
+    [
+     11,
+     43
+    ],
+    [
+     11,
+     44
+    ],
+    [
+     12,
+     43
+    ],
+    [
+     12,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_38",
+   "nom": "Imm objet 38",
+   "x": 276,
+   "y": 267,
+   "largeur": 25,
+   "hauteur": 26,
+   "z": 44,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     34,
+     35
+    ],
+    [
+     34,
+     36
+    ],
+    [
+     35,
+     35
+    ],
+    [
+     35,
+     36
+    ],
+    [
+     36,
+     35
+    ],
+    [
+     36,
+     36
+    ],
+    [
+     37,
+     35
+    ],
+    [
+     37,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "Guilde_Imm_objet_51",
+   "nom": "Imm objet 51",
+   "x": 81,
+   "y": 178,
+   "largeur": 14,
+   "hauteur": 13,
+   "z": 45,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     10,
+     22
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     11,
+     23
+    ]
+   ]
+  },
+  {
+   "id": "ledian_dojo_objet_03",
+   "nom": "Objet du dojo de Ledian 03",
+   "x": 168,
+   "y": 450,
+   "largeur": 16,
+   "hauteur": 13,
+   "z": 46,
+   "calque": "Sol",
+   "collision_cellules": [
+    [
+     21,
+     56
+    ],
+    [
+     21,
+     57
+    ],
+    [
+     22,
+     56
+    ],
+    [
+     22,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_krokorok",
+   "nom": "Escroco",
+   "espece": "krokorok",
+   "x": 184,
+   "y": 192,
+   "direction_pdir": 0,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     23,
+     24
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     24,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_krookodile",
+   "nom": "Crocorible",
+   "espece": "krookodile",
+   "x": 104,
+   "y": 240,
+   "direction_pdir": 0,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     13,
+     30
+    ],
+    [
+     13,
+     31
+    ],
+    [
+     14,
+     30
+    ],
+    [
+     14,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_lanssorien_sleep",
+   "nom": "Lanssorien — endormi",
+   "espece": "dragapult",
+   "x": 296,
+   "y": 320,
+   "direction_pdir": 6,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     37,
+     40
+    ],
+    [
+     37,
+     41
+    ],
+    [
+     38,
+     40
+    ],
+    [
+     38,
+     41
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_scizor",
+   "nom": "Cizayox",
+   "espece": "scizor",
+   "x": 144,
+   "y": 272,
+   "direction_pdir": 6,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     18,
+     34
+    ],
+    [
+     18,
+     35
+    ],
+    [
+     19,
+     34
+    ],
+    [
+     19,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_weavile",
+   "nom": "Dimoret",
+   "espece": "weavile",
+   "x": 104,
+   "y": 312,
+   "direction_pdir": 4,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     13,
+     39
+    ],
+    [
+     13,
+     40
+    ],
+    [
+     14,
+     39
+    ],
+    [
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_sandile",
+   "nom": "Mascaïman",
+   "espece": "sandile",
+   "x": 152,
+   "y": 168,
+   "direction_pdir": 0,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     19,
+     21
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     20,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_sandile",
+   "nom": "Mascaïman 2",
+   "espece": "sandile",
+   "x": 216,
+   "y": 168,
+   "direction_pdir": 0,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     27,
+     21
+    ],
+    [
+     27,
+     22
+    ],
+    [
+     28,
+     21
+    ],
+    [
+     28,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "pokemon_zangoose",
+   "nom": "Mangriff",
+   "espece": "zangoose",
+   "x": 72,
+   "y": 272,
+   "direction_pdir": 2,
+   "calque": "MapChars",
+   "collision_cellules": [
+    [
+     9,
+     34
+    ],
+    [
+     9,
+     35
+    ],
+    [
+     10,
+     34
+    ],
+    [
+     10,
+     35
+    ]
+   ]
+  }
+ ]
+}
