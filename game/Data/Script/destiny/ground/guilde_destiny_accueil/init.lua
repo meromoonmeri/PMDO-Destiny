@@ -3,22 +3,21 @@ require 'origin.common'
 -- Salle d'accueil de la Grande Guilde Destiny (guilde_destiny_accueil,
 -- 64x48 cases) : la grille portcoulissante de l'entree sud
 -- (objet GrilleEntree, sprite Guilde_GrilleEntree, frames adaptees de
--- Destiny_GrilleMarche : 64x80, 16 frames de levee).
+-- Destiny_GrilleMarche : 64x80, 16 frames de levee) est commandee par
+-- deux boutons au sol (plaque de fer, sprite Guilde_BoutonGrille) :
+--   * BoutonGrilleSud  (244,336) cote porte, sur le seuil ;
+--   * BoutonGrilleNord (244,296) cote salle.
+-- Interaction Action sur l'un ou l'autre bouton : la grille bascule
+-- (fermee -> levee, levee -> fermee), avec le son de mecanisme lourd
+-- de la grille du marche noir (EVT_CH02_Guild_Gate_Open / claquement).
 --
--- Comportement (meme patron que la grille du marche noir dans
--- souterrain_scene) :
---   * grille fermee par defaut a chaque entree dans la salle : frame 0,
---     objet non passant, cases gx29-34 / gy39-40 bloquees ;
---   * le heros touche la zone sud (sur le tapis, cote porte) ou la zone
---     nord (cote salle) : la grille se leve (animation 0 -> 15, son de
---     mecanisme lourd EVT_CH02_Guild_Gate_Open), devient passante et
---     libere les cases ;
---   * le heros s'enfonce dans la salle jusqu'a la zone lointaine :
---     la grille redescend derriere lui (animation 15 -> 0, claquement),
---     rebloque les cases. Revenir vers la porte la releve a nouveau.
+-- Etats (meme patron que grille_appliquer dans souterrain_scene) :
+--   * fermee : frame 0 en animation par defaut, objet non passant,
+--     cases gx29-34 / gy39-40 bloquees ;
+--   * levee  : frame 15 transparente, objet passant, cases liberees.
+-- Grille fermee a chaque entree dans la salle.
 --
--- Constantes a ajuster apres un premier passage PMDO Dev si l'ancrage
--- du sprite ne colle pas a l'écran :
+-- Constantes a ajuster apres un premier passage PMDO Dev si besoin :
 --   * GrilleEntree.DrawOffset (-8,-72) dans le .rsground place le bas
 --     des pointes a y=320 pour un collider a (232,312) ;
 --   * le sens de l'animation de descente (ObjectSetAnim 15 -> 0,
@@ -54,11 +53,12 @@ local function appliquer(map, ouv)
   return g
 end
 
-local function animer(map, ouv)
+local function basculer(map)
   if map == nil then return end
   local g = nil
   pcall(function() g = map:FindObject('GrilleEntree') end)
-  if g == nil then appliquer(map, ouv) return end
+  if g == nil then appliquer(map, not ouverte) return end
+  local ouv = not ouverte
   busy = true
   pcall(function()
     if ouv then
@@ -74,20 +74,10 @@ local function animer(map, ouv)
   busy = false
 end
 
-local function lever()
-  if busy or leaving or ouverte or carte == nil then return end
-  animer(carte, true)
-end
-
-local function baisser()
-  if busy or leaving or not ouverte or carte == nil then return end
-  animer(carte, false)
-end
-
-local function touche_levee(obj, hero)
+local function action_bouton(obj, hero)
   if busy or leaving then return end
   if hero == nil or hero.EntName ~= 'PLAYER' then return end
-  lever()
+  basculer(carte)
 end
 
 function m.Init(map)
@@ -111,13 +101,7 @@ function m.Exit(map)
   leaving = true
 end
 
-m.ZoneGrilleSud_Touch = touche_levee
-m.ZoneGrilleNord_Touch = touche_levee
-
-function m.ZoneGrilleLoin_Touch(obj, hero)
-  if busy or leaving then return end
-  if hero == nil or hero.EntName ~= 'PLAYER' then return end
-  baisser()
-end
+m.BoutonGrilleSud_Action = action_bouton
+m.BoutonGrilleNord_Action = action_bouton
 
 return m
