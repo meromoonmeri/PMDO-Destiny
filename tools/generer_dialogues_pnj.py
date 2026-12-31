@@ -20,6 +20,68 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITEUR = ROOT / "artwork/reverie-marche-noir/version-integree-meublee-v1/editeur-complet"
 LUA_OUT = ROOT / "game/Data/Script/destiny/dialogues_pnj_data.lua"
 MD_OUT = ROOT / "docs/DIALOGUES_PNJ_MARCHE_COULOIR.md"
+PERSO_PATH = EDITEUR / "plan_nuits_perso.json"
+_PERSO_CHARGE = None
+
+def charger_perso():
+    """Plan nocturne custom édité dans l'éditeur 8124 (sauvegarde serveur).
+    Surcharge les absents/visiteurs/déplacements/promeneur par nuit et les
+    connexions (scènes). Enregistre une entrée thématique pour toute espèce
+    visiteuse custom inconnue du catalogue de textes."""
+    global _PERSO_CHARGE
+    if _PERSO_CHARGE is not None:
+        return _PERSO_CHARGE
+    _PERSO_CHARGE = {}
+    try:
+        if PERSO_PATH.exists():
+            _PERSO_CHARGE = json.loads(PERSO_PATH.read_text(encoding="utf-8")) or {}
+    except Exception as e:
+        print(f"[perso] plan_nuits_perso.json illisible ({e}) : plan par défaut utilisé")
+        _PERSO_CHARGE = {}
+    for pd in (_PERSO_CHARGE.get("nuits") or {}).values():
+        for v in ((pd or {}).get("visiteurs") or []):
+            esp = (v or {}).get("espece")
+            if esp and esp not in ESPECES:
+                nom = esp.capitalize()
+                ESPECES[esp] = {"espece": esp, "nom": nom,
+                  "accueil": f"Psst… {nom} vient de se glisser entre les stands. Tu cherches quelque chose de rare, toi aussi ?",
+                  "cutscene": ["question", f"{nom} renifle l'air du marché : ça sent les affaires… et les secrets."],
+                  "jour": [f"{nom} rôde près des caisses le jour. Les bonnes affaires ne dorment jamais.",
+                           f"On dit que {nom} a toujours une petite chose « entreposée » quelque part, sous le manteau."],
+                  "nuit": [f"Cette nuit, {nom} est de passage au marché. Les ombres lui font de la place.",
+                           f"{nom} murmure aux stands fermés. Le marché adore les confidences."],
+                  "repetition": [f"Encore toi ? {nom} a deux ou trois choses à te vendre très discrètement.",
+                                 f"Tu reviens souvent… {nom} commence à te connaître."]}
+    return _PERSO_CHARGE
+
+def _nom_aff(ent):
+    if ent in ENTITES: return ENTITES[ent]["nom"]
+    if ent in ESPECES: return ESPECES[ent]["nom"]
+    return ent
+
+def _textes_connexion(a, b):
+    """Scène thématique (2 versions) pour une connexion custom de l'éditeur,
+    dans la veine des scènes du Marché noir (négociation / dispute)."""
+    if a in MARCHANDS or b in MARCHANDS:
+        march = a if a in MARCHANDS else b
+        qm = "a" if march == a else "b"; qo = "b" if march == a else "a"
+        nm, no = _nom_aff(march), _nom_aff(b if march == a else a)
+        return [
+          [[qm, "happy", f"Pour toi, {no}, je fais un prix d'ami. Un très bon ami. Le genre qui paie comptant."],
+           [qo, "question", "Sous un prix d'ami se cache toujours une arnaque d'ami. Montre la marchandise d'abord."],
+           [qm, "exclaim", "La marchandise ? Elle se mérite. Ici, les caisses ne s'ouvrent pas pour les curieux."]],
+          [[qo, "sweating", f"Ton prix a doublé depuis hier, {nm}. Les nuits changent, les affaires aussi ?"],
+           [qm, "happy", f"Les nuits changent, oui. Et les prix avec. Mais pour toi… presque la même chose."]],
+        ]
+    na, nb = _nom_aff(a), _nom_aff(b)
+    return [
+      [["a", "question", f"{nb}, tu as vu passer la caisse marquée au signe noir ?"],
+       ["b", "exclaim", f"Je ne sais rien, {na}. Et même si je savais, il faudrait négocier."],
+       ["a", "sweating", f"Toujours la même danse… Bon. Qu'est-ce que tu veux en échange de ton silence ?"]],
+      [["b", "happy", f"{na}… tu tombes bien. J'ai exactement ce qu'il te faut. Enfin, j'ai exactement ce que j'avais hier."],
+       ["a", "question", "« Exactement ce que tu avais hier »… C'est-à-dire rien de nouveau, ou rien du tout ?"],
+       ["b", "exclaim", "Nouveau, ancien… Au marché noir, les mots sont une monnaie comme les autres."]],
+    ]
 
 # ---------------------------------------------------------------- ENTITES
 # Marché noir : entités nommées des defs de reverie_marche_noir/init.lua.
@@ -1239,11 +1301,65 @@ def plan_des_nuits(placed):
         plans[n] = {"absents": [a["ent"] for a in absents],
                     "visiteurs": visiteurs, "deplacements": deps,
                     "promeneur": prom}
+    perso = charger_perso()
+    if perso and isinstance(perso.get("nuits"), dict):
+        ents = {p["ent"] for p in placed}
+        for nk, pd in perso["nuits"].items():
+            try:
+                n = int(nk)
+            except Exception:
+                continue
+            if n not in plans or not isinstance(pd, dict):
+                continue
+            absents_p = [e for e in (pd.get("absents") or []) if e in ents]
+            vits_p = []
+            for v in (pd.get("visiteurs") or []):
+                if not isinstance(v, dict) or not v.get("espece"):
+                    continue
+                esp = v["espece"]
+                vits_p.append({"espece": esp, "nom": (ESPECES.get(esp) or {}).get("nom") or esp,
+                               "x": int(v.get("x", 0)), "y": int(v.get("y", 0)),
+                               "spot_de": v.get("spot") or "entrée sud"})
+            deps_p = []
+            for ent, xy in (pd.get("deplacements") or {}).items():
+                if ent in ents and isinstance(xy, (list, tuple)) and len(xy) >= 2:
+                    deps_p.append({"ent": ent, "x": int(xy[0]), "y": int(xy[1])})
+            prom_p = pd.get("promeneur")
+            prom_out = None
+            if isinstance(prom_p, dict) and prom_p.get("ent") in ents:
+                pts = [(int(q[0]), int(q[1])) for q in (prom_p.get("points") or [])
+                       if isinstance(q, (list, tuple)) and len(q) >= 2]
+                prom_out = {"ent": prom_p["ent"], "points": pts or PROM_POINTS}
+            plans[n] = {"absents": absents_p, "visiteurs": vits_p,
+                        "deplacements": deps_p, "promeneur": prom_out}
+        print("[perso] plan des nuits surchargé depuis plan_nuits_perso.json")
     return plans
 
 def scenes_resolues(placed):
-    """Scènes du marché avec centre calculé depuis la disposition."""
+    """Scènes du marché avec centre calculé depuis la disposition.
+    Si l'éditeur a sauvegardé des connexions custom, elles font foi
+    (textes des scènes par défaut réutilisés quand la paire existe)."""
     byent = {p["ent"]: p for p in placed}
+    perso = charger_perso()
+    if perso and isinstance(perso.get("connexions"), list):
+        defs = {frozenset((sc["a"], sc["b"])): sc for sc in SCENES_MARCHE}
+        out = []
+        for pr in perso["connexions"]:
+            if not (isinstance(pr, (list, tuple)) and len(pr) == 2):
+                continue
+            a, b = pr[0], pr[1]
+            if a not in byent or b not in byent:
+                continue
+            A, B = byent[a], byent[b]
+            sc = defs.get(frozenset((a, b)))
+            if sc:
+                out.append({**sc, "x": (A["x"] + B["x"]) // 2, "y": (A["y"] + B["y"]) // 2, "rayon": 64})
+            else:
+                out.append({"id": f"{a}_{b}".lower(), "a": a, "b": b,
+                            "versions": _textes_connexion(a, b),
+                            "x": (A["x"] + B["x"]) // 2, "y": (A["y"] + B["y"]) // 2, "rayon": 64})
+        print(f"[perso] {len(out)} scènes depuis les connexions de l'éditeur")
+        return out
     out = []
     for sc in SCENES_MARCHE:
         if sc["a"] in byent and sc["b"] in byent:
@@ -1279,6 +1395,7 @@ end
 '''
 
 if __name__ == "__main__":
+    charger_perso()
     generer_lua()
     generer_md()
     total = sum(1 + (1 if e.get("cutscene") else 0) + len(e.get("jour") or [])

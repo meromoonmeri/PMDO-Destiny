@@ -28,4 +28,8 @@ return {
   { ent = "banette", anim = "Idle", emote = "", dir = 0 },
   { ent = "armaldo", anim = "Idle", emote = "", dir = 0 },
   { ent = "chandelure", anim = "Idle", emote = "", dir = 0 },
+  { ent = "litwick", anim = "Idle", emote = "", dir = 0 },
+  { ent = "medicham", anim = "Idle", emote = "", dir = 0 },
+  { ent = "garbodor", anim = "Idle", emote = "", dir = 0 },
+  { ent = "litwick", anim = "Idle", emote = "", dir = 0 },
 }

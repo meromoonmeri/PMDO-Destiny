@@ -10,6 +10,11 @@ disposition_validee_8124.json, puis lance le recuit moteur des PNJ
 GET /api/pokemon_fichiers : liste les espèces présentes dans
 assets/pokemon/ (fichiers <espece>_<anim>_<dir>.gif et pose <espece>.png).
 
+POST /api/plan_nuits {nuits, connexions} : sauvegarde le plan nocturne
+custom édité dans l'aperçu (plan_nuits_perso.json), puis régénère les
+données du jeu (tools/generer_dialogues_pnj.py). GET /api/plan_nuits :
+relit ce fichier pour l'éditeur.
+
 POST /api/pokemon_ajouter {espece, nom, anim} : crée l'entrée catalogue
 d'une espèce PMDO dont les sprites sont déposés dans assets/pokemon/
 (catalogue.json + CATALOG inline de index.html, sauvegardes horodatées,
@@ -18,6 +23,7 @@ variantes d'ambiance produites). Aucun secret, aucune écriture ailleurs.
 import json
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -28,6 +34,9 @@ import appliquer_pnj_marche  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "disposition_validee_8124.json"
+PERSO = HERE / "plan_nuits_perso.json"
+REPO = HERE.parents[3]
+GEN = REPO / "tools" / "generer_dialogues_pnj.py"
 CATJ = HERE / "catalogue.json"
 INDEX = HERE / "index.html"
 POKE_DIR = HERE / "assets" / "pokemon"
@@ -171,6 +180,15 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
+        if self.path.split("?")[0].rstrip("/") == "/api/plan_nuits":
+            if PERSO.exists():
+                try:
+                    self._json(200, {"ok": True, "plan": json.loads(PERSO.read_text(encoding="utf-8"))})
+                except Exception as e:
+                    self._json(200, {"ok": False, "error": f"perso illisible: {e}"})
+            else:
+                self._json(200, {"ok": False, "error": "aucun plan custom sauvegarde"})
+            return
         if self.path.split("?")[0].rstrip("/") == "/api/pokemon_fichiers":
             self._json(200, {"ok": True, "especes": _scan_pokemon()})
             return
@@ -178,7 +196,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0].rstrip("/")
-        if path not in ("/api/disposition", "/api/pokemon_ajouter"):
+        if path not in ("/api/disposition", "/api/pokemon_ajouter", "/api/plan_nuits"):
             self.send_error(404)
             return
         try:
@@ -198,6 +216,24 @@ class Handler(SimpleHTTPRequestHandler):
                                          payload.get("anim"))
             print(f"ajout pokemon PMDO: {payload.get('espece')} -> HTTP {code}", flush=True)
             self._json(code, obj)
+            return
+        if path == "/api/plan_nuits":
+            if not isinstance(payload, dict) or not isinstance(payload.get("nuits"), dict):
+                self._json(400, {"ok": False, "error": "champ nuits{} absent"})
+                return
+            PERSO.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+            rep = {"ok": True, "regen": False}
+            try:
+                r = subprocess.run([sys.executable, str(GEN)], cwd=str(REPO),
+                                   capture_output=True, text=True, timeout=300)
+                rep["regen"] = (r.returncode == 0)
+                rep["log"] = (r.stdout or "")[-400:]
+                if r.returncode != 0:
+                    rep["erreur_regen"] = (r.stderr or "")[-400:]
+            except Exception as e:
+                rep["erreur_regen"] = f"{type(e).__name__}: {e}"
+            print(f"plan nuits perso sauvegarde, regen={rep['regen']} -> {PERSO}", flush=True)
+            self._json(200, rep)
             return
         items = payload.get("items") if isinstance(payload, dict) else None
         if not isinstance(items, list):

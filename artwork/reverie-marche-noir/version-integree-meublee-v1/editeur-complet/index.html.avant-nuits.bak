@@ -39,7 +39,8 @@
   #mapImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}
   #waterImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;user-select:none;-webkit-user-drag:none}
   #wallCanvas{position:absolute;left:0;top:0;pointer-events:none;z-index:4000}
-  #wallRectPreview{position:absolute;border:2px solid #ff2d19;background:rgba(255,45,25,.35);pointer-events:none;z-index:4001}
+  .nuitVis{pointer-events:none!important}#nuitInfo{color:#ffd873;font-size:12px;margin-left:6px}
+#wallRectPreview{position:absolute;border:2px solid #ff2d19;background:rgba(255,45,25,.35);pointer-events:none;z-index:4001}
   #gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px)}
   #itemsLayer{position:absolute;inset:0}
   #nightTint{position:absolute;inset:0;pointer-events:none;background:#182242;mix-blend-mode:multiply;opacity:.30;display:none;z-index:2900}
@@ -93,6 +94,7 @@
         <button data-zoom="2" class="zoomBtn on">×2</button>
         <button data-zoom="3" class="zoomBtn">×3</button>
       </span>
+      <span class="grp"><span class="lab">Disposition nuit :</span><button data-nuit="0" class="ambBtn nuitBtn on">Base</button><button data-nuit="1" class="ambBtn nuitBtn">Nuit 1</button><button data-nuit="2" class="ambBtn nuitBtn">Nuit 2</button><button data-nuit="3" class="ambBtn nuitBtn">Nuit 3</button><button data-nuit="4" class="ambBtn nuitBtn">Nuit 4</button><button data-nuit="5" class="ambBtn nuitBtn">Nuit 5</button><button data-nuit="6" class="ambBtn nuitBtn">Nuit 6</button><button data-nuit="7" class="ambBtn nuitBtn">Nuit 7</button></span><span id="nuitInfo"></span>
       <label class="chk"><input type="checkbox" id="snapChk" checked> Magnétisme 8 px</label>
       <label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>
       <label class="chk"><input type="checkbox" id="collChk" checked> Collisions</label> <label class="chk"><input type="checkbox" id="wallChk" checked> Walls</label><div id="dirPad" style="display:none;margin-top:4px">Direction Pokémon : <span id="dirPadBtns"></span></div><div id="pnjBar" style="display:none;margin-top:6px;border:1px solid #666;padding:6px"><b>PNJ</b> <label>Animation <select id="pnjAnimSel"></select></label> <label>Direction <select id="pnjDirSel"></select></label> <label>Emote <select id="pnjEmoteSel"></select></label> <span id="pnjBarInfo"></span></div><div id="pnjNewBar" style="display:none;margin-top:6px;border:1px solid #666;padding:6px"><b>+ PNJ (entité)</b> — crée un vrai PNJ du moteur (animation, direction, emote) ; l’espèce choisie est aussi armée pour un clic sur la carte.<br><label>Espèce <select id="pnjNewSpecies"></select></label> <label>Animation <select id="pnjNewAnim"></select></label> <label>Direction <select id="pnjNewDir"></select></label> <label>Emote <select id="pnjNewEmote"></select></label> <label>Nom d’entité <input id="pnjNewName" type="text" placeholder="Nom unique (ex. EscrocoTest)"></label> <button id="btnAjouterPnj">Placer le PNJ au centre</button> <span id="pnjNewInfo"></span><br><b>Ajouter un Pokémon PMDO au catalogue</b> (sprites déposés dans <code>assets/pokemon/</code> : <code>espece_idle_0.gif … espece_idle_7.gif</code>) : <label>Espèce <select id="pmdoSpecies"></select></label> <label>ou tapée <input id="pmdoEspeceTxt" type="text" placeholder="ex. absol"></label> <label>Nom affiché <input id="pmdoNom" type="text" placeholder="optionnel"></label> <label>Animation <input id="pmdoAnim" type="text" value="idle" size="6"></label> <button id="btnPmdoAjouter">Ajouter au catalogue</button> <span id="pmdoInfo"></span></div>
@@ -303,7 +305,7 @@ function renderPalette(){
     for(const d of list){
       shown++;
       const b=document.createElement("button"); b.className="item"+(armedDef&&armedDef.id===d.id?" armed":""); b.draggable=true; b.dataset.id=d.id;
-      const tag=d.type==="pokemon"?`Pokémon · collision ${d.poke.w}×${d.poke.h}`:(d.col?"collision au sol":"sans collision (tapis/décor)");
+      const tag=d.type==="pokemon"?`Pokémon · collision ${(d.poke||d).w}×${(d.poke||d).h}`:(d.col?"collision au sol":"sans collision (tapis/décor)");
       b.innerHTML=`<span class="thumb"><img loading="lazy" src="${d.src}" alt=""></span><span><span class="nm">${d.name}</span><br><span class="sz">${d.w} × ${d.h} px · ${tag}</span></span>`;
       b.addEventListener("click",()=>{ arm(armedDef&&armedDef.id===d.id?null:d); });
       b.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text/plain",d.id); e.dataTransfer.effectAllowed="copy"; });
@@ -601,6 +603,63 @@ function demarrer(){
     migrateLights(); renderPalette(); applyStage(); saveLS();
   });
 }
+
+/* === Disposition des nuits : aperçu seul (ne modifie jamais items) === */
+const PLAN_ESPECES = {"murkrow":"Cornebre","gulpin":"Gloupti","sneasel":"Farfuret","thievul":"Roublenard","gliscor":"Scorvol","sableye":"Tenefix","gengar":"Ectoplasma","honchkrow":"Corboss","mimikyu":"Mimiqui","croagunk":"Cradopaud","meowth":"Miaouss"};
+const PLAN_NUITS = /*PLAN_DEBUT*/{"1":{"absents":["Cornebre","Miaouss","armaldo"],"absents_noms":["Cornebre","Miaouss","Armaldo"],"visiteurs":[{"espece":"garbodor","x":251,"y":185},{"espece":"trubbish","x":371,"y":226},{"espece":"drifloon","x":264,"y":376}],"visiteurs_noms":["Miasmax chez Cornebre","Turbine chez Miaouss","Baudrive chez entrée sud"],"deplacements":{"spiritomb":[408,259],"Tenefix":[74,212],"chandelure":[259,232],"Farfuret":[228,264]},"promeneur":{"ent":"Gloupti","nom":"Gloupti","points":[[264,376],[340,340],[440,352],[340,384]]}},"2":{"absents":["spiritomb","Farfuret","chandelure"],"absents_noms":["Spiritomb","Farfuret","Lugulabre"],"visiteurs":[{"espece":"haunter","x":74,"y":212},{"espece":"misdreavus","x":259,"y":232},{"espece":"golbat","x":264,"y":376}],"visiteurs_noms":["Spectrum chez Spiritomb","Feuforêve chez Farfuret","Nosferalto chez entrée sud"],"deplacements":{"Miaouss":[124,255],"skuntank":[371,226],"ekans":[152,260],"zubat":[520,308]},"promeneur":{"ent":"banette","nom":"Branette","points":[[264,376],[340,340],[440,352],[340,384]]}},"3":{"absents":["Cradopaud","Tenefix","duskull"],"absents_noms":["Cradopaud","Tenefix","Skelénox"],"visiteurs":[{"espece":"medicham","x":285,"y":202},{"espece":"litwick","x":408,"y":259},{"espece":"drapion","x":264,"y":376},{"espece":"crobat","x":408,"y":376}],"visiteurs_noms":["Charmina chez Cradopaud","Funécire chez Tenefix","Drapion chez entrée sud","Nostenfer chez entrée sud"],"deplacements":{"banette":[520,308],"ekans":[536,255],"Cornebre":[228,264],"chandelure":[251,185]},"promeneur":{"ent":"skuntank","nom":"Moufflair","points":[[264,376],[340,340],[440,352],[340,384]]}},"4":{"absents":["Scorvol","armaldo","koffing"],"absents_noms":["Scorvol","Armaldo","Smogo"],"visiteurs":[{"espece":"lampent","x":439,"y":215},{"espece":"banette","x":558,"y":252},{"espece":"arbok","x":264,"y":376}],"visiteurs_noms":["Mélancolux chez Scorvol","Branette chez Armaldo","Arbok chez entrée sud"],"deplacements":{"chandelure":[393,181],"Roublenard":[228,264],"Cradopaud":[380,294],"gastly":[285,202]},"promeneur":{"ent":"gastly","nom":"Fantominus","points":[[264,376],[340,340],[440,352],[340,384]]}},"5":{"absents":["banette","chandelure","Cornebre"],"absents_noms":["Branette","Lugulabre","Cornebre"],"visiteurs":[{"espece":"chandelure","x":536,"y":255},{"espece":"armaldo","x":228,"y":264},{"espece":"dusknoir","x":264,"y":376}],"visiteurs_noms":["Lugulabre chez Branette","Armaldo chez Lugulabre","Noctunoir chez entrée sud"],"deplacements":{"ekans":[285,202],"Cradopaud":[520,308],"Farfuret":[74,212],"spiritomb":[259,232]},"promeneur":{"ent":"Gloupti","nom":"Gloupti","points":[[264,376],[340,340],[440,352],[340,384]]}},"6":{"absents":["zubat","duskull","spiritomb"],"absents_noms":["Nosferapti","Skelénox","Spiritomb"],"visiteurs":[{"espece":"mismagius","x":152,"y":260},{"espece":"drifblim","x":235,"y":298},{"espece":"toxicroak","x":264,"y":376}],"visiteurs_noms":["Magirêve chez Nosferapti","Grodrive chez Skelénox","Coatox chez entrée sud"],"deplacements":{"Cornebre":[259,232],"Farfuret":[251,185],"armaldo":[371,226],"Miaouss":[558,252]},"promeneur":{"ent":"Farfuret","nom":"Farfuret","points":[[264,376],[340,340],[440,352],[340,384]]}},"7":{"absents":["skuntank","koffing","Cradopaud"],"absents_noms":["Moufflair","Smogo","Cradopaud"],"visiteurs":[{"espece":"furret","x":124,"y":255},{"espece":"sandile","x":105,"y":253},{"espece":"tatsugiri","x":264,"y":376}],"visiteurs_noms":["Fouinette chez Moufflair","Escroco (jeune) chez Smogo","Tatsugiri chez entrée sud"],"deplacements":{"Miaouss":[558,252],"armaldo":[371,226],"duskull":[408,259],"Tenefix":[235,298]},"promeneur":{"ent":"chandelure","nom":"Lugulabre","points":[[264,376],[340,340],[440,352],[340,384]]}}}/*PLAN_FIN*/;
+let nuitSel=0;
+const nuitSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+nuitSvg.setAttribute("id","nuitSvg");
+nuitSvg.setAttribute("viewBox","0 0 "+W+" "+H); nuitSvg.setAttribute("preserveAspectRatio","none");
+nuitSvg.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:8500";
+stage.appendChild(nuitSvg);
+function nuitEntItem(ent){ return items.find(i=>{ const d=DEFS[i.id]; if(!d||d.type!=="pokemon")return false; const sp=speciesOf(d); const npc=(i.extra&&i.extra.npc)||null; return npc===ent||sp===ent||(typeof PLAN_ESPECES!=="undefined"&&PLAN_ESPECES[sp]===ent); })||null; }
+function nuitEls(it){ const out=[]; [itemsLayer,dayItemsMirror].forEach(L=>{ if(!L)return; const el=L.querySelector('[data-uid="'+it.uid+'"]'); if(el)out.push(el); }); return out; }
+function nuitSVG(tag,attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs)e.setAttribute(k,attrs[k]); return e; }
+function appliquerNuit(){
+  document.querySelectorAll(".nuitVis").forEach(e=>e.remove());
+  while(nuitSvg.firstChild)nuitSvg.removeChild(nuitSvg.firstChild);
+  const info=document.getElementById("nuitInfo");
+  if(!nuitSel||!PLAN_NUITS[nuitSel]){ if(info)info.textContent=""; return; }
+  const plan=PLAN_NUITS[nuitSel];
+  for(const ent in plan.deplacements){ const it=nuitEntItem(ent); if(!it)continue; const d=plan.deplacements[ent];
+    nuitEls(it).forEach(el=>{ el.style.left=(d[0]*scale)+"px"; el.style.top=(d[1]*scale)+"px"; }); }
+  (plan.absents||[]).forEach(ent=>{ const it=nuitEntItem(ent); if(!it)return;
+    nuitEls(it).forEach(el=>{ el.style.opacity="0.18"; el.style.filter="grayscale(1)"; });
+    const cx=it.x+it.w/2, cy=it.y+it.h-8, r=11;
+    nuitSvg.appendChild(nuitSVG("line",{x1:cx-r,y1:cy-r,x2:cx+r,y2:cy+r,stroke:"#ff4d5e","stroke-width":4,"stroke-linecap":"round"}));
+    nuitSvg.appendChild(nuitSVG("line",{x1:cx-r,y1:cy+r,x2:cx+r,y2:cy-r,stroke:"#ff4d5e","stroke-width":4,"stroke-linecap":"round"}));
+  });
+  (plan.visiteurs||[]).forEach((v,idx)=>{
+    const def=CATALOG.find(x=>x.type==="pokemon"&&speciesOf(x)===v.espece&&pnjHasIdle(x))||CATALOG.find(x=>x.type==="pokemon"&&speciesOf(x)===v.espece);
+    if(!def)return; const r=pnjRaw({id:def.id,extra:{panim:"Idle",pdir:0}},def);
+    [[itemsLayer,srcAmb({src:r.src,id:def.id})],[dayItemsMirror,srcJour({src:r.src,id:def.id})]].forEach(pair=>{
+      const L=pair[0]; if(!L)return; const el=document.createElement("div"); el.className="placed nuitVis";
+      el.style.cssText="position:absolute;left:"+(v.x*scale)+"px;top:"+(v.y*scale)+"px;z-index:"+(6000+idx)+";pointer-events:none";
+      el.innerHTML='<img src="'+pair[1]+'" style="width:'+(r.w*scale)+'px;height:'+(r.h*scale)+'px">';
+      L.appendChild(el);
+    });
+  });
+  const prom=plan.promeneur;
+  if(prom&&prom.points&&prom.points.length){
+    const pts=prom.points.map(p=>p[0]+","+p[1]).join(" ");
+    nuitSvg.appendChild(nuitSVG("polyline",{points:pts,fill:"none",stroke:"#4d9fff","stroke-width":3,"stroke-dasharray":"10 7",opacity:.95}));
+    prom.points.forEach((p,i)=>{ nuitSvg.appendChild(nuitSVG("circle",{cx:p[0],cy:p[1],r:12,fill:"#1d3f7d",stroke:"#bcd6ff","stroke-width":2}));
+      const tx=nuitSVG("text",{x:p[0],y:p[1]+5,"text-anchor":"middle",fill:"#fff","font-size":"15","font-weight":"bold"}); tx.textContent=String(i+1); nuitSvg.appendChild(tx); });
+    const it=nuitEntItem(prom.ent);
+    if(it){ const bx=it.x+it.w-4, by=it.y-8;
+      nuitSvg.appendChild(nuitSVG("circle",{cx:bx,cy:by,r:13,fill:"#28498f",stroke:"#d3e4ff","stroke-width":2}));
+      const tx=nuitSVG("text",{x:bx,y:by+6,"text-anchor":"middle",fill:"#fff","font-size":"16","font-weight":"bold"}); tx.textContent="P"; nuitSvg.appendChild(tx); }
+  }
+  if(info)info.textContent="Nuit "+nuitSel+" — absents : "+(plan.absents_noms||[]).join(", ")+" · visiteurs : "+(plan.visiteurs_noms||[]).join(", ")+" · promeneur : "+(plan.promeneur?plan.promeneur.nom:"—");
+}
+const _renderItemsNuit=renderItems;
+renderItems=function(){ _renderItemsNuit.apply(this,arguments); appliquerNuit(); };
+document.querySelectorAll(".nuitBtn").forEach(b=>{ b.onclick=()=>{ nuitSel=+b.dataset.nuit;
+  document.querySelectorAll(".nuitBtn").forEach(x=>x.classList.toggle("on",x===b));
+  renderItems();
+}; });
+
 demarrer();
 </script>
 </body>
