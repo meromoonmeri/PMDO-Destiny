@@ -192,6 +192,14 @@ function S.make(k,defs)
     end
    end
   end
+  -- Tableau officiel de Reverie Town (v1 : a la porte du defile, pres
+  -- des gardes) : missions officielles (points + rang d'explorateur).
+  if k==1 and not map:FindObject('TableauReverie') then
+   local o=RogueEssence.Ground.GroundObject()
+   o.EntName='TableauReverie';o.Collider=RogueElements.Rect(240,92,64,13);o.Passable=false
+   o:SetTriggerType(RogueEssence.Ground.GroundEntity.EEntityTriggerTypes.Action)
+   o:OnMapInit();map:AddObject(o)
+  end
   if hero and GAME:GetPlayerPartyCount()>1 then
    local team=require 'destiny.equipe_scene'
    local x,y=hero.Position.X,hero.Position.Y
@@ -912,6 +920,13 @@ function S.make(k,defs)
   busy=false
  end
  m.TableauMarcheNoirB_Action=m.TableauMarcheNoir_Action
+ function m.TableauReverie_Action(obj,hero)
+  if busy or leaving then return end
+  busy=true
+  local ok,err=pcall(function() require('destiny.missions_reverie').OuvrirTableau() end)
+  if not ok then print('[Destiny] Tableau de Reverie : '..tostring(err)) end
+  busy=false
+ end
  return m
 end
 return S

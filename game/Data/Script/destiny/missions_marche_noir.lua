@@ -1,163 +1,66 @@
--- Missions du tableau du Marche Noir : capture et vol.
--- Modele des missions de Reverie (missions_reverie.lua), applique a ce tableau :
--- une mission par jour (capture un jour, vol le lendemain), fiche au
--- tableau, recompense seulement reclamee au tableau. Ici la recompense
--- est en Black Tickets, la monnaie des services du Marche Noir.
--- Preuves verifiees au retour au tableau, par comparaison avec l'instantane
--- pris a l'acceptation :
---  - capture : un nouveau membre de l'espece cible dans l'equipe ou
---    l'assemblee (recrutement en donjon) ;
---  - vol : l'objet cible en plus dans le sac (derobe / trouve en donjon,
---    rapporte au tableau).
+-- Tableau du Marche Noir (facade) : menus et dialogues autour du systeme
+-- quotidien partage (missions_quotidiennes.lua). Chaque jour, 3 offres
+-- nouvelles : capture, vol, prime noire et contrat anonyme — dont
+-- certains contrats sont des pieges (recompense maudite).
+-- API conservee de l'ancien systeme (migration des missions en cours
+-- assuree dans le module partage).
 local missions = {}
-local monnaie = require 'destiny.black_ticket'
+local core = require 'destiny.missions_quotidiennes'
+local BOARD = 'marche_noir'
 
-local RECOMPENSE_CAPTURE = 12
-local RECOMPENSE_VOL = 8
+function missions.Jour() return core.Jour() end
+function missions.OffreDuJour() return core.Offres(BOARD)[1] end
+function missions.Actuelle() return core.Active(BOARD) end
+function missions.OffreDisponible() return core.Active(BOARD) == nil end
+function missions.Accepter(slot) return core.Accepter(BOARD, slot or 0) end
+function missions.Verifier() return core.Verifier(BOARD) end
+function missions.Reclamer() return core.Reclamer(BOARD) end
 
-local CIBLES_CAPTURE = {
-  {id = 'pidgey', nom = 'Roucool'}, {id = 'rattata', nom = 'Rattata'},
-  {id = 'caterpie', nom = 'Chenipan'}, {id = 'weedle', nom = 'Aspicot'},
-  {id = 'spearow', nom = 'Piafabec'}, {id = 'ekans', nom = 'Ekans'},
-  {id = 'sandshrew', nom = 'Sabelette'}, {id = 'zubat', nom = 'Nosferapti'},
-  {id = 'geodude', nom = 'Racaillou'}, {id = 'machop', nom = 'Machoc'},
-  {id = 'bellsprout', nom = 'Chetiflor'}, {id = 'koffing', nom = 'Smogo'},
-  {id = 'rhyhorn', nom = 'Rhinocorne'}, {id = 'staryu', nom = 'Stari'},
-  {id = 'magikarp', nom = 'Magicarpe'}, {id = 'eevee', nom = 'Evoli'},
-}
-local CIBLES_VOL = {
-  {id = 'orb_escape', nom = 'Orbe Evasion'},
-  {id = 'orb_luminous', nom = 'Orbe Lumineuse'},
-  {id = 'gummi_red', nom = 'Gummi Rouge'},
-  {id = 'gummi_blue', nom = 'Gummi Bleu'},
-  {id = 'seed_reviver', nom = 'Graine Revivante'},
-  {id = 'medicine_potion', nom = 'Potion'},
-  {id = 'berry_leppa', nom = 'Baie Leppa'},
-  {id = 'orb_scanner', nom = 'Orbe Scanner'},
-}
-
-local function destiny()
-  SV.Destiny = SV.Destiny or {}
-  return SV.Destiny
+local function pause()
+  pcall(function() GAME:WaitFrames(30) end)
 end
 
-function missions.Jour()
-  return math.max(0, math.floor(tonumber(destiny().JourneeVille) or 0))
-end
-
-function missions.OffreDuJour()
-  local jour = missions.Jour()
-  if jour % 2 == 0 then
-    local cible = CIBLES_CAPTURE[(jour * 37 + 11) % #CIBLES_CAPTURE + 1]
-    return {Type = 'capture', Cible = cible.id, NomCible = cible.nom, Recompense = RECOMPENSE_CAPTURE}
-  end
-  local cible = CIBLES_VOL[(jour * 53 + 7) % #CIBLES_VOL + 1]
-  return {Type = 'vol', Cible = cible.id, NomCible = cible.nom, Recompense = RECOMPENSE_VOL}
-end
-
-function missions.Actuelle()
-  local m = destiny().MissionMarcheNoir
-  if type(m) == 'table'
-    and (m.Type == 'capture' or m.Type == 'vol')
-    and type(m.Cible) == 'string'
-    and (m.Etat == 'en_cours' or m.Etat == 'reussie') then
-    return m
-  end
-  return nil
-end
-
-function missions.OffreDisponible()
-  return missions.Actuelle() == nil
-    and destiny().DernierJourMissionMarcheNoir ~= missions.Jour()
-end
-
-local function espece_de(ch)
-  if ch == nil then return nil end
-  local ok, esp = pcall(function() return ch.CurrentForm.Species end)
-  if ok and esp ~= nil then return tostring(esp) end
-  ok, esp = pcall(function() return ch.Data.BaseForm.Species end)
-  if ok and esp ~= nil then return tostring(esp) end
-  ok, esp = pcall(function() return ch.BaseForm.Species end)
-  if ok and esp ~= nil then return tostring(esp) end
-  ok, esp = pcall(function() return ch.Species end)
-  if ok and esp ~= nil then return tostring(esp) end
-  return nil
-end
-
-local function instantane_equipes()
-  local comptes = {}
-  local function ajouter(liste)
-    local ok, n = pcall(function() return liste.Count end)
-    if not ok or n == nil then return end
-    for i = 0, n - 1 do
-      local ok2, ch = pcall(function() return liste[i] end)
-      if ok2 then
-        local esp = espece_de(ch)
-        if esp ~= nil then comptes[esp] = (comptes[esp] or 0) + 1 end
-      end
+local function partenaire_dit(lignes)
+  local tp = nil
+  pcall(function() tp = CH('Teammate1') end)
+  if tp == nil then return end
+  pcall(function()
+    UI:SetSpeaker(tp)
+    for i, ln in ipairs(lignes) do
+      if i > 1 then pause() end
+      UI:WaitShowDialogue(ln)
     end
+    UI:ResetSpeaker()
+  end)
+end
+
+local function jouer_evenement()
+  local ev = core.dernier_evenement
+  core.dernier_evenement = nil
+  if type(ev) ~= 'table' then return end
+  if ev.Piege then
+    partenaire_dit({
+      '(voix basse) C\'etait un piege ! Le client anonyme a disparu...',
+      'Et ce ' .. tostring(ev.CadeauMaudit or 'cadeau') ..
+        ' est maudit. Au Marche Noir, les contrats trop beaux se paient comptant.',
+    })
+  elseif ev.Type == 'contrat' then
+    partenaire_dit({
+      'Contrat anonyme rempli, et paye en entier. Etonnant, pour le Marche Noir.',
+    })
   end
-  pcall(function() ajouter(_DATA.Save.ActiveTeam.Players) end)
-  pcall(function() ajouter(_DATA.Save.ActiveTeam.Assembly) end)
-  return comptes
-end
-
-local function instantane_sac()
-  local comptes = {}
-  for i = 0, GAME:GetPlayerBagCount() - 1 do
-    local item = GAME:GetPlayerBagItem(i)
-    if item ~= nil then
-      comptes[item.ID] = (comptes[item.ID] or 0) + (item.Amount or 0)
-    end
-  end
-  return comptes
-end
-
-function missions.Accepter()
-  if not missions.OffreDisponible() then return false end
-  local offre = missions.OffreDuJour()
-  local jour = missions.Jour()
-  destiny().MissionMarcheNoir = {
-    Type = offre.Type, Cible = offre.Cible, NomCible = offre.NomCible,
-    Recompense = offre.Recompense, Etat = 'en_cours', Jour = jour,
-    Depart = offre.Type == 'capture' and instantane_equipes() or instantane_sac(),
-  }
-  destiny().DernierJourMissionMarcheNoir = jour
-  return true
-end
-
--- La preuve se verifie au tableau, jamais ailleurs : comparer l'equipe /
--- le sac actuels a l'instantane d'acceptation.
-function missions.Verifier()
-  local m = missions.Actuelle()
-  if m == nil then return false end
-  if m.Etat == 'reussie' then return true end
-  local maintenant = m.Type == 'capture' and instantane_equipes() or instantane_sac()
-  local avant = (m.Depart or {})[m.Cible] or 0
-  if (maintenant[m.Cible] or 0) > avant then
-    m.Etat = 'reussie'
-  end
-  return m.Etat == 'reussie'
-end
-
-function missions.Reclamer()
-  if not missions.Verifier() then return false end
-  local m = missions.Actuelle()
-  -- Sac plein : la mission reste 'reussie' et reclamable plus tard.
-  if not monnaie.Recevoir(m.Recompense) then return false end
-  destiny().MissionMarcheNoir = nil
-  return true
 end
 
 function missions.EtudierTableau()
-  missions.Verifier()
-  require('destiny.interface_tableau_marche_noir').Ouvrir(missions)
+  require('destiny.interface_tableau').Ouvrir(BOARD)
+  jouer_evenement()
 end
 
 function missions.LireRegles()
-  UI:WaitShowDialogue('Tableau du Marche Noir — jour ' .. tostring(missions.Jour() + 1) .. '\nUn jour sur deux : capture, puis vol. Une mission a la fois.')
-  UI:WaitShowDialogue('La recompense se reclame ici meme, en Black Tickets. Elle paie les comptoirs et les caisses de Mimiqui.')
-  UI:WaitShowDialogue('Capture : recrute l’espece demande en donjon, puis reviens montrer ton equipe.\nVol : rapporte l’objet demande, derobe en donjon.')
+  UI:WaitShowDialogue('Tableau du Marche Noir — jour ' ..
+    tostring(core.Jour() + 1) .. '\nTrois offres neuves chaque jour : capture, vol, prime noire, contrat anonyme.')
+  UI:WaitShowDialogue('La recompense se reclame ici meme, en Black Tickets. Une mission a la fois, elles ne periment pas.')
+  UI:WaitShowDialogue('Prime noire : le compteur de combat se remplit en donjon (experience rapportee), ou recrute la cible.\nContrat anonyme : deux preuves demandees... et certains jours, c\'est un piege. A toi de flairer les clients trop genereux.')
 end
 
 function missions.OuvrirTableau()
