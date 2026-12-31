@@ -623,6 +623,27 @@ end
 -- Ensuite : variantes « nuit » si l'espèce est visiteuse cette nuit,
 -- variantes « jour » les 4 premiers échanges, puis répétitions ;
 -- rotation dans chaque pool : jamais deux fois la même ligne de suite.
+local function contexte_ok(c)
+  local cond = c.cond
+  if cond == 'a_parle_a' then
+    local d = SV.Destiny.Compteurs or {}
+    return (math.floor(tonumber(d[c.ent]) or 0)) >= (c.min or 1)
+  elseif cond == 'a_vu_scene' then
+    local vues = SV.Destiny.ScenesVues or {}
+    local prefixe = c.scene .. '@'
+    for k in pairs(vues) do
+      if string.sub(tostring(k), 1, #prefixe) == prefixe then return true end
+    end
+    return false
+  elseif cond == 'partenaire' then
+    local ok, nb = pcall(function() return GAME:GetPlayerPartyCount() end)
+    return ok and nb ~= nil and nb > 1
+  elseif cond == 'premiere_nuit' then
+    return journee() == 0
+  end
+  return false
+end
+
 function dialogues.Choisir(ent, espece)
   local e = dialogues.ENTITES[ent]
   if e == nil and espece ~= nil then e = dialogues.ESPECES[espece] end
@@ -632,6 +653,8 @@ function dialogues.Choisir(ent, espece)
   local cle = ent or espece
   local n = math.floor(tonumber(SV.Destiny.Dialogues[cle]) or 0) + 1
   SV.Destiny.Dialogues[cle] = n
+  if not SV.Destiny.Compteurs then SV.Destiny.Compteurs = {} end
+  SV.Destiny.Compteurs[cle] = (math.floor(tonumber(SV.Destiny.Compteurs[cle]) or 0)) + 1
   if n == 1 then
     local lignes = {}
     if e.cutscene ~= nil then
@@ -639,6 +662,17 @@ function dialogues.Choisir(ent, espece)
     end
     lignes[#lignes + 1] = e.accueil
     return { premiere = true, emote = e.cutscene and e.cutscene[1] or nil, lignes = lignes }
+  end
+  local ctxs = dialogues.CONTEXTES and (dialogues.CONTEXTES[cle] or dialogues.CONTEXTES[espece]) or nil
+  if ctxs then
+    for _, c in ipairs(ctxs) do
+      if contexte_ok(c) then
+        local pool = c.lignes
+        local res2 = { premiere = false, lignes = { pool[((n - 2) % #pool) + 1] } }
+        if c.emote then res2.emote = c.emote end
+        return res2
+      end
+    end
   end
   local visiteur = dialogues.VisiteurCeSoir(e.espece)
   local pool = nil
@@ -682,6 +716,23 @@ def generer_lua():
         out.append(f"  [{lua_str(cle)}] = {emit_entry(e)},")
     out.append("}")
     out.append("")
+    out.append("dialogues.CONTEXTES = {")
+    for cle, ctxs in CONTEXTES.items():
+        morceaux = []
+        for c in ctxs:
+            champs = [f"cond = {lua_str(c['cond'])}"]
+            if c.get("ent"): champs.append(f"ent = {lua_str(c['ent'])}")
+            if c.get("min"): champs.append(f"min = {c['min']}")
+            if c.get("scene"): champs.append(f"scene = {lua_str(c['scene'])}")
+            if c.get("emote"): champs.append(f"emote = {lua_str(c['emote'])}")
+            champs.append("lignes = { " + ", ".join(lua_str(v) for v in c["lignes"]) + " }")
+            morceaux.append("{ " + ", ".join(champs) + " }")
+        out.append(f"  [{lua_str(cle)}] = {{ {', '.join(morceaux)} }},")
+    out.append("}")
+    out.append("")
+    nuits_txt = ", ".join(f"[{i}] = {lua_str(s)}" for i, s in enumerate(PARTENAIRE["nuits"], start=1))
+    out.append(f"dialogues.PARTENAIRE = {{ nuits = {{ {nuits_txt} }}, defaut = {lua_str(PARTENAIRE['defaut'])} }}")
+    out.append("")
     out.append("dialogues.NUITS = {")
     for i, nuit in enumerate(NUITS, start=1):
         items = ", ".join(
@@ -702,7 +753,13 @@ def generer_lua():
         absents = ", ".join(lua_str(a) for a in pl["absents"])
         vits = ", ".join("{ espece = %s, nom = %s, x = %d, y = %d }" % (lua_str(v["espece"]), lua_str(v["nom"]), v["x"], v["y"]) for v in pl["visiteurs"])
         deps = ", ".join("{ ent = %s, x = %d, y = %d }" % (lua_str(d["ent"]), d["x"], d["y"]) for d in pl["deplacements"])
-        out.append(f"  [{n}] = {{ absents = {{ {absents} }}, visiteurs = {{ {vits} }}, deplacements = {{ {deps} }} }},")
+        prom = pl.get("promeneur")
+        if prom:
+            pts = ", ".join("{ %d, %d }" % (x, y) for x, y in prom["points"])
+            prom_s = "{ ent = %s, points = { %s } }" % (lua_str(prom["ent"]), pts)
+        else:
+            prom_s = "nil"
+        out.append(f"  [{n}] = {{ absents = {{ {absents} }}, visiteurs = {{ {vits} }}, deplacements = {{ {deps} }}, promeneur = {prom_s} }},")
     out.append("}")
     out.append("")
     def emit_scene(sc):
@@ -770,6 +827,11 @@ def generer_md():
     rows.append("  marché** à chaque nouvelle journée (JourneeVille).")
     rows.append("- Les textes d'origine des `defs` (Marché noir) et de `couloir_pnj_data.lua`")
     rows.append("  restent en repli si une entrée est absente : le joueur n'est jamais bloqué.")
+    rows.append("- **Lignes de contexte** (façon topics Halcyon) : certains PNJ réagissent")
+    rows.append("  à ce que tu as déjà fait — parlé à un rival 3 fois, surpris leur dispute…")
+    rows.append("  C'est l'« interruption » : la conversation d'avant te reconnaît.")
+    rows.append("- **Le partenaire commente la nuit** à l'arrivée (une fois par nuit), et")
+    rows.append("  un **promeneur** traverse la salle en boucle chaque nuit.")
     rows.append("- Marchands (Ectoplasma, Corboss, Mimiqui) : la boutique s'ouvre d'abord ;")
     rows.append("  ces dialogues sont l'accueil/lignes de repli variés autour de la boutique.")
     rows.append("")
@@ -811,7 +873,12 @@ def generer_md():
         pl = plans[n]
         vits = "; ".join(f"{v['nom']} (`{v['espece']}`) en ({v['x']},{v['y']}) — {v['spot_de']}" for v in pl["visiteurs"])
         deps = "; ".join(f"{nom_de(d['ent'])} → ({d['x']},{d['y']})" for d in pl["deplacements"])
-        rows.append(f"- **Nuit {n}** — absents : {', '.join(pl['absents'])}. Visiteurs : {vits}. Déplacements : {deps}.")
+        prom_txt = nom_de(pl["promeneur"]["ent"]) if pl.get("promeneur") else "—"
+        ech = []
+        dd = pl['deplacements']
+        for i in range(0, len(dd) - 1, 2):
+            ech.append(f"{nom_de(dd[i]['ent'])} ↔ {nom_de(dd[i+1]['ent'])}")
+        rows.append(f"- **Nuit {n}** — absents : {', '.join(pl['absents'])}. Visiteurs : {vits}. Échanges : {'; '.join(ech) if ech else '—'}. Promeneur : {prom_txt}.")
     rows.append("")
     rows.append("Positions des PNJ placés (disposition de l'éditeur, source du plan) :")
     rows.append("")
@@ -840,6 +907,35 @@ def generer_md():
     rows.append("")
     for sc in SCENES_COULOIR:
         fmt_scene(sc)
+    rows.append("## Lignes de contexte — ils se souviennent de toi")
+    rows.append("")
+    rows.append("Jouées en priorité quand la condition est remplie (avant les variantes")
+    rows.append("de jour/nuit). Ex. : Miaouss après 3 conversations avec Cradopaud, ou")
+    rows.append("après avoir surpris leur dispute.")
+    rows.append("")
+    for cle, ctxs in CONTEXTES.items():
+        rows.append(f"### {nom_de(cle)} — `{cle}`")
+        rows.append("")
+        for c in ctxs:
+            if c["cond"] == "a_parle_a":
+                cond_txt = f"après ≥{c.get('min', 1)} conversation(s) avec `{c['ent']}`"
+            elif c["cond"] == "a_vu_scene":
+                cond_txt = f"après avoir surpris la scène `{c['scene']}`"
+            elif c["cond"] == "partenaire":
+                cond_txt = "quand le partenaire est dans l'équipe"
+            elif c["cond"] == "premiere_nuit":
+                cond_txt = "la première nuit (JourneeVille = 0)"
+            else:
+                cond_txt = c["cond"]
+            for v in c["lignes"]:
+                rows.append(f"- ({cond_txt}) « {v} »")
+        rows.append("")
+    rows.append("## Le partenaire commente la nuit")
+    rows.append("")
+    for i, s in enumerate(PARTENAIRE["nuits"], start=1):
+        rows.append(f"- **Nuit {i}** : « {s} »")
+    rows.append(f"- **Autres nuits** : « {PARTENAIRE['defaut']} »")
+    rows.append("")
     rows.append("## Marché noir — entités nommées")
     rows.append("")
     for cle in marche_nommes:
@@ -857,6 +953,70 @@ def generer_md():
     for cle, e in ESPECES.items():
         fmt_entree(titre(cle, e), cle, e, rows)
     MD_OUT.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+# ---------------------------------------------------------------- CONTEXTES
+# Lignes de contexte (façon topics Halcyon : prédicat + priorité) : jouées
+# en priorité sur les pools jour/nuit/répétition quand la condition est
+# remplie. cond : a_parle_a (ent, min), a_vu_scene (scene), partenaire,
+# premiere_nuit. Clés = noms d'entité (ou slug pour les PNJ sans nom).
+CONTEXTES = {
+"Miaouss": [
+  {"cond": "a_parle_a", "ent": "Cradopaud", "min": 3, "lignes": ["Trois fois que tu lui parles, hein ? La serrure de Cradopaud n’a plus de secrets pour toi… ni pour moi, bientôt."]},
+  {"cond": "a_vu_scene", "scene": "cradopaud_miaouss", "lignes": ["Tu as entendu notre dispute de la serrure ? ELLE était magnifique. Ne la répète à personne."]},
+],
+"Cradopaud": [
+  {"cond": "a_parle_a", "ent": "Miaouss", "min": 3, "lignes": ["Miaouss t’a parlé de ma serrure ?… Il exagère. La finition est belle, la clé est nulle. Les deux."]},
+  {"cond": "a_vu_scene", "scene": "cradopaud_miaouss", "lignes": ["Tu as surpris notre dispute ? Discrétion, visiteur. La serrure a son jardin secret."]},
+],
+"Cornebre": [
+  {"cond": "a_vu_scene", "scene": "cornebre_gloupti", "lignes": ["Tu as entendu la caisse éternuer ? JE TE JURE que je l’ai entendue. Note-le dans ta tête."]},
+  {"cond": "a_parle_a", "ent": "Gloupti", "min": 2, "lignes": ["Gloupti a enquêté sur la caisse de pommes, paraît-il. En goûtant. Quelle science."]},
+],
+"Gloupti": [
+  {"cond": "a_vu_scene", "scene": "gloupti_farfuret", "lignes": ["L’enquête pommes avance ! Farfuret compte les miettes, moi je les ai mangées. Équilibre parfait."]},
+  {"cond": "a_parle_a", "ent": "Farfuret", "min": 2, "lignes": ["Farfuret et ses miettes… Je nettoierai, promis. Les pommes, jamais."]},
+],
+"Roublenard": [
+  {"cond": "a_parle_a", "ent": "Miaouss", "min": 2, "lignes": ["Miaouss et sa clé : je lui ai vendu le plan, il m’a vendu l’écoute. Belle affaire, non ?"]},
+],
+"Tenefix": [
+  {"cond": "a_parle_a", "ent": "gastly", "min": 2, "lignes": ["Fantominus et sa lumière… mes gemmes brillent moins depuis qu’il flotte près d’elles. Jalousie gazeuse."]},
+],
+"Ectoplasma": [
+  {"cond": "premiere_nuit", "lignes": ["Première nuit au marché ? Bienvenue dans l’ombre, les affaires commencent."]},
+  {"cond": "partenaire", "lignes": ["Ton partenaire a l’air malin. Les malins achètent mieux les CT sur mesure."]},
+],
+"Corboss": [
+  {"cond": "a_vu_scene", "scene": "corboss_roublenard", "lignes": ["Tu as surpris Roublenard et son impasse fabriquée ? Le marché sait compter. Surtout Cornebre."]},
+],
+"Mimiqui": [
+  {"cond": "partenaire", "lignes": ["Ton partenaire… il ne tremble pas devant mon déguisement. Les téméraires achètent bien."]},
+  {"cond": "a_parle_a", "ent": "Tenefix", "min": 2, "lignes": ["Ténéfix murmure près de mes cristaux, la nuit. Je surveille. Je surveille toujours."]},
+],
+"Scorvol": [
+  {"cond": "a_parle_a", "ent": "Tenefix", "min": 2, "lignes": ["Tenefix dit que la suite du plan est dans mon cœur. Je plane, je réfléchis. Toujours pas de poche."]},
+],
+"koffing": [
+  {"cond": "a_parle_a", "ent": "skuntank", "min": 2, "lignes": ["Moufflair et moi, on s’est partagé le couloir d’air. La fumée au plafond, l’odeur au sol. Diplomatie gazeuse."]},
+],
+}
+
+# Le partenaire commente l'arrivée au marché, une fois par nuit (façon
+# dialogues contextuels du partenaire chez Halcyon : lieu + progression).
+PARTENAIRE = {
+ "nuits": [
+  "Ce Miasmax à la place de Cornebre… Le marché change de visage chaque nuit, j’aime ça.",
+  "Spectrum rit doucement près des piliers. Cette nuit, écoutons plus que nous ne parlons.",
+  "Charmina médite entre les caisses… et Drapion creuse déjà son trou de nuit. Nuit chargée.",
+  "Branette est absente ce soir. Le marché respire un peu plus lentement, tu ne trouves pas ?",
+  "Lugulabre illumine la salle comme un lustre. Les stands ont l’air moins louches, presque.",
+  "Magirêve préside la nuit… Les chapeaux s’inclinent. Les secrets aussi.",
+  "Dernière nuit du cycle… demain, la disposition tournera encore. On revient, hein ?",
+ ],
+ "defaut": "Le marché noir… chaque nuit est une autre salle. Restons attentifs.",
+}
+
+PROM_POINTS = [(264, 376), (340, 340), (440, 352), (340, 384)]
 
 # ---------------------------------------------------------------- SCÈNES
 # Scènes surprises du Marché noir : conversations entendues entre deux PNJ
@@ -1072,8 +1232,13 @@ def plan_des_nuits(placed):
                 A, B = presents[ia], presents[ib]
                 deps.append({"ent": A["ent"], "x": B["x"], "y": B["y"]})
                 deps.append({"ent": B["ent"], "x": A["x"], "y": A["y"]})
+        prom = None
+        if presents:
+            pe = presents[(n * 4) % len(presents)]
+            prom = {"ent": pe["ent"], "points": PROM_POINTS}
         plans[n] = {"absents": [a["ent"] for a in absents],
-                    "visiteurs": visiteurs, "deplacements": deps}
+                    "visiteurs": visiteurs, "deplacements": deps,
+                    "promeneur": prom}
     return plans
 
 def scenes_resolues(placed):
@@ -1104,6 +1269,12 @@ function dialogues.MarquerScene(id, jour)
   SV.Destiny = SV.Destiny or {}
   SV.Destiny.ScenesVues = SV.Destiny.ScenesVues or {}
   SV.Destiny.ScenesVues[id .. '@' .. tostring(jour)] = true
+end
+
+function dialogues.PartenaireTexte(nuit)
+  local P = dialogues.PARTENAIRE
+  if P == nil then return nil end
+  return P.nuits[nuit] or P.defaut
 end
 '''
 

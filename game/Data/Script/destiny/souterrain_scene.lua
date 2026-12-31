@@ -79,6 +79,7 @@ function S.make(k,defs)
    local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
    local liste=(plan and plan.visiteurs) or dlg.NUITS[dlg.NuitActuelle()] or {}
    if plan then for _,ent_abs in ipairs(plan.absents or {}) do pcall(function() GROUND:RemoveCharacter(ent_abs) end) end end
+   SV.Destiny.Promeneur=(plan and plan.promeneur) or nil; SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=0
    for i,v in ipairs(liste) do
     local point=(v.x and {v.x,v.y}) or dlg.POINTS_VISITEURS[i]
     if point then
@@ -159,6 +160,7 @@ function S.make(k,defs)
       if task==nil and s then s.walk=false end
      end
     end
+    if plan.promeneur then SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=tick end
    end
   end) end
  end
@@ -279,6 +281,41 @@ function S.make(k,defs)
         busy=false
         break
        end
+      end
+     end
+    end
+    -- Promeneur de la nuit : boucle entre les points de la salle (vie continue).
+    local PROM=SV.Destiny.Promeneur
+    if PROM and PROM.ent then
+     local pa=CH(PROM.ent)
+     if pa and not pa.IsInteracting then
+      local pts=PROM.points or {}
+      if #pts>0 then
+       local idx=SV.Destiny.PromIdx or 1
+       if idx>#pts then idx=1 end
+       local pt=pts[idx]
+       local dx=pa.Position.X-pt[1]; local dy=pa.Position.Y-pt[2]
+       if dx*dx+dy*dy<=49 then
+        SV.Destiny.PromIdx=(idx%#pts)+1
+        SV.Destiny.PromAtt=tick+180
+       elseif tick>=(SV.Destiny.PromAtt or 0) then
+        pcall(function() GROUND:MoveToPosition(pa,pt[1],pt[2],false,1) end)
+       end
+      end
+     end
+    end
+    -- Le partenaire commente la nuit, une fois par jour (façon Halcyon).
+    if (SV.Destiny.PartenaireJour or -1)~=jour then
+     local nb=0; pcall(function() nb=GAME:GetPlayerPartyCount() end)
+     if nb and nb>1 then
+      local txt=dlg.PartenaireTexte(dlg.NuitActuelle())
+      local tp=CH('Teammate1')
+      if txt and tp then
+       SV.Destiny.PartenaireJour=jour
+       busy=true
+       local okp=pcall(function() UI:SetSpeaker(tp); UI:WaitShowDialogue(txt); UI:ResetSpeaker() end)
+       if not okp then print('[Destiny] partenaire: commentaire de nuit') end
+       busy=false
       end
      end
     end

@@ -68,6 +68,22 @@ dialogues.ESPECES = {
   ["trubbish"] = { espece = "trubbish", accueil = "Coucou ! Je trie les affaires du marché. Les bonnes affaires vont à Miasmax, les rigolotes restent pour moi !", cutscene = { "exclaim", "Regarde ! J’ai trouvé une clé dans une pomme de pin ! Non… dans une caisse. Presque pareil !" }, jour = { "Coucou ! Je trie les affaires du marché. Les rigolotes restent pour moi !", "Miasmax garde les trésors, moi je garde les blagues. Équilibre familial.", "Les caisses du marché sentent le soufre et la confiture. Mon régime idéal." }, nuit = { "Ce soir, je suis de passage au marché avec Miasmax. On trie, on rigole, on recommence.", "La nuit, je brille presque dans le noir. Presque. Le soufre est mon meilleur ami." }, repetition = { "Te revoilà ! J’ai gardé une affaire rigolote pour toi. La voici : tu es revenu !", "Encore toi… Ma trouvaille du jour t’attendait. Une pomme de pin. Presque." } },
 }
 
+dialogues.CONTEXTES = {
+  ["Miaouss"] = { { cond = "a_parle_a", ent = "Cradopaud", min = 3, lignes = { "Trois fois que tu lui parles, hein ? La serrure de Cradopaud n’a plus de secrets pour toi… ni pour moi, bientôt." } }, { cond = "a_vu_scene", scene = "cradopaud_miaouss", lignes = { "Tu as entendu notre dispute de la serrure ? ELLE était magnifique. Ne la répète à personne." } } },
+  ["Cradopaud"] = { { cond = "a_parle_a", ent = "Miaouss", min = 3, lignes = { "Miaouss t’a parlé de ma serrure ?… Il exagère. La finition est belle, la clé est nulle. Les deux." } }, { cond = "a_vu_scene", scene = "cradopaud_miaouss", lignes = { "Tu as surpris notre dispute ? Discrétion, visiteur. La serrure a son jardin secret." } } },
+  ["Cornebre"] = { { cond = "a_vu_scene", scene = "cornebre_gloupti", lignes = { "Tu as entendu la caisse éternuer ? JE TE JURE que je l’ai entendue. Note-le dans ta tête." } }, { cond = "a_parle_a", ent = "Gloupti", min = 2, lignes = { "Gloupti a enquêté sur la caisse de pommes, paraît-il. En goûtant. Quelle science." } } },
+  ["Gloupti"] = { { cond = "a_vu_scene", scene = "gloupti_farfuret", lignes = { "L’enquête pommes avance ! Farfuret compte les miettes, moi je les ai mangées. Équilibre parfait." } }, { cond = "a_parle_a", ent = "Farfuret", min = 2, lignes = { "Farfuret et ses miettes… Je nettoierai, promis. Les pommes, jamais." } } },
+  ["Roublenard"] = { { cond = "a_parle_a", ent = "Miaouss", min = 2, lignes = { "Miaouss et sa clé : je lui ai vendu le plan, il m’a vendu l’écoute. Belle affaire, non ?" } } },
+  ["Tenefix"] = { { cond = "a_parle_a", ent = "gastly", min = 2, lignes = { "Fantominus et sa lumière… mes gemmes brillent moins depuis qu’il flotte près d’elles. Jalousie gazeuse." } } },
+  ["Ectoplasma"] = { { cond = "premiere_nuit", lignes = { "Première nuit au marché ? Bienvenue dans l’ombre, les affaires commencent." } }, { cond = "partenaire", lignes = { "Ton partenaire a l’air malin. Les malins achètent mieux les CT sur mesure." } } },
+  ["Corboss"] = { { cond = "a_vu_scene", scene = "corboss_roublenard", lignes = { "Tu as surpris Roublenard et son impasse fabriquée ? Le marché sait compter. Surtout Cornebre." } } },
+  ["Mimiqui"] = { { cond = "partenaire", lignes = { "Ton partenaire… il ne tremble pas devant mon déguisement. Les téméraires achètent bien." } }, { cond = "a_parle_a", ent = "Tenefix", min = 2, lignes = { "Ténéfix murmure près de mes cristaux, la nuit. Je surveille. Je surveille toujours." } } },
+  ["Scorvol"] = { { cond = "a_parle_a", ent = "Tenefix", min = 2, lignes = { "Tenefix dit que la suite du plan est dans mon cœur. Je plane, je réfléchis. Toujours pas de poche." } } },
+  ["koffing"] = { { cond = "a_parle_a", ent = "skuntank", min = 2, lignes = { "Moufflair et moi, on s’est partagé le couloir d’air. La fumée au plafond, l’odeur au sol. Diplomatie gazeuse." } } },
+}
+
+dialogues.PARTENAIRE = { nuits = { [1] = "Ce Miasmax à la place de Cornebre… Le marché change de visage chaque nuit, j’aime ça.", [2] = "Spectrum rit doucement près des piliers. Cette nuit, écoutons plus que nous ne parlons.", [3] = "Charmina médite entre les caisses… et Drapion creuse déjà son trou de nuit. Nuit chargée.", [4] = "Branette est absente ce soir. Le marché respire un peu plus lentement, tu ne trouves pas ?", [5] = "Lugulabre illumine la salle comme un lustre. Les stands ont l’air moins louches, presque.", [6] = "Magirêve préside la nuit… Les chapeaux s’inclinent. Les secrets aussi.", [7] = "Dernière nuit du cycle… demain, la disposition tournera encore. On revient, hein ?" }, defaut = "Le marché noir… chaque nuit est une autre salle. Restons attentifs." }
+
 dialogues.NUITS = {
   [1] = { { espece = "garbodor", nom = "Miasmax" }, { espece = "trubbish", nom = "Turbine" }, { espece = "drifloon", nom = "Baudrive" } },
   [2] = { { espece = "haunter", nom = "Spectrum" }, { espece = "misdreavus", nom = "Feuforêve" }, { espece = "golbat", nom = "Nosferalto" } },
@@ -82,13 +98,13 @@ dialogues.NUITS = {
 dialogues.POINTS_VISITEURS = { {264, 376}, {312, 392}, {360, 392}, {408, 376} }
 
 dialogues.DISPOSITION_NUIT = {
-  [1] = { absents = { "Cornebre", "Miaouss", "armaldo" }, visiteurs = { { espece = "garbodor", nom = "Miasmax", x = 251, y = 185 }, { espece = "trubbish", nom = "Turbine", x = 371, y = 226 }, { espece = "drifloon", nom = "Baudrive", x = 264, y = 376 } }, deplacements = { { ent = "spiritomb", x = 408, y = 259 }, { ent = "Tenefix", x = 74, y = 212 }, { ent = "chandelure", x = 259, y = 232 }, { ent = "Farfuret", x = 228, y = 264 } } },
-  [2] = { absents = { "spiritomb", "Farfuret", "chandelure" }, visiteurs = { { espece = "haunter", nom = "Spectrum", x = 74, y = 212 }, { espece = "misdreavus", nom = "Feuforêve", x = 259, y = 232 }, { espece = "golbat", nom = "Nosferalto", x = 264, y = 376 } }, deplacements = { { ent = "Miaouss", x = 124, y = 255 }, { ent = "skuntank", x = 371, y = 226 }, { ent = "ekans", x = 152, y = 260 }, { ent = "zubat", x = 520, y = 308 } } },
-  [3] = { absents = { "Cradopaud", "Tenefix", "duskull" }, visiteurs = { { espece = "medicham", nom = "Charmina", x = 285, y = 202 }, { espece = "litwick", nom = "Funécire", x = 408, y = 259 }, { espece = "drapion", nom = "Drapion", x = 264, y = 376 }, { espece = "crobat", nom = "Nostenfer", x = 408, y = 376 } }, deplacements = { { ent = "banette", x = 520, y = 308 }, { ent = "ekans", x = 536, y = 255 }, { ent = "Cornebre", x = 228, y = 264 }, { ent = "chandelure", x = 251, y = 185 } } },
-  [4] = { absents = { "Scorvol", "armaldo", "koffing" }, visiteurs = { { espece = "lampent", nom = "Mélancolux", x = 439, y = 215 }, { espece = "banette", nom = "Branette", x = 558, y = 252 }, { espece = "arbok", nom = "Arbok", x = 264, y = 376 } }, deplacements = { { ent = "chandelure", x = 393, y = 181 }, { ent = "Roublenard", x = 228, y = 264 }, { ent = "Cradopaud", x = 380, y = 294 }, { ent = "gastly", x = 285, y = 202 } } },
-  [5] = { absents = { "banette", "chandelure", "Cornebre" }, visiteurs = { { espece = "chandelure", nom = "Lugulabre", x = 536, y = 255 }, { espece = "armaldo", nom = "Armaldo", x = 228, y = 264 }, { espece = "dusknoir", nom = "Noctunoir", x = 264, y = 376 } }, deplacements = { { ent = "ekans", x = 285, y = 202 }, { ent = "Cradopaud", x = 520, y = 308 }, { ent = "Farfuret", x = 74, y = 212 }, { ent = "spiritomb", x = 259, y = 232 } } },
-  [6] = { absents = { "zubat", "duskull", "spiritomb" }, visiteurs = { { espece = "mismagius", nom = "Magirêve", x = 152, y = 260 }, { espece = "drifblim", nom = "Grodrive", x = 235, y = 298 }, { espece = "toxicroak", nom = "Coatox", x = 264, y = 376 } }, deplacements = { { ent = "Cornebre", x = 259, y = 232 }, { ent = "Farfuret", x = 251, y = 185 }, { ent = "armaldo", x = 371, y = 226 }, { ent = "Miaouss", x = 558, y = 252 } } },
-  [7] = { absents = { "skuntank", "koffing", "Cradopaud" }, visiteurs = { { espece = "furret", nom = "Fouinette", x = 124, y = 255 }, { espece = "sandile", nom = "Escroco (jeune)", x = 105, y = 253 }, { espece = "tatsugiri", nom = "Tatsugiri", x = 264, y = 376 } }, deplacements = { { ent = "Miaouss", x = 558, y = 252 }, { ent = "armaldo", x = 371, y = 226 }, { ent = "duskull", x = 408, y = 259 }, { ent = "Tenefix", x = 235, y = 298 } } },
+  [1] = { absents = { "Cornebre", "Miaouss", "armaldo" }, visiteurs = { { espece = "garbodor", nom = "Miasmax", x = 251, y = 185 }, { espece = "trubbish", nom = "Turbine", x = 371, y = 226 }, { espece = "drifloon", nom = "Baudrive", x = 264, y = 376 } }, deplacements = { { ent = "spiritomb", x = 408, y = 259 }, { ent = "Tenefix", x = 74, y = 212 }, { ent = "chandelure", x = 259, y = 232 }, { ent = "Farfuret", x = 228, y = 264 } }, promeneur = { ent = "Gloupti", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
+  [2] = { absents = { "spiritomb", "Farfuret", "chandelure" }, visiteurs = { { espece = "haunter", nom = "Spectrum", x = 74, y = 212 }, { espece = "misdreavus", nom = "Feuforêve", x = 259, y = 232 }, { espece = "golbat", nom = "Nosferalto", x = 264, y = 376 } }, deplacements = { { ent = "Miaouss", x = 124, y = 255 }, { ent = "skuntank", x = 371, y = 226 }, { ent = "ekans", x = 152, y = 260 }, { ent = "zubat", x = 520, y = 308 } }, promeneur = { ent = "banette", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
+  [3] = { absents = { "Cradopaud", "Tenefix", "duskull" }, visiteurs = { { espece = "medicham", nom = "Charmina", x = 285, y = 202 }, { espece = "litwick", nom = "Funécire", x = 408, y = 259 }, { espece = "drapion", nom = "Drapion", x = 264, y = 376 }, { espece = "crobat", nom = "Nostenfer", x = 408, y = 376 } }, deplacements = { { ent = "banette", x = 520, y = 308 }, { ent = "ekans", x = 536, y = 255 }, { ent = "Cornebre", x = 228, y = 264 }, { ent = "chandelure", x = 251, y = 185 } }, promeneur = { ent = "skuntank", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
+  [4] = { absents = { "Scorvol", "armaldo", "koffing" }, visiteurs = { { espece = "lampent", nom = "Mélancolux", x = 439, y = 215 }, { espece = "banette", nom = "Branette", x = 558, y = 252 }, { espece = "arbok", nom = "Arbok", x = 264, y = 376 } }, deplacements = { { ent = "chandelure", x = 393, y = 181 }, { ent = "Roublenard", x = 228, y = 264 }, { ent = "Cradopaud", x = 380, y = 294 }, { ent = "gastly", x = 285, y = 202 } }, promeneur = { ent = "gastly", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
+  [5] = { absents = { "banette", "chandelure", "Cornebre" }, visiteurs = { { espece = "chandelure", nom = "Lugulabre", x = 536, y = 255 }, { espece = "armaldo", nom = "Armaldo", x = 228, y = 264 }, { espece = "dusknoir", nom = "Noctunoir", x = 264, y = 376 } }, deplacements = { { ent = "ekans", x = 285, y = 202 }, { ent = "Cradopaud", x = 520, y = 308 }, { ent = "Farfuret", x = 74, y = 212 }, { ent = "spiritomb", x = 259, y = 232 } }, promeneur = { ent = "Gloupti", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
+  [6] = { absents = { "zubat", "duskull", "spiritomb" }, visiteurs = { { espece = "mismagius", nom = "Magirêve", x = 152, y = 260 }, { espece = "drifblim", nom = "Grodrive", x = 235, y = 298 }, { espece = "toxicroak", nom = "Coatox", x = 264, y = 376 } }, deplacements = { { ent = "Cornebre", x = 259, y = 232 }, { ent = "Farfuret", x = 251, y = 185 }, { ent = "armaldo", x = 371, y = 226 }, { ent = "Miaouss", x = 558, y = 252 } }, promeneur = { ent = "Farfuret", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
+  [7] = { absents = { "skuntank", "koffing", "Cradopaud" }, visiteurs = { { espece = "furret", nom = "Fouinette", x = 124, y = 255 }, { espece = "sandile", nom = "Escroco (jeune)", x = 105, y = 253 }, { espece = "tatsugiri", nom = "Tatsugiri", x = 264, y = 376 } }, deplacements = { { ent = "Miaouss", x = 558, y = 252 }, { ent = "armaldo", x = 371, y = 226 }, { ent = "duskull", x = 408, y = 259 }, { ent = "Tenefix", x = 235, y = 298 } }, promeneur = { ent = "chandelure", points = { { 264, 376 }, { 340, 340 }, { 440, 352 }, { 340, 384 } } } },
 }
 
 dialogues.SCENES = {
@@ -137,6 +153,27 @@ end
 -- Ensuite : variantes « nuit » si l'espèce est visiteuse cette nuit,
 -- variantes « jour » les 4 premiers échanges, puis répétitions ;
 -- rotation dans chaque pool : jamais deux fois la même ligne de suite.
+local function contexte_ok(c)
+  local cond = c.cond
+  if cond == 'a_parle_a' then
+    local d = SV.Destiny.Compteurs or {}
+    return (math.floor(tonumber(d[c.ent]) or 0)) >= (c.min or 1)
+  elseif cond == 'a_vu_scene' then
+    local vues = SV.Destiny.ScenesVues or {}
+    local prefixe = c.scene .. '@'
+    for k in pairs(vues) do
+      if string.sub(tostring(k), 1, #prefixe) == prefixe then return true end
+    end
+    return false
+  elseif cond == 'partenaire' then
+    local ok, nb = pcall(function() return GAME:GetPlayerPartyCount() end)
+    return ok and nb ~= nil and nb > 1
+  elseif cond == 'premiere_nuit' then
+    return journee() == 0
+  end
+  return false
+end
+
 function dialogues.Choisir(ent, espece)
   local e = dialogues.ENTITES[ent]
   if e == nil and espece ~= nil then e = dialogues.ESPECES[espece] end
@@ -146,6 +183,8 @@ function dialogues.Choisir(ent, espece)
   local cle = ent or espece
   local n = math.floor(tonumber(SV.Destiny.Dialogues[cle]) or 0) + 1
   SV.Destiny.Dialogues[cle] = n
+  if not SV.Destiny.Compteurs then SV.Destiny.Compteurs = {} end
+  SV.Destiny.Compteurs[cle] = (math.floor(tonumber(SV.Destiny.Compteurs[cle]) or 0)) + 1
   if n == 1 then
     local lignes = {}
     if e.cutscene ~= nil then
@@ -153,6 +192,17 @@ function dialogues.Choisir(ent, espece)
     end
     lignes[#lignes + 1] = e.accueil
     return { premiere = true, emote = e.cutscene and e.cutscene[1] or nil, lignes = lignes }
+  end
+  local ctxs = dialogues.CONTEXTES and (dialogues.CONTEXTES[cle] or dialogues.CONTEXTES[espece]) or nil
+  if ctxs then
+    for _, c in ipairs(ctxs) do
+      if contexte_ok(c) then
+        local pool = c.lignes
+        local res2 = { premiere = false, lignes = { pool[((n - 2) % #pool) + 1] } }
+        if c.emote then res2.emote = c.emote end
+        return res2
+      end
+    end
   end
   local visiteur = dialogues.VisiteurCeSoir(e.espece)
   local pool = nil
@@ -187,6 +237,12 @@ function dialogues.MarquerScene(id, jour)
   SV.Destiny = SV.Destiny or {}
   SV.Destiny.ScenesVues = SV.Destiny.ScenesVues or {}
   SV.Destiny.ScenesVues[id .. '@' .. tostring(jour)] = true
+end
+
+function dialogues.PartenaireTexte(nuit)
+  local P = dialogues.PARTENAIRE
+  if P == nil then return nil end
+  return P.nuits[nuit] or P.defaut
 end
 
 return dialogues

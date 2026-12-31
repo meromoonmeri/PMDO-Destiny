@@ -18,6 +18,11 @@ catalogue du générateur ; diffusion en jeu :
   marché** à chaque nouvelle journée (JourneeVille).
 - Les textes d'origine des `defs` (Marché noir) et de `couloir_pnj_data.lua`
   restent en repli si une entrée est absente : le joueur n'est jamais bloqué.
+- **Lignes de contexte** (façon topics Halcyon) : certains PNJ réagissent
+  à ce que tu as déjà fait — parlé à un rival 3 fois, surpris leur dispute…
+  C'est l'« interruption » : la conversation d'avant te reconnaît.
+- **Le partenaire commente la nuit** à l'arrivée (une fois par nuit), et
+  un **promeneur** traverse la salle en boucle chaque nuit.
 - Marchands (Ectoplasma, Corboss, Mimiqui) : la boutique s'ouvre d'abord ;
   ces dialogues sont l'accueil/lignes de repli variés autour de la boutique.
 
@@ -41,13 +46,13 @@ les visiteurs de la nuit prennent les places libres ou l'entrée sud,
 et deux paires échangent leur place en marchant à l'arrivée du joueur.
 Les marchands (Ectoplasma, Corboss, Mimiqui) sont toujours là.
 
-- **Nuit 1** — absents : Cornebre, Miaouss, armaldo. Visiteurs : Miasmax (`garbodor`) en (251,185) — Cornebre; Turbine (`trubbish`) en (371,226) — Miaouss; Baudrive (`drifloon`) en (264,376) — entrée sud. Déplacements : Spiritomb → (408,259); Tenefix → (74,212); Lugulabre → (259,232); Farfuret → (228,264).
-- **Nuit 2** — absents : spiritomb, Farfuret, chandelure. Visiteurs : Spectrum (`haunter`) en (74,212) — spiritomb; Feuforêve (`misdreavus`) en (259,232) — Farfuret; Nosferalto (`golbat`) en (264,376) — entrée sud. Déplacements : Miaouss → (124,255); Moufflair → (371,226); Ékans → (152,260); Nosferapti → (520,308).
-- **Nuit 3** — absents : Cradopaud, Tenefix, duskull. Visiteurs : Charmina (`medicham`) en (285,202) — Cradopaud; Funécire (`litwick`) en (408,259) — Tenefix; Drapion (`drapion`) en (264,376) — entrée sud; Nostenfer (`crobat`) en (408,376) — entrée sud. Déplacements : Branette → (520,308); Ékans → (536,255); Cornebre → (228,264); Lugulabre → (251,185).
-- **Nuit 4** — absents : Scorvol, armaldo, koffing. Visiteurs : Mélancolux (`lampent`) en (439,215) — Scorvol; Branette (`banette`) en (558,252) — armaldo; Arbok (`arbok`) en (264,376) — entrée sud. Déplacements : Lugulabre → (393,181); Roublenard → (228,264); Cradopaud → (380,294); Fantominus → (285,202).
-- **Nuit 5** — absents : banette, chandelure, Cornebre. Visiteurs : Lugulabre (`chandelure`) en (536,255) — banette; Armaldo (`armaldo`) en (228,264) — chandelure; Noctunoir (`dusknoir`) en (264,376) — entrée sud. Déplacements : Ékans → (285,202); Cradopaud → (520,308); Farfuret → (74,212); Spiritomb → (259,232).
-- **Nuit 6** — absents : zubat, duskull, spiritomb. Visiteurs : Magirêve (`mismagius`) en (152,260) — zubat; Grodrive (`drifblim`) en (235,298) — duskull; Coatox (`toxicroak`) en (264,376) — entrée sud. Déplacements : Cornebre → (259,232); Farfuret → (251,185); Armaldo → (371,226); Miaouss → (558,252).
-- **Nuit 7** — absents : skuntank, koffing, Cradopaud. Visiteurs : Fouinette (`furret`) en (124,255) — skuntank; Escroco (jeune) (`sandile`) en (105,253) — koffing; Tatsugiri (`tatsugiri`) en (264,376) — entrée sud. Déplacements : Miaouss → (558,252); Armaldo → (371,226); Skelénox → (408,259); Tenefix → (235,298).
+- **Nuit 1** — absents : Cornebre, Miaouss, armaldo. Visiteurs : Miasmax (`garbodor`) en (251,185) — Cornebre; Turbine (`trubbish`) en (371,226) — Miaouss; Baudrive (`drifloon`) en (264,376) — entrée sud. Échanges : Spiritomb ↔ Tenefix; Lugulabre ↔ Farfuret. Promeneur : Gloupti.
+- **Nuit 2** — absents : spiritomb, Farfuret, chandelure. Visiteurs : Spectrum (`haunter`) en (74,212) — spiritomb; Feuforêve (`misdreavus`) en (259,232) — Farfuret; Nosferalto (`golbat`) en (264,376) — entrée sud. Échanges : Miaouss ↔ Moufflair; Ékans ↔ Nosferapti. Promeneur : Branette.
+- **Nuit 3** — absents : Cradopaud, Tenefix, duskull. Visiteurs : Charmina (`medicham`) en (285,202) — Cradopaud; Funécire (`litwick`) en (408,259) — Tenefix; Drapion (`drapion`) en (264,376) — entrée sud; Nostenfer (`crobat`) en (408,376) — entrée sud. Échanges : Branette ↔ Ékans; Cornebre ↔ Lugulabre. Promeneur : Moufflair.
+- **Nuit 4** — absents : Scorvol, armaldo, koffing. Visiteurs : Mélancolux (`lampent`) en (439,215) — Scorvol; Branette (`banette`) en (558,252) — armaldo; Arbok (`arbok`) en (264,376) — entrée sud. Échanges : Lugulabre ↔ Roublenard; Cradopaud ↔ Fantominus. Promeneur : Fantominus.
+- **Nuit 5** — absents : banette, chandelure, Cornebre. Visiteurs : Lugulabre (`chandelure`) en (536,255) — banette; Armaldo (`armaldo`) en (228,264) — chandelure; Noctunoir (`dusknoir`) en (264,376) — entrée sud. Échanges : Ékans ↔ Cradopaud; Farfuret ↔ Spiritomb. Promeneur : Gloupti.
+- **Nuit 6** — absents : zubat, duskull, spiritomb. Visiteurs : Magirêve (`mismagius`) en (152,260) — zubat; Grodrive (`drifblim`) en (235,298) — duskull; Coatox (`toxicroak`) en (264,376) — entrée sud. Échanges : Cornebre ↔ Farfuret; Armaldo ↔ Miaouss. Promeneur : Farfuret.
+- **Nuit 7** — absents : skuntank, koffing, Cradopaud. Visiteurs : Fouinette (`furret`) en (124,255) — skuntank; Escroco (jeune) (`sandile`) en (105,253) — koffing; Tatsugiri (`tatsugiri`) en (264,376) — entrée sud. Échanges : Miaouss ↔ Armaldo; Skelénox ↔ Tenefix. Promeneur : Lugulabre.
 
 Positions des PNJ placés (disposition de l'éditeur, source du plan) :
 
@@ -290,6 +295,73 @@ la scène n'a pas lieu.
   - **Dimoret** (`question`) : « Il était posé LE TEMPS d’un ronflement de tonneau ! »
   - **Baggaïd** (`sweating`) : « …Je passe doucement. Même les secrets ont droit au silence. »
   - **Dimoret** (`happy`) : « Voilà qui est dit. Psst… merci pour le silence, Baggaïd. »
+
+## Lignes de contexte — ils se souviennent de toi
+
+Jouées en priorité quand la condition est remplie (avant les variantes
+de jour/nuit). Ex. : Miaouss après 3 conversations avec Cradopaud, ou
+après avoir surpris leur dispute.
+
+### Miaouss — `Miaouss`
+
+- (après ≥3 conversation(s) avec `Cradopaud`) « Trois fois que tu lui parles, hein ? La serrure de Cradopaud n’a plus de secrets pour toi… ni pour moi, bientôt. »
+- (après avoir surpris la scène `cradopaud_miaouss`) « Tu as entendu notre dispute de la serrure ? ELLE était magnifique. Ne la répète à personne. »
+
+### Cradopaud — `Cradopaud`
+
+- (après ≥3 conversation(s) avec `Miaouss`) « Miaouss t’a parlé de ma serrure ?… Il exagère. La finition est belle, la clé est nulle. Les deux. »
+- (après avoir surpris la scène `cradopaud_miaouss`) « Tu as surpris notre dispute ? Discrétion, visiteur. La serrure a son jardin secret. »
+
+### Cornebre — `Cornebre`
+
+- (après avoir surpris la scène `cornebre_gloupti`) « Tu as entendu la caisse éternuer ? JE TE JURE que je l’ai entendue. Note-le dans ta tête. »
+- (après ≥2 conversation(s) avec `Gloupti`) « Gloupti a enquêté sur la caisse de pommes, paraît-il. En goûtant. Quelle science. »
+
+### Gloupti — `Gloupti`
+
+- (après avoir surpris la scène `gloupti_farfuret`) « L’enquête pommes avance ! Farfuret compte les miettes, moi je les ai mangées. Équilibre parfait. »
+- (après ≥2 conversation(s) avec `Farfuret`) « Farfuret et ses miettes… Je nettoierai, promis. Les pommes, jamais. »
+
+### Roublenard — `Roublenard`
+
+- (après ≥2 conversation(s) avec `Miaouss`) « Miaouss et sa clé : je lui ai vendu le plan, il m’a vendu l’écoute. Belle affaire, non ? »
+
+### Tenefix — `Tenefix`
+
+- (après ≥2 conversation(s) avec `gastly`) « Fantominus et sa lumière… mes gemmes brillent moins depuis qu’il flotte près d’elles. Jalousie gazeuse. »
+
+### Ectoplasma — `Ectoplasma`
+
+- (la première nuit (JourneeVille = 0)) « Première nuit au marché ? Bienvenue dans l’ombre, les affaires commencent. »
+- (quand le partenaire est dans l'équipe) « Ton partenaire a l’air malin. Les malins achètent mieux les CT sur mesure. »
+
+### Corboss — `Corboss`
+
+- (après avoir surpris la scène `corboss_roublenard`) « Tu as surpris Roublenard et son impasse fabriquée ? Le marché sait compter. Surtout Cornebre. »
+
+### Mimiqui — `Mimiqui`
+
+- (quand le partenaire est dans l'équipe) « Ton partenaire… il ne tremble pas devant mon déguisement. Les téméraires achètent bien. »
+- (après ≥2 conversation(s) avec `Tenefix`) « Ténéfix murmure près de mes cristaux, la nuit. Je surveille. Je surveille toujours. »
+
+### Scorvol — `Scorvol`
+
+- (après ≥2 conversation(s) avec `Tenefix`) « Tenefix dit que la suite du plan est dans mon cœur. Je plane, je réfléchis. Toujours pas de poche. »
+
+### Smogo — `koffing`
+
+- (après ≥2 conversation(s) avec `skuntank`) « Moufflair et moi, on s’est partagé le couloir d’air. La fumée au plafond, l’odeur au sol. Diplomatie gazeuse. »
+
+## Le partenaire commente la nuit
+
+- **Nuit 1** : « Ce Miasmax à la place de Cornebre… Le marché change de visage chaque nuit, j’aime ça. »
+- **Nuit 2** : « Spectrum rit doucement près des piliers. Cette nuit, écoutons plus que nous ne parlons. »
+- **Nuit 3** : « Charmina médite entre les caisses… et Drapion creuse déjà son trou de nuit. Nuit chargée. »
+- **Nuit 4** : « Branette est absente ce soir. Le marché respire un peu plus lentement, tu ne trouves pas ? »
+- **Nuit 5** : « Lugulabre illumine la salle comme un lustre. Les stands ont l’air moins louches, presque. »
+- **Nuit 6** : « Magirêve préside la nuit… Les chapeaux s’inclinent. Les secrets aussi. »
+- **Nuit 7** : « Dernière nuit du cycle… demain, la disposition tournera encore. On revient, hein ? »
+- **Autres nuits** : « Le marché noir… chaque nuit est une autre salle. Restons attentifs. »
 
 ## Marché noir — entités nommées
 
