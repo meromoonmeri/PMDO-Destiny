@@ -630,6 +630,8 @@ function nuitDir8(dx,dy){
   if(dx>0)return dy>0?7:5;
   return dy>0?1:3;
 }
+const NUIT_BOARDS=[[544,224,64,13],[112,254,58,13]]; // tableaux des quetes/primes (sud-est emeraaude, sud-ouest lierre)
+function nuitFaceBoard(x,y,w,h){ return NUIT_BOARDS.some(b=> x<b[0]+b[2]+40 && x+w>b[0]-40 && y<b[1]+b[3]+48 && y+h>b[1]-16); }
 function appliquerNuit(){
   document.querySelectorAll(".nuitVis").forEach(e=>e.remove());
   if(!nuitSel||!PLAN_NUITS[nuitSel])return;
@@ -648,8 +650,8 @@ function appliquerNuit(){
     const ia=nuitEntItem(pr[0]), ib=nuitEntItem(pr[1]); if(!ia||!ib)return;
     const pa=plan.deplacements[pr[0]]||[ia.x,ia.y], pb=plan.deplacements[pr[1]]||[ib.x,ib.y];
     const ca=[pa[0]+ia.w/2,pa[1]+ia.h/2], cb=[pb[0]+ib.w/2,pb[1]+ib.h/2];
-    nuitSetDir(ia,nuitDir8(cb[0]-ca[0],cb[1]-ca[1]));
-    nuitSetDir(ib,nuitDir8(ca[0]-cb[0],ca[1]-cb[1]));
+    if(!nuitFaceBoard(pa[0],pa[1],ia.w,ia.h))nuitSetDir(ia,nuitDir8(cb[0]-ca[0],cb[1]-ca[1]));
+    if(!nuitFaceBoard(pb[0],pb[1],ib.w,ib.h))nuitSetDir(ib,nuitDir8(ca[0]-cb[0],ca[1]-cb[1]));
   });
   // Visiteurs : à la place libérée, direction de cette place (ou face au marché à l'entrée sud)
   (plan.visiteurs||[]).forEach((v,idx)=>{
