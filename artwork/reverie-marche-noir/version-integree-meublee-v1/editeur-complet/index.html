@@ -94,7 +94,7 @@
         <button data-zoom="2" class="zoomBtn on">×2</button>
         <button data-zoom="3" class="zoomBtn">×3</button>
       </span>
-      <span class="grp"><span class="lab">Disposition nuit :</span><button data-nuit="0" class="ambBtn nuitBtn on">Base</button><button data-nuit="1" class="ambBtn nuitBtn">Nuit 1</button><button data-nuit="2" class="ambBtn nuitBtn">Nuit 2</button><button data-nuit="3" class="ambBtn nuitBtn">Nuit 3</button><button data-nuit="4" class="ambBtn nuitBtn">Nuit 4</button><button data-nuit="5" class="ambBtn nuitBtn">Nuit 5</button><button data-nuit="6" class="ambBtn nuitBtn">Nuit 6</button><button data-nuit="7" class="ambBtn nuitBtn">Nuit 7</button></span><span id="nuitInfo"></span>
+      <span class="grp"><span class="lab">Disposition nuit :</span><button data-nuit="0" class="ambBtn nuitBtn on">Base</button><button data-nuit="1" class="ambBtn nuitBtn">Nuit 1</button><button data-nuit="2" class="ambBtn nuitBtn">Nuit 2</button><button data-nuit="3" class="ambBtn nuitBtn">Nuit 3</button><button data-nuit="4" class="ambBtn nuitBtn">Nuit 4</button><button data-nuit="5" class="ambBtn nuitBtn">Nuit 5</button><button data-nuit="6" class="ambBtn nuitBtn">Nuit 6</button><button data-nuit="7" class="ambBtn nuitBtn">Nuit 7</button></span>
       <label class="chk"><input type="checkbox" id="snapChk" checked> Magnétisme 8 px</label>
       <label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>
       <label class="chk"><input type="checkbox" id="collChk" checked> Collisions</label> <label class="chk"><input type="checkbox" id="wallChk" checked> Walls</label><div id="dirPad" style="display:none;margin-top:4px">Direction Pokémon : <span id="dirPadBtns"></span></div><div id="pnjBar" style="display:none;margin-top:6px;border:1px solid #666;padding:6px"><b>PNJ</b> <label>Animation <select id="pnjAnimSel"></select></label> <label>Direction <select id="pnjDirSel"></select></label> <label>Emote <select id="pnjEmoteSel"></select></label> <span id="pnjBarInfo"></span></div><div id="pnjNewBar" style="display:none;margin-top:6px;border:1px solid #666;padding:6px"><b>+ PNJ (entité)</b> — crée un vrai PNJ du moteur (animation, direction, emote) ; l’espèce choisie est aussi armée pour un clic sur la carte.<br><label>Espèce <select id="pnjNewSpecies"></select></label> <label>Animation <select id="pnjNewAnim"></select></label> <label>Direction <select id="pnjNewDir"></select></label> <label>Emote <select id="pnjNewEmote"></select></label> <label>Nom d’entité <input id="pnjNewName" type="text" placeholder="Nom unique (ex. EscrocoTest)"></label> <button id="btnAjouterPnj">Placer le PNJ au centre</button> <span id="pnjNewInfo"></span><br><b>Ajouter un Pokémon PMDO au catalogue</b> (sprites déposés dans <code>assets/pokemon/</code> : <code>espece_idle_0.gif … espece_idle_7.gif</code>) : <label>Espèce <select id="pmdoSpecies"></select></label> <label>ou tapée <input id="pmdoEspeceTxt" type="text" placeholder="ex. absol"></label> <label>Nom affiché <input id="pmdoNom" type="text" placeholder="optionnel"></label> <label>Animation <input id="pmdoAnim" type="text" value="idle" size="6"></label> <button id="btnPmdoAjouter">Ajouter au catalogue</button> <span id="pmdoInfo"></span></div>
@@ -604,35 +604,58 @@ function demarrer(){
   });
 }
 
-/* === Disposition des nuits : aperçu seul (ne modifie jamais items) === */
+/*NUIT_JS_DEBUT*/
+/* === Disposition des nuits (plan du jeu) : aperçu seul, ne modifie jamais items === */
 const PLAN_ESPECES = {"murkrow":"Cornebre","gulpin":"Gloupti","sneasel":"Farfuret","thievul":"Roublenard","gliscor":"Scorvol","sableye":"Tenefix","gengar":"Ectoplasma","honchkrow":"Corboss","mimikyu":"Mimiqui","croagunk":"Cradopaud","meowth":"Miaouss"};
-const PLAN_NUITS = /*PLAN_DEBUT*/{"1":{"absents":["Cornebre","Miaouss","armaldo"],"absents_noms":["Cornebre","Miaouss","Armaldo"],"visiteurs":[{"espece":"garbodor","x":251,"y":185},{"espece":"trubbish","x":371,"y":226},{"espece":"drifloon","x":264,"y":376}],"visiteurs_noms":["Miasmax chez Cornebre","Turbine chez Miaouss","Baudrive chez entrée sud"],"deplacements":{"spiritomb":[408,259],"Tenefix":[74,212],"chandelure":[259,232],"Farfuret":[228,264]},"promeneur":{"ent":"Gloupti","nom":"Gloupti","points":[[264,376],[340,340],[440,352],[340,384]]}},"2":{"absents":["spiritomb","Farfuret","chandelure"],"absents_noms":["Spiritomb","Farfuret","Lugulabre"],"visiteurs":[{"espece":"haunter","x":74,"y":212},{"espece":"misdreavus","x":259,"y":232},{"espece":"golbat","x":264,"y":376}],"visiteurs_noms":["Spectrum chez Spiritomb","Feuforêve chez Farfuret","Nosferalto chez entrée sud"],"deplacements":{"Miaouss":[124,255],"skuntank":[371,226],"ekans":[152,260],"zubat":[520,308]},"promeneur":{"ent":"banette","nom":"Branette","points":[[264,376],[340,340],[440,352],[340,384]]}},"3":{"absents":["Cradopaud","Tenefix","duskull"],"absents_noms":["Cradopaud","Tenefix","Skelénox"],"visiteurs":[{"espece":"medicham","x":285,"y":202},{"espece":"litwick","x":408,"y":259},{"espece":"drapion","x":264,"y":376},{"espece":"crobat","x":408,"y":376}],"visiteurs_noms":["Charmina chez Cradopaud","Funécire chez Tenefix","Drapion chez entrée sud","Nostenfer chez entrée sud"],"deplacements":{"banette":[520,308],"ekans":[536,255],"Cornebre":[228,264],"chandelure":[251,185]},"promeneur":{"ent":"skuntank","nom":"Moufflair","points":[[264,376],[340,340],[440,352],[340,384]]}},"4":{"absents":["Scorvol","armaldo","koffing"],"absents_noms":["Scorvol","Armaldo","Smogo"],"visiteurs":[{"espece":"lampent","x":439,"y":215},{"espece":"banette","x":558,"y":252},{"espece":"arbok","x":264,"y":376}],"visiteurs_noms":["Mélancolux chez Scorvol","Branette chez Armaldo","Arbok chez entrée sud"],"deplacements":{"chandelure":[393,181],"Roublenard":[228,264],"Cradopaud":[380,294],"gastly":[285,202]},"promeneur":{"ent":"gastly","nom":"Fantominus","points":[[264,376],[340,340],[440,352],[340,384]]}},"5":{"absents":["banette","chandelure","Cornebre"],"absents_noms":["Branette","Lugulabre","Cornebre"],"visiteurs":[{"espece":"chandelure","x":536,"y":255},{"espece":"armaldo","x":228,"y":264},{"espece":"dusknoir","x":264,"y":376}],"visiteurs_noms":["Lugulabre chez Branette","Armaldo chez Lugulabre","Noctunoir chez entrée sud"],"deplacements":{"ekans":[285,202],"Cradopaud":[520,308],"Farfuret":[74,212],"spiritomb":[259,232]},"promeneur":{"ent":"Gloupti","nom":"Gloupti","points":[[264,376],[340,340],[440,352],[340,384]]}},"6":{"absents":["zubat","duskull","spiritomb"],"absents_noms":["Nosferapti","Skelénox","Spiritomb"],"visiteurs":[{"espece":"mismagius","x":152,"y":260},{"espece":"drifblim","x":235,"y":298},{"espece":"toxicroak","x":264,"y":376}],"visiteurs_noms":["Magirêve chez Nosferapti","Grodrive chez Skelénox","Coatox chez entrée sud"],"deplacements":{"Cornebre":[259,232],"Farfuret":[251,185],"armaldo":[371,226],"Miaouss":[558,252]},"promeneur":{"ent":"Farfuret","nom":"Farfuret","points":[[264,376],[340,340],[440,352],[340,384]]}},"7":{"absents":["skuntank","koffing","Cradopaud"],"absents_noms":["Moufflair","Smogo","Cradopaud"],"visiteurs":[{"espece":"furret","x":124,"y":255},{"espece":"sandile","x":105,"y":253},{"espece":"tatsugiri","x":264,"y":376}],"visiteurs_noms":["Fouinette chez Moufflair","Escroco (jeune) chez Smogo","Tatsugiri chez entrée sud"],"deplacements":{"Miaouss":[558,252],"armaldo":[371,226],"duskull":[408,259],"Tenefix":[235,298]},"promeneur":{"ent":"chandelure","nom":"Lugulabre","points":[[264,376],[340,340],[440,352],[340,384]]}}}/*PLAN_FIN*/;
+const PLAN_NUITS = /*PLAN_DEBUT*/{"1":{"absents":["Cornebre","Miaouss","armaldo"],"visiteurs":[{"espece":"garbodor","x":251,"y":185,"dir":4},{"espece":"trubbish","x":371,"y":226,"dir":4},{"espece":"drifloon","x":264,"y":376,"dir":4}],"deplacements":{"spiritomb":[408,259],"Tenefix":[74,212],"chandelure":[259,232],"Farfuret":[228,264]},"depl_dirs":{"spiritomb":4,"Tenefix":0,"chandelure":4,"Farfuret":0},"promeneur":{"ent":"Gloupti","dir":0},"scenes":[["koffing","skuntank"],["dusclops","ekans"],["chandelure","duskull"],["Gloupti","Farfuret"],["gastly","Tenefix"],["Scorvol","Tenefix"],["Corboss","Roublenard"]]},"2":{"absents":["spiritomb","Farfuret","chandelure"],"visiteurs":[{"espece":"haunter","x":74,"y":212,"dir":4},{"espece":"misdreavus","x":259,"y":232,"dir":4},{"espece":"golbat","x":264,"y":376,"dir":4}],"deplacements":{"Miaouss":[124,255],"skuntank":[371,226],"ekans":[152,260],"zubat":[520,308]},"depl_dirs":{"Miaouss":4,"skuntank":2,"ekans":4,"zubat":4},"promeneur":{"ent":"banette","dir":2},"scenes":[["koffing","skuntank"],["banette","armaldo"],["dusclops","ekans"],["Cornebre","Cradopaud"],["gastly","Tenefix"],["Roublenard","Miaouss"],["Scorvol","Tenefix"],["Cradopaud","Miaouss"],["Corboss","Roublenard"],["Cornebre","Gloupti"]]},"3":{"absents":["Cradopaud","Tenefix","duskull"],"visiteurs":[{"espece":"medicham","x":285,"y":202,"dir":4},{"espece":"litwick","x":408,"y":259,"dir":4},{"espece":"drapion","x":264,"y":376,"dir":4},{"espece":"crobat","x":408,"y":376,"dir":4}],"deplacements":{"banette":[520,308],"ekans":[536,255],"Cornebre":[228,264],"chandelure":[251,185]},"depl_dirs":{"banette":4,"ekans":6,"Cornebre":0,"chandelure":0},"promeneur":{"ent":"skuntank","dir":7},"scenes":[["koffing","skuntank"],["banette","armaldo"],["dusclops","ekans"],["Gloupti","Farfuret"],["Roublenard","Miaouss"],["Corboss","Roublenard"],["Cornebre","Gloupti"]]},"4":{"absents":["Scorvol","armaldo","koffing"],"visiteurs":[{"espece":"lampent","x":439,"y":215,"dir":4},{"espece":"banette","x":558,"y":252,"dir":4},{"espece":"arbok","x":264,"y":376,"dir":4}],"deplacements":{"chandelure":[393,181],"Roublenard":[228,264],"Cradopaud":[380,294],"gastly":[285,202]},"depl_dirs":{"chandelure":0,"Roublenard":0,"Cradopaud":2,"gastly":6},"promeneur":{"ent":"gastly","dir":1},"scenes":[["dusclops","ekans"],["chandelure","duskull"],["Cornebre","Cradopaud"],["Gloupti","Farfuret"],["gastly","Tenefix"],["Roublenard","Miaouss"],["Cradopaud","Miaouss"],["Corboss","Roublenard"],["Cornebre","Gloupti"]]},"5":{"absents":["banette","chandelure","Cornebre"],"visiteurs":[{"espece":"chandelure","x":536,"y":255,"dir":4},{"espece":"armaldo","x":228,"y":264,"dir":4},{"espece":"dusknoir","x":264,"y":376,"dir":4}],"deplacements":{"ekans":[285,202],"Cradopaud":[520,308],"Farfuret":[74,212],"spiritomb":[259,232]},"depl_dirs":{"ekans":6,"Cradopaud":4,"Farfuret":0,"spiritomb":4},"promeneur":{"ent":"Gloupti","dir":0},"scenes":[["koffing","skuntank"],["dusclops","ekans"],["Gloupti","Farfuret"],["gastly","Tenefix"],["Roublenard","Miaouss"],["Scorvol","Tenefix"],["Cradopaud","Miaouss"],["Corboss","Roublenard"]]},"6":{"absents":["zubat","duskull","spiritomb"],"visiteurs":[{"espece":"mismagius","x":152,"y":260,"dir":4},{"espece":"drifblim","x":235,"y":298,"dir":4},{"espece":"toxicroak","x":264,"y":376,"dir":4}],"deplacements":{"Cornebre":[259,232],"Farfuret":[251,185],"armaldo":[371,226],"Miaouss":[558,252]},"depl_dirs":{"Cornebre":4,"Farfuret":0,"armaldo":2,"Miaouss":2},"promeneur":{"ent":"Farfuret","dir":0},"scenes":[["koffing","skuntank"],["banette","armaldo"],["dusclops","ekans"],["Cornebre","Cradopaud"],["Gloupti","Farfuret"],["gastly","Tenefix"],["Roublenard","Miaouss"],["Scorvol","Tenefix"],["Cradopaud","Miaouss"],["Corboss","Roublenard"],["Cornebre","Gloupti"]]},"7":{"absents":["skuntank","koffing","Cradopaud"],"visiteurs":[{"espece":"furret","x":124,"y":255,"dir":4},{"espece":"sandile","x":105,"y":253,"dir":4},{"espece":"tatsugiri","x":264,"y":376,"dir":4}],"deplacements":{"Miaouss":[558,252],"armaldo":[371,226],"duskull":[408,259],"Tenefix":[235,298]},"depl_dirs":{"Miaouss":2,"armaldo":2,"duskull":4,"Tenefix":4},"promeneur":{"ent":"chandelure","dir":0},"scenes":[["banette","armaldo"],["dusclops","ekans"],["chandelure","duskull"],["Gloupti","Farfuret"],["gastly","Tenefix"],["Roublenard","Miaouss"],["Scorvol","Tenefix"],["Corboss","Roublenard"],["Cornebre","Gloupti"]]}}/*PLAN_FIN*/;
 let nuitSel=0;
-const nuitSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-nuitSvg.setAttribute("id","nuitSvg");
-nuitSvg.setAttribute("viewBox","0 0 "+W+" "+H); nuitSvg.setAttribute("preserveAspectRatio","none");
-nuitSvg.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:8500";
-stage.appendChild(nuitSvg);
 function nuitEntItem(ent){ return items.find(i=>{ const d=DEFS[i.id]; if(!d||d.type!=="pokemon")return false; const sp=speciesOf(d); const npc=(i.extra&&i.extra.npc)||null; return npc===ent||sp===ent||(typeof PLAN_ESPECES!=="undefined"&&PLAN_ESPECES[sp]===ent); })||null; }
-function nuitEls(it){ const out=[]; [itemsLayer,dayItemsMirror].forEach(L=>{ if(!L)return; const el=L.querySelector('[data-uid="'+it.uid+'"]'); if(el)out.push(el); }); return out; }
-function nuitSVG(tag,attrs){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(const k in attrs)e.setAttribute(k,attrs[k]); return e; }
+function nuitSetDir(it,dir){
+  const d=DEFS[it.id]; if(!d||d.type!=="pokemon")return;
+  const ex=Object.assign({}, it.extra||{}, {pdir:dir, dir:dir});
+  if(!ex.panim) ex.panim=pnjHasIdle(d)?"Idle":"Pose fixe";
+  const r=pnjRaw({id:it.id,extra:ex},d);
+  [[itemsLayer,true],[dayItemsMirror,false]].forEach(pair=>{
+    const L=pair[0]; if(!L)return; const el=L.querySelector('[data-uid="'+it.uid+'"]'); if(!el)return;
+    const img=el.querySelector('img'); if(!img)return;
+    img.src=pair[1]?srcAmb({src:r.src,id:d.id}):srcJour({src:r.src,id:d.id});
+    img.style.width=(r.w*scale)+'px'; img.style.height=(r.h*scale)+'px';
+    img.style.transform='scaleX('+(pnjFlip({id:it.id,extra:ex},d)?-1:1)+')';
+  });
+}
+function nuitDir8(dx,dy){
+  if(Math.abs(dx)<4&&Math.abs(dy)<4)return 0;
+  if(Math.abs(dx)>=Math.abs(dy)*2)return dx>0?6:2;
+  if(Math.abs(dy)>=Math.abs(dx)*2)return dy>0?0:4;
+  if(dx>0)return dy>0?7:5;
+  return dy>0?1:3;
+}
 function appliquerNuit(){
   document.querySelectorAll(".nuitVis").forEach(e=>e.remove());
-  while(nuitSvg.firstChild)nuitSvg.removeChild(nuitSvg.firstChild);
-  const info=document.getElementById("nuitInfo");
-  if(!nuitSel||!PLAN_NUITS[nuitSel]){ if(info)info.textContent=""; return; }
+  if(!nuitSel||!PLAN_NUITS[nuitSel])return;
   const plan=PLAN_NUITS[nuitSel];
-  for(const ent in plan.deplacements){ const it=nuitEntItem(ent); if(!it)continue; const d=plan.deplacements[ent];
-    nuitEls(it).forEach(el=>{ el.style.left=(d[0]*scale)+"px"; el.style.top=(d[1]*scale)+"px"; }); }
+  // Absents : masqués (aucun marqueur, juste la disposition réelle de la nuit)
   (plan.absents||[]).forEach(ent=>{ const it=nuitEntItem(ent); if(!it)return;
-    nuitEls(it).forEach(el=>{ el.style.opacity="0.18"; el.style.filter="grayscale(1)"; });
-    const cx=it.x+it.w/2, cy=it.y+it.h-8, r=11;
-    nuitSvg.appendChild(nuitSVG("line",{x1:cx-r,y1:cy-r,x2:cx+r,y2:cy+r,stroke:"#ff4d5e","stroke-width":4,"stroke-linecap":"round"}));
-    nuitSvg.appendChild(nuitSVG("line",{x1:cx-r,y1:cy+r,x2:cx+r,y2:cy-r,stroke:"#ff4d5e","stroke-width":4,"stroke-linecap":"round"}));
+    [itemsLayer,dayItemsMirror].forEach(L=>{ if(!L)return; const el=L.querySelector('[data-uid="'+it.uid+'"]'); if(el)el.style.display="none"; });
   });
+  // Échanges de places + direction de la nouvelle place
+  for(const ent in plan.deplacements){ const it=nuitEntItem(ent); if(!it)continue; const d=plan.deplacements[ent];
+    [itemsLayer,dayItemsMirror].forEach(L=>{ if(!L)return; const el=L.querySelector('[data-uid="'+it.uid+'"]'); if(el){ el.style.left=(d[0]*scale)+"px"; el.style.top=(d[1]*scale)+"px"; } });
+    if(plan.depl_dirs&&ent in plan.depl_dirs)nuitSetDir(it,plan.depl_dirs[ent]);
+  }
+  // Paires en scène : face à face selon leurs positions (après échanges)
+  (plan.scenes||[]).forEach(pr=>{
+    const ia=nuitEntItem(pr[0]), ib=nuitEntItem(pr[1]); if(!ia||!ib)return;
+    const pa=plan.deplacements[pr[0]]||[ia.x,ia.y], pb=plan.deplacements[pr[1]]||[ib.x,ib.y];
+    const ca=[pa[0]+ia.w/2,pa[1]+ia.h/2], cb=[pb[0]+ib.w/2,pb[1]+ib.h/2];
+    nuitSetDir(ia,nuitDir8(cb[0]-ca[0],cb[1]-ca[1]));
+    nuitSetDir(ib,nuitDir8(ca[0]-cb[0],ca[1]-cb[1]));
+  });
+  // Visiteurs : à la place libérée, direction de cette place (ou face au marché à l'entrée sud)
   (plan.visiteurs||[]).forEach((v,idx)=>{
     const def=CATALOG.find(x=>x.type==="pokemon"&&speciesOf(x)===v.espece&&pnjHasIdle(x))||CATALOG.find(x=>x.type==="pokemon"&&speciesOf(x)===v.espece);
-    if(!def)return; const r=pnjRaw({id:def.id,extra:{panim:"Idle",pdir:0}},def);
+    if(!def)return; const dir=(typeof v.dir==="number")?v.dir:0;
+    const r=pnjRaw({id:def.id,extra:{panim:"Idle",pdir:dir,dir:dir}},def);
     [[itemsLayer,srcAmb({src:r.src,id:def.id})],[dayItemsMirror,srcJour({src:r.src,id:def.id})]].forEach(pair=>{
       const L=pair[0]; if(!L)return; const el=document.createElement("div"); el.className="placed nuitVis";
       el.style.cssText="position:absolute;left:"+(v.x*scale)+"px;top:"+(v.y*scale)+"px;z-index:"+(6000+idx)+";pointer-events:none";
@@ -640,18 +663,8 @@ function appliquerNuit(){
       L.appendChild(el);
     });
   });
-  const prom=plan.promeneur;
-  if(prom&&prom.points&&prom.points.length){
-    const pts=prom.points.map(p=>p[0]+","+p[1]).join(" ");
-    nuitSvg.appendChild(nuitSVG("polyline",{points:pts,fill:"none",stroke:"#4d9fff","stroke-width":3,"stroke-dasharray":"10 7",opacity:.95}));
-    prom.points.forEach((p,i)=>{ nuitSvg.appendChild(nuitSVG("circle",{cx:p[0],cy:p[1],r:12,fill:"#1d3f7d",stroke:"#bcd6ff","stroke-width":2}));
-      const tx=nuitSVG("text",{x:p[0],y:p[1]+5,"text-anchor":"middle",fill:"#fff","font-size":"15","font-weight":"bold"}); tx.textContent=String(i+1); nuitSvg.appendChild(tx); });
-    const it=nuitEntItem(prom.ent);
-    if(it){ const bx=it.x+it.w-4, by=it.y-8;
-      nuitSvg.appendChild(nuitSVG("circle",{cx:bx,cy:by,r:13,fill:"#28498f",stroke:"#d3e4ff","stroke-width":2}));
-      const tx=nuitSVG("text",{x:bx,y:by+6,"text-anchor":"middle",fill:"#fff","font-size":"16","font-weight":"bold"}); tx.textContent="P"; nuitSvg.appendChild(tx); }
-  }
-  if(info)info.textContent="Nuit "+nuitSel+" — absents : "+(plan.absents_noms||[]).join(", ")+" · visiteurs : "+(plan.visiteurs_noms||[]).join(", ")+" · promeneur : "+(plan.promeneur?plan.promeneur.nom:"—");
+  // Promeneur : regarde vers son premier point de passage
+  if(plan.promeneur&&plan.promeneur.ent){ const it=nuitEntItem(plan.promeneur.ent); if(it)nuitSetDir(it,plan.promeneur.dir||0); }
 }
 const _renderItemsNuit=renderItems;
 renderItems=function(){ _renderItemsNuit.apply(this,arguments); appliquerNuit(); };
@@ -659,6 +672,7 @@ document.querySelectorAll(".nuitBtn").forEach(b=>{ b.onclick=()=>{ nuitSel=+b.da
   document.querySelectorAll(".nuitBtn").forEach(x=>x.classList.toggle("on",x===b));
   renderItems();
 }; });
+/*NUIT_JS_FIN*/
 
 demarrer();
 </script>
