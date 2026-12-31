@@ -68,7 +68,8 @@ end
 
 function missions.OuvrirTableau()
   UI:ResetSpeaker()
-  UI:BeginChoiceMenu('Que souhaitez-vous consulter ?', {'Missions', 'Regles de la guilde', 'Fermer'}, 1, 3)
+  UI:BeginChoiceMenu('Badge ' .. core.Rang().nom .. ' - ' .. tostring(core.Points()) ..
+    ' pts\nQue souhaitez-vous consulter ?', {'Missions', 'Regles de la guilde', 'Fermer'}, 1, 3)
   UI:WaitForChoice()
   local choix = UI:ChoiceResult()
   if choix == 1 then missions.EtudierTableau()

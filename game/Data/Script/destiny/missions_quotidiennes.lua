@@ -208,6 +208,7 @@ local function offre(jour, tab, slot)
     -- differer (l'un honnete, l'autre piege).
     if typ == 'contrat' then o.Piege = ((jour + slot) % 2 == 0) end
   end
+  if o.Client == nil then o.Client = CLIENTS[(a + b) % #CLIENTS + 1] end
   -- Bonus objet, Reverie seulement, deterministe (environ 1 fois sur 3).
   if tab.id == 'reverie' and a % 3 == 0 then
     local bonus = prendre(OBJETS, a * 5 + 1)
@@ -498,6 +499,78 @@ function M.Lignes(m)
       'Preuve : les deux changements constates au tableau'
   end
   return 'Mission', 'Objectif : ?', 'Preuve : a verifier au tableau'
+end
+
+
+-- ------------------------------------------------------------ affichage EoS
+-- Titre court d'une annonce (style "Deliver Decoy Orb.").
+function M.TitreCourt(m)
+  local t = m.Type
+  if t == 'sauvetage' then return 'Retrouver un ' .. m.NomCible .. '.'
+  elseif t == 'capture' then return 'Capturer un ' .. m.NomCible .. '.'
+  elseif t == 'livraison' then return 'Rapporter : ' .. m.NomCible .. '.'
+  elseif t == 'vol' then return 'Derober : ' .. m.NomCible .. '.'
+  elseif t == 'prime' or t == 'prime_noire' then
+    return 'Vaincre un ' .. m.NomCible .. ' !'
+  elseif t == 'exploration' then
+    return 'Atteindre B' .. tostring(m.Etage) .. 'F : ' .. m.NomDonjon .. '.'
+  elseif t == 'speciale' then return 'Double demande de ' .. (m.Client or 'un client') .. '.'
+  elseif t == 'contrat' then return 'Contrat anonyme.'
+  end
+  return m.Titre or 'Mission'
+end
+
+-- Petite phrase du client, comme le "Job Summary" d'Explorers of Sky.
+function M.Resume(m)
+  local t = m.Type
+  if t == 'livraison' then
+    return {"Je cherche un " .. m.NomCible .. "...",
+      "Quelqu'un peut-il l'apporter ?"}
+  elseif t == 'sauvetage' then
+    return {"Un " .. m.NomCible .. " est perdu en donjon...",
+      "Il faut le retrouver, vite !"}
+  elseif t == 'prime' or t == 'prime_noire' then
+    return {"Ce " .. m.NomCible .. " terrorise le donjon...",
+      "Qui s'en charge ?"}
+  elseif t == 'exploration' then
+    return {"L'étage " .. tostring(m.Etage) .. " n'a jamais été atteint...",
+      "Il faut voir là-haut."}
+  elseif t == 'capture' then
+    return {"Je rêve d'un " .. m.NomCible .. " en équipe...",
+      "Qui peut m'en capturer un ?"}
+  elseif t == 'vol' then
+    return {"Il me faut un " .. m.NomCible .. "...",
+      "En donjon, discrètement."}
+  elseif t == 'speciale' or t == 'contrat' then
+    return {"Deux choses me manquent...",
+      "Un " .. m.NomCible .. " ET un " .. m.NomCible2 .. "."}
+  end
+  return {"Quelqu'un peut-il m'aider ?"}
+end
+
+-- Champs de la fiche "Resume de la mission" (ordre d'EoS), codes couleur :
+-- 1 = cyan (noms/recompense, comme EoS), 2 = jaune-orange (lieu), 0 = blanc.
+function M.Champs(board_id, m)
+  local _, objectif = M.Lignes(m)
+  local lieu = m.NomDonjon or 'En donjon'
+  if m.Etage then lieu = lieu .. ' B' .. tostring(m.Etage) .. 'F' end
+  local recompense
+  if M.TABLEAUX[board_id].monnaie == 'bt' then
+    recompense = tostring(m.BT or 0) .. ' Black Tickets'
+    if m.Type == 'contrat' then recompense = recompense .. ' (annonces)' end
+  else
+    recompense = tostring(m.Poke or 0) .. ' PokeDollars'
+    if m.ItemBonus then recompense = recompense .. ' + ' .. m.ItemBonus.nom end
+  end
+  local points = M.TABLEAUX[board_id].points and (m.Points or 0) or 0
+  return {
+    {lib = 'Client', val = m.Client or '?', coul = 1},
+    {lib = 'Objectif', val = objectif, coul = 0},
+    {lib = 'Lieu', val = lieu, coul = 2},
+    {lib = 'Restrictions', val = 'Aucune', coul = 0},
+    {lib = 'Difficulte', val = (m.Difficulte or 'E') .. ' (' .. tostring(points) .. ')', coul = 0},
+    {lib = 'Recompense', val = recompense, coul = 1},
+  }
 end
 
 return M
