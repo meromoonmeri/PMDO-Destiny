@@ -54389,5 +54389,477 @@
   "blend": "screen",
   "source_dir": "Profil du bassin brasero Sky Temple (pic alpha 26, RVB 255,182,100) réduit à l’échelle d’une torche (76x48), silhouette de la torche masquée",
   "note": "Bassin screen stable pré-placé sur les deux torches d’Ectoplasma (centré sur la flamme). La restauration des couleurs du jour près de la flamme passe par isFlameItem (éditeur, rayon ×0.55) et lumiere() (cuisson, rayon/glow ×0.55)."
+ },
+ {
+  "id": "pokemon_weezing",
+  "name": "Smogogo (weezing)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/weezing_idle_0.png",
+  "w": 32,
+  "h": 32,
+  "type": "pokemon",
+  "espece": "weezing",
+  "dex": 110,
+  "poke": null,
+  "source_dir": "base/Content/Chara/110.chara (groupe Idle, copie du groupe 1) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/weezing_idle_0.png",
+    "w": 32,
+    "h": 32
+   },
+   "1": {
+    "src": "assets/pokemon/weezing_idle_1.png",
+    "w": 32,
+    "h": 32
+   },
+   "2": {
+    "src": "assets/pokemon/weezing_idle_2.png",
+    "w": 32,
+    "h": 32
+   },
+   "3": {
+    "src": "assets/pokemon/weezing_idle_3.png",
+    "w": 32,
+    "h": 32
+   },
+   "4": {
+    "src": "assets/pokemon/weezing_idle_4.png",
+    "w": 32,
+    "h": 32
+   },
+   "5": {
+    "src": "assets/pokemon/weezing_idle_5.png",
+    "w": 32,
+    "h": 32
+   },
+   "6": {
+    "src": "assets/pokemon/weezing_idle_6.png",
+    "w": 32,
+    "h": 32
+   },
+   "7": {
+    "src": "assets/pokemon/weezing_idle_7.png",
+    "w": 32,
+    "h": 32
+   }
+  },
+  "pose": "assets/pokemon/weezing.png",
+  "posew": 32,
+  "poseh": 32
+ },
+ {
+  "id": "pokemon_koffing",
+  "name": "Koffing (koffing)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/koffing_idle_0.png",
+  "w": 23,
+  "h": 26,
+  "type": "pokemon",
+  "espece": "koffing",
+  "dex": 109,
+  "poke": null,
+  "source_dir": "base/Content/Chara/109.chara (groupe Idle, copie du groupe 1) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/koffing_idle_0.png",
+    "w": 23,
+    "h": 26
+   },
+   "1": {
+    "src": "assets/pokemon/koffing_idle_1.png",
+    "w": 23,
+    "h": 26
+   },
+   "2": {
+    "src": "assets/pokemon/koffing_idle_2.png",
+    "w": 23,
+    "h": 26
+   },
+   "3": {
+    "src": "assets/pokemon/koffing_idle_3.png",
+    "w": 23,
+    "h": 26
+   },
+   "4": {
+    "src": "assets/pokemon/koffing_idle_4.png",
+    "w": 23,
+    "h": 26
+   },
+   "5": {
+    "src": "assets/pokemon/koffing_idle_5.png",
+    "w": 23,
+    "h": 26
+   },
+   "6": {
+    "src": "assets/pokemon/koffing_idle_6.png",
+    "w": 23,
+    "h": 26
+   },
+   "7": {
+    "src": "assets/pokemon/koffing_idle_7.png",
+    "w": 23,
+    "h": 26
+   }
+  },
+  "pose": "assets/pokemon/koffing.png",
+  "posew": 23,
+  "poseh": 21
+ },
+ {
+  "id": "pokemon_arbok",
+  "name": "Arbok (arbok)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/arbok_idle_0.png",
+  "w": 29,
+  "h": 32,
+  "type": "pokemon",
+  "espece": "arbok",
+  "dex": 24,
+  "poke": null,
+  "source_dir": "base/Content/Chara/24.chara (groupe Idle) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/arbok_idle_0.png",
+    "w": 29,
+    "h": 32
+   },
+   "1": {
+    "src": "assets/pokemon/arbok_idle_1.png",
+    "w": 29,
+    "h": 32
+   },
+   "2": {
+    "src": "assets/pokemon/arbok_idle_2.png",
+    "w": 29,
+    "h": 32
+   },
+   "3": {
+    "src": "assets/pokemon/arbok_idle_3.png",
+    "w": 29,
+    "h": 32
+   },
+   "4": {
+    "src": "assets/pokemon/arbok_idle_4.png",
+    "w": 29,
+    "h": 32
+   },
+   "5": {
+    "src": "assets/pokemon/arbok_idle_5.png",
+    "w": 29,
+    "h": 32
+   },
+   "6": {
+    "src": "assets/pokemon/arbok_idle_6.png",
+    "w": 29,
+    "h": 32
+   },
+   "7": {
+    "src": "assets/pokemon/arbok_idle_7.png",
+    "w": 29,
+    "h": 32
+   }
+  },
+  "pose": "assets/pokemon/arbok.png",
+  "posew": 29,
+  "poseh": 30
+ },
+ {
+  "id": "pokemon_ekans",
+  "name": "Ekans (ekans)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/ekans_idle_0.png",
+  "w": 27,
+  "h": 29,
+  "type": "pokemon",
+  "espece": "ekans",
+  "dex": 23,
+  "poke": null,
+  "source_dir": "base/Content/Chara/23.chara (groupe Idle) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/ekans_idle_0.png",
+    "w": 27,
+    "h": 29
+   },
+   "1": {
+    "src": "assets/pokemon/ekans_idle_1.png",
+    "w": 27,
+    "h": 29
+   },
+   "2": {
+    "src": "assets/pokemon/ekans_idle_2.png",
+    "w": 27,
+    "h": 29
+   },
+   "3": {
+    "src": "assets/pokemon/ekans_idle_3.png",
+    "w": 27,
+    "h": 29
+   },
+   "4": {
+    "src": "assets/pokemon/ekans_idle_4.png",
+    "w": 27,
+    "h": 29
+   },
+   "5": {
+    "src": "assets/pokemon/ekans_idle_5.png",
+    "w": 27,
+    "h": 29
+   },
+   "6": {
+    "src": "assets/pokemon/ekans_idle_6.png",
+    "w": 27,
+    "h": 29
+   },
+   "7": {
+    "src": "assets/pokemon/ekans_idle_7.png",
+    "w": 27,
+    "h": 29
+   }
+  },
+  "pose": "assets/pokemon/ekans.png",
+  "posew": 17,
+  "poseh": 26
+ },
+ {
+  "id": "pokemon_toxicroak",
+  "name": "Coatox (toxicroak)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/toxicroak_idle_0.png",
+  "w": 24,
+  "h": 26,
+  "type": "pokemon",
+  "espece": "toxicroak",
+  "dex": 454,
+  "poke": null,
+  "source_dir": "base/Content/Chara/454.chara (groupe Idle) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/toxicroak_idle_0.png",
+    "w": 24,
+    "h": 26
+   },
+   "1": {
+    "src": "assets/pokemon/toxicroak_idle_1.png",
+    "w": 24,
+    "h": 26
+   },
+   "2": {
+    "src": "assets/pokemon/toxicroak_idle_2.png",
+    "w": 24,
+    "h": 26
+   },
+   "3": {
+    "src": "assets/pokemon/toxicroak_idle_3.png",
+    "w": 24,
+    "h": 26
+   },
+   "4": {
+    "src": "assets/pokemon/toxicroak_idle_4.png",
+    "w": 24,
+    "h": 26
+   },
+   "5": {
+    "src": "assets/pokemon/toxicroak_idle_5.png",
+    "w": 24,
+    "h": 26
+   },
+   "6": {
+    "src": "assets/pokemon/toxicroak_idle_6.png",
+    "w": 24,
+    "h": 26
+   },
+   "7": {
+    "src": "assets/pokemon/toxicroak_idle_7.png",
+    "w": 24,
+    "h": 26
+   }
+  },
+  "pose": "assets/pokemon/toxicroak.png",
+  "posew": 24,
+  "poseh": 25
+ },
+ {
+  "id": "pokemon_tatsugiri",
+  "name": "Tatsugiri (tatsugiri)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/tatsugiri_idle_0.png",
+  "w": 20,
+  "h": 18,
+  "type": "pokemon",
+  "espece": "tatsugiri",
+  "dex": 978,
+  "poke": null,
+  "source_dir": "base/Content/Chara/978.chara (groupe Idle) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/tatsugiri_idle_0.png",
+    "w": 20,
+    "h": 18
+   },
+   "1": {
+    "src": "assets/pokemon/tatsugiri_idle_1.png",
+    "w": 20,
+    "h": 18
+   },
+   "2": {
+    "src": "assets/pokemon/tatsugiri_idle_2.png",
+    "w": 20,
+    "h": 18
+   },
+   "3": {
+    "src": "assets/pokemon/tatsugiri_idle_3.png",
+    "w": 20,
+    "h": 18
+   },
+   "4": {
+    "src": "assets/pokemon/tatsugiri_idle_4.png",
+    "w": 20,
+    "h": 18
+   },
+   "5": {
+    "src": "assets/pokemon/tatsugiri_idle_5.png",
+    "w": 20,
+    "h": 18
+   },
+   "6": {
+    "src": "assets/pokemon/tatsugiri_idle_6.png",
+    "w": 20,
+    "h": 18
+   },
+   "7": {
+    "src": "assets/pokemon/tatsugiri_idle_7.png",
+    "w": 20,
+    "h": 18
+   }
+  },
+  "pose": "assets/pokemon/tatsugiri.png",
+  "posew": 16,
+  "poseh": 14
+ },
+ {
+  "id": "pokemon_drapion",
+  "name": "Drapion (drapion)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/drapion_idle_0.png",
+  "w": 37,
+  "h": 32,
+  "type": "pokemon",
+  "espece": "drapion",
+  "dex": 452,
+  "poke": null,
+  "source_dir": "base/Content/Chara/452.chara (groupe Idle) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/drapion_idle_0.png",
+    "w": 37,
+    "h": 32
+   },
+   "1": {
+    "src": "assets/pokemon/drapion_idle_1.png",
+    "w": 37,
+    "h": 32
+   },
+   "2": {
+    "src": "assets/pokemon/drapion_idle_2.png",
+    "w": 37,
+    "h": 32
+   },
+   "3": {
+    "src": "assets/pokemon/drapion_idle_3.png",
+    "w": 37,
+    "h": 32
+   },
+   "4": {
+    "src": "assets/pokemon/drapion_idle_4.png",
+    "w": 37,
+    "h": 32
+   },
+   "5": {
+    "src": "assets/pokemon/drapion_idle_5.png",
+    "w": 37,
+    "h": 32
+   },
+   "6": {
+    "src": "assets/pokemon/drapion_idle_6.png",
+    "w": 37,
+    "h": 32
+   },
+   "7": {
+    "src": "assets/pokemon/drapion_idle_7.png",
+    "w": 37,
+    "h": 32
+   }
+  },
+  "pose": "assets/pokemon/drapion.png",
+  "posew": 37,
+  "poseh": 30
+ },
+ {
+  "id": "pokemon_skuntank",
+  "name": "Moufflair (skuntank)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/skuntank_idle_0.png",
+  "w": 31,
+  "h": 30,
+  "type": "pokemon",
+  "espece": "skuntank",
+  "dex": 435,
+  "poke": null,
+  "source_dir": "base/Content/Chara/435.chara (groupe Idle) — extrait par tools/extraire_pokemon_chara.py",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/skuntank_idle_0.png",
+    "w": 31,
+    "h": 30
+   },
+   "1": {
+    "src": "assets/pokemon/skuntank_idle_1.png",
+    "w": 31,
+    "h": 30
+   },
+   "2": {
+    "src": "assets/pokemon/skuntank_idle_2.png",
+    "w": 31,
+    "h": 30
+   },
+   "3": {
+    "src": "assets/pokemon/skuntank_idle_3.png",
+    "w": 31,
+    "h": 30
+   },
+   "4": {
+    "src": "assets/pokemon/skuntank_idle_4.png",
+    "w": 31,
+    "h": 30
+   },
+   "5": {
+    "src": "assets/pokemon/skuntank_idle_5.png",
+    "w": 31,
+    "h": 30
+   },
+   "6": {
+    "src": "assets/pokemon/skuntank_idle_6.png",
+    "w": 31,
+    "h": 30
+   },
+   "7": {
+    "src": "assets/pokemon/skuntank_idle_7.png",
+    "w": 31,
+    "h": 30
+   }
+  },
+  "pose": "assets/pokemon/skuntank.png",
+  "posew": 25,
+  "poseh": 27
  }
 ]

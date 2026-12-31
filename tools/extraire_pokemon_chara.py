@@ -99,6 +99,7 @@ def main():
     root, _hdr = _read_node(raw)
     positions = sorted({nd["pos"] for nd in _walk(root) if nd["pos"]})
     blob = None
+    idle_group = None
     for i, p in enumerate(positions):
         end = positions[i + 1] if i + 1 < len(positions) else len(raw)
         try:
@@ -106,8 +107,11 @@ def main():
         except Exception:
             continue
         g = d["groups"].get(0)
+        if g and g["copy"] > -1:  # Idle = copie d'un autre groupe (ex. Koffing/Smogogo : copie du groupe 1)
+            g = d["groups"].get(g["copy"], g)
         if g and g["copy"] <= -1 and len(g["seqs"]) >= 8:
             blob = d
+            idle_group = g
             break
     if blob is None:
         print(f"ERREUR : groupe Idle (0) introuvable dans {chara_path}")
@@ -116,7 +120,7 @@ def main():
     tw, th = blob["tw"], blob["th"]
     trimmed = []
     for dir_idx in range(8):
-        fx, fy, _dur, flip, _ox, _oy, _sx, _sy = blob["groups"][0]["seqs"][dir_idx][0]
+        fx, fy, _dur, flip, _ox, _oy, _sx, _sy = idle_group["seqs"][dir_idx][0]
         tile = atlas.crop((fx * tw, fy * th, fx * tw + tw, fy * th + th))
         if flip:
             tile = tile.transpose(Image.FLIP_LEFT_RIGHT)
