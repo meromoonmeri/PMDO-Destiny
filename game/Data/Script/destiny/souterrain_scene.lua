@@ -15,6 +15,22 @@ function S.make(k,defs)
  local cinematic_marche
  local grille_appliquer,grille_est_ouverte,cinematic_defile,carte
  local tick,busy,leaving=0,false,false
+ local visiteurs_nuit={}
+ local function jouer_dialogue(a, ent, espece, repli)
+  local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
+  if ok and res and res.lignes then
+   if res.emote then pcall(function() GROUND:CharSetEmote(a, res.emote, 1); GAME:WaitFrames(10) end) end
+   UI:SetSpeaker(a)
+   for _, ln in ipairs(res.lignes) do UI:WaitShowDialogue(ln) end
+   UI:ResetSpeaker()
+   return true
+  end
+  if repli and repli ~= '' then
+   UI:SetSpeaker(a); UI:WaitShowDialogue(repli); UI:ResetSpeaker()
+   return true
+  end
+  return false
+ end
  local function stop(a,s)
   if s and s.walk then TASK:StopEntityTask(a);s.walk=false;GROUND:CharEndAnim(a) end
  end
@@ -35,6 +51,56 @@ function S.make(k,defs)
     if a then
      if p.anim and p.anim~='' then pcall(function() GROUND:CharSetAnim(a,p.anim,true) end) end
      if p.emote and p.emote~='' then pcall(function() GROUND:CharSetEmote(a,p.emote,1) end) end
+    end
+   end
+  end) end
+  -- PNJ sans nom d'entite (ent = slug d'espece, crees par le recuit) :
+  -- hook d'action generique sur le catalogue de dialogues, pour ceux
+  -- sans defs (les defs gardent leur hook dedie). Visiteurs de la nuit :
+  -- les especes de la rotation du soir (dialogues_pnj_data.NUITS) sont
+  -- spawnees a l'entree sud du marche, meme patron pcall que
+  -- CrocoribleGuide ; elles parlent avec leurs variantes de nuit.
+  if k==2 then pcall(function()
+   local dlg=require 'destiny.dialogues_pnj_data'
+   local data=require 'destiny.marche_pnj_data'
+   for _,p in ipairs(data) do
+    if m[p.ent..'_Action']==nil and dlg.ENTITES[p.ent]~=nil then
+     local ent_nom=p.ent
+     m[ent_nom..'_Action']=function(a,hero)
+      if busy or leaving then return end
+      busy=true
+      local s=actors[ent_nom];stop(a,s)
+      jouer_dialogue(a,ent_nom,ent_nom,nil)
+      if s then s.next=tick+105 end
+      busy=false
+     end
+    end
+   end
+   local liste=dlg.NUITS[dlg.NuitActuelle()] or {}
+   for i,v in ipairs(liste) do
+    local point=dlg.POINTS_VISITEURS[i]
+    if point then
+     local nom='VisiteurNuit'..tostring(i)
+     local ok,a=pcall(function()
+      local d=RogueEssence.Dungeon.CharData()
+      d.BaseForm=RogueEssence.Dungeon.MonsterID(v.espece,0,'normal',Gender.Male)
+      d.Nickname=v.nom
+      d.Level=5
+      local act=GROUND:CreateCharacterFromCharData(nom,RogueEssence.Dungeon.Character(d),point[1],point[2],Direction.Down)
+      AI:DisableCharacterAI(act)
+      pcall(function() GROUND:CharSetAnim(act,'Idle',true) end)
+      return act
+     end)
+     if ok and a then
+      visiteurs_nuit[#visiteurs_nuit+1]=nom
+      local espece_v=v.espece; local nom_v=nom
+      m[nom_v..'_Action']=function(acteur,hero)
+       if busy or leaving then return end
+       busy=true
+       jouer_dialogue(acteur,nom_v,espece_v,nil)
+       busy=false
+      end
+     end
     end
    end
   end) end
@@ -80,6 +146,8 @@ function S.make(k,defs)
  function m.Exit(map)
   leaving=true
   for name,s in pairs(actors) do stop(CH(name),s) end
+  for _, nom in ipairs(visiteurs_nuit) do pcall(function() GROUND:RemoveCharacter(nom) end) end
+  visiteurs_nuit={}
  end
  local function hook(d)
   m[d[1]..'_Action']=function(a,hero)
@@ -96,10 +164,10 @@ function S.make(k,defs)
     end)
     if not ok then
      print('[Destiny] boutique du Marche Noir : '..tostring(err))
-     UI:SetSpeaker(a);UI:WaitShowDialogue(d[2]);UI:ResetSpeaker()
+     jouer_dialogue(a,d[1],nil,d[2])
     end
    else
-    UI:SetSpeaker(a);UI:WaitShowDialogue(d[2]);UI:ResetSpeaker()
+    jouer_dialogue(a,d[1],nil,d[2])
    end
    s.next=tick+105;busy=false
   end

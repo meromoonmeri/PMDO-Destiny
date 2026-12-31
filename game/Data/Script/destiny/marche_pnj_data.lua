@@ -25,4 +25,7 @@ return {
   { ent = "dusclops", anim = "Idle", emote = "", dir = 0 },
   { ent = "duskull", anim = "Idle", emote = "", dir = 0 },
   { ent = "ekans", anim = "Idle", emote = "", dir = 0 },
+  { ent = "banette", anim = "Idle", emote = "", dir = 0 },
+  { ent = "armaldo", anim = "Idle", emote = "", dir = 0 },
+  { ent = "chandelure", anim = "Idle", emote = "", dir = 0 },
 }

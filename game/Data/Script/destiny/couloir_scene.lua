@@ -164,20 +164,36 @@ function M.make(defs)
     for name, s in pairs(actors) do stop(CH(name), s) end
   end
 
-  -- PNJ interactifs : dialogue générique au clic (même patron que le
-  -- hook de souterrain_scene). Le texte vient de couloir_pnj_data.lua.
+  -- PNJ interactifs : dialogue au clic (même patron que le Marché noir).
+  -- Le catalogue dialogues_pnj_data.lua fournit accueil/cutscene/variantes ;
+  -- le texte de couloir_pnj_data.lua reste le repli.
+  local function jouer_dialogue(a, ent, espece, repli)
+    local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
+    if ok and res and res.lignes then
+      if res.emote then
+        pcall(function() GROUND:CharSetEmote(a, res.emote, 1); GAME:WaitFrames(10) end)
+      end
+      UI:SetSpeaker(a)
+      for _, ln in ipairs(res.lignes) do UI:WaitShowDialogue(ln) end
+      UI:ResetSpeaker()
+      return true
+    end
+    if repli and repli ~= '' then
+      UI:SetSpeaker(a)
+      UI:WaitShowDialogue(repli)
+      UI:ResetSpeaker()
+      return true
+    end
+    return false
+  end
+  -- Le texte de repli vient de couloir_pnj_data.lua.
   for _, d in ipairs(defs) do
     m[d.ent .. '_Action'] = function(a, hero)
       if busy or leaving then return end
       busy = true
       local s = actors[d.ent]
       stop(a, s)
-      local texte = d.texte or M.DIALOGUES_PNJ.default
-      if texte ~= '' then
-        UI:SetSpeaker(a)
-        UI:WaitShowDialogue(texte)
-        UI:ResetSpeaker()
-      end
+      jouer_dialogue(a, d.ent, d.espece, d.texte or M.DIALOGUES_PNJ.default)
       s.next = tick + 105
       busy = false
     end

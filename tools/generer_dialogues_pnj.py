@@ -1,0 +1,790 @@
+#!/usr/bin/env python3
+"""Génère les dialogues des PNJ du Marché noir et du couloir de Rêverie.
+
+Le catalogue de textes (ENTITES + ESPECES + NUITS ci-dessous) est la source
+éditoriale unique. Ce script produit :
+- game/Data/Script/destiny/dialogues_pnj_data.lua (chargé par
+  souterrain_scene.lua et couloir_scene.lua ; compteur de conversations
+  persisté dans SV.Destiny.Dialogues ; « nuit » = JourneeVille % 7 + 1) ;
+- docs/DIALOGUES_PNJ_MARCHE_COULOIR.md (liste lisible complète).
+
+Structure d'une entrée : espece (slug catalogue), nom (affiché),
+accueil (1re rencontre), cutscene [emote, ligne] jouée juste avant
+l'accueil à la toute première conversation, jour [variantes],
+nuit [variantes visiteur de la nuit], repetition [variantes].
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EDITEUR = ROOT / "artwork/reverie-marche-noir/version-integree-meublee-v1/editeur-complet"
+LUA_OUT = ROOT / "game/Data/Script/destiny/dialogues_pnj_data.lua"
+MD_OUT = ROOT / "docs/DIALOGUES_PNJ_MARCHE_COULOIR.md"
+
+# ---------------------------------------------------------------- ENTITES
+# Marché noir : entités nommées des defs de reverie_marche_noir/init.lua.
+ENTITES = {
+"Cornebre": {"espece": "murkrow", "nom": "Cornebre",
+ "accueil": "Psst ! Approche… plus près. Tu as l’air de quelqu’un qui cherche une porte dérobée.",
+ "cutscene": ["exclaim", "Chut ! La caisse de Corboss vient de bouger toute seule. Encore."],
+ "jour": ["Je guette les caisses depuis… disons depuis que c’est l’aube, là-dessous.",
+          "Si tu croises un tonneau qui ronfle, dis-lui que je sais. Je sais tout.",
+          "Les clients pressés finissent mal. Ici, on prend son temps. Toujours."],
+ "nuit": ["Cette nuit, les caisses promettent du bruit. J’ai l’œil ouvert, promis.",
+          "Si un fantôme passe, fais semblant de ne rien voir. Il déteste ça."],
+ "repetition": ["Encore toi ? La caisse n’a pas bougé, je te le jure.",
+                "Tu collectes les secrets ? Ici, ça se paie en secrets."]},
+"Gloupti": {"espece": "gulpin", "nom": "Gloupti",
+ "accueil": "Bonjour bonjour ! Tu viens pour les caisses, ou juste pour sentir la bonne odeur d’ici ?",
+ "cutscene": ["happy", "Mmm… ça sent la pomme, le métal… et un petit quelque chose d’interdit."],
+ "jour": ["Si c’est la caisse de pommes, je veux bien enquêter. Pour goûter.",
+          "J’avale les odeurs bizarres, je recrache les infos. Échange équitable.",
+          "Le marché sent le soufre, la baie et les excuses. Ma préférée : les excuses."],
+ "nuit": ["La nuit, les odeurs se réveillent. Celle-ci… elle murmure mon nom.",
+          "Si je gonfle cette nuit, c’est que j’ai flairé une affaire en or."],
+ "repetition": ["Tu reviens déjà ? Je n’ai pas encore digéré la dernière rumeur.",
+                "Encore faim de secrets ? J’en ai plein l’estomac."]},
+"Farfuret": {"espece": "sneasel", "nom": "Farfuret",
+ "accueil": "Attention où tu mets les pieds ! Le premier qui ouvre une caisse nettoie la salle.",
+ "cutscene": ["question", "Quoi ? Non, je ne surveillais pas la serrure. C’est la serrure qui me surveille."],
+ "jour": ["Je garde les griffes propres et les poches fermées. Ordre du chef.",
+          "Chaque caisse a un poids, un bruit, une odeur. Je connais les trois par cœur.",
+          "Si Corboss passe, dis que je nettoyais. Comme toujours."],
+ "nuit": ["La nuit, je compte les caisses à voix basse. Si le compte change… je cours.",
+          "Personne ne touche à la troisième caisse en partant de la gauche. Personne."],
+ "repetition": ["Tu tournes en rond. Les caisses aussi, parfois. Suspect.",
+                "Encore toi… Tu as déposé une plume quelque part ?"]},
+"Roublenard": {"espece": "thievul", "nom": "Roublenard",
+ "accueil": "Ah, un client ! Ou un rival déguisé en client ? Montre-moi ta bourse, on verra.",
+ "cutscene": ["question", "Une gemme contre le plan du passage. Marché conclu ?… Je plaisante. Presque."],
+ "jour": ["Une gemme contre le plan du passage. Marché conclu ?",
+          "Je vends des plans, des cartes et des certitudes. Les certitudes coûtent plus cher.",
+          "Ce que tu vois ici vaut de l’or. Ce que tu entends vaut encore plus."],
+ "nuit": ["Cette nuit, mes plans brillent dans le noir. Comme les yeux de qui les vole.",
+          "Les ombres achètent bien la nuit. Toi, tu as l’air d’une ombre solvable."],
+ "repetition": ["Encore toi ? Je commence à croire que tu me suis. Flatteur.",
+                "Tu reviens pour la gemme, hein ? Elle aussi te regrette."]},
+"Scorvol": {"espece": "gliscor", "nom": "Scorvol",
+ "accueil": "Ne regarde pas en bas, regarde en haut. Les affaires intéressantes pendent au plafond.",
+ "cutscene": ["question", "Pourquoi son plan s’arrête-t-il au milieu du lac, hein ? Dis-moi."],
+ "jour": ["Pourquoi son plan s’arrête au milieu du lac ?",
+          "Je plane au-dessus du marché. Rien ne m’échappe, sauf les promotions.",
+          "Les caisses lourdes volent mal. Celles-là, je les laisse aux costauds."],
+ "nuit": ["La nuit, je réchauffe mes ailes au-dessus des brasiers et je rêve de cargaisons.",
+          "Si une caisse s’envole cette nuit, c’était moi. Ou le vent. Je plaide le vent."],
+ "repetition": ["Tu reviens sous mon perchoir ? L’abonnement coûte une baie.",
+                "Encore toi… Le lac est toujours là, le plan aussi."]},
+"Tenefix": {"espece": "sableye", "nom": "Tenefix",
+ "accueil": "Miaou… non. Groumpf… pardon : bienvenue chez les joyaux, visiteur précieux.",
+ "cutscene": ["happy", "Et pourquoi ma gemme est déjà dans ta poche ?… Je plaisante. Évidemment."],
+ "jour": ["Et pourquoi ma gemme est déjà dans sa poche ?",
+          "Je trie les gemmes au toucher. Celle-ci brille. Celle-là… chante ?",
+          "Une pierre parfaite, ça ne se trouve pas. Ça se… déniche."],
+ "nuit": ["La nuit, mes yeux voient les reflets que les autres ratent. Quel spectacle.",
+          "Si une gemme disparaît cette nuit, regarde les ombres. Elles adorent ça."],
+ "repetition": ["Encore toi ? Mes gemmes se souviennent de tes poches.",
+                "Tu reviens pour la pierre qui chante ? Elle t’attendait."]},
+"Ectoplasma": {"espece": "gengar", "nom": "Ectoplasma",
+ "accueil": "Bienvenue ! Les bonnes affaires se font dans l’ombre — et les miennes sont les meilleures.",
+ "cutscene": ["happy", "Hehe… Tu sens ? Ça, c’est l’odeur d’une première visite qui va durer."],
+ "jour": ["Bienvenue ! Les bonnes affaires se font dans l’ombre.",
+          "Mes CT sur mesure ? Il y en a pour tous les goûts… et tous les budgets discrets.",
+          "Le premier achat est toujours un sourire. Le deuxième, une facture."],
+ "nuit": ["La nuit est ma complice : elle garde mes secrets mieux que mes coffres.",
+          "Ce soir, les prix dansent. Littéralement. Ne cligne pas des yeux."],
+ "repetition": ["Te revoilà ! Ton portefeuille a murmuré mon nom, avoue.",
+                "Encore toi… Les bonnes affaires non plus ne dorment jamais."]},
+"Corboss": {"espece": "honchkrow", "nom": "Corboss",
+ "accueil": "Ici, on ne pose pas de questions sur les caisses. On les ouvre. Point.",
+ "cutscene": ["exclaim", "Hmm. Un nouveau visage dans mon marché. Intéressant. Très intéressant."],
+ "jour": ["Ici, on ne pose pas de questions sur les caisses.",
+          "Mes Méga-Gemmes brillent plus fort que la loi. C’est pour ça qu’on est sous terre.",
+          "Cornebre éternue, le marché tousse. C’est la saison des caisses."],
+ "nuit": ["La nuit, l’argent change de poche plus vite que Cornebre ne cligne des yeux.",
+          "Celle qui s’ouvre cette nuit… reste entre nous. Règle numéro un."],
+ "repetition": ["Encore toi. Tu commences à ressembler à un habitué.",
+                "Reviens quand tu voudras. La règle numéro un reste la même."]},
+"Mimiqui": {"espece": "mimikyu", "nom": "Mimiqui",
+ "accueil": "Psst… La galerie de gauche mène à Rêverie. Je n’ai rien dit, tu n’as rien entendu.",
+ "cutscene": ["question", "Tu… tu me vois bien ? Le déguisement tient ? Ne réponds pas, j’ai peur."],
+ "jour": ["Psst… La galerie de gauche mène à Rêverie.",
+          "Des objets de donjon uniques ? Je les trouve avant les autres. C’est mon truc.",
+          "Ne touche pas le déguisement. Il y tient plus que moi."],
+ "nuit": ["La nuit, les Cristaux Z brillent sous le tissu. Chut.",
+          "Ce soir, je cache une clé. Si tu la trouves, elle est à toi. Peut-être."],
+ "repetition": ["Encore toi ! Tu… tu n’as pas peur de moi ? Alors reste.",
+                "Tu reviens toujours. Le déguisement aussi. Il adore ça."]},
+"CornebreGuet": {"espece": "murkrow", "nom": "Cornebre (guet)",
+ "accueil": "Tu vois le tonneau, là ? Il était vide ce matin. Maintenant, il ronfle.",
+ "cutscene": ["sweating", "Le tonneau ronfle. LES TONNEAUX NE RONFLENT PAS. Quelque chose cloche."],
+ "jour": ["Tu vois le tonneau, là ? Il était vide ce matin. Maintenant, il ronfle.",
+          "Je surveille le tonneau, Cornebre surveille les caisses. Division du travail.",
+          "Si le tonneau se réveille, je veux être ailleurs. Genre très ailleurs."],
+ "nuit": ["Cette nuit, le tonneau chante. Des chansons que je ne connais pas. Je panique proprement.",
+          "Ne t’approche pas du tonneau après minuit. Il connaît ton nom, maintenant."],
+ "repetition": ["Encore toi ? Le tonneau ronflait encore à ton nom.",
+                "Tu reviens vérifier le tonneau ? Moi, je fais semblant de ne pas regarder."]},
+"Fouinar": {"espece": "weavile", "nom": "Fouinar",
+ "accueil": "Chut ! Je cherche la caisse qui sent la Baie Oran… pas celle qui sent les pieds.",
+ "cutscene": ["question", "Tu as senti ? Non ? Bon… fouille du regard, mais doucement."],
+ "jour": ["Chut ! Je cherche la caisse qui sent la Baie Oran… pas celle qui sent les pieds.",
+          "Mon flair trouve tout : les baies, les gemmes et les menteurs. Surtout les menteurs.",
+          "Si Gloupti enquête, je gagne. Si je gagne, Gloupti enquête. Cercle parfait."],
+ "nuit": ["La nuit, les odeurs mentent moins. Celle de la caisse du fond… dit la vérité. Laquelle ?",
+          "Ne suis pas ton nez après minuit. Il suit les miennes, et les miennes suivent les caisses."],
+ "repetition": ["Encore toi… Tu sens la baie, toi aussi ? Non ? Dommage.",
+                "Tu tournes autour des caisses. Je tourne autour de toi. Équitable."]},
+"Cradopaud": {"espece": "croagunk", "nom": "Cradopaud",
+ "accueil": "Yo. Miaouss me propose un double des clés. Il a oublié que c’est moi qui ai changé la serrure.",
+ "cutscene": ["happy", "La serrure ? Changée hier. Miaouss le découvrira demain. Suspense absolu."],
+ "jour": ["Miaouss me propose un double des clés. Il a oublié que c’est moi qui ai changé la serrure.",
+          "Ici, les portes s’ouvrent pour qui sait attendre. Ou pour qui sait crocheter.",
+          "Le venin ? Juste pour les serrures récalcitrantes. Et les clients trop bruyants."],
+ "nuit": ["La nuit, la serrure chante doucement. Je la laisse chanter. Elle est heureuse.",
+          "Si Miaouss essaie sa clé ce soir… préviens les brasiers. Ils adorent le spectacle."],
+ "repetition": ["Encore toi ? La serrure te reconnaît déjà. Elle te juge, mais gentiment.",
+                "Tu reviens pour la clé ? Elle a peur de toi, la pauvre."]},
+"Miaouss": {"espece": "meowth", "nom": "Miaouss",
+ "accueil": "Bon, la clé ne tourne pas. Mais regarde un peu cette finition ! Quelle classe !",
+ "cutscene": ["exclaim", "Une clé qui ne tourne pas, c’est un mystère. Et les mystères, ça se vend."],
+ "jour": ["Bon, la clé ne tourne pas. Mais regarde un peu cette finition !",
+          "Cradopaud a changé la serrure, paraît-il. Moi, je change d’avis : jamais.",
+          "Une belle finition vaut mille serrures. Surtout celles des autres."],
+ "nuit": ["Cette nuit, je graisserai la serrure. Ou les pattes de Cradopaud. À décider.",
+          "Les clés brillent la nuit. Celle-ci brille… presque. Presque, c’est déjà quelque chose."],
+ "repetition": ["Encore toi ? La clé a enfin tourné. Dans ma tête. C’est déjà ça.",
+                "Tu reviens pour la finition ? Tout le monde revient pour la finition."]},
+}
+
+# Marché noir : PNJ sans nom (ent = slug espèce, hooks rajoutés par la scène).
+ENTITES.update({
+"koffing": {"espece": "koffing", "nom": "Smogo",
+ "accueil": "Koffing ! …pardon, théière ! Ici on ne fait pas de bruit, on fait de la fumée discrète.",
+ "cutscene": ["happy", "Bwoum… tu as vu ? Ma fumée a dessiné une clé. Encore un message."],
+ "jour": ["Koffing ! …pardon, théière ! Ici on ne fait pas de bruit, on fait de la fumée discrète.",
+          "La fumée du marché sent le soufre et le secret. Mon parfum préféré.",
+          "Si un client tousse, c’est qu’il a trouvé une affaire. Ou ma fumée."],
+ "nuit": ["La nuit, ma fumée grimpe au plafond et surveille les piliers. Utile. Et jolie.",
+          "Ce soir je fume en chantant. Les caisses adorent."],
+ "repetition": ["Encore toi ? Ma fumée t’a reconnu avant tes pas.",
+                "Tu reviens respirer l’ambiance ? Littéralement ?"]},
+"gastly": {"espece": "gastly", "nom": "Fantominus",
+ "accueil": "Bwoaa… Pardon. Un fantôme qui bâille, c’est presque poli, ici.",
+ "cutscene": ["exclaim", "Bouh ! …Désolé. Je m’entraîne à faire peur aux caisses. Ça marche."],
+ "jour": ["Bwoaa… Pardon. Un fantôme qui bâille, c’est presque poli, ici.",
+          "Je traverse les murs du marché pour raccourcir les files d’attente. Enfin, pour moi.",
+          "Les caisses fermées, c’est mon plat préféré. Imaginer ce qu’il y a dedans."],
+ "nuit": ["La nuit, je brille un peu plus fort. C’est mon heure de gloire gazeuse.",
+          "Ce soir, je hante le couloir des tonneaux. Le tonneau ronfleur me connaît déjà."],
+ "repetition": ["Encore toi… Tu sens le passage d’un habitué. Ou d’un fantôme bien élevé.",
+                "Tu reviens pour le spectacle ? Je suis tout gaz, tout flamme."]},
+"spiritomb": {"espece": "spiritomb", "nom": "Spiritomb",
+ "accueil": "Cent huit âmes… et une seule qui parle, ce soir. Salutations, voyageur.",
+ "cutscene": ["question", "Tu entends ? Ce sont mes clés qui murmurent. Elles choisissent leurs oreilles."],
+ "jour": ["Cent huit âmes nattées ensemble… et c’est moi qui te parle. Quelle chance.",
+          "On m’a scellé autrefois pour avoir trop parlé. Ici, parler est un commerce.",
+          "Les fissures de ma prison laissent passer les secrets. Et les ragots."],
+ "nuit": ["La nuit, mes âmes chantent. Le chœur est faux, mais solennel.",
+          "Ce soir, une âme de plus voudrait sortir. Elle attend sa chance. Comme tout le monde."],
+ "repetition": ["Te revoilà. Mes cent huit âmes débattent pour savoir si tu reviendras encore.",
+                "Tu collectes les murmures ? Prends-en deux, le troisième est à moi."]},
+"weezing": {"espece": "weezing", "nom": "Smogogo",
+ "accueil": "Bwo-koff ! Deux têtes, deux avis, un seul marché. Bienvenue chez Smogogo.",
+ "cutscene": ["happy", "La tête de gauche dit bonjour. Celle de droite dit… aussi bonjour. Miracle."],
+ "jour": ["Bwo-koff ! Deux têtes, deux avis, un seul marché.",
+          "Ma fumée chasse les curieux et attire les acheteurs. Talent naturel.",
+          "Koffing est mon cousin. Il tousse moins, mais il rêve plus fort."],
+ "nuit": ["La nuit, nos deux têtes fredonnent en canon. Les caisses applaudissent en dedans.",
+          "Ce soir, je parfume le couloir. Personne ne saura ce qui se prépare."],
+ "repetition": ["Encore toi ! La tête de gauche t’avait prédit. Celle de droite aussi.",
+                "Tu reviens dans notre fumée ? Elle te garde au chaud."]},
+"zubat": {"espece": "zubat", "nom": "Nosferapti",
+ "accueil": "Attention, plafond bas et oreilles grandes : je t’ai entendu arriver avant de te voir.",
+ "cutscene": ["exclaim", "Chuu… ! Pardon. Je teste mes cris. Les caisses adorent les avertissements sonores."],
+ "jour": ["Je dors le jour, accroché au plafond. La nuit, je deviens… enfin, moi.",
+          "Mes oreilles comptent les pas : clients, gardes, et Cradopaud qui change de serrure.",
+          "Un plafond, c’est un salon pour qui sait s’y accrocher."],
+ "nuit": ["À la tombée de la nuit, je décroche et je patrouille. C’est mon marché à moi aussi.",
+          "Ce soir, je guide les égarés vers les bonnes caisses. Moyennant… rien. Amour du guidage."],
+ "repetition": ["Encore toi ! Tes pas ont une odeur sonore reconnaissable.",
+                "Tu reviens sous mon plafond ? Je t’y attendais, accroché."]},
+"skuntank": {"espece": "skuntank", "nom": "Moufflair",
+ "accueil": "Approche… non, reste là. Mon parfum annonce mon arrivée avant mes pattes.",
+ "cutscene": ["happy", "Tu tiens bon ? Beaucoup abandonnent au premier jet. Tu es en acier."],
+ "jour": ["Approche… non, reste là. Mon parfum annonce mon arrivée avant mes pattes.",
+          "Je garde l’entrée des odeurs disputées. Personne ne conteste deux fois.",
+          "Le marché sent le soufre ? C’est moi. Et le mystère, c’est moi aussi."],
+ "nuit": ["La nuit, mon parfum devient un chemin. Suivez-le, chuchote-t-il. Suivez-le.",
+          "Ce soir, je parfume la sortie. Les indésirables partent sans se retourner."],
+ "repetition": ["Encore toi… et tu respires encore. Quel courage, quelle fidélité.",
+                "Tu reviens humer les secrets ? Le nez fin, toi."]},
+"dusclops": {"espece": "dusclops", "nom": "Téraclope",
+ "accueil": "Mon corps est vide et mon œil unique voit tout. Surtout ce que tu caches.",
+ "cutscene": ["question", "Hmm. Ton ombre a deux secondes d’avance sur toi. La mienne aussi. On s’entendra bien."],
+ "jour": ["Mon corps est vide et mon œil unique voit tout. Surtout ce que tu caches.",
+          "Je stocke les secrets comme d’autres stockent les gemmes. Au fond, sans bruit.",
+          "Si la caisse de Corboss bouge encore, je saurai pourquoi. Je sais déjà."],
+ "nuit": ["La nuit, mon œil brille dans le vide de mon torse. Phare des égarés.",
+          "Ce soir, je garde la porte des absents. Ils passent toujours par là."],
+ "repetition": ["Encore toi. Mon œil ne fatigue jamais, mais il se lasse des mêmes questions.",
+                "Tu reviens vers le vide ? Il a une fascination pour toi."]},
+"duskull": {"espece": "duskull", "nom": "Skelénox",
+ "accueil": "Je… je ne file personne. Je flotte juste là où les gens se sentent suivis.",
+ "cutscene": ["sweating", "Oh ! Tu m’as vu ? Je… je m’entraînais à ne pas être vu. Encore raté."],
+ "jour": ["Je… je ne file personne. Je flotte juste là où les gens se sentent suivis.",
+          "Mon crâne absorbe les sons utiles : serrures, caisses, et pas de Miaouss.",
+          "Être petit et silencieux, c’est la meilleure des assurances ici-bas."],
+ "nuit": ["La nuit, je deviens presque invisible. Presque. C’est frustrant, mais utile.",
+          "Ce soir, je suis ton ombre bienveillante. Ne te retourne pas trop vite."],
+ "repetition": ["Encore toi… Tu me pistes ou je te piste ? Mystère des deux côtés.",
+                "Tu reviens ? Je flottais juste là. Toujours là, en fait."]},
+"ekans": {"espece": "ekans", "nom": "Ékans",
+ "accueil": "Ssss… Bienvenue, voyageur des dessous. Ici, les affaires siklent comme les serpents : bas.",
+ "cutscene": ["question", "Le tonneau ronfle, les caisses glissent… Tout le marché est un serpent ce soir."],
+ "jour": ["Ssss… Bienvenue, voyageur des dessous.",
+          "Je sens les vibrations des caisses avant les marchands. Talent de sol.",
+          "Les serpents du marché vendent des secrets à perte. Moi, je les vends au prix fort."],
+ "nuit": ["La nuit, je serpente entre les stands et je compte les risques. Il y en a toujours un de plus.",
+          "Ce soir, le sol lui-même semble écouter. Alors je parle bas. Comme toi, j’espère."],
+ "repetition": ["Encore toi, ssss… Tu rampe mieux que tu ne le crois.",
+                "Tu reviens vers le serpent ? Les affaires aussi rampent vers toi."]},
+})
+
+# Couloir de Rêverie : entités de couloir_pnj_data.lua (généré par construire_couloir.py).
+ENTITES.update({
+"Crocorible": {"espece": "krookodile", "nom": "Crocorible",
+ "accueil": "Halte ! …Ah non, c’est toi. Le portail veille. Moi aussi. Circulation, les ptits.",
+ "cutscene": ["exclaim", "Le premier qui court dans le couloir, je lui croque les baskets. C’est la règle."],
+ "jour": ["Le portail veille. Moi aussi. Circulation, les ptits.",
+          "Je garde le couloir parce que quelqu’un doit garder les couloirs.",
+          "Les brasiers ronflent, les gardes veillent. Tout est sous contrôle."],
+ "nuit": ["La nuit, le couloir chante. Je fais semblant de ne pas écouter.",
+          "Ce soir, le portail cligne des yeux. Ne le fixe pas trop longtemps."],
+ "repetition": ["Encore toi ? Circulation, les ptits. Enfin… passe, passe.",
+                "Tu repasses souvent. Le couloir commence à te connaître."]},
+"Baggaïd": {"espece": "scrafty", "nom": "Baggaïd",
+ "accueil": "On garde le couloir. Toi, tu passes doucement. C’est tout.",
+ "cutscene": ["question", "Doucement, j’ai dit. Les pierres ici ont des oreilles."],
+ "jour": ["On garde le couloir. Toi, tu passes doucement.",
+          "Mon pantalon de peau déteste la poussière des caisses. Le couloir est plus propre.",
+          "Crocorible aboie, je grogne, le portail écoute. Équipe soudée."],
+ "nuit": ["La nuit, le couloir devient un théâtre. Je joue les statues. Les statues gagnent toujours.",
+          "Si tu touches aux brasiers cette nuit, ils ronfleront plus fort que moi."],
+ "repetition": ["Encore toi… Doucement, toujours doucement.",
+                "Tu repasses ? Le couloir te garde une place. De marbre."]},
+"Lanssorien — endormi": {"espece": "dragapult", "nom": "Lanssorien",
+ "accueil": "Zzz… encore cinq minutes… le portail est à moi… Zzz… tu disais ?",
+ "cutscene": ["sweating", "…Cinq minutes… sauf si c’est important… les caisses peuvent attendre… Zzz."],
+ "jour": ["Zzz… encore cinq minutes… le portail est à moi…",
+          "Dormir sur un couloir, c’est un art. Je suis un artiste incompris.",
+          "Si Crocorible demande, je suis éveillé. Méga éveillé. Zzz."],
+ "nuit": ["La nuit, je dors plus fort. C’est ma façon de veiller.",
+          "Ne réveille pas un Lanssorien qui rêve de caisses. Il les croit siennes."],
+ "repetition": ["Zzz… encore toi… cinq minutes de plus… pour toi aussi…",
+                "Tu repasses… je dors… tout est cohérent… Zzz."]},
+"Cizayox": {"espece": "scizor", "nom": "Cizayox",
+ "accueil": "Touche pas aux brasiers. Ils ronflent, et ils mordent.",
+ "cutscene": ["question", "Mes pinces gardent le couloir. Et elles ont horreur des doigts curieux."],
+ "jour": ["Touche pas aux brasiers. Ils ronflent, et ils mordent.",
+          "Je coupe le vent, les rumeurs et les raccourcis. Dans cet ordre.",
+          "Le couloir est une frontière. Je suis la frontière avec des pinces."],
+ "nuit": ["La nuit, mes pinces brillent au feu des brasiers. Spectacle inclus, doigts exclus.",
+          "Ce soir, la frontière ronfle en deux temps : brasiers, puis moi."],
+ "repetition": ["Encore toi. Les pinces se souviennent. Les doigts aussi, paraît-il.",
+                "Tu repasses ? La frontière t’a à l’œil."]},
+"Dimoret": {"espece": "weavile", "nom": "Dimoret",
+ "accueil": "Psst… une plume contre un secret, ça se négocie vite.",
+ "cutscene": ["happy", "Psst… tu as entendu le tonneau ? Non ? Viens, je te raconte tout. Contre une plume."],
+ "jour": ["Psst… une plume contre un secret, ça se négocie vite.",
+          "Je vends des secrets la journée et je les rachète la nuit. Boucle complète.",
+          "Fouinar fouille les caisses, moi je fouille les regards. Plus rentable."],
+ "nuit": ["Psst… la nuit, les secrets portent des chapeaux. Je les reconnais tous.",
+          "Ce soir, une plume vaut double. Le couloir est pleine lune de secrets."],
+ "repetition": ["Encore toi… Une plume, un secret. On recommence ?",
+                "Tu reviens négocier ? Le tarif secret a doublé. Pour toi."]},
+"Escroco": {"espece": "krokorok", "nom": "Escroco",
+ "accueil": "Le premier qui court dans le couloir, je lui croque les baskets.",
+ "cutscene": ["exclaim", "Cours pas. Je croque. C’est mon travail et ma passion."],
+ "jour": ["Le premier qui court dans le couloir, je lui croque les baskets.",
+          "Je garde le passage avec Crocorible : lui aboie, moi je croque. Logique.",
+          "Les baskets qui courent sentent la panique. La panique sent bon."],
+ "nuit": ["La nuit, je croque les échos. Ils courent moins vite que les baskets.",
+          "Ce soir, le couloir est à nous. Les coureurs, à la niche."],
+ "repetition": ["Encore toi ? Tu marches bien, pour un habitué du croc.",
+                "Tu repasses ? Je garde tes baskets à l’œil."]},
+"Escroco 2": {"espece": "krokorok", "nom": "Escroco (second poste)",
+ "accueil": "Moi aussi je croque les baskets. Double poste, double dentition.",
+ "cutscene": ["question", "Tu connais l’autre Escroco ? Non ? Lui non plus, il paraît. Frères de poste."],
+ "jour": ["Moi aussi je croque les baskets. Double poste, double dentition.",
+          "Le couloir a deux extrémités et deux Escroco. Mathématique parfaite.",
+          "Si tu cours entre nous deux… tu cours deux fois plus fort. Réfléchis."],
+ "nuit": ["La nuit, on échange nos crocs contre des ronflements. C’est le deal.",
+          "Ce soir, les deux postes ronflent en stéréo. Ambiance couloir garantie."],
+ "repetition": ["Encore toi… L’autre poste te salue. Depuis son poste.",
+                "Tu passes de l’un à l’autre ? Le couloir adore les retours."]},
+"Mangriff": {"espece": "zangoose", "nom": "Mangriff",
+ "accueil": "Si tu sens les griffes, c’est que t’as couru trop vite.",
+ "cutscene": ["sweating", "Attention ! …Pardon. Réflexe de couloir. Je range les griffes."],
+ "jour": ["Si tu sens les griffes, c’est que t’as couru trop vite.",
+          "Séviper garde une extrémité, moi l’autre. Rivalité éternelle, service continu.",
+          "Le couloir est propre quand je passe. Les traces de panique aussi s’effacent."],
+ "nuit": ["La nuit, mes griffes dessinent des ombres sur les murs. Ne les suis pas.",
+          "Ce soir, je compte les passages. Les coureurs paient double griffes."],
+ "repetition": ["Encore toi… Tu marches à la bonne vitesse, maintenant.",
+                "Tu repasses ? Les griffes se rangent toutes seules, promis."]},
+"Séviper": {"espece": "seviper", "nom": "Séviper",
+ "accueil": "On garde le couloir. Toi, tu passes doucement.",
+ "cutscene": ["question", "Doucement… ma queue dessine des serpentins sur le sol. Marche dedans, doucement."],
+ "jour": ["On garde le couloir. Toi, tu passes doucement.",
+          "Mangriff râle à l’autre bout. Moi, je glisse. Chacun son style de garde.",
+          "Les serpents du couloir ne mordent que les raccourcis."],
+ "nuit": ["La nuit, je me déroule lentement le long du couloir. Lentement, mais sûrement.",
+          "Ce soir, les pierres sont fraîches et les passages, silencieux. Comme il faut."],
+ "repetition": ["Encore toi… Tu passes toujours aussi doucement. Bien.",
+                "Tu repasses ? Le couloir te déroule le tapis. Littéralement."]},
+})
+
+# Visiteurs : espèces du catalogue sans entité fixe (spawnées la nuit
+# par souterrain_scene, ou placées par l'utilisateur dans l'éditeur).
+ESPECES = {
+"furret": {"espece": "furret", "nom": "Fouinette",
+ "accueil": "Oh ! Un visiteur ! Je passe toujours par le couloir le soir, c’est mon rituel.",
+ "cutscene": ["happy", "Tu sens ? Le parfum du soir et des caisses. Mon chemin de ronde préféré."],
+ "jour": ["Je serpente jusqu’à Rêverie et je reviens avant la nuit. Enfin, presque.",
+          "Les passages étroits sont mon terrain de jeu. Et mon raccourci préféré.",
+          "Un Fouinard… pardon, Fouinar… creuse les caisses. Moi, je creuse les chemins."],
+ "nuit": ["Ce soir, je suis de passage au marché. Les caisses fermées me rendent curieuse.",
+          "La nuit, mon long corps fait de la lumière une vague. Beau, non ?"],
+ "repetition": ["Te revoilà ! Tu suis le même chemin que moi, on dirait.",
+                "Encore toi… Le couloir du soir a ses habitués. Bienvenue au club."]},
+"sandile": {"espece": "sandile", "nom": "Escroco (jeune)",
+ "accueil": "Je mords les talons pour apprendre. C’est mon école, le couloir.",
+ "cutscene": ["exclaim", "Aïe… pardon ! Je testais ton talon. Il est officiellement croqué."],
+ "jour": ["Je mords les talons pour apprendre. C’est mon école, le couloir.",
+          "Escroco mon grand frère garde le poste du sud. Moi, je garde les talons.",
+          "Le sable du couloir sent les baskets neuves. Mon dessert préféré."],
+ "nuit": ["La nuit, je rôde dans le couloir et je croque les ombres. Les talons aussi.",
+          "Ce soir, je suis de passage. Mon premier marché, mes premières caisses."],
+ "repetition": ["Encore toi ! Ton talon est plus dur qu’hier. Je progresse, tu progresses.",
+                "Tu repasses devant mon poste ? Croque obligatoire, désolé."]},
+"arbok": {"espece": "arbok", "nom": "Arbok",
+ "accueil": "Ssss… Le motif sur ma poitrine te salue. Les serpents parlent bas, mais portent loin.",
+ "cutscene": ["question", "Ressemblance, menace, avertissement… Mon motif change de sens selon qui regarde."],
+ "jour": ["Ssss… Le motif sur ma poitrine te salue.",
+          "Ékans glisse entre les stands ; moi, je statue le long des murs.",
+          "Un Arbok qui se déploie, c’est une pancarte vivante : « Ici, on négocie. »"],
+ "nuit": ["Cette nuit, mon motif brille plus fort dans la pénombre du marché.",
+          "Ce soir, je passe entre les caisses comme une rivière. Silencieuse, et utile."],
+ "repetition": ["Encore toi, ssss… Le motif te reconnaît. Rare honneur.",
+                "Tu reviens vers le serpent roi ? Les affaires aussi rampent ici."]},
+"toxicroak": {"espece": "toxicroak", "nom": "Coatox",
+ "accueil": "Yo, du calme. Mon venin ne sort que pour les serrures… et les mauvais payeurs.",
+ "cutscene": ["happy", "Touche pas aux joues. Les sacs empoisonnés, c’est pour les grandes occasions."],
+ "jour": ["Yo, du calme. Mon venin ne sort que pour les serrures… et les mauvais payeurs.",
+          "Cradopaud et moi, on surveille les toxines du marché. Travail d’équipe.",
+          "Une grenouille respectable ne crie jamais. Elle gonfle. Nuance."],
+ "nuit": ["Ce soir, je passe au marché pour affaires empoisonnées. Rien de personnel.",
+          "La nuit, mon venin sent la menthe et la menace. Choisis ton parfum."],
+ "repetition": ["Encore toi ? Tu respires encore, donc tout se passe bien.",
+                "Tu reviens sous les sacs empoisonnés ? Ambiance garantie."]},
+"tatsugiri": {"espece": "tatsugiri", "nom": "Tatsugiri",
+ "accueil": "…Glou glou. Pardon, coutume des profondeurs. Ici, on se présente sans bulle.",
+ "cutscene": ["happy", "Glou ! Tu as vu la bulle ? Elle dit bonjour à ta place."],
+ "jour": ["…Glou glou. Pardon, coutume des profondeurs.",
+          "On me traite de sushi ambulant. Moi, je traite les profondeurs de maison.",
+          "Le couloir sent l’eau de source. Rêverie n’est pas si loin, alors."],
+ "nuit": ["Ce soir, je remonte jusqu’au marché. Les caisses mouillent mes rêves.",
+          "La nuit, je glisse sur l’humidité des pierres. Glissant, glauque, glorieux."],
+ "repetition": ["Glou ! Encore toi. Ma bulle te reconnaît.",
+                "Tu repasses dans mon courant ? Reste, l’eau est bonne."]},
+"drapion": {"espece": "drapion", "nom": "Drapion",
+ "accueil": "Ne t’approche pas par derrière. Ma queue pique les surprises avant les clients.",
+ "cutscene": ["question", "Tu as compté mes pinces ? Trois paires. Chacune a une opinion sur toi."],
+ "jour": ["Ne t’approche pas par derrière. Ma queue pique les surprises avant les clients.",
+          "Je taille les caisses à ma mesure : largeur soigneusement mesurée, évidemment.",
+          "Scorvol plane, moi je creuse. Le marché a besoin des deux airs."],
+ "nuit": ["Ce soir, je passe au ras des stands. Les ombres se rangent sur mon passage.",
+          "La nuit, ma queue tresse des signes que seuls les scorpions déchiffrent."],
+ "repetition": ["Encore toi. Ma queue a déjà étalonné ton pas.",
+                "Tu reviens sous les pinces ? Elles ont pris des notes."]},
+"haunter": {"espece": "haunter", "nom": "Spectrum",
+ "accueil": "Héhéhé… Un visiteur ! Je suis la version qui rit de Fantominus. Enchanté.",
+ "cutscene": ["exclaim", "Bouh ! …Tu sursautes bien. J’adore. Fantominus bâille, moi je triomphe."],
+ "jour": ["Héhéhé… Un visiteur ! Je suis la version qui rit de Fantominus.",
+          "Je traverse les caisses pour vérifier qu’elles sont pleines. Contrôle qualité spectral.",
+          "Ectoplasma est mon idole. Un jour, je rirai comme lui. Plus fort."],
+ "nuit": ["Ce soir, le marché est mon terrain de rires. Les tonneaux ronflent, je ricane.",
+          "La nuit, je passe entre les piliers en fredonnant des chansons d’Ectoplasma."],
+ "repetition": ["Te revoilà ! Ton sursaut est devenu un rituel. J’aime les rituels.",
+                "Encore toi… Fantominus dort, moi je veille à ton arrivée."]},
+"misdreavus": {"espece": "misdreavus", "nom": "Feuforêve",
+ "accueil": "Tu… tu me vois ? Tant mieux. Je flotte entre les stands pour mieux entendre les secrets.",
+ "cutscene": ["question", "Chuu… Si je touche tes peurs, elles deviennent douces. C’est un service."],
+ "jour": ["Je flotte entre les stands pour mieux entendre les secrets.",
+          "Mes cheveux chantent quand les caisses mentent. Écoute bien.",
+          "Magirêve, mon évolution, garde la tour des chapeaux. Moi, je garde les couloirs."],
+ "nuit": ["Ce soir, je suis de passage au marché. Les gemmes de Ténéfix fredonnent avec moi.",
+          "La nuit, mes mèches s’éclairent comme des veilleuses. Suis-moi, doucement."],
+ "repetition": ["Encore toi… Mes cheveux chantent encore plus fort en te voyant.",
+                "Tu reviens écouter les secrets ? Ils te reconnaissent déjà."]},
+"mismagius": {"espece": "mismagius", "nom": "Magirêve",
+ "accueil": "Bienvenue, petit rêveur. Mon chapeau de sorcière connaît toutes les nuits du marché.",
+ "cutscene": ["happy", "Abracadabra… Non, je plaisante. Mais j’aurais pu."],
+ "jour": ["Bienvenue, petit rêveur. Mon chapeau de sorcière connaît toutes les nuits du marché.",
+          "Je psalmodie des incantations douces. Les caisses s’ouvrent presque toutes seules.",
+          "Feuforêve court les couloirs ; moi, je préside aux grandes nuits."],
+ "nuit": ["Ce soir, je passe au marché en majesté. Les gemmes se mettent à scintiller.",
+          "La grande nuit est mon élément. Les chapeaux s’inclinent. Les secrets aussi."],
+ "repetition": ["Te revoilà, petit rêveur. Le marché garde ta silhouette en mémoire.",
+                "Encore toi… Mon chapeau te salue. Il ne salue pas tout le monde."]},
+"golbat": {"espece": "golbat", "nom": "Nosferalto",
+ "accueil": "Chuu ! …Pardon pour le cri. Nosferapti s’est fait les oreilles, moi je me suis fait la voix.",
+ "cutscene": ["exclaim", "Chuuu ! Voilà. L’écho du couloir approuve. Les caisses tremblent, c’est bon signe."],
+ "jour": ["Chuu ! …Pardon pour le cri. Nosferapti s’est fait les oreilles, moi je me suis fait la voix.",
+          "Je dors tête en bas au plafond du couloir. Le marché ronfle en dessous de moi.",
+          "Crobat, mon évolution, vole entre les piliers comme un patron. J’apprends."],
+ "nuit": ["Ce soir, je patrouille au plafond du marché. Les caisses n’ont qu’à bien se tenir.",
+          "La nuit venue, mon cri aigu réveille les tonneaux. Le ronfleur proteste en chantant."],
+ "repetition": ["Chuu ! Encore toi. Tes pas résonnent dans mon plafond.",
+                "Tu repasses sous mes ailes ? Le couloir te garde au chaud."]},
+"crobat": {"espece": "crobat", "nom": "Nostenfer",
+ "accueil": "Le patron du ciel nocturne descend rarement. Tu as de la chance, visiteur.",
+ "cutscene": ["happy", "Quatre ailes, zéro bruit. Regarde bien : je suis déjà parti… et déjà revenu."],
+ "jour": ["Le patron du ciel nocturne descend rarement. Tu as de la chance, visiteur.",
+          "Nosferapti dort, Nosferalto crie, moi… je plane. Chacun son poste dans le ciel.",
+          "Les piliers du couloir sont mes branches. Le marché, mon arbre entier."],
+ "nuit": ["Ce soir, je survole le marché en silence. Les stands retiennent leur souffle.",
+          "La nuit est mon bureau. Les caisses sont mes dossiers. Classés."],
+ "repetition": ["Te revoilà. Mon vol silencieux te reconnaît à l’odeur du pas.",
+                "Encore toi… Le patron te laisse passer. C’est un honneur rare."]},
+"dusknoir": {"espece": "dusknoir", "nom": "Noctunoir",
+ "accueil": "Je reviens d’un long voyage entre les portes. Ici, les portes ne mènent qu’à Rêverie. Reposant.",
+ "cutscene": ["question", "Mon antenne capte les passages. Le tien… hésite entre deux couloirs."],
+ "jour": ["Je reviens d’un long voyage entre les portes. Ici, les portes ne mènent qu’à Rêverie.",
+          "Téraclope garde les secrets au fond. Moi, je les escorte jusqu’à la sortie.",
+          "Skelénox file les clients tout doux, moi je les guide tout court."],
+ "nuit": ["Ce soir, je passe au marché en manteau de nuit. Les fantômes se rangent.",
+          "La nuit, mon antenne fait des étincelles douces. Suivez la lumière, doucement."],
+ "repetition": ["Encore toi. Mon antenne t’a déjà guidé hier. Le chemin te connaît.",
+                "Tu repasses entre les portes ? Je veille à ce que tu ressortes du bon côté."]},
+"drifloon": {"espece": "drifloon", "nom": "Baudrive",
+ "accueil": "Je flotte parce que le sol est trop triste. Tu veux que je te raconte ?",
+ "cutscene": ["happy", "Hihihi ! Mon filou de filin… Si tu tires dessus, je pars en ballade."],
+ "jour": ["Je flotte parce que le sol est trop triste. Tu veux que je te raconte ?",
+          "Grodrive plane plus haut que moi. Moi, je plane au ras des caisses.",
+          "Les enfants de Rêverie me confondent avec des ballons. Je ne dément jamais."],
+ "nuit": ["Ce soir, je passe au marché comme un souhait qui flotte. Ne souhaite rien de fou.",
+          "La nuit, mon filin scintille entre les piliers. Suis-le, il connaît le chemin."],
+ "repetition": ["Te revoilà ! Mon filin t’a dessiné une boucle de retrouvailles.",
+                "Encore toi… Je flotte toujours au même endroit. Par confort."]},
+"drifblim": {"espece": "drifblim", "nom": "Grodrive",
+ "accueil": "Je plane au-dessus des couloirs. De là-haut, les marchés ressemblent à des jouets. Magnifiques.",
+ "cutscene": ["exclaim", "Magnifique, non ? Le marché vu d’en haut… et Baudrive tout petit, tout fier."],
+ "jour": ["Je plane au-dessus des couloirs. De là-haut, les marchés ressemblent à des jouets.",
+          "Baudrive flotte au ras des caisses ; moi, je surveille l’ensemble. Ensemble, on couvre tout.",
+          "Le vent du couloir me pousse doucement. Je le laisse faire."],
+ "nuit": ["Ce soir, je passe au marché en pleine lune de soufre. Les brasiers me saluent.",
+          "La nuit, mon ombre couvre les stands. Rien ne bouge sans mon accord."],
+ "repetition": ["Te revoilà, petit visiteur du sol. De là-haut, je te reconnais.",
+                "Encore toi… Baudrive aussi t’a repéré. Il flotte de joie."]},
+"medicham": {"espece": "medicham", "nom": "Charmina",
+ "accueil": "Salutations. Je sens ton aura d’ici… elle a l’odeur des bonnes affaires prudentes.",
+ "cutscene": ["question", "Ton chakra hésite entre deux stands. Intéressant. Lequel t’appellera ce soir ?"],
+ "jour": ["Salutations. Je sens ton aura d’ici… elle a l’odeur des bonnes affaires prudentes.",
+          "Je médite entre les caisses. Les murmures du marché entrent mieux en silence.",
+          "Une aura détendue achète mieux. Respire. Le marché fait le reste."],
+ "nuit": ["Ce soir, ton aura brille plus fort que les gemmes de Ténéfix. Impressionnant.",
+          "La nuit, je lis les auras comme des cartes. La tienne m’invite à rester."],
+ "repetition": ["Te revoilà. Ton aura a mûri entre nos deux rencontres. Bien.",
+                "Encore toi… La méditation du marché te reconnaît."]},
+"litwick": {"espece": "litwick", "nom": "Funécire",
+ "accueil": "Tiens-toi près de ma flamme… elle chauffe les mains et les secrets.",
+ "cutscene": ["happy", "Miaou… je plaisante. Ma flamme danse quand les caisses sont pleines. Regarde !"],
+ "jour": ["Tiens-toi près de ma flamme… elle chauffe les mains et les secrets.",
+          "Je vis près de la Tour des Cieux, mais le marché sent meilleur : soufre et beurre.",
+          "Mélancolux veille sur les lampes mortes. Moi, je veille sur les miennes."],
+ "nuit": ["Ce soir, ma flamme est bleue comme jamais. C’est bon signe. Ou mauvais. Les deux.",
+          "La nuit, je guide les égarés entre les piliers. Ma lumière ne tremble jamais."],
+ "repetition": ["Encore toi ! Ma flamme te salue en bleu. C’est son bonjour officiel.",
+                "Tu reviens te chauffer ? Les secrets aussi aiment la chaleur."]},
+"lampent": {"espece": "lampent", "nom": "Mélancolux",
+ "accueil": "…Les âmes perdues suivent ma lampe. Toi, tu suis les bonnes affaires. Chacun sa lumière.",
+ "cutscene": ["question", "Tu sens l’odeur de cire chaude ? C’est mon parfum de deuil joyeux."],
+ "jour": ["…Les âmes perdues suivent ma lampe. Toi, tu suis les bonnes affaires.",
+          "Funécire brûle gaiement, Lugulabre illumine. Moi, je veille entre les deux.",
+          "Une lampe noire au marché, c’est un phare pour les clients égarés."],
+ "nuit": ["Ce soir, ma flamme éclaire les visages louches avec tendresse. Et précision.",
+          "La nuit, je deviens le réverbère du marché. Les ombres achètent mieux sous ma lumière."],
+ "repetition": ["Encore toi… Ma lampe te reconnaît à ta silhouette de client fidèle.",
+                "Tu repasses sous ma lumière ? Elle te va très bien."]},
+"chandelure": {"espece": "chandelure", "nom": "Lugulabre",
+ "accueil": "Approchez, approchez… Mes flammes hypnotisent, mais rassurez-vous : elles ne mordent que les secrets.",
+ "cutscene": ["happy", "Regarde mes bras danser… Le marché entier retient son souffle. C’est normal."],
+ "jour": ["Approchez, approchez… Mes flammes hypnotisent doucement les clients pressés.",
+          "Funécire est la bougie, Mélancolux la lampe, moi : le lustre du marché.",
+          "Mes quatre flammes aspirent les hésitations. Les affaires décidées restent."],
+ "nuit": ["Ce soir, je passe au marché en lustre souverain. Les stands se penchent.",
+          "La nuit, mes flammes bleues dessinent des constellations sur les piliers."],
+ "repetition": ["Te revoilà… Mes flammes se souviennent de ton hésitation. Elle a fondu entre-temps.",
+                "Encore toi… Le lustre du marché te salue avec quatre flammes."]},
+"armaldo": {"espece": "armaldo", "nom": "Armaldo",
+ "accueil": "Un fossile au marché noir ? Les lames anciennes valent de l’or. Les vivantes aussi, paraît-il.",
+ "cutscene": ["question", "Ma lame a cent millions d’années et toujours la même opinion : avance."],
+ "jour": ["Un fossile au marché noir ? Les lames anciennes valent de l’or.",
+          "Je taille les caisses comme des roches. Au marteau, au burin, au doute.",
+          "Scorvol plane, Drapion creuse, moi je tranche. Le marché est un artisanat complet."],
+ "nuit": ["Ce soir, je passe au marché en armure complète. Les ombres me saluent au garde-à-vous.",
+          "La nuit, mes lames luisent au feu des brasiers. Le vieux métal chante doucement."],
+ "repetition": ["Encore toi. Ma lame t’a gravé dans la pierre des habitués.",
+                "Tu repasses devant le fossile ? L’histoire te fait un signe de tête."]},
+"banette": {"espece": "banette", "nom": "Branette",
+ "accueil": "Ma bouche cousue garde les secrets… jusqu’à ce qu’elle décide de les coudre ailleurs.",
+ "cutscene": ["exclaim", "Tu as vu mes fermetures éclairs ? Chacune pend un secret. Tires-en une, si tu oses."],
+ "jour": ["Ma bouche cousue garde les secrets… jusqu’à ce qu’elle décide de les coudre ailleurs.",
+          "On m’a jetée comme une poupée. Ici, on me collectionne. Progrès.",
+          "Mes fermetures grincent quand les clients mentent. Écoute bien."],
+ "nuit": ["Ce soir, je passe au marché en robe de nuit déchirée. Les aiguilles m’accompagnent.",
+          "La nuit, mes fils scintillent entre les piliers. Suis-les… ou pas."],
+ "repetition": ["Encore toi… Ma bouche cousue te reconnaît à ta démarche de curieux.",
+                "Tu reviens vers la poupée ? Elle t’a cous un petit mot."]},
+"garbodor": {"espece": "garbodor", "nom": "Miasmax",
+ "accueil": "Bwaaa… Bienvenue au sommet de la décharge ! Ici, les déchets sont des trésors en attente.",
+ "cutscene": ["happy", "Regarde mes bras-jouets ! Un bras fait l’ascenseur, l’autre fait la boutique."],
+ "jour": ["Bwaaa… Bienvenue au sommet de la décharge ! Ici, les déchets sont des trésors en attente.",
+          "Turbine trie mes restes. Moi, je trie les occasions. Travail de famille.",
+          "Ce que le marché jette le jour, je le vends la nuit. Sans casse, sans vergogne."],
+ "nuit": ["Ce soir, je passe au marché en pleine odeur de gloire. Les caisses applaudissent du dedans.",
+          "La nuit, mes tuyaux sifflent des airs de décharge. Les tonneaux ronflent en chœur."],
+ "repetition": ["Encore toi ! Ma décharge te réserve toujours un trésor.",
+                "Tu repasses au sommet ? Turbine t’a gardé une trouvaille."]},
+"trubbish": {"espece": "trubbish", "nom": "Turbine",
+ "accueil": "Coucou ! Je trie les affaires du marché. Les bonnes affaires vont à Miasmax, les rigolotes restent pour moi !",
+ "cutscene": ["exclaim", "Regarde ! J’ai trouvé une clé dans une pomme de pin ! Non… dans une caisse. Presque pareil !"],
+ "jour": ["Coucou ! Je trie les affaires du marché. Les rigolotes restent pour moi !",
+          "Miasmax garde les trésors, moi je garde les blagues. Équilibre familial.",
+          "Les caisses du marché sentent le soufre et la confiture. Mon régime idéal."],
+ "nuit": ["Ce soir, je suis de passage au marché avec Miasmax. On trie, on rigole, on recommence.",
+          "La nuit, je brille presque dans le noir. Presque. Le soufre est mon meilleur ami."],
+ "repetition": ["Te revoilà ! J’ai gardé une affaire rigolote pour toi. La voici : tu es revenu !",
+                "Encore toi… Ma trouvaille du jour t’attendait. Une pomme de pin. Presque."]},
+}
+
+# Rotation des nuits : visiteurs spawnés à l'entrée du marché (3-4 par nuit).
+# nuit = JourneeVille % 7 + 1. Les points de spawn sont dans le générateur Lua.
+NUITS = [
+ ["garbodor", "trubbish", "drifloon"],
+ ["haunter", "misdreavus", "golbat"],
+ ["medicham", "litwick", "drapion", "crobat"],
+ ["lampent", "banette", "arbok"],
+ ["chandelure", "armaldo", "dusknoir"],
+ ["mismagius", "drifblim", "toxicroak"],
+ ["furret", "sandile", "tatsugiri"],
+]
+
+# ---------------------------------------------------------------- ÉMETTEUR
+def lua_str(s):
+    return json.dumps(str(s), ensure_ascii=False)
+
+def emit_entry(e):
+    parts = [f"espece = {lua_str(e['espece'])}", f"accueil = {lua_str(e['accueil'])}"]
+    if e.get("cutscene"):
+        parts.append(f"cutscene = {{ {lua_str(e['cutscene'][0])}, {lua_str(e['cutscene'][1])} }}")
+    for champ in ("jour", "nuit", "repetition"):
+        vals = e.get(champ) or []
+        if vals:
+            inner = ", ".join(lua_str(v) for v in vals)
+            parts.append(f"{champ} = {{ {inner} }}")
+    return "{ " + ", ".join(parts) + " }"
+
+LUA_FONCTIONS = '''
+local function journee()
+  SV.Destiny = SV.Destiny or {}
+  return math.max(0, math.floor(tonumber(SV.Destiny.JourneeVille) or 0))
+end
+
+function dialogues.NuitActuelle()
+  return (journee() % 7) + 1
+end
+
+function dialogues.VisiteurCeSoir(espece)
+  if espece == nil then return false end
+  local liste = dialogues.NUITS[dialogues.NuitActuelle()]
+  if liste == nil then return false end
+  for _, v in ipairs(liste) do
+    if v.espece == espece then return true end
+  end
+  return false
+end
+
+-- Choisit la réplique suivante pour une conversation avec un PNJ.
+-- Retour : nil si aucune donnée (l'appelant garde son texte de repli),
+-- sinon { premiere = bool, emote = string|nil, lignes = {texte, ...} }.
+-- 1re conversation : ligne de cutscene (avec son emote) puis accueil.
+-- Ensuite : variantes « nuit » si l'espèce est visiteuse cette nuit,
+-- variantes « jour » les 4 premiers échanges, puis répétitions ;
+-- rotation dans chaque pool : jamais deux fois la même ligne de suite.
+function dialogues.Choisir(ent, espece)
+  local e = dialogues.ENTITES[ent]
+  if e == nil and espece ~= nil then e = dialogues.ESPECES[espece] end
+  if e == nil then return nil end
+  SV.Destiny = SV.Destiny or {}
+  SV.Destiny.Dialogues = SV.Destiny.Dialogues or {}
+  local cle = ent or espece
+  local n = math.floor(tonumber(SV.Destiny.Dialogues[cle]) or 0) + 1
+  SV.Destiny.Dialogues[cle] = n
+  if n == 1 then
+    local lignes = {}
+    if e.cutscene ~= nil then
+      lignes[#lignes + 1] = e.cutscene[2]
+    end
+    lignes[#lignes + 1] = e.accueil
+    return { premiere = true, emote = e.cutscene and e.cutscene[1] or nil, lignes = lignes }
+  end
+  local visiteur = dialogues.VisiteurCeSoir(e.espece)
+  local pool = nil
+  if visiteur and e.nuit ~= nil and #e.nuit > 0 then
+    pool = e.nuit
+  elseif n <= 4 and e.jour ~= nil and #e.jour > 0 then
+    pool = e.jour
+  elseif e.repetition ~= nil and #e.repetition > 0 then
+    pool = e.repetition
+  else
+    pool = e.jour
+  end
+  if pool == nil or #pool == 0 then return nil end
+  local res = { premiere = false, lignes = { pool[((n - 2) % #pool) + 1] } }
+  if visiteur then res.emote = 'exclaim' end
+  return res
+end
+
+return dialogues
+'''
+
+def generer_lua():
+    out = []
+    out.append("-- Produit par tools/generer_dialogues_pnj.py — NE PAS ÉDITER À LA MAIN")
+    out.append("-- Textes éditables dans le générateur (catalogue ENTITES/ESPECES/NUITS).")
+    out.append("-- Dialogues des PNJ du Marché noir et du couloir de Rêverie :")
+    out.append("-- accueil (1re rencontre + mini-cinématique), variantes de jour,")
+    out.append("-- variantes de nuit (visiteur de la nuit), répétitions.")
+    out.append("-- Compteurs persistés dans SV.Destiny.Dialogues ;")
+    out.append("-- nuit du marché = JourneeVille % 7 + 1 (rotation NUITS ci-dessous).")
+    out.append("-- Lu par souterrain_scene.lua (Marché noir) et couloir_scene.lua.")
+    out.append("")
+    out.append("local dialogues = {}")
+    out.append("")
+    out.append("dialogues.ENTITES = {")
+    for cle, e in ENTITES.items():
+        out.append(f"  [{lua_str(cle)}] = {emit_entry(e)},")
+    out.append("}")
+    out.append("")
+    out.append("dialogues.ESPECES = {")
+    for cle, e in ESPECES.items():
+        out.append(f"  [{lua_str(cle)}] = {emit_entry(e)},")
+    out.append("}")
+    out.append("")
+    out.append("dialogues.NUITS = {")
+    for i, nuit in enumerate(NUITS, start=1):
+        items = ", ".join(
+            "{ espece = %s, nom = %s }" % (lua_str(s), lua_str(ESPECES[s]["nom"]))
+            for s in nuit)
+        out.append(f"  [{i}] = {{ {items} }},")
+    out.append("}")
+    out.append("")
+    out.append("-- Points d'entrée sud du marché noir (spawn des visiteurs de la nuit).")
+    out.append("dialogues.POINTS_VISITEURS = { {264, 376}, {312, 392}, {360, 392}, {408, 376} }")
+    out.append(LUA_FONCTIONS)
+    LUA_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+def fmt_entree(titre, cle, e, rows):
+    rows.append(f"### {titre} — `{cle}`")
+    rows.append("")
+    if e.get("cutscene"):
+        rows.append(f"- **Cutscene 1ʳᵉ rencontre** (emote `{e['cutscene'][0]}`) : « {e['cutscene'][1]} »")
+    rows.append(f"- **Accueil (1ʳᵉ conversation)** : « {e['accueil']} »")
+    for label, champ in (("Variantes de jour", "jour"),
+                         ("Variantes de nuit (visiteur de la nuit)", "nuit"),
+                         ("Si on revient (répétition)", "repetition")):
+        vals = e.get(champ) or []
+        if vals:
+            rows.append(f"- **{label}** :")
+            for i, v in enumerate(vals, start=1):
+                rows.append(f"  {i}. « {v} »")
+    rows.append("")
+
+def generer_md():
+    cat = {}
+    catj = EDITEUR / "catalogue.json"
+    if catj.exists():
+        for e in json.load(open(catj, encoding="utf-8")):
+            if e.get("type") == "pokemon" and e.get("espece"):
+                cat[e["espece"]] = e
+    rows = []
+    rows.append("# Dialogues des PNJ — Marché noir & couloir de Rêverie")
+    rows.append("")
+    rows.append("Liste complète des textes joués quand le joueur interagit avec les PNJ,")
+    rows.append("générée par `tools/generer_dialogues_pnj.py` (source des textes : le")
+    rows.append("catalogue du générateur ; diffusion en jeu :")
+    rows.append("`game/Data/Script/destiny/dialogues_pnj_data.lua`).")
+    rows.append("")
+    rows.append("## Comment ça se joue")
+    rows.append("")
+    rows.append("- **1ʳᵉ conversation** avec un PNJ : mini-cinématique (emote + ligne de")
+    rows.append("  cutscene) puis l'accueil. Une seule fois par partie et par PNJ")
+    rows.append("  (compteur persisté dans la sauvegarde).")
+    rows.append("- **Conversations suivantes** : les variantes tournent en rotation —")
+    rows.append("  jamais deux fois la même ligne de suite.")
+    rows.append("- **Variantes de nuit** : si l'espèce du PNJ est *visiteuse de la nuit*")
+    rows.append("  (voir la rotation plus bas), il joue ses lignes de nuit avec un emote")
+    rows.append("  `exclaim`. Les visiteurs de la nuit sont **spawnés à l'entrée sud du")
+    rows.append("  marché** à chaque nouvelle journée (JourneeVille).")
+    rows.append("- Les textes d'origine des `defs` (Marché noir) et de `couloir_pnj_data.lua`")
+    rows.append("  restent en repli si une entrée est absente : le joueur n'est jamais bloqué.")
+    rows.append("- Marchands (Ectoplasma, Corboss, Mimiqui) : la boutique s'ouvre d'abord ;")
+    rows.append("  ces dialogues sont l'accueil/lignes de repli variés autour de la boutique.")
+    rows.append("")
+    rows.append("## Rotation des nuits (visiteurs spawnés à l'entrée du marché)")
+    rows.append("")
+    rows.append("Nuit = JourneeVille % 7 + 1. Chaque nuit, ces Pokémon « passent par là » :")
+    rows.append("")
+    for i, nuit in enumerate(NUITS, start=1):
+        noms = ", ".join(f"{ESPECES[s]['nom']} (`{s}`)" for s in nuit)
+        rows.append(f"- **Nuit {i}** : {noms}")
+    rows.append("")
+    marche_nommes = ["Cornebre", "Gloupti", "Farfuret", "Roublenard", "Scorvol", "Tenefix",
+                     "Ectoplasma", "Corboss", "Mimiqui", "CornebreGuet", "Fouinar",
+                     "Cradopaud", "Miaouss"]
+    marche_slug = ["koffing", "gastly", "spiritomb", "weezing", "zubat", "skuntank",
+                   "dusclops", "duskull", "ekans"]
+    couloir = ["Crocorible", "Baggaïd", "Lanssorien — endormi", "Cizayox", "Dimoret",
+               "Escroco", "Escroco 2", "Mangriff", "Séviper"]
+    def titre(cle, e):
+        dex = cat.get(e["espece"], {}).get("dex")
+        base = f"{e['nom']} ({e['espece']}" + (f", #{dex}" if dex else "") + ")"
+        return base
+    rows.append("## Marché noir — entités nommées")
+    rows.append("")
+    for cle in marche_nommes:
+        fmt_entree(titre(cle, ENTITES[cle]), cle, ENTITES[cle], rows)
+    rows.append("## Marché noir — PNJ sans nom d'entité (hook auto)")
+    rows.append("")
+    for cle in marche_slug:
+        fmt_entree(titre(cle, ENTITES[cle]), cle, ENTITES[cle], rows)
+    rows.append("## Couloir de Rêverie")
+    rows.append("")
+    for cle in couloir:
+        fmt_entree(titre(cle, ENTITES[cle]), cle, ENTITES[cle], rows)
+    rows.append("## Visiteurs — par espèce (spawnés la nuit ou placés par l'éditeur)")
+    rows.append("")
+    for cle, e in ESPECES.items():
+        fmt_entree(titre(cle, e), cle, e, rows)
+    MD_OUT.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+if __name__ == "__main__":
+    generer_lua()
+    generer_md()
+    total = sum(1 + (1 if e.get("cutscene") else 0) + len(e.get("jour") or [])
+                + len(e.get("nuit") or []) + len(e.get("repetition") or [])
+                for e in list(ENTITES.values()) + list(ESPECES.values()))
+    print(f"dialogues_pnj_data.lua + DIALOGUES_PNJ_MARCHE_COULOIR.md générés : "
+          f"{len(ENTITES)} entités, {len(ESPECES)} espèces, {len(NUITS)} nuits, {total} répliques")

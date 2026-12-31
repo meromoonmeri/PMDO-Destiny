@@ -55982,5 +55982,123 @@
   "pose": "assets/pokemon/banette.png",
   "posew": 18,
   "poseh": 17
+ },
+ {
+  "id": "pokemon_garbodor",
+  "name": "Miasmax (garbodor)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/garbodor_idle_0.gif",
+  "w": 48,
+  "h": 48,
+  "type": "pokemon",
+  "espece": "garbodor",
+  "dex": 569,
+  "poke": null,
+  "source_dir": "base/Content/Chara/569.chara (groupe FT1 animé, 4 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/garbodor_idle_0.gif",
+    "w": 48,
+    "h": 48
+   },
+   "1": {
+    "src": "assets/pokemon/garbodor_idle_1.gif",
+    "w": 48,
+    "h": 48
+   },
+   "2": {
+    "src": "assets/pokemon/garbodor_idle_2.gif",
+    "w": 48,
+    "h": 48
+   },
+   "3": {
+    "src": "assets/pokemon/garbodor_idle_3.gif",
+    "w": 48,
+    "h": 48
+   },
+   "4": {
+    "src": "assets/pokemon/garbodor_idle_4.gif",
+    "w": 48,
+    "h": 48
+   },
+   "5": {
+    "src": "assets/pokemon/garbodor_idle_5.gif",
+    "w": 48,
+    "h": 48
+   },
+   "6": {
+    "src": "assets/pokemon/garbodor_idle_6.gif",
+    "w": 48,
+    "h": 48
+   },
+   "7": {
+    "src": "assets/pokemon/garbodor_idle_7.gif",
+    "w": 48,
+    "h": 48
+   }
+  },
+  "pose": "assets/pokemon/garbodor.png",
+  "posew": 36,
+  "poseh": 28
+ },
+ {
+  "id": "pokemon_trubbish",
+  "name": "Turbine (trubbish)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/trubbish_idle_0.gif",
+  "w": 32,
+  "h": 32,
+  "type": "pokemon",
+  "espece": "trubbish",
+  "dex": 570,
+  "poke": null,
+  "source_dir": "base/Content/Chara/570.chara (groupe FT1 animé, 4 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/trubbish_idle_0.gif",
+    "w": 32,
+    "h": 32
+   },
+   "1": {
+    "src": "assets/pokemon/trubbish_idle_1.gif",
+    "w": 32,
+    "h": 32
+   },
+   "2": {
+    "src": "assets/pokemon/trubbish_idle_2.gif",
+    "w": 32,
+    "h": 32
+   },
+   "3": {
+    "src": "assets/pokemon/trubbish_idle_3.gif",
+    "w": 32,
+    "h": 32
+   },
+   "4": {
+    "src": "assets/pokemon/trubbish_idle_4.gif",
+    "w": 32,
+    "h": 32
+   },
+   "5": {
+    "src": "assets/pokemon/trubbish_idle_5.gif",
+    "w": 32,
+    "h": 32
+   },
+   "6": {
+    "src": "assets/pokemon/trubbish_idle_6.gif",
+    "w": 32,
+    "h": 32
+   },
+   "7": {
+    "src": "assets/pokemon/trubbish_idle_7.gif",
+    "w": 32,
+    "h": 32
+   }
+  },
+  "pose": "assets/pokemon/trubbish.png",
+  "posew": 15,
+  "poseh": 20
  }
 ]
