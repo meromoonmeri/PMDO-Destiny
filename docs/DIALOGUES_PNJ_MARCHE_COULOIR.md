@@ -43,24 +43,25 @@ Nuit = JourneeVille % 7 + 1. Chaque nuit, ces Pokémon « passent par là » :
 La salle ne se présente jamais deux fois pareille : chaque nuit,
 3 Pokémon placés sont absents (ils reviennent les nuits suivantes),
 les visiteurs de la nuit prennent les places libres ou l'entrée sud,
-et deux paires échangent leur place en marchant à l'arrivée du joueur.
+et deux paires ont échangé leurs places pour la nuit (placement direct à l'ouverture, aucun déplacement à travers la salle).
 Les marchands (Ectoplasma, Corboss, Mimiqui) sont toujours là.
 
-- **Nuit 1** — absents : Cornebre, Miaouss, armaldo. Visiteurs : Miasmax (`garbodor`) en (251,185) — Cornebre; Turbine (`trubbish`) en (371,226) — Miaouss; Baudrive (`drifloon`) en (264,376) — entrée sud. Échanges : Spiritomb ↔ Tenefix; Lugulabre ↔ Farfuret. Promeneur : Gloupti.
-- **Nuit 2** — absents : spiritomb, Farfuret, chandelure. Visiteurs : Spectrum (`haunter`) en (74,212) — spiritomb; Feuforêve (`misdreavus`) en (259,232) — Farfuret; Nosferalto (`golbat`) en (264,376) — entrée sud. Échanges : Miaouss ↔ Moufflair; Ékans ↔ Nosferapti. Promeneur : Branette.
-- **Nuit 3** — absents : Cradopaud, Tenefix, duskull. Visiteurs : Charmina (`medicham`) en (285,202) — Cradopaud; Funécire (`litwick`) en (408,259) — Tenefix; Drapion (`drapion`) en (264,376) — entrée sud; Nostenfer (`crobat`) en (408,376) — entrée sud. Échanges : Branette ↔ Ékans; Cornebre ↔ Lugulabre. Promeneur : Moufflair.
-- **Nuit 4** — absents : Scorvol, armaldo, koffing. Visiteurs : Mélancolux (`lampent`) en (439,215) — Scorvol; Branette (`banette`) en (558,252) — armaldo; Arbok (`arbok`) en (264,376) — entrée sud. Échanges : Lugulabre ↔ Roublenard; Cradopaud ↔ Fantominus. Promeneur : Fantominus.
-- **Nuit 5** — absents : banette, chandelure, Cornebre. Visiteurs : Lugulabre (`chandelure`) en (536,255) — banette; Armaldo (`armaldo`) en (228,264) — chandelure; Noctunoir (`dusknoir`) en (264,376) — entrée sud. Échanges : Ékans ↔ Cradopaud; Farfuret ↔ Spiritomb. Promeneur : Gloupti.
-- **Nuit 6** — absents : zubat, duskull, spiritomb. Visiteurs : Magirêve (`mismagius`) en (152,260) — zubat; Grodrive (`drifblim`) en (235,298) — duskull; Coatox (`toxicroak`) en (264,376) — entrée sud. Échanges : Cornebre ↔ Farfuret; Armaldo ↔ Miaouss. Promeneur : Farfuret.
-- **Nuit 7** — absents : skuntank, koffing, Cradopaud. Visiteurs : Fouinette (`furret`) en (124,255) — skuntank; Escroco (jeune) (`sandile`) en (105,253) — koffing; Tatsugiri (`tatsugiri`) en (264,376) — entrée sud. Échanges : Miaouss ↔ Armaldo; Skelénox ↔ Tenefix. Promeneur : Lugulabre.
+- **Nuit 1** — absents : litwick, Cradopaud, zubat. Visiteurs : Miasmax (`garbodor`) en (243,154) — litwick; Turbine (`trubbish`) en (285,202) — Cradopaud; Baudrive (`drifloon`) en (264,376) — entrée sud. Échanges : Roublenard ↔ Branette; Moufflair ↔ Scorvol. Promeneur : Spiritomb.
+- **Nuit 2** — absents : Roublenard, Scorvol, skuntank. Visiteurs : Spectrum (`haunter`) en (393,181) — Roublenard; Feuforêve (`misdreavus`) en (439,215) — Scorvol; Nosferalto (`golbat`) en (264,376) — entrée sud. Échanges : Cradopaud ↔ Armaldo; Charmina ↔ Tenefix. Promeneur : Farfuret.
+- **Nuit 3** — absents : Gloupti, banette, dusclops. Visiteurs : Charmina (`medicham`) en (218,217) — Gloupti; Funécire (`litwick`) en (536,255) — banette; Drapion (`drapion`) en (264,376) — entrée sud; Nostenfer (`crobat`) en (408,376) — entrée sud. Échanges : Farfuret ↔ Charmina; Ékans ↔ Moufflair. Promeneur : Armaldo.
+- **Nuit 4** — absents : Miaouss, zubat, duskull. Visiteurs : Mélancolux (`lampent`) en (371,226) — Miaouss; Branette (`banette`) en (152,260) — zubat; Arbok (`arbok`) en (264,376) — entrée sud. Échanges : Armaldo ↔ Ékans; Funécire ↔ Charmina. Promeneur : Charmina.
+- **Nuit 5** — absents : Farfuret, skuntank, ekans. Visiteurs : Lugulabre (`chandelure`) en (259,232) — Farfuret; Armaldo (`armaldo`) en (124,255) — skuntank; Noctunoir (`dusknoir`) en (264,376) — entrée sud. Échanges : Téraclope ↔ Funécire; Spiritomb ↔ Smogo. Promeneur : Fantominus.
+- **Nuit 6** — absents : Tenefix, dusclops, gastly. Visiteurs : Magirêve (`mismagius`) en (408,259) — Tenefix; Grodrive (`drifblim`) en (514,278) — dusclops; Coatox (`toxicroak`) en (264,376) — entrée sud. Échanges : Ékans ↔ Gloupti; Scorvol ↔ Roublenard. Promeneur : Gloupti.
+- **Nuit 7** — absents : armaldo, duskull, Cornebre. Visiteurs : Fouinette (`furret`) en (558,252) — armaldo; Escroco (jeune) (`sandile`) en (232,306) — duskull; Tatsugiri (`tatsugiri`) en (264,376) — entrée sud. Échanges : Funécire ↔ Scorvol; Tenefix ↔ Cradopaud. Promeneur : Farfuret.
 
 Positions des PNJ placés (disposition de l'éditeur, source du plan) :
 
 - `Ectoplasma` (gengar) en (136,136)
 - `Corboss` (honchkrow) en (328,136)
 - `koffing` (koffing) en (105,253)
-- `gastly` (gastly) en (380,294)
-- `Mimiqui` (mimikyu) en (528,128)
+- `gastly` (gastly) en (381,294)
+- `Mimiqui` (mimikyu) en (527,129)
+- `litwick` (litwick) en (243,154)
 - `Cornebre` (murkrow) en (251,185)
 - `Roublenard` (thievul) en (393,181)
 - `spiritomb` (spiritomb) en (74,212)
@@ -74,9 +75,11 @@ Positions des PNJ placés (disposition de l'éditeur, source du plan) :
 - `zubat` (zubat) en (152,260)
 - `armaldo` (armaldo) en (558,252)
 - `skuntank` (skuntank) en (124,255)
-- `chandelure` (chandelure) en (228,264)
+- `chandelure` (chandelure) en (227,267)
 - `dusclops` (dusclops) en (514,278)
-- `duskull` (duskull) en (235,298)
+- `medicham` (medicham) en (489,284)
+- `duskull` (duskull) en (232,306)
+- `garbodor` (garbodor) en (356,299)
 - `ekans` (ekans) en (520,308)
 
 ## Scènes surprises — ce qu'on entend au marché
@@ -130,7 +133,7 @@ la scène n'a pas lieu.
   - **Téraclope** (`happy`) : « …Bien. Tu es doué pour sentir les regards. Utile, au marché. »
   - **Ékans** (`happy`) : « Flatteur. Continue de garder, je continue de siffler bas. »
 
-### Lugulabre ↔ Skelénox — `chandelure_duskull` (environ 231,281)
+### Lugulabre ↔ Skelénox — `chandelure_duskull` (environ 229,286)
 
 - **Version 1** (nuits impaires) :
   - **Lugulabre** (`happy`) : « Petit Skelénox, tu suis ma flamme depuis le pilier. Elle te plaît ? »
@@ -295,6 +298,55 @@ la scène n'a pas lieu.
   - **Dimoret** (`question`) : « Il était posé LE TEMPS d’un ronflement de tonneau ! »
   - **Baggaïd** (`sweating`) : « …Je passe doucement. Même les secrets ont droit au silence. »
   - **Dimoret** (`happy`) : « Voilà qui est dit. Psst… merci pour le silence, Baggaïd. »
+
+## Discussions aux tableaux — ce qu'on entend en approchant
+
+Aux deux tableaux (primes au sud-ouest, quêtes au sud-est), les
+4 Pokémon placés les plus proches discutent entre eux. Quand le
+joueur s'approche, l'un d'eux se retourne vers lui (et son
+partenaire), puis la discussion se joue pour les oreilles du
+joueur — une fois par nuit et par tableau.
+
+### Tableau sud-ouest (primes) — `table_sud_ouest`
+
+- Groupe (par proximité) : Nosferapti, Moufflair, Smogo, Spiritomb
+- Zone d'écoute : centre (141,260), rayon 115 px
+
+- **Version 1** (nuit impaire) :
+  - Nosferapti (question) : « La prime sur les égouts est passée à 300, vous avez vu ? »
+  - Moufflair (exclaim) : « 300 ? Hier elle était à 150. Quelqu'un a dû échouer… ou réussir trop fort. »
+  - Smogo (sweating) : « Moi je dis que c'est un piège. Les primes qui doublent, ça finit toujours mal. »
+  - Spiritomb (happy) : « Ou alors quelqu'un a enfin compris la valeur du travail bien fait. Moi. »
+  - Nosferapti (question) : « Toi, Spiritomb, tu l'as touchée, la prime ? »
+  - Spiritomb (happy) : « Disons que mes caisses sont plus légères de quelques marchandises… et mes poches plus lourdes. »
+  - Moufflair (exclaim) : « Chanceux. La prochaine prime qui double, je la prends avant toi. »
+- **Version 2** (nuit paire) :
+  - Nosferapti (exclaim) : « C'est écrit noir sur blanc : mille pour la relique du couloir. MILLE. »
+  - Smogo (question) : « Et c'est toujours le même qui la décroche. Faut être copain avec le tableau, on dirait. »
+  - Moufflair (sweating) : « Copain ? Il y dort, à ce tableau. Littéralement. On l'a vu ronfler devant. »
+  - Spiritomb (happy) : « 700 pour moi si je guide. 300 pour celui qui porte. Affaire conclue ? »
+  - Nosferapti (question) : « 700 ? Tu portes quoi, le couloir entier, Spiritomb ? »
+  - Spiritomb (exclaim) : « Je porte ta chance, mon ami. Sans moi, tu restes devant le tableau. »
+
+### Tableau sud-est (quêtes) — `table_sud_est`
+
+- Groupe (par proximité) : Armaldo, Branette, Téraclope, Ékans
+- Zone d'écoute : centre (576,230), rayon 115 px
+
+- **Version 1** (nuit impaire) :
+  - Armaldo (happy) : « La quête de livraisons nocturnes est libre. Trois caisses, un couloir, zéro question. »
+  - Branette (question) : « Zéro question, c'est ton genre de quête. Qu'est-ce qu'il y a DANS les caisses, Armaldo ? »
+  - Téraclope (sweating) : « Rien qu'on doit savoir. C'est ça, le règlement du marché. »
+  - Ékans (exclaim) : « Le règlement dit aussi : qui livre vite est payé double. Je pars à la tombée de la nuit. »
+  - Armaldo (happy) : « Alors on se partage ? Toi tu portes, Ékans, nous on garde les caisses. »
+  - Téraclope (question) : « Garder les caisses… et les ouvrir, pendant que j'y suis ? »
+  - Branette (happy) : « On ouvre. Enfin — on vérifie le contenu. Pour la sécurité du client. »
+- **Version 2** (nuit paire) :
+  - Armaldo (question) : « Quelqu'un a lu la nouvelle affiche ? « Ne pas nourrir les gardiens »… elle est pour qui, celle-là ? »
+  - Branette (exclaim) : « Pour nos amis du portail, évidemment. Ils ont l'air affamés, ces derniers temps. »
+  - Téraclope (sweating) : « Moi je nourris personne. Je paye, je pars, je reviens riche. C'est mon programme. »
+  - Ékans (happy) : « Programme approuvé. Et si quelqu'un demande, on n'a jamais parlé de rien du tout. »
+  - Armaldo (happy) : « Parfait. On est d'accord : rien à vendre, rien à dire, tout à oublier. »
 
 ## Lignes de contexte — ils se souviennent de toi
 

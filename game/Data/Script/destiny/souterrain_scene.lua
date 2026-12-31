@@ -16,7 +16,40 @@ function S.make(k,defs)
  local grille_appliquer,grille_est_ouverte,cinematic_defile,carte
  local tick,busy,leaving=0,false,false
  local visiteurs_nuit={}
+ local function tourner_vers_hero(cible)
+  local hero=CH('PLAYER'); if not cible or not hero then return end
+  pcall(function() GROUND:CharTurnToCharAnimated(cible,hero,8) end)
+ end
+ local function spectateur_reagit(dlg,jour)
+  if (SV.Destiny.SpectateurJour or -1)==jour then return end
+  local tp=CH('Teammate1'); if not tp then return end
+  local pool=dlg.SPECTATEUR or {}
+  if #pool==0 then return end
+  SV.Destiny.SpectateurJour=jour
+  local txt=pool[(jour%#pool)+1]
+  local ok=pcall(function() UI:SetSpeaker(tp); UI:WaitShowDialogue(txt); UI:ResetSpeaker() end)
+  if not ok then print('[Destiny] spectateur: reaction') end
+ end
  local function jouer_dialogue(a, ent, espece, repli)
+  -- Interruption : si ce PNJ discute avec un partenaire proche, il se
+  -- retourne vers le joueur (et son partenaire) avant la conversation.
+  pcall(function()
+   local dlg=require 'destiny.dialogues_pnj_data'
+   local hero=CH('PLAYER')
+   if hero and dlg.SCENES and hero.Position then
+    for _,sc in ipairs(dlg.SCENES) do
+     local autre=nil
+     if sc.a==ent then autre=sc.b elseif sc.b==ent then autre=sc.a end
+     if autre then
+      local oc=CH(autre)
+      if oc and oc.Position then
+       local dx=oc.Position.X-hero.Position.X; local dy=oc.Position.Y-hero.Position.Y
+       if dx*dx+dy*dy<=120*120 then tourner_vers_hero(oc) end
+      end
+     end
+    end
+   end
+  end)
   local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
   if ok and res and res.lignes then
    if res.emote then pcall(function() GROUND:CharSetEmote(a, res.emote, 1); GAME:WaitFrames(10) end) end
@@ -80,6 +113,40 @@ function S.make(k,defs)
    local liste=(plan and plan.visiteurs) or dlg.NUITS[dlg.NuitActuelle()] or {}
    if plan then for _,ent_abs in ipairs(plan.absents or {}) do pcall(function() GROUND:RemoveCharacter(ent_abs) end) end end
    SV.Destiny.Promeneur=(plan and plan.promeneur) or nil; SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=0
+   -- Echanges de la nuit : placement direct a l'ouverture (aucun
+   -- deplacement a travers la salle, aucun passage dans les murs).
+   if plan and plan.deplacements and #plan.deplacements>=2 then
+    local function ent_espece(e)
+     return (dlg.ENTITES[e] and dlg.ENTITES[e].espece) or (dlg.ENT_PAR_ESPECE and dlg.ENT_PAR_ESPECE[e]) or e
+    end
+    local function replacer(e, espece, x, y, dir)
+     pcall(function() GROUND:RemoveCharacter(e) end)
+     local ok2,act2=pcall(function()
+      local d=RogueEssence.Dungeon.CharData()
+      d.BaseForm=RogueEssence.Dungeon.MonsterID(espece,0,'normal',Gender.Male)
+      d.Nickname=(dlg.ENTITES[e] or dlg.ESPECES[espece] or {}).nom or e
+      d.Level=5
+      local act=GROUND:CreateCharacterFromCharData(e,RogueEssence.Dungeon.Character(d),x,y,dir or Direction.Down)
+      AI:DisableCharacterAI(act)
+      pcall(function() GROUND:CharSetAnim(act,'Idle',true) end)
+      return act
+     end)
+     if ok2 and act2 then return act2 end
+     return nil
+    end
+    for i=1,#plan.deplacements-1,2 do
+     local da,db=plan.deplacements[i],plan.deplacements[i+1]
+     local ca,cb=CH(da.ent),CH(db.ent)
+     if ca and cb then
+      local dir_a,dir_b=ca.Direction,cb.Direction
+      local oxa,oya=ca.Position.X,ca.Position.Y
+      local oxb,oyb=cb.Position.X,cb.Position.Y
+      local ea,eb=ent_espece(da.ent),ent_espece(db.ent)
+      if not replacer(da.ent,ea,da.x,da.y,dir_b) then replacer(da.ent,ea,oxa,oya,dir_a) end
+      if not replacer(db.ent,eb,db.x,db.y,dir_a) then replacer(db.ent,eb,oxb,oyb,dir_b) end
+     end
+    end
+   end
    for i,v in ipairs(liste) do
     local point=(v.x and {v.x,v.y}) or dlg.POINTS_VISITEURS[i]
     if point then
@@ -146,22 +213,8 @@ function S.make(k,defs)
   if k==2 then pcall(function()
    local dlg=require 'destiny.dialogues_pnj_data'
    local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
-   if plan then
-    for _,d in ipairs(plan.deplacements or {}) do
-     local a=CH(d.ent)
-     if a and ligne_libre(map,a.Position.X,a.Position.Y,d.x,d.y) then
-      local s=actors[d.ent]
-      if s then s.walk=true end
-      local x,y=d.x,d.y
-      local task=TASK:StartEntityTask(a,function()
-       GROUND:MoveToPosition(a,x,y,false,1)
-       if s then s.walk=false;s.next=tick+105 end
-      end)
-      if task==nil and s then s.walk=false end
-     end
-    end
-    if plan.promeneur then SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=tick end
-   end
+   -- Les échanges de la nuit sont déjà en place (Init) : aucun déplacement.
+   if plan and plan.promeneur then SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=tick end
   end) end
  end
  function m.GameLoad(map) m.Init(map);m.Enter(map) end
@@ -266,6 +319,7 @@ function S.make(k,defs)
         local s1=actors[sc.a]; local s2=actors[sc.b]
         if s1 then stop(a1,s1) end
         if s2 then stop(a2,s2) end
+        tourner_vers_hero(a2)
         local ok=pcall(function()
          local version=sc.versions[(dlg.NuitActuelle()%2)+1]
          for _,ln in ipairs(version) do
@@ -278,6 +332,46 @@ function S.make(k,defs)
         if not ok then print('[Destiny] scene PNJ: '..sc.id) end
         if s1 then s1.next=tick+105 end
         if s2 then s2.next=tick+105 end
+        spectateur_reagit(dlg,jour)
+        busy=false
+        break
+       end
+      end
+     end
+    end
+    -- Discussions aux tableaux des quetes/primes : le joueur approche et
+    -- ecoute la discussion des Pokemon sur place (une fois par nuit/tableau).
+    for _,tb in ipairs(dlg.SCENES_TABLES or {}) do
+     if not dlg.SceneDejaVue(tb.id,jour) then
+      local dx=hero.Position.X-tb.x; local dy=hero.Position.Y-tb.y
+      if dx*dx+dy*dy<=tb.rayon*tb.rayon then
+       local presents={}
+       for _,e in ipairs(tb.membres or {}) do local c=CH(e); if c then presents[#presents+1]={ent=e,char=c} end end
+       if #presents>=2 then
+        dlg.MarquerScene(tb.id,jour)
+        busy=true
+        for _,mm in ipairs(presents) do local s=actors[mm.ent]; if s then stop(mm.char,s) end end
+        local proche=presents[1]
+        for _,mm in ipairs(presents) do
+         local ddx=mm.char.Position.X-hero.Position.X; local ddy=mm.char.Position.Y-hero.Position.Y
+         local dex=proche.char.Position.X-hero.Position.X; local dey=proche.char.Position.Y-hero.Position.Y
+         if ddx*ddx+ddy*ddy<dex*dex+dey*dey then proche=mm end
+        end
+        tourner_vers_hero(proche.char)
+        local ok=pcall(function()
+         local version=tb.versions[(dlg.NuitActuelle()%2)+1]
+         for _,ln in ipairs(version) do
+          local spk=CH(ln[1])
+          if spk then
+           pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
+           UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+           GAME:WaitFrames(8)
+          end
+         end
+        end)
+        if not ok then print('[Destiny] table: '..tb.id) end
+        for _,mm in ipairs(presents) do local s=actors[mm.ent]; if s then s.next=tick+105 end end
+        spectateur_reagit(dlg,jour)
         busy=false
         break
        end
@@ -299,7 +393,11 @@ function S.make(k,defs)
         SV.Destiny.PromIdx=(idx%#pts)+1
         SV.Destiny.PromAtt=tick+180
        elseif tick>=(SV.Destiny.PromAtt or 0) then
-        pcall(function() GROUND:MoveToPosition(pa,pt[1],pt[2],false,1) end)
+        if ligne_libre(map,pa.Position.X,pa.Position.Y,pt[1],pt[2]) then
+         pcall(function() GROUND:MoveToPosition(pa,pt[1],pt[2],false,1) end)
+        else
+         SV.Destiny.PromIdx=(idx%#pts)+1; SV.Destiny.PromAtt=tick+120
+        end
        end
       end
      end

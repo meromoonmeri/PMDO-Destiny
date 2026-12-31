@@ -795,6 +795,9 @@ def generer_lua():
     nuits_txt = ", ".join(f"[{i}] = {lua_str(s)}" for i, s in enumerate(PARTENAIRE["nuits"], start=1))
     out.append(f"dialogues.PARTENAIRE = {{ nuits = {{ {nuits_txt} }}, defaut = {lua_str(PARTENAIRE['defaut'])} }}")
     out.append("")
+    out.append("dialogues.ENT_PAR_ESPECE = { " + ", ".join("[%s] = %s" % (lua_str(k), lua_str(v)) for k, v in ENT_PAR_ESPECE.items()) + " }")
+    out.append("dialogues.SPECTATEUR = { " + ", ".join(lua_str(s) for s in SPECTATEUR) + " }")
+    out.append("")
     out.append("dialogues.NUITS = {")
     for i, nuit in enumerate(NUITS, start=1):
         items = ", ".join(
@@ -839,6 +842,15 @@ def generer_lua():
     out.append("dialogues.SCENES_COULOIR = {")
     for sc in SCENES_COULOIR:
         out.append(f"  {emit_scene(sc)},")
+    out.append("}")
+    out.append("dialogues.SCENES_TABLES = {")
+    for tb in groupes_tables(placed):
+        vers = []
+        for ver in tb["versions"]:
+            lignes = ", ".join("{ %s, %s, %s }" % (lua_str(e), lua_str(em), lua_str(tx)) for e, em, tx in ver)
+            vers.append("{ " + lignes + " }")
+        memb = ", ".join(lua_str(e) for e in tb["membres"])
+        out.append("  { id = %s, membres = { %s }, x = %d, y = %d, rayon = %d, versions = { %s } }," % (lua_str(tb["id"]), memb, tb["x"], tb["y"], tb["rayon"], ", ".join(vers)))
     out.append("}")
     out.append(LUA_FONCTIONS)
     out.append(LUA_SCENE_HELPERS)
@@ -928,7 +940,7 @@ def generer_md():
     rows.append("La salle ne se présente jamais deux fois pareille : chaque nuit,")
     rows.append("3 Pokémon placés sont absents (ils reviennent les nuits suivantes),")
     rows.append("les visiteurs de la nuit prennent les places libres ou l'entrée sud,")
-    rows.append("et deux paires échangent leur place en marchant à l'arrivée du joueur.")
+    rows.append("et deux paires ont échangé leurs places pour la nuit (placement direct à l'ouverture, aucun déplacement à travers la salle).")
     rows.append("Les marchands (Ectoplasma, Corboss, Mimiqui) sont toujours là.")
     rows.append("")
     for n in range(1, 8):
@@ -969,6 +981,26 @@ def generer_md():
     rows.append("")
     for sc in SCENES_COULOIR:
         fmt_scene(sc)
+    rows.append("## Discussions aux tableaux — ce qu'on entend en approchant")
+    rows.append("")
+    rows.append("Aux deux tableaux (primes au sud-ouest, quêtes au sud-est), les")
+    rows.append("4 Pokémon placés les plus proches discutent entre eux. Quand le")
+    rows.append("joueur s'approche, l'un d'eux se retourne vers lui (et son")
+    rows.append("partenaire), puis la discussion se joue pour les oreilles du")
+    rows.append("joueur — une fois par nuit et par tableau.")
+    rows.append("")
+    for tb in groupes_tables(placed):
+        noms_m = ", ".join(nom_de(e) for e in tb["membres"])
+        rows.append(f"### Tableau {'sud-ouest (primes)' if tb['id'] == 'table_sud_ouest' else 'sud-est (quêtes)'} — `{tb['id']}`")
+        rows.append("")
+        rows.append(f"- Groupe (par proximité) : {noms_m}")
+        rows.append(f"- Zone d'écoute : centre ({tb['x']},{tb['y']}), rayon {tb['rayon']} px")
+        rows.append("")
+        for vi, ver in enumerate(tb["versions"], start=1):
+            rows.append(f"- **Version {vi}** ({"nuit impaire" if vi == 1 else "nuit paire"}) :")
+            for e, em, tx in ver:
+                rows.append(f"  - {nom_de(e)} ({em}) : « {tx} »")
+        rows.append("")
     rows.append("## Lignes de contexte — ils se souviennent de toi")
     rows.append("")
     rows.append("Jouées en priorité quand la condition est remplie (avant les variantes")
@@ -1079,6 +1111,69 @@ PARTENAIRE = {
 }
 
 PROM_POINTS = [(264, 376), (340, 340), (440, 352), (340, 384)]
+
+# ---------------------------------------------------------------- TABLEAUX
+# Discussions entendues aux tableaux des quêtes/primes : les 4 PNJ placés
+# les plus proches de chaque tableau discutent entre eux ; le joueur qui
+# s'approche écoute (une seule fois par nuit et par tableau). {0}..{3} =
+# noms des membres dans l'ordre de proximité au tableau.
+TABLEAUX = {
+    "table_sud_ouest": {"x": 141, "y": 260, "rayon": 115, "cles": "primes"},
+    "table_sud_est": {"x": 576, "y": 230, "rayon": 115, "cles": "quetes"},
+}
+TABLE_TEXTES = {
+ "primes": [
+  [[0, "question", "La prime sur les égouts est passée à 300, vous avez vu ?"],
+   [1, "exclaim", "300 ? Hier elle était à 150. Quelqu'un a dû échouer… ou réussir trop fort."],
+   [2, "sweating", "Moi je dis que c'est un piège. Les primes qui doublent, ça finit toujours mal."],
+   [3, "happy", "Ou alors quelqu'un a enfin compris la valeur du travail bien fait. Moi."],
+   [0, "question", "Toi, {3}, tu l'as touchée, la prime ?"],
+   [3, "happy", "Disons que mes caisses sont plus légères de quelques marchandises… et mes poches plus lourdes."],
+   [1, "exclaim", "Chanceux. La prochaine prime qui double, je la prends avant toi."]],
+  [[0, "exclaim", "C'est écrit noir sur blanc : mille pour la relique du couloir. MILLE."],
+   [2, "question", "Et c'est toujours le même qui la décroche. Faut être copain avec le tableau, on dirait."],
+   [1, "sweating", "Copain ? Il y dort, à ce tableau. Littéralement. On l'a vu ronfler devant."],
+   [3, "happy", "700 pour moi si je guide. 300 pour celui qui porte. Affaire conclue ?"],
+   [0, "question", "700 ? Tu portes quoi, le couloir entier, {3} ?"],
+   [3, "exclaim", "Je porte ta chance, mon ami. Sans moi, tu restes devant le tableau."]],
+ ],
+ "quetes": [
+  [[0, "happy", "La quête de livraisons nocturnes est libre. Trois caisses, un couloir, zéro question."],
+   [1, "question", "Zéro question, c'est ton genre de quête. Qu'est-ce qu'il y a DANS les caisses, {0} ?"],
+   [2, "sweating", "Rien qu'on doit savoir. C'est ça, le règlement du marché."],
+   [3, "exclaim", "Le règlement dit aussi : qui livre vite est payé double. Je pars à la tombée de la nuit."],
+   [0, "happy", "Alors on se partage ? Toi tu portes, {3}, nous on garde les caisses."],
+   [2, "question", "Garder les caisses… et les ouvrir, pendant que j'y suis ?"],
+   [1, "happy", "On ouvre. Enfin — on vérifie le contenu. Pour la sécurité du client."]],
+  [[0, "question", "Quelqu'un a lu la nouvelle affiche ? « Ne pas nourrir les gardiens »… elle est pour qui, celle-là ?"],
+   [1, "exclaim", "Pour nos amis du portail, évidemment. Ils ont l'air affamés, ces derniers temps."],
+   [2, "sweating", "Moi je nourris personne. Je paye, je pars, je reviens riche. C'est mon programme."],
+   [3, "happy", "Programme approuvé. Et si quelqu'un demande, on n'a jamais parlé de rien du tout."],
+   [0, "happy", "Parfait. On est d'accord : rien à vendre, rien à dire, tout à oublier."]],
+ ],
+}
+SPECTATEUR = [
+ "Ils parlaient de nous, tu crois ? …Je préfère croire qu'ils parlaient de primes.",
+ "On dirait qu'on a interrompu quelque chose d'important. Leurs disputes valent de l'or, ici.",
+ "Je fais semblant de ne rien remarquer. C'est la politesse du marché noir. Ici.",
+]
+
+def groupes_tables(placed):
+    """4 PNJ placés les plus proches de chaque tableau (ordre = proximité)."""
+    out = []
+    for tid, tb in TABLEAUX.items():
+        tries = sorted(placed, key=lambda p: (p["x"] - tb["x"]) ** 2 + (p["y"] - tb["y"]) ** 2)
+        membres = [p["ent"] for p in tries[:4]]
+        noms = [_nom_aff(e) for e in membres]
+        versions = []
+        for ver in TABLE_TEXTES[tb["cles"]]:
+            vv = []
+            for idx, em, tx in ver:
+                vv.append((membres[idx], em, tx.format(*noms)))
+            versions.append(vv)
+        out.append({"id": tid, "membres": membres, "x": tb["x"], "y": tb["y"],
+                    "rayon": tb["rayon"], "versions": versions})
+    return out
 
 # ---------------------------------------------------------------- SCÈNES
 # Scènes surprises du Marché noir : conversations entendues entre deux PNJ
