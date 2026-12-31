@@ -74,7 +74,7 @@ Repris de Palikadude/Halcyon (`Data/Script/mission_gen.lua`) : BoardMenu
 (liste) et JobMenu (fiche), menus natifs PMDO ScriptableMenu + MenuCursor,
 aucune modification de l'UI du moteur. Positions/glyphes/couleurs identiques :
 titre + page `(1/1)`, pied `Acceptées : X/1`, ligne = glyphe papier
-(`\uE110`) / lettre fermée (`\uE10E`) / coche (`\uE10A`), titre, lieu
+(`\uE10E`, fermée = disponible) / lettre ouverte (`\uE10F`, prise) / coche (`\uE10A`) ; le papier (`\uE110`) reste reserve aux news/gazettes/tracts, titre, lieu
 (nom de zone colore du moteur, etage cyan `[color=#00FFFF]B3[color]F`),
 difficulte coloree a droite (table Halcyon E #F8F8F8, D #F8C8C8, C #40F840,
 B #F8C060, A #00F8F8, S #F80000), ligne prise en rouge. Fiche

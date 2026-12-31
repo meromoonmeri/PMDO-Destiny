@@ -2,7 +2,7 @@
 -- Halcyon (Palikadude/Halcyon, Data/Script/mission_gen.lua) : BoardMenu
 -- (liste) et JobMenu ("Resume de la mission"), menus natifs PMDO
 -- ScriptableMenu + MenuCursor, textes MenuText avec balises couleur
--- [color=...], glyphes STRINGS (\uE110 papier, \uE10E lettre fermee,
+-- [color=...], glyphes STRINGS (\uE10E lettre fermee = disponible, \uE10F lettre ouverte = prise,
 -- \uE10A coche, \uE024 piece PokeDollars), noms colores du moteur
 -- (GetColoredName), positions identiques a Halcyon.
 -- Aucune modification de l'UI du moteur : tout passe par son API menu.
@@ -137,10 +137,13 @@ function interface.Ouvrir(board_id)
       local m = e.info
       local icon
       if e.pris then
+        -- Mission prise : lettre ouverte ; terminee : coche.
         icon = m.Etat == 'reussie' and STRINGS:Format("\\uE10A")
-          or STRINGS:Format("\\uE10E")
+          or STRINGS:Format("\\uE10F")
       else
-        icon = STRINGS:Format("\\uE110")
+        -- Disponible : lettre fermee. Le papier \uE110 est reserve aux
+        -- news/gazettes/tracts, jamais aux missions.
+        icon = STRINGS:Format("\\uE10E")
       end
       local titre = core.TitreCourt(m)
       local lieu = lieu_de(m)
