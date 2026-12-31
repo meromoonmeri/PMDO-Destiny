@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur couloir — portail &amp; antichambre (PMDO)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#171512; color:#f2ead9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 14px; background:#221e19; border-bottom:1px solid #3a332a; position:sticky; top:0; z-index:60; }
+  header h1 { font-size:16px; margin:0 10px 0 0; font-weight:700; }
+  .grp { display:flex; align-items:center; gap:6px; }
+  .grp .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#b8a888; }
+  button { background:#2e2820; color:#f2ead9; border:1px solid #57493a; border-radius:8px; padding:6px 11px; font-size:13px; cursor:pointer; }
+  button:hover { background:#3d3428; }
+  button.on { background:#8a5a21; border-color:#d99a3d; color:#fff; }
+  button.danger.on { background:#8a2f21; border-color:#d96a3d; }
+  .chk { display:flex; align-items:center; gap:5px; font-size:13px; cursor:pointer; }
+  .chk input { accent-color:#d99a3d; width:15px; height:15px; }
+  main { display:flex; align-items:flex-start; }
+  aside { width:308px; min-width:250px; max-width:38vw; height:calc(100vh - 53px); overflow-y:auto; padding:10px; border-right:1px solid #3a332a; background:#1d1a16; position:sticky; top:53px; }
+  #search { width:100%; padding:8px 10px; border-radius:8px; border:1px solid #57493a; background:#141210; color:#f2ead9; font-size:14px; margin-bottom:8px; }
+  #chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  #chips button { font-size:12px; padding:4px 9px; }
+  #catInfo { font-size:12px; color:#b8a888; margin:2px 0 8px; min-height:16px; }
+  #catalogue { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+  .thumb { background:#2a251f; border:1px solid #463b2e; border-radius:9px; padding:6px 4px 5px; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; text-align:center; }
+  .thumb:hover { border-color:#d99a3d; }
+  .thumb.pending { outline:2px solid #ffb347; background:#3a2d1c; }
+  .thumb img { max-width:100%; height:52px; object-fit:contain; pointer-events:none; image-rendering:pixelated; }
+  .thumb span { font-size:10px; line-height:1.15; color:#d9cdb2; max-height:24px; overflow:hidden; }
+  section#stageZone { flex:1; display:flex; flex-direction:column; align-items:center; padding:16px 12px 26px; gap:12px; overflow-x:auto; width:100%; }
+  #scene { position:relative; border-radius:10px; overflow:hidden; box-shadow:0 12px 42px rgba(0,0,0,.55); background:#000; touch-action:none; flex:none; }
+  #baseImg { position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; }
+  #portalImg { position:absolute; pointer-events:none; display:block; image-rendering:pixelated; }
+  #gridOv { position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px); }
+  #items { position:absolute; inset:0; pointer-events:none; }
+  .item { position:absolute; pointer-events:auto; cursor:grab; }
+  .item:active { cursor:grabbing; }
+  .item img { width:100%; display:block; pointer-events:none; user-select:none; -webkit-user-drag:none; image-rendering:pixelated; }
+  .item.sel { outline:2px dashed #ffd166; outline-offset:1px; }
+  #ghost { position:absolute; pointer-events:none; display:none; opacity:.75; z-index:30; }
+  #ghost img { width:100%; display:block; image-rendering:pixelated; }
+  #tint { position:absolute; inset:0; pointer-events:none; z-index:40; }
+  @keyframes lumiereSync{0%{transform:scale(1);opacity:.92}16.667%{transform:scale(1.02);opacity:.95}33.333%{transform:scale(1.05);opacity:.99}50%{transform:scale(1.07);opacity:1}66.667%{transform:scale(1.05);opacity:.99}83.333%{transform:scale(1.02);opacity:.95}100%{transform:scale(1);opacity:.92}}
+  .dirGrid { display:inline-grid; grid-template-columns:repeat(3,22px); gap:2px; vertical-align:middle; margin:0 4px; }
+  .dirGrid button { padding:2px 0; font-size:12px; line-height:1.25; }
+  .dirGrid button.on { background:#8a5a21; border-color:#d99a3d; color:#fff; }
+  .dirCenter { text-align:center; color:#8d8268; font-size:11px; align-self:center; }
+  #panel { width:min(640px,94vw); background:#221e19; border:1px solid #3a332a; border-radius:10px; padding:10px 12px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:13px; }
+  #panel .selname { font-weight:700; color:#ffd9a0; }
+  #panel input[type=range] { width:150px; accent-color:#d99a3d; }
+  #status { color:#b8a888; font-size:12px; }
+  kbd { background:#141210; border:1px solid #57493a; border-radius:4px; padding:0 5px; font-size:11px; }
+  @media (max-width:760px) { main { flex-direction:column; } aside { width:100%; max-width:none; height:auto; position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Éditeur couloir — antichambre &amp; portail (PMDO)</h1>
+  <div class="grp"><span class="lbl">Portail</span>
+    <button id="btnFerme" class="on">Fermé</button>
+    <button id="btnOuvert">Ouvert (intérieur)</button>
+  </div>
+  <div class="grp"><span class="lbl">Ambiance</span>
+    <button data-amb="jour" class="amb on">Jour</button>
+    <button data-amb="aube" class="amb">Aube</button>
+    <button data-amb="crepuscule" class="amb">Crépuscule</button>
+    <button data-amb="nuit" class="amb">Nuit</button>
+  </div>
+  <div class="grp"><span class="lbl">Zoom</span>
+    <button data-zoom="1" class="zoomBtn">×1</button>
+    <button data-zoom="2" class="zoomBtn on">×2</button>
+    <button data-zoom="3" class="zoomBtn">×3</button>
+  </div>
+  <div class="grp">
+    <label class="chk"><input type="checkbox" id="snapChk" checked> Magnétisme 8 px</label>
+    <label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>
+  </div>
+  <div class="grp">
+    <button id="btnSave">Sauvegarder (serveur)</button>
+    <button id="btnExport">Exporter JSON</button>
+    <button id="btnClear" class="danger">Tout effacer</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <input id="search" type="search" placeholder="Rechercher : brasero, torche, caisse, cristal…">
+    <div id="chips">
+      <button data-chip="tous" class="chip on">Tous</button>
+      <button data-chip="brasiers" class="chip">Brasiers &amp; flammes</button>
+      <button data-chip="lumieres" class="chip">Lumières</button>
+      <button data-chip="pnj" class="chip">Pokémon PNJ</button>
+      <button data-chip="marche" class="chip">Marché noir</button>
+      <button data-chip="guilde" class="chip">Guilde</button>
+      <button data-chip="reverie" class="chip">Reverie</button>
+      <button data-chip="dojo" class="chip">Dojo Ledian</button>
+    </div>
+    <div id="catInfo">Chargement du catalogue…</div>
+    <div id="catalogue"></div>
+  </aside>
+  <section id="stageZone">
+    <div id="scene">
+      <img id="baseImg" alt="Map PMDO du couloir sans le portail">
+      <img id="portalImg" alt="Layer portail fermé / ouvert">
+      <div id="gridOv"></div>
+      <div id="items"></div>
+      <div id="ghost"><img alt=""></div>
+      <div id="tint"></div>
+    </div>
+    <div id="panel">
+      <span class="selname" id="selName">Aucun objet sélectionné</span>
+      <label>Échelle <input id="scale" type="range" min="20" max="300" value="100"> <span id="scaleVal">100 %</span></label>
+      <span id="dirPad" title="Direction du PNJ — comme dans le mode dev" style="display:none"><span class="dirGrid"><button data-dir="5" title="Haut-gauche">↖</button><button data-dir="4" title="Haut">↑</button><button data-dir="3" title="Haut-droite">↗</button><button data-dir="6" title="Gauche">←</button><span class="dirCenter">PNJ</span><button data-dir="2" title="Droite">→</button><button data-dir="7" title="Bas-gauche">↙</button><button data-dir="0" title="Bas">↓</button><button data-dir="1" title="Bas-droite">↘</button></span></span>
+      <button id="btnFlip">Retourner</button>
+      <button id="btnDup">Dupliquer</button>
+      <button id="btnUp">Monter</button>
+      <button id="btnDown">Descendre</button>
+      <button id="btnDel">Supprimer</button>
+      <span id="status"></span>
+      <span style="color:#8d8268">Clique un objet du catalogue puis clique la map pour le placer · glisser pour déplacer (magnétisme 8 px) · <kbd>Suppr</kbd> supprime · <kbd>Échap</kbd> annule</span>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var W = 384, H = 672, GRID = 8;
+  var BASE_FILE = "assets/couloir-base/base_sans_portail_pmdo_box.png"; // base BOX (rochers doux) - portail reste NET
+  var PORTAL_LAYERS = {
+    ferme:  { src: "assets/couloir-base/portail_ferme_pmdo_net.png",  x: 144, y: 44, w: 96 },
+    ouvert: { src: "assets/couloir-base/portail_ouvert_pmdo_net.png", x: 144, y: 44, w: 96 }
+  };
+  var AMBIANCES = {
+    jour:       { label: "Jour",       filter: "none", tintBg: "transparent", tintBlend: "normal", tintOp: 0 },
+    aube:       { label: "Aube",       filter: "brightness(1.06) sepia(0.30) saturate(1.18) hue-rotate(-10deg)", tintBg: "#ff9eb5", tintBlend: "overlay", tintOp: 0.35 },
+    crepuscule: { label: "Crépuscule", filter: "brightness(0.93) sepia(0.45) saturate(1.28) hue-rotate(-18deg) contrast(1.06)", tintBg: "#ff7b33", tintBlend: "overlay", tintOp: 0.38 },
+    nuit:       { label: "Nuit",       filter: "brightness(0.60) saturate(0.75) hue-rotate(16deg) contrast(1.10)", tintBg: "#1d3260", tintBlend: "multiply", tintOp: 0.45 }
+  };
+  var CHIPS = {
+    tous: function(){ return true; },
+    brasiers: function(e){ return /brasero|torche|flamme|campfire|home_fire|fire/i.test(e.id + " " + e.name); },
+    lumieres: function(e){ return /lumiere|light|glow|ombre/i.test(e.id + " " + e.name); },
+    pnj: function(e){ return e.type === "pokemon"; },
+    marche: function(e){ return (e.section || "").indexOf("Marché noir") >= 0; },
+    guilde: function(e){ return (e.section || "").toLowerCase().indexOf("guilde") >= 0; },
+    reverie: function(e){ return (e.section || "").indexOf("Reverie") >= 0; },
+    dojo: function(e){ return /ledian|dojo/i.test(e.id + " " + (e.section || "")); }
+  };
+  var BRASERO_SKY_OFFSETS = { haut_gauche: 0, haut_droit: 2, bas_gauche: 4, bas_droit: 3 };
+  var FLAME_ANIM = {
+    brasero_haut_gauche: "brasero_haut_gauche_anime", brasero_haut_droit: "brasero_haut_droit_anime",
+    brasero_bas_gauche: "brasero_bas_gauche_anime", brasero_bas_droit: "brasero_bas_droit_anime",
+    brasero_haut_gauche_complet: "brasero_haut_gauche_complet_anime", brasero_haut_droit_complet: "brasero_haut_droit_complet_anime",
+    brasero_bas_gauche_complet: "brasero_bas_gauche_complet_anime", brasero_bas_droit_complet: "brasero_bas_droit_complet_anime",
+    ledian_dojo_anime_objet_01: "ledian_dojo_anime_objet_01_anime", ledian_dojo_anime_objet_02: "ledian_dojo_anime_objet_02_anime",
+    ledian_dojo_anime_objet_03: "ledian_dojo_anime_objet_03_anime", ledian_dojo_anime_objet_04: "ledian_dojo_anime_objet_04_anime"
+  };
+  function flameAnimId(id){ return FLAME_ANIM[id] || id; }
+  var DIR_LABELS = ["Bas", "Bas-droite", "Droite", "Haut-droite", "Haut", "Haut-gauche", "Gauche", "Bas-gauche"];
+  var scene = document.getElementById("scene");
+  var baseImg = document.getElementById("baseImg");
+  var portalImg = document.getElementById("portalImg");
+  var gridOv = document.getElementById("gridOv");
+  var itemsLayer = document.getElementById("items");
+  var ghost = document.getElementById("ghost");
+  var ghostImg = ghost.querySelector("img");
+  var tint = document.getElementById("tint");
+  var statusEl = document.getElementById("status");
+  var catalogue = [], byId = {};
+  var uid = 1;
+  var viewScale = 2, snap = true;
+  var state = { portal: "ferme", ambiance: "jour", items: [], sel: null, pending: null, chip: "tous", query: "" };
+
+  function starterItems(){
+    return [
+      { uid: uid++, id: "brasero_haut_gauche_complet_anime", x: 88, y: 160, scale: 1, flip: false },
+      { uid: uid++, id: "brasero_haut_droit_complet_anime", x: 296, y: 160, scale: 1, flip: false }
+    ];
+  }
+  function snapV(v){ return snap ? Math.round(v / GRID) * GRID : Math.round(v); }
+  function clampCenter(x, y){
+    return { x: Math.max(0, Math.min(W, x)), y: Math.max(0, Math.min(H, y)) };
+  }
+  function saveLocal(){
+    try { localStorage.setItem("couloirEditorPMDOv5", JSON.stringify({ portal: state.portal, ambiance: state.ambiance, snap: snap, viewScale: viewScale, items: state.items })); } catch(e){}
+  }
+  function loadLocal(){
+    try {
+      var raw = localStorage.getItem("couloirEditorPMDOv5");
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      state.portal = d.portal || "ferme"; state.ambiance = d.ambiance || "jour";
+      if (typeof d.snap === "boolean") snap = d.snap;
+      if (d.viewScale) viewScale = d.viewScale;
+      state.items = d.items || [];
+      state.items.forEach(function(it){
+        it.uid = uid++;
+        if (FLAME_ANIM[it.id]) it.id = FLAME_ANIM[it.id]; // placements de flammes statiques -> versions animees (brasiers + dojo)
+        it.x = Math.max(0, Math.min(W, it.x));
+        it.y = Math.max(0, Math.min(H, it.y));
+      });
+      return true;
+    } catch(e){ return false; }
+  }
+  function selItem(){ for (var i = 0; i < state.items.length; i++) if (state.items[i].uid === state.sel) return state.items[i]; return null; }
+  function status(){
+    var a = AMBIANCES[state.ambiance];
+    var s = state.items.length + " objet(s) — portail " + (state.portal === "ferme" ? "Fermé" : "Ouvert") + " — ambiance " + a.label + (snap ? " — magnétisme 8px" : "");
+    if (state.pending && byId[state.pending]) s += " · Clique la map pour placer : " + byId[state.pending].name;
+    statusEl.textContent = s;
+  }
+  function nearestSkyBrasero(lightIt){
+    var best = null, bd = Infinity, e0 = byId[lightIt.id];
+    if (!e0) return null;
+    for (var i = 0; i < state.items.length; i++) {
+      var o = state.items[i], e = byId[o.id];
+      if (!e || !/^brasero_/.test(o.id) || o.id.slice(-10) !== "_skytemple") continue;
+      var dx = (o.x) - lightIt.x, dy = (o.y) - lightIt.y, dd = dx * dx + dy * dy;
+      if (dd < bd) { bd = dd; best = o; }
+    }
+    if (!best || bd > 160 * 160) return null;
+    var m = best.id.match(/^brasero_(haut|bas)_(gauche|droit)_skytemple$/);
+    return m ? m[1] + "_" + m[2] : null;
+  }
+  function renderItems(){
+    itemsLayer.innerHTML = "";
+    state.items.forEach(function(it, idx){
+      var e = byId[it.id]; if (!e) return;
+      var de = byId[flameAnimId(it.id)] || e; // affichage : toujours la version animee de la flamme
+      var dsrc = de.src, dw = de.w, dh = de.h, dflip = !!it.flip;
+      if (de.dirs) {
+        var pd = (typeof it.pdir === "number") ? it.pdir : 0;
+        var dd = de.dirs[pd] || de.dirs[2] || de.dirs[0];
+        if (dd && de.dirs[pd] === undefined && de.anim === "sleep" && (pd === 5 || pd === 6 || pd === 7)) dflip = !dflip; // sleep : profil droit, gauche = miroir
+        if (dd) { dsrc = dd.src; dw = dd.w; dh = dd.h; }
+      }
+      var div = document.createElement("div");
+      div.className = "item" + (it.uid === state.sel ? " sel" : "");
+      div.dataset.uid = it.uid;
+      var wpx = dw * it.scale, hpx = dh * it.scale;
+      div.style.width = (wpx * viewScale) + "px";
+      div.style.left = ((it.x - wpx / 2) * viewScale) + "px";
+      div.style.top = ((it.y - hpx / 2) * viewScale) + "px";
+      div.style.zIndex = idx + 1;
+      if (e.blend) {
+        div.style.mixBlendMode = e.blend;
+        var sb = nearestSkyBrasero(it);
+        if (sb) {
+          div.style.transformOrigin = "50% 62%";
+          div.style.animation = "lumiereSync .9s linear infinite";
+          div.style.animationDelay = (-BRASERO_SKY_OFFSETS[sb] * 150) + "ms";
+        }
+      }
+      var img = document.createElement("img");
+      img.src = dsrc; img.alt = de.name; img.draggable = false;
+      if (dflip) img.style.transform = "scaleX(-1)";
+      div.appendChild(img);
+      div.addEventListener("pointerdown", onItemDown);
+      itemsLayer.appendChild(div);
+    });
+    updatePanel();
+  }
+  function updatePanel(){
+    var it = selItem();
+    var nameEl = document.getElementById("selName");
+    var slider = document.getElementById("scale");
+    var val = document.getElementById("scaleVal");
+    if (it && byId[it.id]) {
+      nameEl.textContent = byId[it.id].name + " — x" + Math.round(it.x) + ", y" + Math.round(it.y) + " (" + Math.round(it.x / GRID) + ", " + Math.round(it.y / GRID) + " cases)" + (it.flip ? " · retourné" : "");
+      slider.value = Math.round(it.scale * 100);
+      val.textContent = Math.round(it.scale * 100) + " %";
+      var pad = document.getElementById("dirPad");
+      if (byId[it.id].dirs) {
+        pad.style.display = "inline-block";
+        pad.querySelectorAll("button[data-dir]").forEach(function(b){ b.classList.toggle("on", +b.dataset.dir === (it.pdir || 0)); });
+        nameEl.textContent += " · direction : " + DIR_LABELS[it.pdir || 0];
+      } else pad.style.display = "none";
+    } else {
+      nameEl.textContent = "Aucun objet sélectionné";
+      val.textContent = "—";
+      document.getElementById("dirPad").style.display = "none";
+    }
+    status();
+  }
+  function nativePos(ev){
+    var r = scene.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) / viewScale, y: (ev.clientY - r.top) / viewScale };
+  }
+  function snappedCenter(ev, e){
+    var p = nativePos(ev);
+    return clampCenter(snapV(p.x), snapV(p.y));
+  }
+  var drag = null;
+  function onItemDown(ev){
+    var div = ev.currentTarget;
+    var it = null;
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].uid == div.dataset.uid) it = state.items[i];
+    if (!it) return;
+    state.sel = it.uid;
+    var p = nativePos(ev);
+    drag = { it: it, div: div, sx: p.x, sy: p.y, ox: it.x, oy: it.y };
+    div.setPointerCapture(ev.pointerId);
+    renderItems();
+    ev.preventDefault();
+  }
+  scene.addEventListener("pointermove", function(ev){
+    if (drag) {
+      var p = nativePos(ev);
+      var c = clampCenter(snapV(drag.ox + (p.x - drag.sx)), snapV(drag.oy + (p.y - drag.sy)));
+      drag.it.x = c.x; drag.it.y = c.y;
+      var e = byId[drag.it.id];
+      if (e) {
+        var wpx = e.w * drag.it.scale, hpx = e.h * drag.it.scale;
+        drag.div.style.left = ((drag.it.x - wpx / 2) * viewScale) + "px";
+        drag.div.style.top = ((drag.it.y - hpx / 2) * viewScale) + "px";
+      }
+      return;
+    }
+    if (state.pending && byId[state.pending]) {
+      var e2 = byId[flameAnimId(state.pending)] || byId[state.pending];
+      var c2 = snappedCenter(ev, e2);
+      var w2 = e2.w, h2 = e2.h;
+      ghost.style.display = "block";
+      ghost.style.width = (w2 * viewScale) + "px";
+      ghost.style.left = ((c2.x - w2 / 2) * viewScale) + "px";
+      ghost.style.top = ((c2.y - h2 / 2) * viewScale) + "px";
+      if (ghostImg.getAttribute("src") !== e2.src) ghostImg.src = e2.src;
+    }
+  });
+  scene.addEventListener("pointerleave", function(){
+    if (!drag) ghost.style.display = "none";
+  });
+  scene.addEventListener("pointerup", function(){
+    if (drag) { drag = null; saveLocal(); renderItems(); }
+  });
+  scene.addEventListener("click", function(ev){
+    if (!state.pending) return;
+    if (ev.target.closest && ev.target.closest(".item")) return;
+    addItem(state.pending, ev, null);
+    if (!ev.shiftKey) { state.pending = null; ghost.style.display = "none"; }
+    renderCatalogueSelection();
+    saveLocal();
+  });
+  function addItem(id, ev, scale){
+    id = flameAnimId(id); // toute flamme posee est affichee/savee en version animee
+    var e = byId[id]; if (!e) return null;
+    var c = snappedCenter(ev, e);
+    var it = { uid: uid++, id: id, x: c.x, y: c.y, scale: scale || 1, flip: false, pdir: (e.dirs && e.anim === "sleep") ? 2 : 0 };
+    state.items.push(it); state.sel = it.uid;
+    renderItems();
+    return it;
+  }
+  function norm(s){
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function renderCatalogue(){
+    var box = document.getElementById("catalogue");
+    var info = document.getElementById("catInfo");
+    var q = norm(state.query);
+    var chipFn = CHIPS[state.chip] || CHIPS.tous;
+    var list = catalogue.filter(function(e){
+      if (!chipFn(e)) return false;
+      if (!q) return true;
+      return norm(e.id + " " + e.name + " " + (e.section || "")).indexOf(q) >= 0;
+    });
+    var LIMIT = 240;
+    info.textContent = list.length > LIMIT ? (LIMIT + " affichés sur " + list.length + " — affine la recherche") : (list.length + " objet(s)");
+    box.innerHTML = "";
+    list.slice(0, LIMIT).forEach(function(e){
+      var b = document.createElement("button");
+      b.className = "thumb" + (state.pending === e.id ? " pending" : "");
+      b.title = e.name + " (" + e.w + "×" + e.h + ")";
+      var img = document.createElement("img");
+      img.src = e.src; img.alt = e.name; img.loading = "lazy";
+      img.onerror = function(){ b.style.display = "none"; };
+      var sp = document.createElement("span"); sp.textContent = e.name;
+      b.appendChild(img); b.appendChild(sp);
+      b.addEventListener("click", function(){
+        state.pending = (state.pending === e.id) ? null : e.id;
+        if (!state.pending) ghost.style.display = "none";
+        renderCatalogueSelection(); status();
+      });
+      b.addEventListener("dblclick", function(ev){
+        var fake = { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 };
+        var rect = scene.getBoundingClientRect();
+        fake.clientX = rect.left + rect.width / 2;
+        fake.clientY = rect.top + rect.height / 2 + 40 * viewScale;
+        addItem(e.id, fake, null); saveLocal();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderCatalogueSelection(){
+    var thumbs = document.querySelectorAll(".thumb");
+    thumbs.forEach(function(t){
+      var on = state.pending && t.title.indexOf(byId[state.pending] ? byId[state.pending].name : "\u0001") >= 0;
+      t.classList.toggle("pending", !!on);
+    });
+  }
+  function applyPortal(name){
+    state.portal = name;
+    var L = PORTAL_LAYERS[name];
+    portalImg.src = L.src;
+    portalImg.style.left = (L.x * viewScale) + "px";
+    portalImg.style.top = (L.y * viewScale) + "px";
+    portalImg.style.width = (L.w * viewScale) + "px";
+    portalImg.style.height = (L.w * viewScale) + "px";
+    document.getElementById("btnFerme").classList.toggle("on", name === "ferme");
+    document.getElementById("btnOuvert").classList.toggle("on", name === "ouvert");
+    saveLocal(); status();
+  }
+  function applyAmbiance(key){
+    var a = AMBIANCES[key] || AMBIANCES.jour;
+    state.ambiance = key;
+    scene.style.filter = a.filter;
+    tint.style.background = a.tintBg;
+    tint.style.mixBlendMode = a.tintBlend;
+    tint.style.opacity = a.tintOp;
+    document.querySelectorAll(".amb").forEach(function(b){ b.classList.toggle("on", b.dataset.amb === key); });
+    saveLocal(); status();
+  }
+  function applyView(){
+    scene.style.width = (W * viewScale) + "px";
+    scene.style.height = (H * viewScale) + "px";
+    gridOv.style.backgroundSize = (GRID * viewScale) + "px " + (GRID * viewScale) + "px";
+    gridOv.style.display = document.getElementById("gridChk").checked ? "block" : "none";
+    document.querySelectorAll(".zoomBtn").forEach(function(b){ b.classList.toggle("on", +b.dataset.zoom === viewScale); });
+    applyPortal(state.portal);
+    renderItems();
+  }
+  function payload(){
+    return {
+      kind: "couloir-antechambre-pmdo",
+      grid_px: GRID,
+      portal: state.portal,
+      ambiance: state.ambiance,
+      snap: snap,
+      artwork: { w: W, h: H, tiles_w: W / 24, tiles_h: H / 24 },
+      items: state.items.map(function(it, i){
+        var e = byId[it.id] || {};
+        return { id: it.id, name: e.name || it.id, src: e.src || "", x: Math.round(it.x), y: Math.round(it.y),
+                 case8_x: Math.round((it.x / GRID) * 10) / 10, case8_y: Math.round((it.y / GRID) * 10) / 10,
+                 tile_x: Math.round((it.x / 24) * 10) / 10, tile_y: Math.round((it.y / 24) * 10) / 10,
+                 width: Math.round((e.w || 0) * it.scale), height: Math.round((e.h || 0) * it.scale),
+                 scale: it.scale, flip: !!it.flip, pdir: (e.dirs ? (it.pdir || 0) : undefined), direction: (e.dirs ? DIR_LABELS[it.pdir || 0] : undefined), z: i };
+      })
+    };
+  }
+  document.getElementById("btnFerme").addEventListener("click", function(){ applyPortal("ferme"); });
+  document.getElementById("btnOuvert").addEventListener("click", function(){ applyPortal("ouvert"); });
+  document.querySelectorAll(".zoomBtn").forEach(function(b){
+    b.addEventListener("click", function(){ viewScale = +b.dataset.zoom; applyView(); saveLocal(); });
+  });
+  document.getElementById("snapChk").addEventListener("change", function(ev){ snap = ev.target.checked; saveLocal(); status(); });
+  document.getElementById("gridChk").addEventListener("change", function(){ applyView(); });
+  document.querySelectorAll(".amb").forEach(function(b){
+    b.addEventListener("click", function(){ applyAmbiance(b.dataset.amb); });
+  });
+  document.querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.chip = b.dataset.chip;
+      document.querySelectorAll(".chip").forEach(function(x){ x.classList.toggle("on", x === b); });
+      renderCatalogue();
+    });
+  });
+  document.getElementById("search").addEventListener("input", function(ev){
+    state.query = ev.target.value; renderCatalogue();
+  });
+  document.getElementById("scale").addEventListener("input", function(ev){
+    var it = selItem(); if (!it) return;
+    it.scale = Math.round(ev.target.value) / 100;
+    document.getElementById("scaleVal").textContent = ev.target.value + " %";
+    renderItems();
+  });
+  document.getElementById("scale").addEventListener("change", saveLocal);
+  document.getElementById("btnFlip").addEventListener("click", function(){ var it = selItem(); if (it) { it.flip = !it.flip; renderItems(); saveLocal(); } });
+  document.querySelectorAll("#dirPad button[data-dir]").forEach(function(b){
+    b.addEventListener("click", function(){ var it = selItem(); if (!it) return; it.pdir = +b.dataset.dir; renderItems(); saveLocal(); });
+  });
+  document.getElementById("btnDup").addEventListener("click", function(){
+    var it = selItem(); if (!it) return;
+    var c = { uid: uid++, id: it.id, x: clampCenter(snapV(it.x + GRID), snapV(it.y)).x, y: clampCenter(snapV(it.x), snapV(it.y + GRID)).y, scale: it.scale, flip: it.flip };
+    state.items.push(c); state.sel = c.uid; renderItems(); saveLocal();
+  });
+  document.getElementById("btnUp").addEventListener("click", function(){
+    var i = state.items.findIndex(function(x){ return x.uid === state.sel; });
+    if (i >= 0 && i < state.items.length - 1) { var t = state.items[i]; state.items[i] = state.items[i + 1]; state.items[i + 1] = t; renderItems(); saveLocal(); }
+  });
+  document.getElementById("btnDown").addEventListener("click", function(){
+    var i = state.items.findIndex(function(x){ return x.uid === state.sel; });
+    if (i > 0) { var t = state.items[i]; state.items[i] = state.items[i - 1]; state.items[i - 1] = t; renderItems(); saveLocal(); }
+  });
+  function delSel(){
+    var i = state.items.findIndex(function(x){ return x.uid === state.sel; });
+    if (i >= 0) { state.items.splice(i, 1); state.sel = null; renderItems(); saveLocal(); }
+  }
+  document.getElementById("btnDel").addEventListener("click", delSel);
+  document.getElementById("btnClear").addEventListener("click", function(){
+    if (confirm("Tout effacer ?")) { state.items = []; state.sel = null; renderItems(); saveLocal(); }
+  });
+  document.getElementById("btnSave").addEventListener("click", function(){
+    function telechargeRepli(msg){
+      try {
+        var blob = new Blob([JSON.stringify(payload(), null, 1)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "disposition_couloir.json"; a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+      } catch(e) {}
+      statusEl.textContent = msg;
+    }
+    fetch("/api/disposition-couloir", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) })
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(j){ statusEl.textContent = j.ok ? ("Sauvegardé serveur : " + j.count + " objet(s).") : "Erreur sauvegarde."; })
+      .catch(function(){ telechargeRepli("Serveur injoignable : la disposition a été téléchargée en JSON (disposition_couloir.json) — joins-la dans la conversation."); });
+  });
+  document.getElementById("btnExport").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(payload(), null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "disposition_couloir.json"; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  window.addEventListener("keydown", function(ev){
+    var tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" && ev.target.type !== "range") return;
+    if (ev.key === "Delete" || ev.key === "Backspace") delSel();
+    if (ev.key === "Escape") { state.pending = null; state.sel = null; ghost.style.display = "none"; renderCatalogueSelection(); renderItems(); }
+  });
+
+  var hadLocal = loadLocal();
+  if (!hadLocal) state.items = starterItems();
+  document.getElementById("snapChk").checked = snap;
+  baseImg.src = BASE_FILE;
+  [PORTAL_LAYERS.ferme.src, PORTAL_LAYERS.ouvert.src].forEach(function(s){ var p = new Image(); p.src = s; }); // precharge : bascule instantanee, aucun scintillement
+  applyAmbiance(state.ambiance || "jour");
+  applyView();
+  fetch("catalogue.json")
+    .then(function(r){ return r.json(); })
+    .then(function(cat){
+      catalogue = cat; byId = {};
+      catalogue.forEach(function(e){ byId[e.id] = e; });
+      state.items = state.items.filter(function(it){ return byId[it.id]; });
+      if (!hadLocal) state.sel = state.items.length ? state.items[0].uid : null;
+      renderCatalogue(); renderItems();
+    })
+    .catch(function(){
+      document.getElementById("catInfo").textContent = "Catalogue introuvable (serveur ?) — la map reste affichée.";
+      renderItems();
+    });
+})();
+</script>
+</body>
+</html>

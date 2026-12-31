@@ -1,0 +1,25 @@
+{
+  "version": "A",
+  "variante": "A",
+  "sujet": "Griffes d'ombre obscure ténébreuse de Mimiqui — frappe vers le sol + amas de poussière câlinerie",
+  "methode": "création de capacité Z (Patati-Patattrape/SpriteCollab PMD)",
+  "cellule": [
+    128,
+    128
+  ],
+  "directions": 8,
+  "frames": 8,
+  "durations_ticks_60fps": [
+    3,
+    3,
+    2,
+    4,
+    6,
+    8,
+    6,
+    5
+  ],
+  "pack": "AnimData.xml + trio <Anim>-Anim/Shadow/Offsets.png + planche 8 directions",
+  "etoiles": "jaune 4 branches (validées)",
+  "installation": "aucune : aperçus + packs runtime, ni catalogue ni moteur ni publication"
+}

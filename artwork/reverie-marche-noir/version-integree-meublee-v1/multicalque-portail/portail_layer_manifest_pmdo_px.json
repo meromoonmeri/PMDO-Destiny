@@ -1,0 +1,71 @@
+{
+ "kind": "couloir-antechambre-pmdo-demi-pixels-nets-8px",
+ "echantillonnage": "medoide 2x2 (pixel source reel, zero melange)",
+ "grille_px": 8,
+ "canvas": {
+  "w": 384,
+  "h": 672,
+  "tuiles": [
+   16,
+   28
+  ]
+ },
+ "base": "base_sans_portail_pmdo_px.png",
+ "anchor_seuil": {
+  "x": 192,
+  "y": 128
+ },
+ "layers": {
+  "ferme": {
+   "file": "portail_ferme_pmdo_px.png",
+   "artwork_rect": {
+    "x": 144,
+    "y": 48,
+    "w": 96,
+    "h": 88
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 4
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 44
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 84
+   }
+  },
+  "ouvert": {
+   "file": "portail_ouvert_pmdo_px.png",
+   "artwork_rect": {
+    "x": 144,
+    "y": 56,
+    "w": 96,
+    "h": 80
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 8
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 48
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 80
+   }
+  }
+ },
+ "notes": "Rectangles portail et origines alignes multiples de 8. Alpha base binarise >=128. Meme canvas/coords que le pack demi precedent."
+}

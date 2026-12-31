@@ -1,0 +1,70 @@
+{
+ "kind": "couloir-antechambre-pmdo-tex8",
+ "texel_px": 8,
+ "canvas": {
+  "w": 384,
+  "h": 672,
+  "texels_w": 48,
+  "texels_h": 84,
+  "tiles_w": 16,
+  "tiles_h": 28
+ },
+ "base": "base_sans_portail_pmdo_tex.png",
+ "anchor_seuil": {
+  "x": 192,
+  "y": 130
+ },
+ "layers": {
+  "ferme": {
+   "file": "portail_ferme_pmdo_tex.png",
+   "artwork_rect_tex": {
+    "x": 144,
+    "y": 48,
+    "w": 96,
+    "h": 88
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 4
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 44
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 86
+   }
+  },
+  "ouvert": {
+   "file": "portail_ouvert_pmdo_tex.png",
+   "artwork_rect_tex": {
+    "x": 144,
+    "y": 56,
+    "w": 96,
+    "h": 80
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 0,
+    "y": 8
+   },
+   "origin_artwork": {
+    "x": 144,
+    "y": 48
+   },
+   "anchor_in_padded": {
+    "x": 48,
+    "y": 82
+   }
+  }
+ },
+ "notes": "Chaque texel 8x8 = 1 couleur (moyenne des pixels opaques), alpha par couverture >=50%. Bords sprites alignes texel. Portail statique."
+}

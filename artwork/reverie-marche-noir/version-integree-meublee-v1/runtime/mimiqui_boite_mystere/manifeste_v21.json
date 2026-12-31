@@ -1,0 +1,30 @@
+{
+  "version": "v21 sans griffes d'ombre, étoiles façon Câlinerie plus bas sur les yeux",
+  "demande": "étoiles losange calées sur les vrais yeux du sprite frame par frame, retournement dos, disparition NINJA à toute vitesse en une frame avec image rémanente (fantôme qui s'estompe) + amas de fumée de l'ancienne version (bouffées natives en éclatement), retour de face",
+  "frames": 22,
+  "duree_ms": 2485,
+  "sequence": [
+    "face, regard neutre",
+    "les étoiles losange se dessinent sur les yeux",
+    "ÉTOILES SUR LES YEUX !",
+    "scintillement gauche",
+    "scintillement droite",
+    "ÉTOILES SUR LES YEUX ! (éclat)",
+    "il se retourne",
+    "profil, les étoiles glissent",
+    "dos 3/4, plus d'étoiles",
+    "dos au client",
+    "accroupi, prêt à partir",
+    "POUF ! parti sur le côté, comme un ninja !",
+    "l'image rémanente s'estompe dans la fumée…",
+    "l'amas façon Câlinerie, toujours personne…",
+    "la fumée se dissipe doucement…",
+    "il réapparaît de face par la droite !",
+    "il fonce vers la gauche !",
+    "il arrive de face !",
+    "atterrissage de face !",
+    "il se relève, les étoiles reviennent",
+    "ÉTOILES SUR LES YEUX, de retour !",
+    "de face, calme (il a fini)"
+  ]
+}

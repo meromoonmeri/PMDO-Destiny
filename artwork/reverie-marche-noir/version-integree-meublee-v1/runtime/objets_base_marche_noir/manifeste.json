@@ -1,0 +1,156 @@
+[
+  {
+    "id": "pmdo_objet_stump_table",
+    "name": "Stump Table (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_stump_table.png",
+    "w": 47,
+    "h": 44,
+    "col": {
+      "x": 1,
+      "y": 33,
+      "w": 46,
+      "h": 11
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_stump_table.png"
+  },
+  {
+    "id": "pmdo_objet_stump_table_indoors",
+    "name": "Stump Table Indoors (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_stump_table_indoors.png",
+    "w": 47,
+    "h": 48,
+    "col": {
+      "x": 1,
+      "y": 36,
+      "w": 46,
+      "h": 12
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_stump_table_indoors.png"
+  },
+  {
+    "id": "pmdo_objet_stump_chair",
+    "name": "Stump Chair (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_stump_chair.png",
+    "w": 14,
+    "h": 15,
+    "col": {
+      "x": 0,
+      "y": 7,
+      "w": 14,
+      "h": 8
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_stump_chair.png"
+  },
+  {
+    "id": "pmdo_objet_stump_chair_indoors",
+    "name": "Stump Chair Indoors (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_stump_chair_indoors.png",
+    "w": 14,
+    "h": 16,
+    "col": {
+      "x": 0,
+      "y": 8,
+      "w": 14,
+      "h": 8
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_stump_chair_indoors.png"
+  },
+  {
+    "id": "pmdo_objet_logs_small",
+    "name": "Logs Small (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_logs_small.png",
+    "w": 23,
+    "h": 22,
+    "col": {
+      "x": 0,
+      "y": 14,
+      "w": 23,
+      "h": 8
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_logs_small.png"
+  },
+  {
+    "id": "pmdo_objet_logs_large",
+    "name": "Logs Large (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_logs_large.png",
+    "w": 29,
+    "h": 40,
+    "col": {
+      "x": 0,
+      "y": 30,
+      "w": 29,
+      "h": 10
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_logs_large.png"
+  },
+  {
+    "id": "pmdo_objet_logs_stacked",
+    "name": "Logs Stacked (PMDO)",
+    "section": "PMDO — Objets de base",
+    "src": "assets/mobilier/pmdo-objets/pmdo_objet_logs_stacked.png",
+    "w": 48,
+    "h": 47,
+    "col": {
+      "x": 2,
+      "y": 35,
+      "w": 43,
+      "h": 12
+    },
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/objets_base_marche_noir/pmdo_objet_logs_stacked.png"
+  }
+]

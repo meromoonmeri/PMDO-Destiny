@@ -1,0 +1,30 @@
+{
+  "version": "capacite v3 (methode ancien agent)",
+  "images": 20,
+  "directions": 8,
+  "cellule": 128,
+  "phases": [
+    "gonflement sous l'ourlet",
+    "percent en boucle basse 1/4",
+    "boucle basse 2/4",
+    "boucle basse 3/4",
+    "pointe en haut 4/4",
+    "éventail qui s'ouvre 1/3",
+    "ÉVENTAIL ouvert 2/3",
+    "ÉVENTAIL grand ouvert 3/3",
+    "les griffes se joignent",
+    "première déchirure croisée",
+    "retrait",
+    "DEUXIÈME déchirure",
+    "retrait",
+    "TROISIÈME déchirure, fumée pleine",
+    "les pointes s'écartent, la fumée flotte",
+    "débouclage commence",
+    "débouclage",
+    "rentrent sous l'ourlet",
+    "presque rentrés",
+    "refermé"
+  ],
+  "dir": "/home/user/PMDO-Destiny/game/Content/Particle/Griffes_Mimikyu.dir",
+  "taille_octets": 270796
+}

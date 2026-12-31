@@ -1,0 +1,98 @@
+{
+ "kind": "couloir-antechambre-pmdo",
+ "tile_px": 24,
+ "canvas": {
+  "w": 768,
+  "h": 1344,
+  "tiles_w": 32,
+  "tiles_h": 56
+ },
+ "base": "base_sans_portail_pmdo.png",
+ "note_canvas": "Crop bas 1376->1344 (32px) : aucun contenu inventé, couloir tronqué proprement au bord bas.",
+ "anchor_seuil": {
+  "x": 384,
+  "y": 259,
+  "tuile": [
+   16.0,
+   10.791666666666666
+  ]
+ },
+ "layers": {
+  "ferme": {
+   "file": "portail_ferme_pmdo.png",
+   "artwork_rect": {
+    "x": 296,
+    "y": 104,
+    "w": 177,
+    "h": 156
+   },
+   "padded_size": {
+    "w": 192,
+    "h": 168
+   },
+   "offset_in_padded": {
+    "x": 7,
+    "y": 6
+   },
+   "origin_artwork": {
+    "x": 289,
+    "y": 98
+   },
+   "anchor_in_padded": {
+    "x": 95,
+    "y": 161
+   }
+  },
+  "ouvert": {
+   "file": "portail_ouvert_pmdo.png",
+   "artwork_rect": {
+    "x": 296,
+    "y": 114,
+    "w": 177,
+    "h": 146
+   },
+   "padded_size": {
+    "w": 192,
+    "h": 168
+   },
+   "offset_in_padded": {
+    "x": 7,
+    "y": 11
+   },
+   "origin_artwork": {
+    "x": 289,
+    "y": 103
+   },
+   "anchor_in_padded": {
+    "x": 95,
+    "y": 156
+   }
+  }
+ },
+ "largeur_ouverture_portail_px": 177,
+ "largeur_ouverture_tuiles": 7.38,
+ "sable_marchable": {
+  "y500": {
+   "px": 443,
+   "tuiles": 18.5
+  },
+  "y700": {
+   "px": 512,
+   "tuiles": 21.3
+  },
+  "y900": {
+   "px": 118,
+   "tuiles": 4.9
+  },
+  "y1100": {
+   "px": 106,
+   "tuiles": 4.4
+  },
+  "y1300": {
+   "px": 149,
+   "tuiles": 6.2
+  }
+ },
+ "statique": "Portail = objet sol statique sans animation (swap ferme/ouvert), rendu 1:1 sans rééchantillonnage.",
+ "sprite_reference": "Empreinte perso PMDO = 1 tuile (24px), visuel ~24x40px ; couloir sable >= 7 tuiles : passage confortable."
+}

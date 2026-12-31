@@ -1,0 +1,24 @@
+{
+  "nom_dot_dir": "Griffes_Tenebreuses",
+  "methode": "PMDO native .dir (méthode exacte des agents : Patati-Patattrape, Dark-Body-Press)",
+  "format_dir": "<int64 len(PNG)> + <PNG RGBA> + <int32 x,y,canaux,frames>",
+  "cellule": [
+    128,
+    128
+  ],
+  "directions": 8,
+  "frames": 8,
+  "durations_ticks_60fps": [
+    3,
+    3,
+    2,
+    4,
+    6,
+    8,
+    6,
+    5
+  ],
+  "branchement": "HitFX.Emitter.Anim.Anim.AnimIndex = 'Griffes_Tenebreuses'",
+  "design": "griffes d'ombre obscure ténébreuse (contour noir 1px) + amas de poussière granulaire (Câlinerie) + étoiles jaunes 4 branches",
+  "livraison": "apercu seul : .dir + planche + gif + fiche test-only ; aucun push, aucune installation"
+}

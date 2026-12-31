@@ -1,0 +1,74 @@
+{
+ "kind": "couloir-antechambre-pmdo-demi",
+ "echelle": "x0.5 depuis le pack PMDO 768x1344 valide",
+ "tile_px": 24,
+ "canvas": {
+  "w": 384,
+  "h": 672,
+  "tiles_w": 16,
+  "tiles_h": 28
+ },
+ "base": "base_sans_portail_pmdo_demi.png",
+ "anchor_seuil": {
+  "x": 192,
+  "y": 130,
+  "tuile": [
+   8.0,
+   5.416666666666667
+  ]
+ },
+ "layers": {
+  "ferme": {
+   "file": "portail_ferme_pmdo_demi.png",
+   "artwork_rect_demi": {
+    "x": 148,
+    "y": 52,
+    "w": 89,
+    "h": 78
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 3,
+    "y": 9
+   },
+   "origin_artwork": {
+    "x": 145,
+    "y": 43
+   },
+   "anchor_in_padded": {
+    "x": 47,
+    "y": 87
+   }
+  },
+  "ouvert": {
+   "file": "portail_ouvert_pmdo_demi.png",
+   "artwork_rect_demi": {
+    "x": 148,
+    "y": 57,
+    "w": 89,
+    "h": 73
+   },
+   "padded_size": {
+    "w": 96,
+    "h": 96
+   },
+   "offset_in_padded": {
+    "x": 3,
+    "y": 11
+   },
+   "origin_artwork": {
+    "x": 145,
+    "y": 46
+   },
+   "anchor_in_padded": {
+    "x": 47,
+    "y": 84
+   }
+  }
+ },
+ "portail_largeur_tuiles": 3.71,
+ "notes": "Resampling LANCZOS uniforme base+sprites; alpha base binarise >=128 (bords nets). Portail statique (swap ferme/ouvert)."
+}

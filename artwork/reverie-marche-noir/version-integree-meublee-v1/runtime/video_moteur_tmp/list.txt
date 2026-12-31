@@ -1,0 +1,5 @@
+file '/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/video_moteur_tmp/seg1_ectoplasma.mp4'
+file '/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/video_moteur_tmp/gap.mp4'
+file '/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/video_moteur_tmp/seg2_corboss.mp4'
+file '/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/video_moteur_tmp/gap.mp4'
+file '/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/video_moteur_tmp/seg3_mimikyu.mp4'

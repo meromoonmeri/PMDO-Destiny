@@ -1,0 +1,33 @@
+{
+  "version": "v23 entrée dans le stand façon Voltorbe (hide au seuil), deux mains ténébreuses, retour vers le client — sur la map de l'éditeur (mobilier + walls de la disposition)",
+  "demande": "Comme la v22 mais : pas de griffe centrale ; entrée dans le stand façon Voltorbe à Base Town — au seuil du noir, le sprite est progressivement caché par le rectangle d'ouverture ; vidéo composée sur la map de l'éditeur (fond jour + mobilier de la disposition + walls peints, poche noire du stand remplie).",
+  "frames": 25,
+  "duree_ms": 2855,
+  "sequence": [
+    "de face, calme",
+    "les étoiles se dessinent",
+    "il se retourne",
+    "dos au client",
+    "il rentre dans son stand",
+    "il avance vers le noir",
+    "près de l'ouverture",
+    "l'obscurité l'absorbe…",
+    "disparu dans le noir du stand",
+    "deux étoiles jaunes dans le noir",
+    "les étoiles brillent dans l'obscurité",
+    "des mains ténébreuses en sortent !",
+    "les mains s'étirent hors du stand",
+    "les mains ténébreuses bien dehors",
+    "les mains grattent, les étoiles éclatent",
+    "POUF sombre ! il ressort…",
+    "il court vers nous !",
+    "course vers le client",
+    "course, images rémanentes",
+    "il fonce vers nous",
+    "presque arrivé !",
+    "atterrissage de face !",
+    "les étoiles reviennent sur ses yeux",
+    "ÉTOILES SUR LES YEUX, de retour !",
+    "de face, calme (il a fini)"
+  ]
+}

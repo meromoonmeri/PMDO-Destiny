@@ -1,0 +1,26 @@
+{
+  "variante": "A",
+  "methode": "rendu produit + fond magenta (METHODE_MAGENTA_ET_GENERATEUR) + capacité Z SpriteCollab",
+  "etapes": [
+    "① générateur sur fond magenta",
+    "② détourage key()",
+    "③ réduction 2x2 par classe",
+    "④ alpha binaire",
+    "⑤ assemblage capacité Z"
+  ],
+  "cellule": [
+    120,
+    120
+  ],
+  "directions": 8,
+  "frames": 4,
+  "durations_ticks_60fps": [
+    6,
+    3,
+    4,
+    10
+  ],
+  "pack": "AnimData.xml + trio A-Anim/Offsets/Shadow.png + planche",
+  "etoiles": "jaune 4 branches (validées)",
+  "installation": "aucune : packs + apercus runtime"
+}

@@ -1,0 +1,33 @@
+{
+  "version": "v25 retour derrière le comptoir (pas de sortie par le comptoir), sans walls, son natif PMDO",
+  "demande": "Comme la v24 mais : au retour il reste derrière son comptoir et se replace à sa place (aucune sortie par-dessus le comptoir) ; aucun wall visible dans l'aperçu ni le MP4 ; mixage sonore natif PMDO (Shadow Sneak, Nightmare, Dark Pulse, tintements).",
+  "frames": 25,
+  "duree_ms": 2865,
+  "sequence": [
+    "de face, calme",
+    "les étoiles se dessinent",
+    "il se retourne",
+    "dos au client",
+    "il rentre dans son stand",
+    "il avance vers le noir",
+    "près de l'ouverture",
+    "il passe derrière le devant du stand",
+    "hide ! disparu dans le noir du stand",
+    "deux étoiles jaunes dans le noir",
+    "les étoiles brillent dans l'obscurité",
+    "des mains ténébreuses en sortent !",
+    "les mains s'étirent hors du stand",
+    "les mains ténébreuses bien dehors",
+    "les mains grattent, les étoiles éclatent",
+    "POUF sombre ! il ressort…",
+    "il court vers nous !",
+    "course vers le client",
+    "course, images rémanentes",
+    "il fonce vers nous",
+    "presque arrivé !",
+    "atterrissage de face !",
+    "les étoiles reviennent sur ses yeux",
+    "ÉTOILES SUR LES YEUX, de retour !",
+    "de face, calme (il a fini)"
+  ]
+}

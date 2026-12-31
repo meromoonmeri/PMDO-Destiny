@@ -1,0 +1,56 @@
+{
+  "capacite": "Griffes du Déguisement (Mimikyu) — capacité utilisable en donjon",
+  "fichiers_installes_mod": [
+    "game/Content/Particle/Griffes_Mimikyu.dir",
+    "game/Content/Particle/Griffes_Mimikyu.Dir8.png (tilesheet source, 128x128, 15 frames x 8 directions)",
+    "game/Data/Skill/griffes_deguisement.json"
+  ],
+  "format_dir": "<int64 len(PNG)> + <PNG RGBA> + <int32 x,y,canaux,frames> (méthode native des packs précédents)",
+  "branchement": "HitFX.Emitter.Anim.AnimIndex = 'Griffes_Mimikyu', FrameTime=3, AnimDir=-1 (direction du lanceur)",
+  "son": "HitFX.Sound = DUN_Shadow_Claw (banque de sons du basegame ; nom déjà référencé dans le repo)",
+  "gameplay": "Spectre, physique, puissance 70, contact, dash portée 3 (HitboxAction du modèle), 12 charges, Released=true, IndexNum=950 (à remapper si collision à l'intégration)",
+  "animation": [
+    "l'ombre gonfle sous l'ourlet",
+    "les griffes percent de l'ourlet",
+    "les griffes se matérialisent",
+    "les griffes bouclent autour de lui",
+    "griffes posées en haut, prêtes",
+    "FRAPPE gauche !",
+    "FRAPPE droite !",
+    "FRAPPE gauche, 2e rafale !",
+    "FRAPPE droite, 2e rafale !",
+    "DOUBLE FRAPPE des deux griffes !",
+    "la fumée déborde du point",
+    "DOUBLE FRAPPE encore !",
+    "les griffes tiennent, tremblantes",
+    "dématérialisation : les griffes palissent",
+    "les griffes débouclent et rentrent",
+    "les griffes rentrent sous l'ourlet",
+    "plus que l'ombre sous le déguisement"
+  ],
+  "durations_ticks_60fps": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    4,
+    3,
+    4,
+    3,
+    3,
+    3,
+    4,
+    5
+  ],
+  "reste_a_faire": [
+    "brancher la compétence dans le learnset de Mimikyu (données monstre du basegame, absentes de ce repo : ajouter griffes_deguisement au moveset de mimikyu)",
+    "test au banc en jeu PMDO Dev 0.8.12 : lancer la capacité dans les 8 directions, régler HitFX.Delay/FrameTime si la frappe désynchronise",
+    "vérifier en jeu que le son DUN_Shadow_Claw existe bien dans la banque installée"
+  ],
+  "livraison": "fichiers du mod écrits dans le repo (aucun commit/push) ; NON testé en jeu dans ce sandbox"
+}

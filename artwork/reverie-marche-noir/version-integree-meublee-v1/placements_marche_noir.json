@@ -1,0 +1,2007 @@
+{
+ "source": "Editeur Marche noir — layout PRE-CHARGE (DEFAULT_LAYOUT, positions.json Destiny 0.9.9), repli faute d'export auteur dans le depot (voir NOTE_INTEGRATION.md). Coordonnees natives coin haut-gauche, grille 8 px (x_source bruts conserves).",
+ "map": {
+  "largeur": 672,
+  "hauteur": 448,
+  "grille": 8,
+  "ambiance": "commune-aux-4 (memes placements)"
+ },
+ "items": [
+  {
+   "nom": "Stand Ectoplasma",
+   "fichier": "marche-noir/ectoplasma_stand.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 104,
+   "y": 80,
+   "largeur": 123,
+   "hauteur": 85,
+   "retourne": false,
+   "z": 1,
+   "id": "ectoplasma_stand",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/ectoplasma_stand.png",
+   "x_source_positions_json": 101,
+   "y_source_positions_json": 77,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      13,
+      18
+     ],
+     [
+      13,
+      19
+     ],
+     [
+      13,
+      20
+     ],
+     [
+      14,
+      18
+     ],
+     [
+      14,
+      19
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      15,
+      18
+     ],
+     [
+      15,
+      19
+     ],
+     [
+      15,
+      20
+     ],
+     [
+      16,
+      18
+     ],
+     [
+      16,
+      19
+     ],
+     [
+      16,
+      20
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      17,
+      19
+     ],
+     [
+      17,
+      20
+     ],
+     [
+      18,
+      18
+     ],
+     [
+      18,
+      19
+     ],
+     [
+      18,
+      20
+     ],
+     [
+      19,
+      18
+     ],
+     [
+      19,
+      19
+     ],
+     [
+      19,
+      20
+     ],
+     [
+      20,
+      18
+     ],
+     [
+      20,
+      19
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      21,
+      18
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      22,
+      18
+     ],
+     [
+      22,
+      19
+     ],
+     [
+      22,
+      20
+     ],
+     [
+      23,
+      18
+     ],
+     [
+      23,
+      19
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      24,
+      18
+     ],
+     [
+      24,
+      19
+     ],
+     [
+      24,
+      20
+     ],
+     [
+      25,
+      18
+     ],
+     [
+      25,
+      19
+     ],
+     [
+      25,
+      20
+     ],
+     [
+      26,
+      18
+     ],
+     [
+      26,
+      19
+     ],
+     [
+      26,
+      20
+     ],
+     [
+      27,
+      18
+     ],
+     [
+      27,
+      19
+     ],
+     [
+      27,
+      20
+     ],
+     [
+      28,
+      18
+     ],
+     [
+      28,
+      19
+     ],
+     [
+      28,
+      20
+     ]
+    ],
+    "x_px": [
+     104,
+     232
+    ],
+    "y_px": [
+     144,
+     168
+    ]
+   }
+  },
+  {
+   "nom": "Caisse Ectoplasma (gauche)",
+   "fichier": "marche-noir/ectoplasma_caisse_gauche.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 104,
+   "y": 152,
+   "largeur": 29,
+   "hauteur": 29,
+   "retourne": false,
+   "z": 2,
+   "id": "ectoplasma_caisse_gauche",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/ectoplasma_caisse_gauche.png",
+   "x_source_positions_json": 103,
+   "y_source_positions_json": 148,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      13,
+      19
+     ],
+     [
+      13,
+      20
+     ],
+     [
+      13,
+      21
+     ],
+     [
+      13,
+      22
+     ],
+     [
+      14,
+      19
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      14,
+      21
+     ],
+     [
+      14,
+      22
+     ],
+     [
+      15,
+      19
+     ],
+     [
+      15,
+      20
+     ],
+     [
+      15,
+      21
+     ],
+     [
+      15,
+      22
+     ],
+     [
+      16,
+      19
+     ],
+     [
+      16,
+      20
+     ],
+     [
+      16,
+      21
+     ],
+     [
+      16,
+      22
+     ]
+    ],
+    "x_px": [
+     104,
+     136
+    ],
+    "y_px": [
+     152,
+     184
+    ]
+   }
+  },
+  {
+   "nom": "Caisse Ectoplasma (droite)",
+   "fichier": "marche-noir/ectoplasma_caisse_droite.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 192,
+   "y": 144,
+   "largeur": 30,
+   "hauteur": 29,
+   "retourne": false,
+   "z": 3,
+   "id": "ectoplasma_caisse_droite",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/ectoplasma_caisse_droite.png",
+   "x_source_positions_json": 194,
+   "y_source_positions_json": 147,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      24,
+      18
+     ],
+     [
+      24,
+      19
+     ],
+     [
+      24,
+      20
+     ],
+     [
+      24,
+      21
+     ],
+     [
+      25,
+      18
+     ],
+     [
+      25,
+      19
+     ],
+     [
+      25,
+      20
+     ],
+     [
+      25,
+      21
+     ],
+     [
+      26,
+      18
+     ],
+     [
+      26,
+      19
+     ],
+     [
+      26,
+      20
+     ],
+     [
+      26,
+      21
+     ],
+     [
+      27,
+      18
+     ],
+     [
+      27,
+      19
+     ],
+     [
+      27,
+      20
+     ],
+     [
+      27,
+      21
+     ]
+    ],
+    "x_px": [
+     192,
+     224
+    ],
+    "y_px": [
+     144,
+     176
+    ]
+   }
+  },
+  {
+   "nom": "Comptoir Ectoplasma",
+   "fichier": "marche-noir/ectoplasma_comptoir.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 120,
+   "y": 160,
+   "largeur": 95,
+   "hauteur": 34,
+   "retourne": false,
+   "z": 4,
+   "id": "ectoplasma_comptoir",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/ectoplasma_comptoir.png",
+   "x_source_positions_json": 116,
+   "y_source_positions_json": 161,
+   "calque": "Premier plan (bande basse)",
+   "collision": {
+    "cellules": [
+     [
+      15,
+      20
+     ],
+     [
+      15,
+      21
+     ],
+     [
+      15,
+      22
+     ],
+     [
+      15,
+      23
+     ],
+     [
+      15,
+      24
+     ],
+     [
+      16,
+      20
+     ],
+     [
+      16,
+      21
+     ],
+     [
+      16,
+      22
+     ],
+     [
+      16,
+      23
+     ],
+     [
+      16,
+      24
+     ],
+     [
+      17,
+      20
+     ],
+     [
+      17,
+      21
+     ],
+     [
+      17,
+      22
+     ],
+     [
+      17,
+      23
+     ],
+     [
+      17,
+      24
+     ],
+     [
+      18,
+      20
+     ],
+     [
+      18,
+      21
+     ],
+     [
+      18,
+      22
+     ],
+     [
+      18,
+      23
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      19,
+      20
+     ],
+     [
+      19,
+      21
+     ],
+     [
+      19,
+      22
+     ],
+     [
+      19,
+      23
+     ],
+     [
+      19,
+      24
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      20,
+      21
+     ],
+     [
+      20,
+      22
+     ],
+     [
+      20,
+      23
+     ],
+     [
+      20,
+      24
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      21,
+      22
+     ],
+     [
+      21,
+      23
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      22,
+      20
+     ],
+     [
+      22,
+      21
+     ],
+     [
+      22,
+      22
+     ],
+     [
+      22,
+      23
+     ],
+     [
+      22,
+      24
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      23,
+      21
+     ],
+     [
+      23,
+      22
+     ],
+     [
+      23,
+      23
+     ],
+     [
+      23,
+      24
+     ],
+     [
+      24,
+      20
+     ],
+     [
+      24,
+      21
+     ],
+     [
+      24,
+      22
+     ],
+     [
+      24,
+      23
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      25,
+      20
+     ],
+     [
+      25,
+      21
+     ],
+     [
+      25,
+      22
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      26,
+      20
+     ],
+     [
+      26,
+      21
+     ],
+     [
+      26,
+      22
+     ],
+     [
+      26,
+      23
+     ],
+     [
+      26,
+      24
+     ]
+    ],
+    "x_px": [
+     120,
+     216
+    ],
+    "y_px": [
+     160,
+     200
+    ]
+   }
+  },
+  {
+   "nom": "Stand Corboss",
+   "fichier": "marche-noir/corboss_stand.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 272,
+   "y": 64,
+   "largeur": 123,
+   "hauteur": 84,
+   "retourne": false,
+   "z": 5,
+   "id": "corboss_stand",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/corboss_stand.png",
+   "x_source_positions_json": 275,
+   "y_source_positions_json": 67,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      34,
+      16
+     ],
+     [
+      34,
+      17
+     ],
+     [
+      34,
+      18
+     ],
+     [
+      35,
+      16
+     ],
+     [
+      35,
+      17
+     ],
+     [
+      35,
+      18
+     ],
+     [
+      36,
+      16
+     ],
+     [
+      36,
+      17
+     ],
+     [
+      36,
+      18
+     ],
+     [
+      37,
+      16
+     ],
+     [
+      37,
+      17
+     ],
+     [
+      37,
+      18
+     ],
+     [
+      38,
+      16
+     ],
+     [
+      38,
+      17
+     ],
+     [
+      38,
+      18
+     ],
+     [
+      39,
+      16
+     ],
+     [
+      39,
+      17
+     ],
+     [
+      39,
+      18
+     ],
+     [
+      40,
+      16
+     ],
+     [
+      40,
+      17
+     ],
+     [
+      40,
+      18
+     ],
+     [
+      41,
+      16
+     ],
+     [
+      41,
+      17
+     ],
+     [
+      41,
+      18
+     ],
+     [
+      42,
+      16
+     ],
+     [
+      42,
+      17
+     ],
+     [
+      42,
+      18
+     ],
+     [
+      43,
+      16
+     ],
+     [
+      43,
+      17
+     ],
+     [
+      43,
+      18
+     ],
+     [
+      44,
+      16
+     ],
+     [
+      44,
+      17
+     ],
+     [
+      44,
+      18
+     ],
+     [
+      45,
+      16
+     ],
+     [
+      45,
+      17
+     ],
+     [
+      45,
+      18
+     ],
+     [
+      46,
+      16
+     ],
+     [
+      46,
+      17
+     ],
+     [
+      46,
+      18
+     ],
+     [
+      47,
+      16
+     ],
+     [
+      47,
+      17
+     ],
+     [
+      47,
+      18
+     ],
+     [
+      48,
+      16
+     ],
+     [
+      48,
+      17
+     ],
+     [
+      48,
+      18
+     ],
+     [
+      49,
+      16
+     ],
+     [
+      49,
+      17
+     ],
+     [
+      49,
+      18
+     ]
+    ],
+    "x_px": [
+     272,
+     400
+    ],
+    "y_px": [
+     128,
+     152
+    ]
+   }
+  },
+  {
+   "nom": "Caisse Corboss (gauche)",
+   "fichier": "marche-noir/corboss_caisse_gauche.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 288,
+   "y": 136,
+   "largeur": 25,
+   "hauteur": 25,
+   "retourne": false,
+   "z": 6,
+   "id": "corboss_caisse_gauche",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/corboss_caisse_gauche.png",
+   "x_source_positions_json": 284,
+   "y_source_positions_json": 137,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      36,
+      17
+     ],
+     [
+      36,
+      18
+     ],
+     [
+      36,
+      19
+     ],
+     [
+      36,
+      20
+     ],
+     [
+      37,
+      17
+     ],
+     [
+      37,
+      18
+     ],
+     [
+      37,
+      19
+     ],
+     [
+      37,
+      20
+     ],
+     [
+      38,
+      17
+     ],
+     [
+      38,
+      18
+     ],
+     [
+      38,
+      19
+     ],
+     [
+      38,
+      20
+     ],
+     [
+      39,
+      17
+     ],
+     [
+      39,
+      18
+     ],
+     [
+      39,
+      19
+     ],
+     [
+      39,
+      20
+     ]
+    ],
+    "x_px": [
+     288,
+     320
+    ],
+    "y_px": [
+     136,
+     168
+    ]
+   }
+  },
+  {
+   "nom": "Caisse Corboss (droite)",
+   "fichier": "marche-noir/corboss_caisse_droite.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 368,
+   "y": 136,
+   "largeur": 25,
+   "hauteur": 27,
+   "retourne": false,
+   "z": 7,
+   "id": "corboss_caisse_droite",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/corboss_caisse_droite.png",
+   "x_source_positions_json": 364,
+   "y_source_positions_json": 137,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      46,
+      17
+     ],
+     [
+      46,
+      18
+     ],
+     [
+      46,
+      19
+     ],
+     [
+      46,
+      20
+     ],
+     [
+      47,
+      17
+     ],
+     [
+      47,
+      18
+     ],
+     [
+      47,
+      19
+     ],
+     [
+      47,
+      20
+     ],
+     [
+      48,
+      17
+     ],
+     [
+      48,
+      18
+     ],
+     [
+      48,
+      19
+     ],
+     [
+      48,
+      20
+     ],
+     [
+      49,
+      17
+     ],
+     [
+      49,
+      18
+     ],
+     [
+      49,
+      19
+     ],
+     [
+      49,
+      20
+     ]
+    ],
+    "x_px": [
+     368,
+     400
+    ],
+    "y_px": [
+     136,
+     168
+    ]
+   }
+  },
+  {
+   "nom": "Comptoir Corboss",
+   "fichier": "marche-noir/corboss_comptoir.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 296,
+   "y": 152,
+   "largeur": 86,
+   "hauteur": 35,
+   "retourne": false,
+   "z": 8,
+   "id": "corboss_comptoir",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/corboss_comptoir.png",
+   "x_source_positions_json": 293,
+   "y_source_positions_json": 149,
+   "calque": "Premier plan (bande basse)",
+   "collision": {
+    "cellules": [
+     [
+      37,
+      19
+     ],
+     [
+      37,
+      20
+     ],
+     [
+      37,
+      21
+     ],
+     [
+      37,
+      22
+     ],
+     [
+      37,
+      23
+     ],
+     [
+      38,
+      19
+     ],
+     [
+      38,
+      20
+     ],
+     [
+      38,
+      21
+     ],
+     [
+      38,
+      22
+     ],
+     [
+      38,
+      23
+     ],
+     [
+      39,
+      19
+     ],
+     [
+      39,
+      20
+     ],
+     [
+      39,
+      21
+     ],
+     [
+      39,
+      22
+     ],
+     [
+      39,
+      23
+     ],
+     [
+      40,
+      19
+     ],
+     [
+      40,
+      20
+     ],
+     [
+      40,
+      21
+     ],
+     [
+      40,
+      22
+     ],
+     [
+      40,
+      23
+     ],
+     [
+      41,
+      19
+     ],
+     [
+      41,
+      20
+     ],
+     [
+      41,
+      21
+     ],
+     [
+      41,
+      22
+     ],
+     [
+      41,
+      23
+     ],
+     [
+      42,
+      19
+     ],
+     [
+      42,
+      20
+     ],
+     [
+      42,
+      21
+     ],
+     [
+      42,
+      22
+     ],
+     [
+      42,
+      23
+     ],
+     [
+      43,
+      19
+     ],
+     [
+      43,
+      20
+     ],
+     [
+      43,
+      21
+     ],
+     [
+      43,
+      22
+     ],
+     [
+      43,
+      23
+     ],
+     [
+      44,
+      19
+     ],
+     [
+      44,
+      20
+     ],
+     [
+      44,
+      21
+     ],
+     [
+      44,
+      22
+     ],
+     [
+      44,
+      23
+     ],
+     [
+      45,
+      19
+     ],
+     [
+      45,
+      20
+     ],
+     [
+      45,
+      21
+     ],
+     [
+      45,
+      22
+     ],
+     [
+      45,
+      23
+     ],
+     [
+      46,
+      19
+     ],
+     [
+      46,
+      20
+     ],
+     [
+      46,
+      21
+     ],
+     [
+      46,
+      22
+     ],
+     [
+      46,
+      23
+     ],
+     [
+      47,
+      19
+     ],
+     [
+      47,
+      20
+     ],
+     [
+      47,
+      21
+     ],
+     [
+      47,
+      22
+     ],
+     [
+      47,
+      23
+     ]
+    ],
+    "x_px": [
+     296,
+     384
+    ],
+    "y_px": [
+     152,
+     192
+    ]
+   }
+  },
+  {
+   "nom": "Stand Mimiqui",
+   "fichier": "marche-noir/mimiqui_stand.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 464,
+   "y": 80,
+   "largeur": 123,
+   "hauteur": 86,
+   "retourne": false,
+   "z": 9,
+   "id": "mimiqui_stand",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/mimiqui_stand.png",
+   "x_source_positions_json": 460,
+   "y_source_positions_json": 76,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      58,
+      18
+     ],
+     [
+      58,
+      19
+     ],
+     [
+      58,
+      20
+     ],
+     [
+      59,
+      18
+     ],
+     [
+      59,
+      19
+     ],
+     [
+      59,
+      20
+     ],
+     [
+      60,
+      18
+     ],
+     [
+      60,
+      19
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      61,
+      18
+     ],
+     [
+      61,
+      19
+     ],
+     [
+      61,
+      20
+     ],
+     [
+      62,
+      18
+     ],
+     [
+      62,
+      19
+     ],
+     [
+      62,
+      20
+     ],
+     [
+      63,
+      18
+     ],
+     [
+      63,
+      19
+     ],
+     [
+      63,
+      20
+     ],
+     [
+      64,
+      18
+     ],
+     [
+      64,
+      19
+     ],
+     [
+      64,
+      20
+     ],
+     [
+      65,
+      18
+     ],
+     [
+      65,
+      19
+     ],
+     [
+      65,
+      20
+     ],
+     [
+      66,
+      18
+     ],
+     [
+      66,
+      19
+     ],
+     [
+      66,
+      20
+     ],
+     [
+      67,
+      18
+     ],
+     [
+      67,
+      19
+     ],
+     [
+      67,
+      20
+     ],
+     [
+      68,
+      18
+     ],
+     [
+      68,
+      19
+     ],
+     [
+      68,
+      20
+     ],
+     [
+      69,
+      18
+     ],
+     [
+      69,
+      19
+     ],
+     [
+      69,
+      20
+     ],
+     [
+      70,
+      18
+     ],
+     [
+      70,
+      19
+     ],
+     [
+      70,
+      20
+     ],
+     [
+      71,
+      18
+     ],
+     [
+      71,
+      19
+     ],
+     [
+      71,
+      20
+     ],
+     [
+      72,
+      18
+     ],
+     [
+      72,
+      19
+     ],
+     [
+      72,
+      20
+     ],
+     [
+      73,
+      18
+     ],
+     [
+      73,
+      19
+     ],
+     [
+      73,
+      20
+     ]
+    ],
+    "x_px": [
+     464,
+     592
+    ],
+    "y_px": [
+     144,
+     168
+    ]
+   }
+  },
+  {
+   "nom": "Caisse Mimiqui (gauche)",
+   "fichier": "marche-noir/mimiqui_caisse_gauche.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 464,
+   "y": 152,
+   "largeur": 29,
+   "hauteur": 28,
+   "retourne": false,
+   "z": 10,
+   "id": "mimiqui_caisse_gauche",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/mimiqui_caisse_gauche.png",
+   "x_source_positions_json": 461,
+   "y_source_positions_json": 148,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      58,
+      19
+     ],
+     [
+      58,
+      20
+     ],
+     [
+      58,
+      21
+     ],
+     [
+      58,
+      22
+     ],
+     [
+      59,
+      19
+     ],
+     [
+      59,
+      20
+     ],
+     [
+      59,
+      21
+     ],
+     [
+      59,
+      22
+     ],
+     [
+      60,
+      19
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      60,
+      21
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      61,
+      19
+     ],
+     [
+      61,
+      20
+     ],
+     [
+      61,
+      21
+     ],
+     [
+      61,
+      22
+     ]
+    ],
+    "x_px": [
+     464,
+     496
+    ],
+    "y_px": [
+     152,
+     184
+    ]
+   }
+  },
+  {
+   "nom": "Caisse Mimiqui (droite)",
+   "fichier": "marche-noir/mimiqui_caisse_droite.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 552,
+   "y": 152,
+   "largeur": 29,
+   "hauteur": 26,
+   "retourne": false,
+   "z": 11,
+   "id": "mimiqui_caisse_droite",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/mimiqui_caisse_droite.png",
+   "x_source_positions_json": 550,
+   "y_source_positions_json": 148,
+   "calque": "Sol",
+   "collision": {
+    "cellules": [
+     [
+      69,
+      19
+     ],
+     [
+      69,
+      20
+     ],
+     [
+      69,
+      21
+     ],
+     [
+      69,
+      22
+     ],
+     [
+      70,
+      19
+     ],
+     [
+      70,
+      20
+     ],
+     [
+      70,
+      21
+     ],
+     [
+      70,
+      22
+     ],
+     [
+      71,
+      19
+     ],
+     [
+      71,
+      20
+     ],
+     [
+      71,
+      21
+     ],
+     [
+      71,
+      22
+     ],
+     [
+      72,
+      19
+     ],
+     [
+      72,
+      20
+     ],
+     [
+      72,
+      21
+     ],
+     [
+      72,
+      22
+     ]
+    ],
+    "x_px": [
+     552,
+     584
+    ],
+    "y_px": [
+     152,
+     184
+    ]
+   }
+  },
+  {
+   "nom": "Comptoir Mimiqui",
+   "fichier": "marche-noir/mimiqui_comptoir.png",
+   "section": "Marché noir — PMDO Destiny 0.9.9",
+   "x": 472,
+   "y": 160,
+   "largeur": 93,
+   "hauteur": 33,
+   "retourne": false,
+   "z": 12,
+   "id": "mimiqui_comptoir",
+   "fichier_source": "artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/assets/mobilier/marche-noir/mimiqui_comptoir.png",
+   "x_source_positions_json": 474,
+   "y_source_positions_json": 161,
+   "calque": "Premier plan (bande basse)",
+   "collision": {
+    "cellules": [
+     [
+      59,
+      20
+     ],
+     [
+      59,
+      21
+     ],
+     [
+      59,
+      22
+     ],
+     [
+      59,
+      23
+     ],
+     [
+      59,
+      24
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      60,
+      21
+     ],
+     [
+      60,
+      22
+     ],
+     [
+      60,
+      23
+     ],
+     [
+      60,
+      24
+     ],
+     [
+      61,
+      20
+     ],
+     [
+      61,
+      21
+     ],
+     [
+      61,
+      22
+     ],
+     [
+      61,
+      23
+     ],
+     [
+      61,
+      24
+     ],
+     [
+      62,
+      20
+     ],
+     [
+      62,
+      21
+     ],
+     [
+      62,
+      22
+     ],
+     [
+      62,
+      23
+     ],
+     [
+      62,
+      24
+     ],
+     [
+      63,
+      20
+     ],
+     [
+      63,
+      21
+     ],
+     [
+      63,
+      22
+     ],
+     [
+      63,
+      23
+     ],
+     [
+      63,
+      24
+     ],
+     [
+      64,
+      20
+     ],
+     [
+      64,
+      21
+     ],
+     [
+      64,
+      22
+     ],
+     [
+      64,
+      23
+     ],
+     [
+      64,
+      24
+     ],
+     [
+      65,
+      20
+     ],
+     [
+      65,
+      21
+     ],
+     [
+      65,
+      22
+     ],
+     [
+      65,
+      23
+     ],
+     [
+      65,
+      24
+     ],
+     [
+      66,
+      20
+     ],
+     [
+      66,
+      21
+     ],
+     [
+      66,
+      22
+     ],
+     [
+      66,
+      23
+     ],
+     [
+      66,
+      24
+     ],
+     [
+      67,
+      20
+     ],
+     [
+      67,
+      21
+     ],
+     [
+      67,
+      22
+     ],
+     [
+      67,
+      23
+     ],
+     [
+      67,
+      24
+     ],
+     [
+      68,
+      20
+     ],
+     [
+      68,
+      21
+     ],
+     [
+      68,
+      22
+     ],
+     [
+      68,
+      23
+     ],
+     [
+      68,
+      24
+     ],
+     [
+      69,
+      20
+     ],
+     [
+      69,
+      21
+     ],
+     [
+      69,
+      22
+     ],
+     [
+      69,
+      23
+     ],
+     [
+      69,
+      24
+     ],
+     [
+      70,
+      20
+     ],
+     [
+      70,
+      21
+     ],
+     [
+      70,
+      22
+     ],
+     [
+      70,
+      23
+     ],
+     [
+      70,
+      24
+     ]
+    ],
+    "x_px": [
+     472,
+     568
+    ],
+    "y_px": [
+     160,
+     200
+    ]
+   }
+  }
+ ]
+}
