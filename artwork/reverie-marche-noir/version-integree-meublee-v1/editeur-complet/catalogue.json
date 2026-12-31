@@ -55628,5 +55628,359 @@
   "posew": 23,
   "poseh": 28,
   "source_dir": "base/Content/Chara/426.chara (groupe FT1 animé, 12 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains"
+ },
+ {
+  "id": "pokemon_medicham",
+  "name": "Charmina (medicham)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/medicham_idle_0.gif",
+  "w": 32,
+  "h": 48,
+  "type": "pokemon",
+  "espece": "medicham",
+  "dex": 308,
+  "poke": null,
+  "source_dir": "base/Content/Chara/308.chara (groupe FT1 animé, 8 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/medicham_idle_0.gif",
+    "w": 32,
+    "h": 48
+   },
+   "1": {
+    "src": "assets/pokemon/medicham_idle_1.gif",
+    "w": 32,
+    "h": 48
+   },
+   "2": {
+    "src": "assets/pokemon/medicham_idle_2.gif",
+    "w": 32,
+    "h": 48
+   },
+   "3": {
+    "src": "assets/pokemon/medicham_idle_3.gif",
+    "w": 32,
+    "h": 48
+   },
+   "4": {
+    "src": "assets/pokemon/medicham_idle_4.gif",
+    "w": 32,
+    "h": 48
+   },
+   "5": {
+    "src": "assets/pokemon/medicham_idle_5.gif",
+    "w": 32,
+    "h": 48
+   },
+   "6": {
+    "src": "assets/pokemon/medicham_idle_6.gif",
+    "w": 32,
+    "h": 48
+   },
+   "7": {
+    "src": "assets/pokemon/medicham_idle_7.gif",
+    "w": 32,
+    "h": 48
+   }
+  },
+  "pose": "assets/pokemon/medicham.png",
+  "posew": 23,
+  "poseh": 26
+ },
+ {
+  "id": "pokemon_litwick",
+  "name": "Funécire (litwick)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/litwick_idle_0.gif",
+  "w": 32,
+  "h": 32,
+  "type": "pokemon",
+  "espece": "litwick",
+  "dex": 607,
+  "poke": null,
+  "source_dir": "base/Content/Chara/607.chara (groupe FT1 animé, 4 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/litwick_idle_0.gif",
+    "w": 32,
+    "h": 32
+   },
+   "1": {
+    "src": "assets/pokemon/litwick_idle_1.gif",
+    "w": 32,
+    "h": 32
+   },
+   "2": {
+    "src": "assets/pokemon/litwick_idle_2.gif",
+    "w": 32,
+    "h": 32
+   },
+   "3": {
+    "src": "assets/pokemon/litwick_idle_3.gif",
+    "w": 32,
+    "h": 32
+   },
+   "4": {
+    "src": "assets/pokemon/litwick_idle_4.gif",
+    "w": 32,
+    "h": 32
+   },
+   "5": {
+    "src": "assets/pokemon/litwick_idle_5.gif",
+    "w": 32,
+    "h": 32
+   },
+   "6": {
+    "src": "assets/pokemon/litwick_idle_6.gif",
+    "w": 32,
+    "h": 32
+   },
+   "7": {
+    "src": "assets/pokemon/litwick_idle_7.gif",
+    "w": 32,
+    "h": 32
+   }
+  },
+  "pose": "assets/pokemon/litwick.png",
+  "posew": 14,
+  "poseh": 20
+ },
+ {
+  "id": "pokemon_lampent",
+  "name": "Mélancolux (lampent)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/lampent_idle_0.gif",
+  "w": 32,
+  "h": 40,
+  "type": "pokemon",
+  "espece": "lampent",
+  "dex": 608,
+  "poke": null,
+  "source_dir": "base/Content/Chara/608.chara (groupe FT1 animé, 8 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/lampent_idle_0.gif",
+    "w": 32,
+    "h": 40
+   },
+   "1": {
+    "src": "assets/pokemon/lampent_idle_1.gif",
+    "w": 32,
+    "h": 40
+   },
+   "2": {
+    "src": "assets/pokemon/lampent_idle_2.gif",
+    "w": 32,
+    "h": 40
+   },
+   "3": {
+    "src": "assets/pokemon/lampent_idle_3.gif",
+    "w": 32,
+    "h": 40
+   },
+   "4": {
+    "src": "assets/pokemon/lampent_idle_4.gif",
+    "w": 32,
+    "h": 40
+   },
+   "5": {
+    "src": "assets/pokemon/lampent_idle_5.gif",
+    "w": 32,
+    "h": 40
+   },
+   "6": {
+    "src": "assets/pokemon/lampent_idle_6.gif",
+    "w": 32,
+    "h": 40
+   },
+   "7": {
+    "src": "assets/pokemon/lampent_idle_7.gif",
+    "w": 32,
+    "h": 40
+   }
+  },
+  "pose": "assets/pokemon/lampent.png",
+  "posew": 23,
+  "poseh": 23
+ },
+ {
+  "id": "pokemon_chandelure",
+  "name": "Lugulabre (chandelure)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/chandelure_idle_0.gif",
+  "w": 40,
+  "h": 48,
+  "type": "pokemon",
+  "espece": "chandelure",
+  "dex": 609,
+  "poke": null,
+  "source_dir": "base/Content/Chara/609.chara (groupe FT1 animé, 8 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/chandelure_idle_0.gif",
+    "w": 40,
+    "h": 48
+   },
+   "1": {
+    "src": "assets/pokemon/chandelure_idle_1.gif",
+    "w": 40,
+    "h": 48
+   },
+   "2": {
+    "src": "assets/pokemon/chandelure_idle_2.gif",
+    "w": 40,
+    "h": 48
+   },
+   "3": {
+    "src": "assets/pokemon/chandelure_idle_3.gif",
+    "w": 40,
+    "h": 48
+   },
+   "4": {
+    "src": "assets/pokemon/chandelure_idle_4.gif",
+    "w": 40,
+    "h": 48
+   },
+   "5": {
+    "src": "assets/pokemon/chandelure_idle_5.gif",
+    "w": 40,
+    "h": 48
+   },
+   "6": {
+    "src": "assets/pokemon/chandelure_idle_6.gif",
+    "w": 40,
+    "h": 48
+   },
+   "7": {
+    "src": "assets/pokemon/chandelure_idle_7.gif",
+    "w": 40,
+    "h": 48
+   }
+  },
+  "pose": "assets/pokemon/chandelure.png",
+  "posew": 35,
+  "poseh": 29
+ },
+ {
+  "id": "pokemon_armaldo",
+  "name": "Armaldo (armaldo)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/armaldo_idle_0.gif",
+  "w": 48,
+  "h": 48,
+  "type": "pokemon",
+  "espece": "armaldo",
+  "dex": 348,
+  "poke": null,
+  "source_dir": "base/Content/Chara/348.chara (groupe FT1 animé, 14 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/armaldo_idle_0.gif",
+    "w": 48,
+    "h": 48
+   },
+   "1": {
+    "src": "assets/pokemon/armaldo_idle_1.gif",
+    "w": 48,
+    "h": 48
+   },
+   "2": {
+    "src": "assets/pokemon/armaldo_idle_2.gif",
+    "w": 48,
+    "h": 48
+   },
+   "3": {
+    "src": "assets/pokemon/armaldo_idle_3.gif",
+    "w": 48,
+    "h": 48
+   },
+   "4": {
+    "src": "assets/pokemon/armaldo_idle_4.gif",
+    "w": 48,
+    "h": 48
+   },
+   "5": {
+    "src": "assets/pokemon/armaldo_idle_5.gif",
+    "w": 48,
+    "h": 48
+   },
+   "6": {
+    "src": "assets/pokemon/armaldo_idle_6.gif",
+    "w": 48,
+    "h": 48
+   },
+   "7": {
+    "src": "assets/pokemon/armaldo_idle_7.gif",
+    "w": 48,
+    "h": 48
+   }
+  },
+  "pose": "assets/pokemon/armaldo.png",
+  "posew": 22,
+  "poseh": 24
+ },
+ {
+  "id": "pokemon_banette",
+  "name": "Branette (banette)",
+  "section": "Pokémon — PNJ du Marché noir (sprites + collision)",
+  "src": "assets/pokemon/banette_idle_0.gif",
+  "w": 32,
+  "h": 40,
+  "type": "pokemon",
+  "espece": "banette",
+  "dex": 353,
+  "poke": null,
+  "source_dir": "base/Content/Chara/353.chara (groupe FT1 animé, 6 frames/dir × 8 directions) — extrait par tools/extraire_pokemon_anime.py, variantes d'ambiance par gains",
+  "anim": "idle",
+  "dirs": {
+   "0": {
+    "src": "assets/pokemon/banette_idle_0.gif",
+    "w": 32,
+    "h": 40
+   },
+   "1": {
+    "src": "assets/pokemon/banette_idle_1.gif",
+    "w": 32,
+    "h": 40
+   },
+   "2": {
+    "src": "assets/pokemon/banette_idle_2.gif",
+    "w": 32,
+    "h": 40
+   },
+   "3": {
+    "src": "assets/pokemon/banette_idle_3.gif",
+    "w": 32,
+    "h": 40
+   },
+   "4": {
+    "src": "assets/pokemon/banette_idle_4.gif",
+    "w": 32,
+    "h": 40
+   },
+   "5": {
+    "src": "assets/pokemon/banette_idle_5.gif",
+    "w": 32,
+    "h": 40
+   },
+   "6": {
+    "src": "assets/pokemon/banette_idle_6.gif",
+    "w": 32,
+    "h": 40
+   },
+   "7": {
+    "src": "assets/pokemon/banette_idle_7.gif",
+    "w": 32,
+    "h": 40
+   }
+  },
+  "pose": "assets/pokemon/banette.png",
+  "posew": 18,
+  "poseh": 17
  }
 ]
