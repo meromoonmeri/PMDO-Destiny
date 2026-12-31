@@ -37,7 +37,7 @@ Exclues à dessein : `reverie_marche_noir*` (éditeur 8124),
 
 - **Fond** : la vignette 512 px de la map (`/thumbs/<stem>.png`, dossier
   `tools/editeur_maps_destiny/thumbs`). Les coordonnées internes sont les
-  **pixels natifs** de la map (grille × 16 px) ; l’affichage convertit.
+  **pixels natifs** de la map (grille × 8 px, cellule PMDO) ; l’affichage convertit.
   Si un rendu pleine résolution est déposé dans `renders/<stem>.png`
   (à côté du serveur), il est utilisé automatiquement à la place.
 - **Placer** : clique une pièce du catalogue pour l’armer (fantôme qui

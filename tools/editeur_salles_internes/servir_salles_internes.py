@@ -8,7 +8,7 @@ synchronisées dans tools/editeur_maps_destiny/maps_kingambit.json
 
 - GET  /                       : l'éditeur (index.html)
 - GET  /api/salles             : les salles internes + métadonnées (grille,
-                                 natives px = grille x 16, calques, entités)
+                                 natives px = grille x 8 (cellule PMDO de 8 px), calques, entités)
 - GET  /api/catalogue          : le catalogue du Marché noir (4580 pièces, dont les 135 ombres de l'immobilier guilde Destiny),
                                  servi avec les src réécrits vers
                                  /assets-editeur/... (même stock d'images,
@@ -90,7 +90,7 @@ def _salles():
             "asset_name": m.get("asset_name"),
             "taille_octets": m.get("taille_octets"),
             "grille": {"x": gx, "y": gy} if gx and gy else None,
-            "native": {"largeur": gx * 16, "hauteur": gy * 16} if gx and gy else None,
+            "native": {"largeur": gx * 8, "hauteur": gy * 8} if gx and gy else None,
             "layers": m.get("layers") or [],
             "nb_mapchars": m.get("nb_mapchars") or 0,
             "nb_groundobjects": m.get("nb_groundobjects") or 0,

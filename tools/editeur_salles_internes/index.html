@@ -150,7 +150,7 @@
 </main>
 
 <footer>
-  Coordonnées exportées en pixels natifs de la map (grille × 16 px) : <code>x/y</code> = coin haut-gauche,
+  Coordonnées exportées en pixels natifs de la map (grille × 8 px (cellule PMDO)) : <code>x/y</code> = coin haut-gauche,
   <code>centre_x/centre_y</code>, <code>case_x/case_y</code> en cases de la grille, <code>collision</code> monde (auto ou libre),
   <code>layer</code> forcé le cas échéant. Les murs peints sont exportés en <code>murs_peints</code> (cellules de 8 px, « cx,cy »)
   et fusionnés en rectangles dans <code>collisions_libres</code>. Le serveur écrit <code>plans/&lt;stem&gt;.json</code> et
@@ -161,7 +161,7 @@
 <script>
 "use strict";
 var GRID = 8;                 // magnétisme / peinture des murs, comme le Marché noir
-var TILE = 16;                // 1 case de grille = 16 px natifs
+var TILE = 8;                 // 1 case de grille = 8 px natifs (echelle PMDO)
 var DIR_LABELS = ["Bas","Bas-droite","Droite","Haut-droite","Haut","Haut-gauche","Gauche","Bas-gauche"];
 var LAYERS = ["sol","objet","premier_plan"];
 var LS_PREFIX = "sallesInternesEditorV1:";
