@@ -925,6 +925,13 @@ function S.make(k,defs)
   busy=true
   local ok,err=pcall(function() require('destiny.missions_reverie').OuvrirTableau() end)
   if not ok then print('[Destiny] Tableau de Reverie : '..tostring(err)) end
+  pcall(function()
+   local core=require('destiny.missions_quotidiennes')
+   if core.demande_remise=='reverie' then
+    core.demande_remise=nil
+    UI:WaitShowDialogue('La remise des missions officielles se fait au comptoir de la salle des missions de la guilde, devant les deux tableaux.')
+   end
+  end)
   busy=false
  end
  return m

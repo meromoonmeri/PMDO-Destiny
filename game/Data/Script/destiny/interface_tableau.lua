@@ -16,6 +16,7 @@ local DIFF_COL = {
 local STAIR = {lost_wood = 'B', grotte_cascade = 'B'}
 local TITRE_FENETRE = {
   reverie = 'Tableau de la guilde', marche_noir = 'Tableau des primes',
+  primes_guilde = 'Tableau des primes',
 }
 
 local function els(menu)
@@ -57,6 +58,8 @@ local function objectif_de(m)
     return 'Secourir ' .. nom_espece(m.Cible, m.NomCible) .. '.'
   elseif t == 'capture' then
     return 'Capturer ' .. nom_espece(m.Cible, m.NomCible) .. '.'
+  elseif t == 'arrestation' then
+    return 'Arrêter ' .. nom_espece(m.Cible, m.NomCible) .. '.'
   elseif t == 'prime' or t == 'prime_noire' then
     return 'Arrêter ' .. nom_espece(m.Cible, m.NomCible) .. '.'
   elseif t == 'exploration' then
@@ -192,6 +195,16 @@ function interface.Ouvrir(board_id)
             core.Accepter(board_id, entree.slot)
             fermer_fiche()
           elseif m.Etat == 'reussie' then
+            if tab.remise == 'guilde' then
+              -- Remise officielle : au comptoir de la guilde (cinematique
+              -- client + sauve), jamais payee ici en un clic.
+              core.demande_remise = board_id
+              _MENU:RemoveMenu() -- fiche
+              fiche = nil
+              board_ouvert = false
+              _MENU:RemoveMenu() -- panneau
+              return
+            end
             local reclame = core.Reclamer(board_id)
             _MENU:RemoveMenu() -- ferme la fiche
             fiche = nil

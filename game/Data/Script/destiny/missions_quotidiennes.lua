@@ -120,12 +120,16 @@ function M.ProchainRang()
   return RANGS[idx + 1]
 end
 
+-- Pose par l'interface quand une mission officielle reussie doit etre
+-- remise au comptoir de la guilde (cinematique), jamais payee au tableau.
+M.demande_remise = nil
+
 -- ------------------------------------------------------------ tableaux
 M.TABLEAUX = {
   reverie = {
     id = 'reverie', cle = 'Reverie',
     titre = 'Tableau officiel de Reverie',
-    monnaie = 'poke', points = true, graine = 101,
+    monnaie = 'poke', points = true, graine = 101, remise = 'guilde',
     types = {'sauvetage', 'livraison', 'prime', 'exploration', 'speciale'},
   },
   marche_noir = {
@@ -134,6 +138,12 @@ M.TABLEAUX = {
     monnaie = 'bt', points = false, graine = 707,
     types = {'capture', 'vol', 'prime_noire', 'contrat'},
   },
+  primes_guilde = {
+    id = 'primes_guilde', cle = 'PrimesGuilde',
+    titre = 'Tableau des primes',
+    monnaie = 'poke', points = true, graine = 555, remise = 'guilde',
+    types = {'prime', 'arrestation'},
+  },
 }
 
 local TITRES = {
@@ -141,6 +151,7 @@ local TITRES = {
   exploration = 'Exploration', speciale = 'Mission speciale',
   capture = 'Capture', vol = 'Vol recuperation',
   prime_noire = 'Prime noire', contrat = 'Contrat anonyme',
+  arrestation = 'Arrestation',
 }
 M.Titres = TITRES
 
@@ -158,6 +169,7 @@ local function offre(jour, tab, slot)
   -- Le 3e emplacement met en valeur la mission du jour : donjon ou prime.
   if slot == 2 then
     if tab.id == 'reverie' then typ = (b % 2 == 0) and 'exploration' or 'prime'
+    elseif tab.id == 'primes_guilde' then typ = (b % 2 == 0) and 'arrestation' or 'prime'
     else typ = (b % 2 == 0) and 'prime_noire' or 'contrat' end
   end
   local lettre = LETTRES[(b % 3) + slot + 1]
@@ -183,6 +195,11 @@ local function offre(jour, tab, slot)
     o.Client = cl
     o.Poke = 120 + idx * 50 + (a % 80)
     o.BT = math.floor(7 * (1 + idx * 0.4) + 0.5)
+  elseif typ == 'arrestation' then
+    local c = prendre(ESPECES, a * 13 + 7)
+    o.Cible, o.NomCible = c.id, c.nom
+    o.SeuilExp = 1500
+    o.Poke = 900 + idx * 150 + (a % 120)
   elseif typ == 'prime' or typ == 'prime_noire' then
     local c = prendre(ESPECES, a * 7 + 3)
     o.Cible, o.NomCible = c.id, c.nom
@@ -209,6 +226,7 @@ local function offre(jour, tab, slot)
     if typ == 'contrat' then o.Piege = ((jour + slot) % 2 == 0) end
   end
   if o.Client == nil then o.Client = CLIENTS[(a + b) % #CLIENTS + 1] end
+  o.ClientEspece = prendre(ESPECES, b * 11 + 5).id
   -- Bonus objet, Reverie seulement, deterministe (environ 1 fois sur 3).
   if tab.id == 'reverie' and a % 3 == 0 then
     local bonus = prendre(OBJETS, a * 5 + 1)
@@ -397,7 +415,7 @@ function M.Verifier(board_id)
     ok = a_gagne_equipe(m, m.Cible)
   elseif t == 'vol' or t == 'livraison' then
     ok = a_gagne_sac(m, m.Cible)
-  elseif t == 'prime' or t == 'prime_noire' then
+  elseif t == 'prime' or t == 'prime_noire' or t == 'arrestation' then
     ok = preuve_prime(m)
   elseif t == 'exploration' then
     ok = preuve_exploration(m)
@@ -481,6 +499,10 @@ function M.Lignes(m)
     return 'Mission : livraison', 'Objectif : retrouver un ' .. m.NomCible ..
       ' pour ' .. (m.Client or 'un client'),
       'Preuve : l\'objet en poche, rapporte au tableau'
+  elseif t == 'arrestation' then
+    return 'Mission : arrestation', 'Objectif : arreter un ' .. m.NomCible ..
+      ' en donjon (' .. m.NomDonjon .. ')',
+      'Preuve : compteur de combat au maximum, ou cible recrutee'
   elseif t == 'prime' or t == 'prime_noire' then
     return 'Mission : prime', 'Objectif : vaincre un ' .. m.NomCible ..
       ' en donjon (' .. m.NomDonjon .. ')',
@@ -510,6 +532,8 @@ function M.TitreCourt(m)
   elseif t == 'capture' then return 'Capturer un ' .. m.NomCible .. '.'
   elseif t == 'livraison' then return 'Rapporter : ' .. m.NomCible .. '.'
   elseif t == 'vol' then return 'Derober : ' .. m.NomCible .. '.'
+  elseif t == 'arrestation' then
+    return 'Arrêter un ' .. m.NomCible .. ' !'
   elseif t == 'prime' or t == 'prime_noire' then
     return 'Vaincre un ' .. m.NomCible .. ' !'
   elseif t == 'exploration' then
@@ -529,6 +553,9 @@ function M.Resume(m)
   elseif t == 'sauvetage' then
     return {"Un " .. m.NomCible .. " est perdu en donjon...",
       "Il faut le retrouver, vite !"}
+  elseif t == 'arrestation' then
+    return {"Cet individu est recherché par la guilde...",
+      "Vif de préférence."}
   elseif t == 'prime' or t == 'prime_noire' then
     return {"Ce " .. m.NomCible .. " terrorise le donjon...",
       "Qui s'en charge ?"}
