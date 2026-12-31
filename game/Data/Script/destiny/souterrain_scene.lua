@@ -64,7 +64,7 @@ function S.make(k,defs)
    local dlg=require 'destiny.dialogues_pnj_data'
    local data=require 'destiny.marche_pnj_data'
    for _,p in ipairs(data) do
-    if m[p.ent..'_Action']==nil and dlg.ENTITES[p.ent]~=nil then
+    if m[p.ent..'_Action']==nil and (dlg.ENTITES[p.ent]~=nil or dlg.ESPECES[p.ent]~=nil) then
      local ent_nom=p.ent
      m[ent_nom..'_Action']=function(a,hero)
       if busy or leaving then return end
@@ -76,9 +76,11 @@ function S.make(k,defs)
      end
     end
    end
-   local liste=dlg.NUITS[dlg.NuitActuelle()] or {}
+   local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
+   local liste=(plan and plan.visiteurs) or dlg.NUITS[dlg.NuitActuelle()] or {}
+   if plan then for _,ent_abs in ipairs(plan.absents or {}) do pcall(function() GROUND:RemoveCharacter(ent_abs) end) end end
    for i,v in ipairs(liste) do
-    local point=dlg.POINTS_VISITEURS[i]
+    local point=(v.x and {v.x,v.y}) or dlg.POINTS_VISITEURS[i]
     if point then
      local nom='VisiteurNuit'..tostring(i)
      local ok,a=pcall(function()
@@ -140,6 +142,25 @@ function S.make(k,defs)
  function m.Enter(map)
   if k==2 and cinematic_marche(map) then return end
   GAME:FadeIn(20)
+  if k==2 then pcall(function()
+   local dlg=require 'destiny.dialogues_pnj_data'
+   local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
+   if plan then
+    for _,d in ipairs(plan.deplacements or {}) do
+     local a=CH(d.ent)
+     if a and ligne_libre(map,a.Position.X,a.Position.Y,d.x,d.y) then
+      local s=actors[d.ent]
+      if s then s.walk=true end
+      local x,y=d.x,d.y
+      local task=TASK:StartEntityTask(a,function()
+       GROUND:MoveToPosition(a,x,y,false,1)
+       if s then s.walk=false;s.next=tick+105 end
+      end)
+      if task==nil and s then s.walk=false end
+     end
+    end
+   end
+  end) end
  end
  function m.GameLoad(map) m.Init(map);m.Enter(map) end
  function m.GameSave(map) end
@@ -227,6 +248,42 @@ function S.make(k,defs)
     end
    end
   end
+  if k==2 and tick%15==0 then pcall(function()
+   local hero=CH('PLAYER')
+   if hero then
+    local dlg=require 'destiny.dialogues_pnj_data'
+    local jour=dlg.Journee()
+    for _,sc in ipairs(dlg.SCENES or {}) do
+     if not dlg.SceneDejaVue(sc.id,jour) then
+      local dx=hero.Position.X-sc.x; local dy=hero.Position.Y-sc.y
+      if dx*dx+dy*dy<=sc.rayon*sc.rayon then
+       local a1=CH(sc.a); local a2=CH(sc.b)
+       if a1 and a2 then
+        dlg.MarquerScene(sc.id,jour)
+        busy=true
+        local s1=actors[sc.a]; local s2=actors[sc.b]
+        if s1 then stop(a1,s1) end
+        if s2 then stop(a2,s2) end
+        local ok=pcall(function()
+         local version=sc.versions[(dlg.NuitActuelle()%2)+1]
+         for _,ln in ipairs(version) do
+          local spk=ln[1]=='a' and a1 or a2
+          pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
+          UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+          GAME:WaitFrames(8)
+         end
+        end)
+        if not ok then print('[Destiny] scene PNJ: '..sc.id) end
+        if s1 then s1.next=tick+105 end
+        if s2 then s2.next=tick+105 end
+        busy=false
+        break
+       end
+      end
+     end
+    end
+   end
+  end) end
  end
  local function dire_marche(locuteur, hero, emotion, texte)
   if locuteur == nil or texte == nil then return end

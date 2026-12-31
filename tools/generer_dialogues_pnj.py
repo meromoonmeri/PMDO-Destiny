@@ -657,7 +657,6 @@ function dialogues.Choisir(ent, espece)
   return res
 end
 
-return dialogues
 '''
 
 def generer_lua():
@@ -693,7 +692,38 @@ def generer_lua():
     out.append("")
     out.append("-- Points d'entrée sud du marché noir (spawn des visiteurs de la nuit).")
     out.append("dialogues.POINTS_VISITEURS = { {264, 376}, {312, 392}, {360, 392}, {408, 376} }")
+    placed = places_depuis_disposition()
+    plans = plan_des_nuits(placed)
+    scenes = scenes_resolues(placed)
+    out.append("")
+    out.append("dialogues.DISPOSITION_NUIT = {")
+    for n in range(1, 8):
+        pl = plans[n]
+        absents = ", ".join(lua_str(a) for a in pl["absents"])
+        vits = ", ".join("{ espece = %s, nom = %s, x = %d, y = %d }" % (lua_str(v["espece"]), lua_str(v["nom"]), v["x"], v["y"]) for v in pl["visiteurs"])
+        deps = ", ".join("{ ent = %s, x = %d, y = %d }" % (lua_str(d["ent"]), d["x"], d["y"]) for d in pl["deplacements"])
+        out.append(f"  [{n}] = {{ absents = {{ {absents} }}, visiteurs = {{ {vits} }}, deplacements = {{ {deps} }} }},")
+    out.append("}")
+    out.append("")
+    def emit_scene(sc):
+        vers = []
+        for ver in sc["versions"]:
+            lignes = ", ".join("{ %s, %s, %s }" % (lua_str(qui), lua_str(em), lua_str(tx)) for qui, em, tx in ver)
+            vers.append("{ " + lignes + " }")
+        return "{ id = %s, a = %s, b = %s, x = %d, y = %d, rayon = %d, versions = { %s } }" % (
+            lua_str(sc["id"]), lua_str(sc["a"]), lua_str(sc["b"]), sc["x"], sc["y"], sc.get("rayon", 64), ", ".join(vers))
+    out.append("dialogues.SCENES = {")
+    for sc in scenes:
+        out.append(f"  {emit_scene(sc)},")
+    out.append("}")
+    out.append("")
+    out.append("dialogues.SCENES_COULOIR = {")
+    for sc in SCENES_COULOIR:
+        out.append(f"  {emit_scene(sc)},")
+    out.append("}")
     out.append(LUA_FONCTIONS)
+    out.append(LUA_SCENE_HELPERS)
+    out.append("return dialogues")
     LUA_OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 def fmt_entree(titre, cle, e, rows):
@@ -762,6 +792,54 @@ def generer_md():
         dex = cat.get(e["espece"], {}).get("dex")
         base = f"{e['nom']} ({e['espece']}" + (f", #{dex}" if dex else "") + ")"
         return base
+    placed = places_depuis_disposition()
+    plans = plan_des_nuits(placed)
+    scenes = scenes_resolues(placed)
+    def nom_de(ent):
+        if ent in ENTITES: return ENTITES[ent]["nom"]
+        if ent in ESPECES: return ESPECES[ent]["nom"]
+        return ent
+    rows.append("## Disposition des nuits — qui est là chaque nuit")
+    rows.append("")
+    rows.append("La salle ne se présente jamais deux fois pareille : chaque nuit,")
+    rows.append("3 Pokémon placés sont absents (ils reviennent les nuits suivantes),")
+    rows.append("les visiteurs de la nuit prennent les places libres ou l'entrée sud,")
+    rows.append("et deux paires échangent leur place en marchant à l'arrivée du joueur.")
+    rows.append("Les marchands (Ectoplasma, Corboss, Mimiqui) sont toujours là.")
+    rows.append("")
+    for n in range(1, 8):
+        pl = plans[n]
+        vits = "; ".join(f"{v['nom']} (`{v['espece']}`) en ({v['x']},{v['y']}) — {v['spot_de']}" for v in pl["visiteurs"])
+        deps = "; ".join(f"{nom_de(d['ent'])} → ({d['x']},{d['y']})" for d in pl["deplacements"])
+        rows.append(f"- **Nuit {n}** — absents : {', '.join(pl['absents'])}. Visiteurs : {vits}. Déplacements : {deps}.")
+    rows.append("")
+    rows.append("Positions des PNJ placés (disposition de l'éditeur, source du plan) :")
+    rows.append("")
+    for pp in placed:
+        rows.append(f"- `{pp['ent']}` ({pp['espece']}) en ({pp['x']},{pp['y']})")
+    rows.append("")
+    rows.append("## Scènes surprises — ce qu'on entend au marché")
+    rows.append("")
+    rows.append("Quand le joueur passe près d'une paire, la conversation entre les deux")
+    rows.append("Pokémon se joue (une fois par nuit et par scène ; la version alterne")
+    rows.append("selon la parité de la nuit). Si l'un des deux est absent cette nuit-là,")
+    rows.append("la scène n'a pas lieu.")
+    rows.append("")
+    def fmt_scene(sc):
+        ta, tb = nom_de(sc["a"]), nom_de(sc["b"])
+        rows.append(f"### {ta} ↔ {tb} — `{sc['id']}` (environ {sc['x']},{sc['y']})")
+        rows.append("")
+        for vi, ver in enumerate(sc["versions"], start=1):
+            rows.append(f"- **Version {vi}** ({'nuits impaires' if vi == 1 else 'nuits paires'}) :")
+            for qui, em, tx in ver:
+                rows.append(f"  - **{ta if qui == 'a' else tb}** (`{em}`) : « {tx} »")
+        rows.append("")
+    for sc in scenes:
+        fmt_scene(sc)
+    rows.append("### Couloir de Rêverie")
+    rows.append("")
+    for sc in SCENES_COULOIR:
+        fmt_scene(sc)
     rows.append("## Marché noir — entités nommées")
     rows.append("")
     for cle in marche_nommes:
@@ -780,6 +858,255 @@ def generer_md():
         fmt_entree(titre(cle, e), cle, e, rows)
     MD_OUT.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
+# ---------------------------------------------------------------- SCÈNES
+# Scènes surprises du Marché noir : conversations entendues entre deux PNJ
+# placés (positions réelles de la disposition), jouées quand le joueur
+# passe à portée — une version par parité de nuit, une fois par nuit.
+# Format ligne : [qui ('a'/'b'), emote, texte].
+SCENES_MARCHE = [
+{"id": "koffing_skuntank", "a": "koffing", "b": "skuntank", "versions": [
+ [["a", "happy", "Bwoum… Ton parfum et ma fumée se marchent sur les tuyaux, cousin Moufflair."],
+  ["b", "question", "Cousin ? Mon odeur est un commerce, ta fumée une excuse. Nuance."],
+  ["a", "happy", "Alors partageons le couloir d’air : toi au sol, moi au plafond. Marché ?"],
+  ["b", "happy", "Marché. Mais si je tousse, tu baisses d’un cran de soufre."],
+  ["a", "happy", "Cran de soufre accepté. Bwoum… deal scellé."]],
+ [["a", "exclaim", "Bwo-koff ! Tu as empoisonné MON nuage, Moufflair !"],
+  ["b", "exclaim", "Ton nuage empoisonne mes narines depuis ce matin !"],
+  ["a", "question", "Échangeons : une bouffée de fumée contre un jet d’odeur, à tour de rôle ?"],
+  ["b", "sweating", "…À tour de rôle. Mais lentement. Je ne veux pas finir en sauce."],
+  ["a", "happy", "Sauce évitée. Bwoum… on signe en fumée."]]]},
+{"id": "banette_armaldo", "a": "banette", "b": "armaldo", "versions": [
+ [["a", "question", "Tu achètes des secrets cousus, fossile ? Ils datent de… presque hier."],
+  ["b", "happy", "Un fossile ne ment pas sur l’âge. Tes secrets, par contre, sentent la nouveauté."],
+  ["a", "happy", "Nouveauté cousue main, garantie grinçante. Parfait pour effrayer les clients."],
+  ["b", "happy", "Ma lame tranche les prix, tes fils nouent les bouches. Association rentable."],
+  ["a", "happy", "Scellé ! Je te couds une étiquette « pièce rare »… métaphoriquement."]],
+ [["b", "exclaim", "Branette ! Tu as cousu ma lame dans ta robe !"],
+  ["a", "sweating", "C’est un accessoire ! Les clientes adorent les accessoires tranchants."],
+  ["b", "question", "Rends la lame, poupée. Les fossiles ne sont pas des broches."],
+  ["a", "happy", "Tiens. …Un fil restera scotché. C’est souvenir, souvenir."],
+  ["b", "sweating", "Un souvenir qui pique mes écailles. Marché de dupes."]]]},
+{"id": "dusclops_ekans", "a": "dusclops", "b": "ekans", "versions": [
+ [["a", "question", "Ton sifflement couvre mes pas, serpent. Et mes secrets ont besoin de silence."],
+  ["b", "happy", "Ssss… Mes sifflements sont ma signature. Silence, c’est ton département, vide."],
+  ["a", "happy", "Alors siffle bas, je regarderai haut. Le couloir sera gardé des deux côtés."],
+  ["b", "happy", "Des deux côtés, ssss… Marché conclu, œil unique."]],
+ [["b", "exclaim", "Encore ton œil braqué sur moi, Téraclope !"],
+  ["a", "question", "Mon œil est braqué sur tout. Toi compris. Surtout toi, ce soir."],
+  ["b", "sweating", "Ssss… Je sentais bien qu’on me fliquait depuis le pilier."],
+  ["a", "happy", "…Bien. Tu es doué pour sentir les regards. Utile, au marché."],
+  ["b", "happy", "Flatteur. Continue de garder, je continue de siffler bas."]]]},
+{"id": "chandelure_duskull", "a": "chandelure", "b": "duskull", "versions": [
+ [["a", "happy", "Petit Skelénox, tu suis ma flamme depuis le pilier. Elle te plaît ?"],
+  ["b", "question", "Je… je ne la suis pas. Je passe juste là où la lumière est. Tout le temps."],
+  ["a", "happy", "Alors passe près de moi souvent. Les lustres aiment la compagnie discrète."],
+  ["b", "happy", "Je… je peux rester dans ton ombre ? Elle est chaude, ton ombre."],
+  ["a", "happy", "Reste. Mais ne souffle jamais sur mes bougies. Jamais, hein."]],
+ [["b", "exclaim", "Ta flamme m’a presque brûlé le crâne, Lugulabre !"],
+  ["a", "sweating", "Presque seulement ! Mon feu est poli, il ne brûle que les hésitations."],
+  ["b", "question", "Mon crâne hésitait, alors. Désolé pour l’hésitation."],
+  ["a", "happy", "Excuses acceptées. Garde tes distances, petit fantôme. Et ta belle ombre."]]]},
+{"id": "cornebre_cradopaud", "a": "Cornebre", "b": "Cradopaud", "versions": [
+ [["a", "exclaim", "Cradopaud ! La caisse de Corboss a encore bougé. Tu connais la serrure, toi."],
+  ["b", "happy", "La serrure ? Changée. La caisse ? Pas mon rayon. Moi, c’est les portes."],
+  ["a", "question", "Une caisse qui bouge, c’est une porte qui rêve, non ?"],
+  ["b", "happy", "Si elle rêve, elle rêvera mieux verrouillée. Je note ça pour Miaouss."],
+  ["a", "happy", "Note-le deux fois. Cornebre note tout, de toute façon."]],
+ [["b", "question", "Cornebre, arrête de guetter ma serrure du coin de l’œil."],
+  ["a", "exclaim", "Je guette TOUT du coin de l’œil, c’est mon métier !"],
+  ["b", "sweating", "Ton métier va me rendre parano. Le venin monte déjà."],
+  ["a", "happy", "Parano, serrure, caisse… Ce marché est un poème. Je le récite."],
+  ["b", "happy", "Récite bas. Les murs ont des oreilles, ici. Et des serrures."]]]},
+{"id": "gloupti_farfuret", "a": "Gloupti", "b": "Farfuret", "versions": [
+ [["a", "happy", "Farfuret ! La caisse de pommes sent le secret. Enquêtons… en goûtant."],
+  ["b", "question", "On n’enquête pas en goûtant ! On nettoie, on surveille, on…"],
+  ["a", "happy", "…On goûte une pomme pour vérifier, une seule. Science, Farfuret."],
+  ["b", "sweating", "Une. Une seule. Et je compte les miettes après."],
+  ["a", "happy", "Marché conclu, inspecteur. La science avant tout."]],
+ [["b", "exclaim", "Gloupti ! Encore des miettes de pomme près de ma caisse !"],
+  ["a", "exclaim", "Preuve que j’enquête ! Les miettes sont des indices comestibles."],
+  ["b", "question", "Des indices qui salissent sont des indices sabotés."],
+  ["a", "sweating", "…D’accord, je nettoierai. Mais les pommes, jamais."],
+  ["b", "happy", "Je prends ça pour un aveu. Affaire classée."]]]},
+{"id": "gastly_tenefix", "a": "gastly", "b": "Tenefix", "versions": [
+ [["a", "happy", "Tenefix ! Ta gemme brille dans le noir. Je peux… flotter près ? Juste pour la lumière."],
+  ["b", "happy", "Approche, gazouillis… euh, Fantominus. Mes gemmes aiment les spectateurs gazeux."],
+  ["a", "exclaim", "Bouh ! …Pardon, réflexe. Ta gemme m’a fait sursauter de joie."],
+  ["b", "happy", "Joyeux sursaut accepté. Reste dans le halo, tu scintilles presque autant."],
+  ["a", "happy", "Scintiller près d’une gemme… c’est mieux que hanter un tonneau."]],
+ [["b", "question", "Qui a éteint ma gemme, Fantominus ? Toi, avec ton gaz ?"],
+  ["a", "sweating", "Moi ? Je… je respire à peine ! Enfin, presque pas !"],
+  ["b", "exclaim", "Ton « presque pas » a fait tousser la pierre. Remballe ton gaz."],
+  ["a", "question", "Je remballe, je remballe… On partage la lumière à tour de rôle ?"],
+  ["b", "happy", "À tour de rôle. Et doucement avec les bouffées, fantôme."]]]},
+{"id": "roublenard_miaouss", "a": "Roublenard", "b": "Miaouss", "versions": [
+ [["a", "happy", "Miaouss ! Ton plan du passage contre ma gemme… enfin, contre ton écoute."],
+  ["b", "exclaim", "Ma clé ne tourne pas, ton plan ne mène nulle part ! Belle paire d’affaires !"],
+  ["a", "question", "Le plan mène à Rêverie par la galerie de gauche. Mimiqui l’a confirmé."],
+  ["b", "happy", "Mimiqui confirme tout le monde. Vends-moi plutôt la finition de ta gemme."],
+  ["a", "happy", "Finition incluse. Marché : ton écoute contre mon plan. Sauf la fin."]],
+ [["b", "exclaim", "Roublenard ! Ta gemme est FAUSSE. Elle ne brille même pas la nuit !"],
+  ["a", "sweating", "Elle brille… en esprit. Les gemmes spirituelles sont les meilleures."],
+  ["b", "question", "En esprit ?!? Je ne paie pas en esprit, renard rusé !"],
+  ["a", "happy", "Alors paie en secrets. J’en ai un beau, cousu par Branette."],
+  ["b", "happy", "…Branette ? Vendu. Mais je vérifie le filin avant de payer."]]]},
+{"id": "scorvol_tenefix", "a": "Scorvol", "b": "Tenefix", "versions": [
+ [["a", "question", "Tenefix ! Ton plan s’arrête au milieu du lac. Pourquoi ? Dis-moi."],
+  ["b", "happy", "Parce que la gemme doit être dans TA poche pour continuer, Scorvol."],
+  ["a", "exclaim", "Ma poche ?! Je n’ai pas de poche ! Je suis un scorpion volant, regarde !"],
+  ["b", "happy", "Alors mets-la dans ton cœur. C’est là que les plans continuent, paraît-il."],
+  ["a", "sweating", "…Je plane. Je réfléchis en planant. Ne me suis pas du regard."]],
+ [["b", "exclaim", "Scorvol ! Encore ton plan du lac ! Il s’arrêtera toujours au milieu !"],
+  ["a", "exclaim", "Parce que personne ne me donne la suite ! Et la suite est une gemme !"],
+  ["b", "question", "La suite est une gemme qui se mérite. En planant doucement."],
+  ["a", "happy", "Je plane doucement. Je plane très doucement. Voilà."],
+  ["b", "happy", "Alors la suite viendra. Au milieu du lac, comme toujours."]]]},
+{"id": "cradopaud_miaouss", "a": "Cradopaud", "b": "Miaouss", "versions": [
+ [["b", "exclaim", "Cradopaud ! Ta serrure refuse ma clé ! C’est un complot de grenouille !"],
+  ["a", "happy", "La serrure ? C’est MOI qui l’ai changée, Miaouss. Pas un complot : un artisanat."],
+  ["b", "question", "Un artisanat qui bloque les honnêtes clients ! Je dénonce !"],
+  ["a", "happy", "Les honnêtes clients toquent. Toi, tu forces. Nuance poétique."],
+  ["b", "sweating", "…Je toquerai. Mais la finition de cette clé… elle crie justice."]],
+ [["a", "happy", "Miaouss. J’ai graissé la serrure. UNE goutte. Pour jeudi."],
+  ["b", "exclaim", "Jeudi ?! Ma clé trépigne depuis des lunes !"],
+  ["a", "question", "Jeudi, la serrure chantera. D’ici là, la finition fera le spectacle."],
+  ["b", "happy", "…La finition, oui. Elle est magnifique. Tant pis pour jeudi."],
+  ["a", "happy", "Tant pis pour jeudi. Le marché adore les délais élégants."]]]},
+{"id": "corboss_roublenard", "a": "Corboss", "b": "Roublenard", "versions": [
+ [["b", "happy", "Patron ! Un client pour la gemme… enfin, pour VOTRE gemme. Je la revends, promis."],
+  ["a", "question", "Tu revends, tu revends… Roublenard, le marché sait compter."],
+  ["b", "sweating", "Je compte double, patron. Un pour vous, un pour la plume…"],
+  ["a", "happy", "Une plume ? Cornebre te regardera compter. Il adore les chiffres."],
+  ["b", "happy", "Cornebre ! …Entendu, patron. La règle numéro un, toujours."]],
+ [["a", "exclaim", "Roublenard ! Ton plan du passage finit dans une impasse FABRIQUÉE."],
+  ["b", "exclaim", "Une impasse ?! C’est un raccourci de luxe, patron !"],
+  ["a", "question", "Un raccourci qui boucle sur lui-même n’est pas un raccourci. C’est un message."],
+  ["b", "sweating", "…Un message de ma part, alors. Pour les clients trop pressés."],
+  ["a", "happy", "Message reçu. Et noté par Cornebre, qui note tout."]]]},
+{"id": "cornebre_gloupti", "a": "Cornebre", "b": "Gloupti", "versions": [
+ [["a", "exclaim", "Gloupti ! La caisse a éternué. JE TE JURE que je l’ai entendue !"],
+  ["b", "happy", "Si c’est la caisse de pommes, je veux bien enquêter. En goûtant les éternuements."],
+  ["a", "question", "Des éternuements qui sentent la pomme… C’est un indice, Gloupti !"],
+  ["b", "happy", "Indice confirmé : ça sent la pomme. Et le mystère. Et un peu la poussière."],
+  ["a", "happy", "Le marché tousse, Gloupti enquête, Cornebre note. Tout est en ordre."]],
+ [["b", "exclaim", "Cornebre ! Ta caisse éternuée m’a reniflé la dernière pomme !"],
+  ["a", "exclaim", "Ma caisse ?! C’est celle de Corboss ! Ne me fais pas porter les pots de pommes !"],
+  ["b", "question", "Les pots de pommes ?! Tu avoues qu’il y a des pots de pommes ?"],
+  ["a", "sweating", "…Je note tout, je n’avoue rien. C’est la règle du guetteur."],
+  ["b", "happy", "Règle notée. J’enquête quand même. En goûtant."]]]},
+]
+
+SCENES_COULOIR = [
+{"id": "couloir_crocorible_escroco", "a": "Crocorible", "b": "Escroco", "x": 168, "y": 180, "rayon": 64, "versions": [
+ [["b", "exclaim", "Chef ! Un ptit a couru dans le couloir ! Je lui croque les baskets ?"],
+  ["a", "question", "Escroco ! Les baskets se croquent APRÈS l’avertissement. C’est la règle."],
+  ["b", "sweating", "L’avertissement… je l’ai croqué aussi, chef. Par accident."],
+  ["a", "happy", "Par accident. …Bon. Circulation, les ptits. Et toi, position."],
+  ["b", "happy", "Position ! Je croquerai dans l’ordre, chef. Promis."]],
+ [["a", "exclaim", "Escroco ! Ce couloir sent la panique et les baskets neuves !"],
+  ["b", "happy", "C’est moi, chef. Je m’entraîne à croquer les échos du soir."],
+  ["a", "question", "Les échos ne portent pas de baskets, Escroco."],
+  ["b", "happy", "Alors ils sont tranquilles. Les ptits, eux… je les surveille."],
+  ["a", "happy", "Surveille bien. Le portail veille aussi. Équipe."]]]},
+{"id": "couloir_baggaid_dimoret", "a": "Baggaïd", "b": "Dimoret", "x": 104, "y": 272, "rayon": 64, "versions": [
+ [["a", "question", "Dimoret. Ton secret du tonneau… il ronfle encore ?"],
+  ["b", "happy", "Psst… une plume contre la réponse, Baggaïd. Marché de couloir ?"],
+  ["a", "sweating", "Une plume ? Mon pantalon de peau déteste les plumes bavardes."],
+  ["b", "happy", "Alors écoute gratuit : le tonneau ronfle en si bémol. Terrible."],
+  ["a", "happy", "Si bémol… Noté. Le couloir garde ses mystères. Et ses ronflements."]],
+ [["b", "exclaim", "Baggaïd ! Tu as marché sur MON secret en disant « doucement » !"],
+  ["a", "exclaim", "Ton secret était sur le sol ?! Les secrets se portent, ils ne se posent pas !"],
+  ["b", "question", "Il était posé LE TEMPS d’un ronflement de tonneau !"],
+  ["a", "sweating", "…Je passe doucement. Même les secrets ont droit au silence."],
+  ["b", "happy", "Voilà qui est dit. Psst… merci pour le silence, Baggaïd."]]]},
+]
+
+ENT_PAR_ESPECE = {"murkrow": "Cornebre", "gulpin": "Gloupti", "sneasel": "Farfuret",
+ "thievul": "Roublenard", "gliscor": "Scorvol", "sableye": "Tenefix",
+ "gengar": "Ectoplasma", "honchkrow": "Corboss", "mimikyu": "Mimiqui",
+ "croagunk": "Cradopaud", "meowth": "Miaouss"}
+MARCHANDS = {"Ectoplasma", "Corboss", "Mimiqui"}
+ENTREES_SUD = [(264, 376), (408, 376)]
+
+def places_depuis_disposition():
+    """PNJ réellement placés dans la disposition de l'éditeur 8124."""
+    dispo = json.load(open(EDITEUR / "disposition_validee_8124.json", encoding="utf-8"))
+    cat = {e["id"]: e for e in json.load(open(EDITEUR / "catalogue.json", encoding="utf-8"))}
+    placed, seen = [], set()
+    for it in dispo["items"]:
+        d = cat.get(it["id"])
+        if not d or d.get("type") != "pokemon":
+            continue
+        esp = d.get("espece") or it["id"].replace("pokemon_", "")
+        ex = it.get("extra") or {}
+        ent = ex.get("npc") or ENT_PAR_ESPECE.get(esp) or esp
+        if ent in seen:
+            continue
+        seen.add(ent)
+        placed.append({"ent": ent, "espece": esp, "x": it["x"], "y": it["y"]})
+    return placed
+
+def plan_des_nuits(placed):
+    """Plan nocturne déterministe : absents tournants, visiteurs qui
+    prennent les places libres (ou l'entrée sud), déplacements-échanges."""
+    elig = [p for p in placed if p["ent"] not in MARCHANDS]
+    E = len(elig)
+    plans = {}
+    for n in range(1, 8):
+        absents = []
+        for off in (0, 5, 11):
+            i = (n * 2 + off) % E
+            if elig[i] not in absents:
+                absents.append(elig[i])
+        spots = [(a["x"], a["y"], a["ent"]) for a in absents[:2]]
+        spots += [(x, y, "entrée sud") for x, y in ENTREES_SUD]
+        visiteurs = []
+        for sfx, (x, y, spot_de) in zip(NUITS[n - 1], spots):
+            visiteurs.append({"espece": sfx, "nom": ESPECES[sfx]["nom"],
+                              "x": x, "y": y, "spot_de": spot_de})
+        presents = [p for p in elig if p not in absents]
+        P = len(presents)
+        deps = []
+        for ia, ib in (((n * 3) % P, (n * 3 + 6) % P), ((n * 3 + 9) % P, (n * 3 + 4) % P)):
+            if ia != ib:
+                A, B = presents[ia], presents[ib]
+                deps.append({"ent": A["ent"], "x": B["x"], "y": B["y"]})
+                deps.append({"ent": B["ent"], "x": A["x"], "y": A["y"]})
+        plans[n] = {"absents": [a["ent"] for a in absents],
+                    "visiteurs": visiteurs, "deplacements": deps}
+    return plans
+
+def scenes_resolues(placed):
+    """Scènes du marché avec centre calculé depuis la disposition."""
+    byent = {p["ent"]: p for p in placed}
+    out = []
+    for sc in SCENES_MARCHE:
+        if sc["a"] in byent and sc["b"] in byent:
+            A, B = byent[sc["a"]], byent[sc["b"]]
+            out.append({**sc, "x": (A["x"] + B["x"]) // 2, "y": (A["y"] + B["y"]) // 2,
+                        "rayon": 64})
+        else:
+            print(f"scene ignoree (ent absent de la disposition) : {sc['id']}")
+    return out
+
+LUA_SCENE_HELPERS = '''
+function dialogues.Journee()
+  return journee()
+end
+
+function dialogues.SceneDejaVue(id, jour)
+  SV.Destiny = SV.Destiny or {}
+  local vues = SV.Destiny.ScenesVues or {}
+  return vues[id .. '@' .. tostring(jour)] == true
+end
+
+function dialogues.MarquerScene(id, jour)
+  SV.Destiny = SV.Destiny or {}
+  SV.Destiny.ScenesVues = SV.Destiny.ScenesVues or {}
+  SV.Destiny.ScenesVues[id .. '@' .. tostring(jour)] = true
+end
+'''
+
 if __name__ == "__main__":
     generer_lua()
     generer_md()
@@ -788,3 +1115,4 @@ if __name__ == "__main__":
                 for e in list(ENTITES.values()) + list(ESPECES.values()))
     print(f"dialogues_pnj_data.lua + DIALOGUES_PNJ_MARCHE_COULOIR.md générés : "
           f"{len(ENTITES)} entités, {len(ESPECES)} espèces, {len(NUITS)} nuits, {total} répliques")
+

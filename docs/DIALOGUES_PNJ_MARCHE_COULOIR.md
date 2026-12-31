@@ -33,6 +33,264 @@ Nuit = JourneeVille % 7 + 1. Chaque nuit, ces Pokémon « passent par là » :
 - **Nuit 6** : Magirêve (`mismagius`), Grodrive (`drifblim`), Coatox (`toxicroak`)
 - **Nuit 7** : Fouinette (`furret`), Escroco (jeune) (`sandile`), Tatsugiri (`tatsugiri`)
 
+## Disposition des nuits — qui est là chaque nuit
+
+La salle ne se présente jamais deux fois pareille : chaque nuit,
+3 Pokémon placés sont absents (ils reviennent les nuits suivantes),
+les visiteurs de la nuit prennent les places libres ou l'entrée sud,
+et deux paires échangent leur place en marchant à l'arrivée du joueur.
+Les marchands (Ectoplasma, Corboss, Mimiqui) sont toujours là.
+
+- **Nuit 1** — absents : Cornebre, Miaouss, armaldo. Visiteurs : Miasmax (`garbodor`) en (251,185) — Cornebre; Turbine (`trubbish`) en (371,226) — Miaouss; Baudrive (`drifloon`) en (264,376) — entrée sud. Déplacements : Spiritomb → (408,259); Tenefix → (74,212); Lugulabre → (259,232); Farfuret → (228,264).
+- **Nuit 2** — absents : spiritomb, Farfuret, chandelure. Visiteurs : Spectrum (`haunter`) en (74,212) — spiritomb; Feuforêve (`misdreavus`) en (259,232) — Farfuret; Nosferalto (`golbat`) en (264,376) — entrée sud. Déplacements : Miaouss → (124,255); Moufflair → (371,226); Ékans → (152,260); Nosferapti → (520,308).
+- **Nuit 3** — absents : Cradopaud, Tenefix, duskull. Visiteurs : Charmina (`medicham`) en (285,202) — Cradopaud; Funécire (`litwick`) en (408,259) — Tenefix; Drapion (`drapion`) en (264,376) — entrée sud; Nostenfer (`crobat`) en (408,376) — entrée sud. Déplacements : Branette → (520,308); Ékans → (536,255); Cornebre → (228,264); Lugulabre → (251,185).
+- **Nuit 4** — absents : Scorvol, armaldo, koffing. Visiteurs : Mélancolux (`lampent`) en (439,215) — Scorvol; Branette (`banette`) en (558,252) — armaldo; Arbok (`arbok`) en (264,376) — entrée sud. Déplacements : Lugulabre → (393,181); Roublenard → (228,264); Cradopaud → (380,294); Fantominus → (285,202).
+- **Nuit 5** — absents : banette, chandelure, Cornebre. Visiteurs : Lugulabre (`chandelure`) en (536,255) — banette; Armaldo (`armaldo`) en (228,264) — chandelure; Noctunoir (`dusknoir`) en (264,376) — entrée sud. Déplacements : Ékans → (285,202); Cradopaud → (520,308); Farfuret → (74,212); Spiritomb → (259,232).
+- **Nuit 6** — absents : zubat, duskull, spiritomb. Visiteurs : Magirêve (`mismagius`) en (152,260) — zubat; Grodrive (`drifblim`) en (235,298) — duskull; Coatox (`toxicroak`) en (264,376) — entrée sud. Déplacements : Cornebre → (259,232); Farfuret → (251,185); Armaldo → (371,226); Miaouss → (558,252).
+- **Nuit 7** — absents : skuntank, koffing, Cradopaud. Visiteurs : Fouinette (`furret`) en (124,255) — skuntank; Escroco (jeune) (`sandile`) en (105,253) — koffing; Tatsugiri (`tatsugiri`) en (264,376) — entrée sud. Déplacements : Miaouss → (558,252); Armaldo → (371,226); Skelénox → (408,259); Tenefix → (235,298).
+
+Positions des PNJ placés (disposition de l'éditeur, source du plan) :
+
+- `Ectoplasma` (gengar) en (136,136)
+- `Corboss` (honchkrow) en (328,136)
+- `koffing` (koffing) en (105,253)
+- `gastly` (gastly) en (380,294)
+- `Mimiqui` (mimikyu) en (528,128)
+- `Cornebre` (murkrow) en (251,185)
+- `Roublenard` (thievul) en (393,181)
+- `spiritomb` (spiritomb) en (74,212)
+- `Gloupti` (gulpin) en (218,217)
+- `Cradopaud` (croagunk) en (285,202)
+- `Miaouss` (meowth) en (371,226)
+- `Scorvol` (gliscor) en (439,215)
+- `Farfuret` (sneasel) en (259,232)
+- `banette` (banette) en (536,255)
+- `Tenefix` (sableye) en (408,259)
+- `zubat` (zubat) en (152,260)
+- `armaldo` (armaldo) en (558,252)
+- `skuntank` (skuntank) en (124,255)
+- `chandelure` (chandelure) en (228,264)
+- `dusclops` (dusclops) en (514,278)
+- `duskull` (duskull) en (235,298)
+- `ekans` (ekans) en (520,308)
+
+## Scènes surprises — ce qu'on entend au marché
+
+Quand le joueur passe près d'une paire, la conversation entre les deux
+Pokémon se joue (une fois par nuit et par scène ; la version alterne
+selon la parité de la nuit). Si l'un des deux est absent cette nuit-là,
+la scène n'a pas lieu.
+
+### Smogo ↔ Moufflair — `koffing_skuntank` (environ 114,254)
+
+- **Version 1** (nuits impaires) :
+  - **Smogo** (`happy`) : « Bwoum… Ton parfum et ma fumée se marchent sur les tuyaux, cousin Moufflair. »
+  - **Moufflair** (`question`) : « Cousin ? Mon odeur est un commerce, ta fumée une excuse. Nuance. »
+  - **Smogo** (`happy`) : « Alors partageons le couloir d’air : toi au sol, moi au plafond. Marché ? »
+  - **Moufflair** (`happy`) : « Marché. Mais si je tousse, tu baisses d’un cran de soufre. »
+  - **Smogo** (`happy`) : « Cran de soufre accepté. Bwoum… deal scellé. »
+- **Version 2** (nuits paires) :
+  - **Smogo** (`exclaim`) : « Bwo-koff ! Tu as empoisonné MON nuage, Moufflair ! »
+  - **Moufflair** (`exclaim`) : « Ton nuage empoisonne mes narines depuis ce matin ! »
+  - **Smogo** (`question`) : « Échangeons : une bouffée de fumée contre un jet d’odeur, à tour de rôle ? »
+  - **Moufflair** (`sweating`) : « …À tour de rôle. Mais lentement. Je ne veux pas finir en sauce. »
+  - **Smogo** (`happy`) : « Sauce évitée. Bwoum… on signe en fumée. »
+
+### Branette ↔ Armaldo — `banette_armaldo` (environ 547,253)
+
+- **Version 1** (nuits impaires) :
+  - **Branette** (`question`) : « Tu achètes des secrets cousus, fossile ? Ils datent de… presque hier. »
+  - **Armaldo** (`happy`) : « Un fossile ne ment pas sur l’âge. Tes secrets, par contre, sentent la nouveauté. »
+  - **Branette** (`happy`) : « Nouveauté cousue main, garantie grinçante. Parfait pour effrayer les clients. »
+  - **Armaldo** (`happy`) : « Ma lame tranche les prix, tes fils nouent les bouches. Association rentable. »
+  - **Branette** (`happy`) : « Scellé ! Je te couds une étiquette « pièce rare »… métaphoriquement. »
+- **Version 2** (nuits paires) :
+  - **Armaldo** (`exclaim`) : « Branette ! Tu as cousu ma lame dans ta robe ! »
+  - **Branette** (`sweating`) : « C’est un accessoire ! Les clientes adorent les accessoires tranchants. »
+  - **Armaldo** (`question`) : « Rends la lame, poupée. Les fossiles ne sont pas des broches. »
+  - **Branette** (`happy`) : « Tiens. …Un fil restera scotché. C’est souvenir, souvenir. »
+  - **Armaldo** (`sweating`) : « Un souvenir qui pique mes écailles. Marché de dupes. »
+
+### Téraclope ↔ Ékans — `dusclops_ekans` (environ 517,293)
+
+- **Version 1** (nuits impaires) :
+  - **Téraclope** (`question`) : « Ton sifflement couvre mes pas, serpent. Et mes secrets ont besoin de silence. »
+  - **Ékans** (`happy`) : « Ssss… Mes sifflements sont ma signature. Silence, c’est ton département, vide. »
+  - **Téraclope** (`happy`) : « Alors siffle bas, je regarderai haut. Le couloir sera gardé des deux côtés. »
+  - **Ékans** (`happy`) : « Des deux côtés, ssss… Marché conclu, œil unique. »
+- **Version 2** (nuits paires) :
+  - **Ékans** (`exclaim`) : « Encore ton œil braqué sur moi, Téraclope ! »
+  - **Téraclope** (`question`) : « Mon œil est braqué sur tout. Toi compris. Surtout toi, ce soir. »
+  - **Ékans** (`sweating`) : « Ssss… Je sentais bien qu’on me fliquait depuis le pilier. »
+  - **Téraclope** (`happy`) : « …Bien. Tu es doué pour sentir les regards. Utile, au marché. »
+  - **Ékans** (`happy`) : « Flatteur. Continue de garder, je continue de siffler bas. »
+
+### Lugulabre ↔ Skelénox — `chandelure_duskull` (environ 231,281)
+
+- **Version 1** (nuits impaires) :
+  - **Lugulabre** (`happy`) : « Petit Skelénox, tu suis ma flamme depuis le pilier. Elle te plaît ? »
+  - **Skelénox** (`question`) : « Je… je ne la suis pas. Je passe juste là où la lumière est. Tout le temps. »
+  - **Lugulabre** (`happy`) : « Alors passe près de moi souvent. Les lustres aiment la compagnie discrète. »
+  - **Skelénox** (`happy`) : « Je… je peux rester dans ton ombre ? Elle est chaude, ton ombre. »
+  - **Lugulabre** (`happy`) : « Reste. Mais ne souffle jamais sur mes bougies. Jamais, hein. »
+- **Version 2** (nuits paires) :
+  - **Skelénox** (`exclaim`) : « Ta flamme m’a presque brûlé le crâne, Lugulabre ! »
+  - **Lugulabre** (`sweating`) : « Presque seulement ! Mon feu est poli, il ne brûle que les hésitations. »
+  - **Skelénox** (`question`) : « Mon crâne hésitait, alors. Désolé pour l’hésitation. »
+  - **Lugulabre** (`happy`) : « Excuses acceptées. Garde tes distances, petit fantôme. Et ta belle ombre. »
+
+### Cornebre ↔ Cradopaud — `cornebre_cradopaud` (environ 268,193)
+
+- **Version 1** (nuits impaires) :
+  - **Cornebre** (`exclaim`) : « Cradopaud ! La caisse de Corboss a encore bougé. Tu connais la serrure, toi. »
+  - **Cradopaud** (`happy`) : « La serrure ? Changée. La caisse ? Pas mon rayon. Moi, c’est les portes. »
+  - **Cornebre** (`question`) : « Une caisse qui bouge, c’est une porte qui rêve, non ? »
+  - **Cradopaud** (`happy`) : « Si elle rêve, elle rêvera mieux verrouillée. Je note ça pour Miaouss. »
+  - **Cornebre** (`happy`) : « Note-le deux fois. Cornebre note tout, de toute façon. »
+- **Version 2** (nuits paires) :
+  - **Cradopaud** (`question`) : « Cornebre, arrête de guetter ma serrure du coin de l’œil. »
+  - **Cornebre** (`exclaim`) : « Je guette TOUT du coin de l’œil, c’est mon métier ! »
+  - **Cradopaud** (`sweating`) : « Ton métier va me rendre parano. Le venin monte déjà. »
+  - **Cornebre** (`happy`) : « Parano, serrure, caisse… Ce marché est un poème. Je le récite. »
+  - **Cradopaud** (`happy`) : « Récite bas. Les murs ont des oreilles, ici. Et des serrures. »
+
+### Gloupti ↔ Farfuret — `gloupti_farfuret` (environ 238,224)
+
+- **Version 1** (nuits impaires) :
+  - **Gloupti** (`happy`) : « Farfuret ! La caisse de pommes sent le secret. Enquêtons… en goûtant. »
+  - **Farfuret** (`question`) : « On n’enquête pas en goûtant ! On nettoie, on surveille, on… »
+  - **Gloupti** (`happy`) : « …On goûte une pomme pour vérifier, une seule. Science, Farfuret. »
+  - **Farfuret** (`sweating`) : « Une. Une seule. Et je compte les miettes après. »
+  - **Gloupti** (`happy`) : « Marché conclu, inspecteur. La science avant tout. »
+- **Version 2** (nuits paires) :
+  - **Farfuret** (`exclaim`) : « Gloupti ! Encore des miettes de pomme près de ma caisse ! »
+  - **Gloupti** (`exclaim`) : « Preuve que j’enquête ! Les miettes sont des indices comestibles. »
+  - **Farfuret** (`question`) : « Des indices qui salissent sont des indices sabotés. »
+  - **Gloupti** (`sweating`) : « …D’accord, je nettoierai. Mais les pommes, jamais. »
+  - **Farfuret** (`happy`) : « Je prends ça pour un aveu. Affaire classée. »
+
+### Fantominus ↔ Tenefix — `gastly_tenefix` (environ 394,276)
+
+- **Version 1** (nuits impaires) :
+  - **Fantominus** (`happy`) : « Tenefix ! Ta gemme brille dans le noir. Je peux… flotter près ? Juste pour la lumière. »
+  - **Tenefix** (`happy`) : « Approche, gazouillis… euh, Fantominus. Mes gemmes aiment les spectateurs gazeux. »
+  - **Fantominus** (`exclaim`) : « Bouh ! …Pardon, réflexe. Ta gemme m’a fait sursauter de joie. »
+  - **Tenefix** (`happy`) : « Joyeux sursaut accepté. Reste dans le halo, tu scintilles presque autant. »
+  - **Fantominus** (`happy`) : « Scintiller près d’une gemme… c’est mieux que hanter un tonneau. »
+- **Version 2** (nuits paires) :
+  - **Tenefix** (`question`) : « Qui a éteint ma gemme, Fantominus ? Toi, avec ton gaz ? »
+  - **Fantominus** (`sweating`) : « Moi ? Je… je respire à peine ! Enfin, presque pas ! »
+  - **Tenefix** (`exclaim`) : « Ton « presque pas » a fait tousser la pierre. Remballe ton gaz. »
+  - **Fantominus** (`question`) : « Je remballe, je remballe… On partage la lumière à tour de rôle ? »
+  - **Tenefix** (`happy`) : « À tour de rôle. Et doucement avec les bouffées, fantôme. »
+
+### Roublenard ↔ Miaouss — `roublenard_miaouss` (environ 382,203)
+
+- **Version 1** (nuits impaires) :
+  - **Roublenard** (`happy`) : « Miaouss ! Ton plan du passage contre ma gemme… enfin, contre ton écoute. »
+  - **Miaouss** (`exclaim`) : « Ma clé ne tourne pas, ton plan ne mène nulle part ! Belle paire d’affaires ! »
+  - **Roublenard** (`question`) : « Le plan mène à Rêverie par la galerie de gauche. Mimiqui l’a confirmé. »
+  - **Miaouss** (`happy`) : « Mimiqui confirme tout le monde. Vends-moi plutôt la finition de ta gemme. »
+  - **Roublenard** (`happy`) : « Finition incluse. Marché : ton écoute contre mon plan. Sauf la fin. »
+- **Version 2** (nuits paires) :
+  - **Miaouss** (`exclaim`) : « Roublenard ! Ta gemme est FAUSSE. Elle ne brille même pas la nuit ! »
+  - **Roublenard** (`sweating`) : « Elle brille… en esprit. Les gemmes spirituelles sont les meilleures. »
+  - **Miaouss** (`question`) : « En esprit ?!? Je ne paie pas en esprit, renard rusé ! »
+  - **Roublenard** (`happy`) : « Alors paie en secrets. J’en ai un beau, cousu par Branette. »
+  - **Miaouss** (`happy`) : « …Branette ? Vendu. Mais je vérifie le filin avant de payer. »
+
+### Scorvol ↔ Tenefix — `scorvol_tenefix` (environ 423,237)
+
+- **Version 1** (nuits impaires) :
+  - **Scorvol** (`question`) : « Tenefix ! Ton plan s’arrête au milieu du lac. Pourquoi ? Dis-moi. »
+  - **Tenefix** (`happy`) : « Parce que la gemme doit être dans TA poche pour continuer, Scorvol. »
+  - **Scorvol** (`exclaim`) : « Ma poche ?! Je n’ai pas de poche ! Je suis un scorpion volant, regarde ! »
+  - **Tenefix** (`happy`) : « Alors mets-la dans ton cœur. C’est là que les plans continuent, paraît-il. »
+  - **Scorvol** (`sweating`) : « …Je plane. Je réfléchis en planant. Ne me suis pas du regard. »
+- **Version 2** (nuits paires) :
+  - **Tenefix** (`exclaim`) : « Scorvol ! Encore ton plan du lac ! Il s’arrêtera toujours au milieu ! »
+  - **Scorvol** (`exclaim`) : « Parce que personne ne me donne la suite ! Et la suite est une gemme ! »
+  - **Tenefix** (`question`) : « La suite est une gemme qui se mérite. En planant doucement. »
+  - **Scorvol** (`happy`) : « Je plane doucement. Je plane très doucement. Voilà. »
+  - **Tenefix** (`happy`) : « Alors la suite viendra. Au milieu du lac, comme toujours. »
+
+### Cradopaud ↔ Miaouss — `cradopaud_miaouss` (environ 328,214)
+
+- **Version 1** (nuits impaires) :
+  - **Miaouss** (`exclaim`) : « Cradopaud ! Ta serrure refuse ma clé ! C’est un complot de grenouille ! »
+  - **Cradopaud** (`happy`) : « La serrure ? C’est MOI qui l’ai changée, Miaouss. Pas un complot : un artisanat. »
+  - **Miaouss** (`question`) : « Un artisanat qui bloque les honnêtes clients ! Je dénonce ! »
+  - **Cradopaud** (`happy`) : « Les honnêtes clients toquent. Toi, tu forces. Nuance poétique. »
+  - **Miaouss** (`sweating`) : « …Je toquerai. Mais la finition de cette clé… elle crie justice. »
+- **Version 2** (nuits paires) :
+  - **Cradopaud** (`happy`) : « Miaouss. J’ai graissé la serrure. UNE goutte. Pour jeudi. »
+  - **Miaouss** (`exclaim`) : « Jeudi ?! Ma clé trépigne depuis des lunes ! »
+  - **Cradopaud** (`question`) : « Jeudi, la serrure chantera. D’ici là, la finition fera le spectacle. »
+  - **Miaouss** (`happy`) : « …La finition, oui. Elle est magnifique. Tant pis pour jeudi. »
+  - **Cradopaud** (`happy`) : « Tant pis pour jeudi. Le marché adore les délais élégants. »
+
+### Corboss ↔ Roublenard — `corboss_roublenard` (environ 360,158)
+
+- **Version 1** (nuits impaires) :
+  - **Roublenard** (`happy`) : « Patron ! Un client pour la gemme… enfin, pour VOTRE gemme. Je la revends, promis. »
+  - **Corboss** (`question`) : « Tu revends, tu revends… Roublenard, le marché sait compter. »
+  - **Roublenard** (`sweating`) : « Je compte double, patron. Un pour vous, un pour la plume… »
+  - **Corboss** (`happy`) : « Une plume ? Cornebre te regardera compter. Il adore les chiffres. »
+  - **Roublenard** (`happy`) : « Cornebre ! …Entendu, patron. La règle numéro un, toujours. »
+- **Version 2** (nuits paires) :
+  - **Corboss** (`exclaim`) : « Roublenard ! Ton plan du passage finit dans une impasse FABRIQUÉE. »
+  - **Roublenard** (`exclaim`) : « Une impasse ?! C’est un raccourci de luxe, patron ! »
+  - **Corboss** (`question`) : « Un raccourci qui boucle sur lui-même n’est pas un raccourci. C’est un message. »
+  - **Roublenard** (`sweating`) : « …Un message de ma part, alors. Pour les clients trop pressés. »
+  - **Corboss** (`happy`) : « Message reçu. Et noté par Cornebre, qui note tout. »
+
+### Cornebre ↔ Gloupti — `cornebre_gloupti` (environ 234,201)
+
+- **Version 1** (nuits impaires) :
+  - **Cornebre** (`exclaim`) : « Gloupti ! La caisse a éternué. JE TE JURE que je l’ai entendue ! »
+  - **Gloupti** (`happy`) : « Si c’est la caisse de pommes, je veux bien enquêter. En goûtant les éternuements. »
+  - **Cornebre** (`question`) : « Des éternuements qui sentent la pomme… C’est un indice, Gloupti ! »
+  - **Gloupti** (`happy`) : « Indice confirmé : ça sent la pomme. Et le mystère. Et un peu la poussière. »
+  - **Cornebre** (`happy`) : « Le marché tousse, Gloupti enquête, Cornebre note. Tout est en ordre. »
+- **Version 2** (nuits paires) :
+  - **Gloupti** (`exclaim`) : « Cornebre ! Ta caisse éternuée m’a reniflé la dernière pomme ! »
+  - **Cornebre** (`exclaim`) : « Ma caisse ?! C’est celle de Corboss ! Ne me fais pas porter les pots de pommes ! »
+  - **Gloupti** (`question`) : « Les pots de pommes ?! Tu avoues qu’il y a des pots de pommes ? »
+  - **Cornebre** (`sweating`) : « …Je note tout, je n’avoue rien. C’est la règle du guetteur. »
+  - **Gloupti** (`happy`) : « Règle notée. J’enquête quand même. En goûtant. »
+
+### Couloir de Rêverie
+
+### Crocorible ↔ Escroco — `couloir_crocorible_escroco` (environ 168,180)
+
+- **Version 1** (nuits impaires) :
+  - **Escroco** (`exclaim`) : « Chef ! Un ptit a couru dans le couloir ! Je lui croque les baskets ? »
+  - **Crocorible** (`question`) : « Escroco ! Les baskets se croquent APRÈS l’avertissement. C’est la règle. »
+  - **Escroco** (`sweating`) : « L’avertissement… je l’ai croqué aussi, chef. Par accident. »
+  - **Crocorible** (`happy`) : « Par accident. …Bon. Circulation, les ptits. Et toi, position. »
+  - **Escroco** (`happy`) : « Position ! Je croquerai dans l’ordre, chef. Promis. »
+- **Version 2** (nuits paires) :
+  - **Crocorible** (`exclaim`) : « Escroco ! Ce couloir sent la panique et les baskets neuves ! »
+  - **Escroco** (`happy`) : « C’est moi, chef. Je m’entraîne à croquer les échos du soir. »
+  - **Crocorible** (`question`) : « Les échos ne portent pas de baskets, Escroco. »
+  - **Escroco** (`happy`) : « Alors ils sont tranquilles. Les ptits, eux… je les surveille. »
+  - **Crocorible** (`happy`) : « Surveille bien. Le portail veille aussi. Équipe. »
+
+### Baggaïd ↔ Dimoret — `couloir_baggaid_dimoret` (environ 104,272)
+
+- **Version 1** (nuits impaires) :
+  - **Baggaïd** (`question`) : « Dimoret. Ton secret du tonneau… il ronfle encore ? »
+  - **Dimoret** (`happy`) : « Psst… une plume contre la réponse, Baggaïd. Marché de couloir ? »
+  - **Baggaïd** (`sweating`) : « Une plume ? Mon pantalon de peau déteste les plumes bavardes. »
+  - **Dimoret** (`happy`) : « Alors écoute gratuit : le tonneau ronfle en si bémol. Terrible. »
+  - **Baggaïd** (`happy`) : « Si bémol… Noté. Le couloir garde ses mystères. Et ses ronflements. »
+- **Version 2** (nuits paires) :
+  - **Dimoret** (`exclaim`) : « Baggaïd ! Tu as marché sur MON secret en disant « doucement » ! »
+  - **Baggaïd** (`exclaim`) : « Ton secret était sur le sol ?! Les secrets se portent, ils ne se posent pas ! »
+  - **Dimoret** (`question`) : « Il était posé LE TEMPS d’un ronflement de tonneau ! »
+  - **Baggaïd** (`sweating`) : « …Je passe doucement. Même les secrets ont droit au silence. »
+  - **Dimoret** (`happy`) : « Voilà qui est dit. Psst… merci pour le silence, Baggaïd. »
+
 ## Marché noir — entités nommées
 
 ### Cornebre (murkrow, #198) — `Cornebre`

@@ -314,6 +314,42 @@ function M.make(defs)
         end
       end
     end
+    if tick % 15 == 0 then pcall(function()
+      local hero = CH('PLAYER')
+      if hero then
+        local dlg = require 'destiny.dialogues_pnj_data'
+        local jour = dlg.Journee()
+        for _, sc in ipairs(dlg.SCENES_COULOIR or {}) do
+          if not dlg.SceneDejaVue(sc.id, jour) then
+            local dx = hero.Position.X - sc.x; local dy = hero.Position.Y - sc.y
+            if dx*dx + dy*dy <= sc.rayon * sc.rayon then
+              local a1 = CH(sc.a); local a2 = CH(sc.b)
+              if a1 and a2 then
+                dlg.MarquerScene(sc.id, jour)
+                busy = true
+                local s1 = actors[sc.a]; local s2 = actors[sc.b]
+                if s1 then stop(a1, s1) end
+                if s2 then stop(a2, s2) end
+                local ok = pcall(function()
+                  local version = sc.versions[(dlg.NuitActuelle() % 2) + 1]
+                  for _, ln in ipairs(version) do
+                    local spk = ln[1] == 'a' and a1 or a2
+                    pcall(function() GROUND:CharSetEmote(spk, ln[2], 1) end)
+                    UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+                    GAME:WaitFrames(8)
+                  end
+                end)
+                if not ok then print('[Destiny] scene couloir: ' .. sc.id) end
+                if s1 then s1.next = tick + 105 end
+                if s2 then s2.next = tick + 105 end
+                busy = false
+                break
+              end
+            end
+          end
+        end
+      end
+    end) end
     if not portail_ouvert_sv() then
       local hero = CH('PLAYER')
       if hero ~= nil and hero.Position.Y <= M.SEUIL.y_max
