@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur — Marché noir : placer le mobilier</title>
+<style>
+  :root{ --bg:#171310; --panel:#221c17; --panel2:#2b231c; --line:#4a3b2c; --txt:#f2e6d5; --mut:#c9a87c; --acc:#ffb84d; --sel:#ffd75e; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:10px 16px;border-bottom:2px solid var(--line);background:linear-gradient(180deg,#2b2119,#1d1712)}
+  header h1{font-size:19px;margin:0 0 3px}
+  header p{margin:0;color:var(--mut);font-size:13px}
+  .layout{display:flex;gap:0;align-items:flex-start}
+  aside{width:288px;flex:0 0 288px;border-right:2px solid var(--line);background:var(--panel);max-height:calc(100vh - 118px);overflow-y:auto;padding:10px}
+  aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin:12px 2px 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+  aside h2:first-child{margin-top:2px}
+  .hint{font-size:12px;color:var(--mut);line-height:1.45;margin:4px 2px 8px}
+  .item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:6px 8px;margin:0 0 7px;cursor:grab;font-size:13px}
+  .item:hover{border-color:var(--acc)}
+  .item.armed{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel) inset;background:#3a2d1d}
+  .thumb{flex:0 0 64px;width:64px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:repeating-conic-gradient(#8a8a8a 0% 25%, #6f6f6f 0% 50%) 0 0/12px 12px;border:1px solid #000}
+  .thumb img{max-width:60px;max-height:44px;image-rendering:pixelated}
+  .item .nm{font-weight:600}
+  .item .sz{color:var(--mut);font-size:11px}
+  main{flex:1;padding:12px 16px;min-width:0}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .toolbar .grp{display:flex;gap:4px;align-items:center}
+  .toolbar .lab{font-size:12px;color:var(--mut);margin-right:2px}
+  button,.sel{background:#3a2c1e;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:#8a5a1d;border-color:var(--acc);font-weight:700}
+  button.on{background:var(--acc);color:#20150a;font-weight:700;border-color:var(--acc)}
+  button:disabled{opacity:.45;cursor:default}
+  label.chk{font-size:13px;display:flex;gap:5px;align-items:center;cursor:pointer}
+  #stageWrap{overflow:auto;border:2px solid var(--line);border-radius:10px;background:#0d0b09;padding:10px}
+  #stage{position:relative;margin:0 auto}
+  #stage.armed{cursor:crosshair}
+  #mapImg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;user-select:none;-webkit-user-drag:none}
+  #gridOverlay{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px)}
+  #itemsLayer{position:absolute;inset:0}
+  .placed{position:absolute;touch-action:none}
+  .placed img{image-rendering:pixelated;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .placed.selected{outline:2px dashed var(--sel);outline-offset:1px}
+  #ghost{position:absolute;pointer-events:none;opacity:.75;display:none;z-index:9999}
+  #ghost img{image-rendering:pixelated;display:block}
+  .statusbar{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
+  .statusbar b{color:var(--txt)}
+  #msg{color:var(--acc)}
+  footer{padding:8px 16px;border-top:2px solid var(--line);font-size:12px;color:var(--mut);line-height:1.5;background:var(--panel)}
+  footer code{color:var(--txt)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Éditeur — Marché noir : placer l’immobilier</h1>
+  <p>Nouvelle map isolée 672 × 448 (grille 8 px) · mobilier récupéré de la dernière version PMDO Destiny 0.9.9 (Marché noir) et d’Reverie (Café Métano). Cliquez un meuble dans la palette, puis cliquez la map pour le poser. Glissez les meubles pour les déplacer.</p>
+</header>
+<div class="layout">
+  <aside id="palette">
+    <p class="hint">Le layout d’origine du Marché noir est pré-chargé : déplacez ou supprimez librement, puis ajoutez les pièces Reverie. <b>Échap</b> annule la pose en cours.</p>
+    <div id="paletteBody"></div>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <span class="grp"><span class="lab">Ambiance :</span>
+        <button data-amb="jour" class="ambBtn on">Jour · blanc</button>
+        <button data-amb="aube" class="ambBtn">Aube · rose</button>
+        <button data-amb="crepuscule" class="ambBtn">Crépuscule · orange</button>
+        <button data-amb="nuit" class="ambBtn">Nuit · bleu</button>
+      </span>
+      <span class="grp"><span class="lab">Zoom :</span>
+        <button data-zoom="1" class="zoomBtn">×1</button>
+        <button data-zoom="2" class="zoomBtn on">×2</button>
+        <button data-zoom="3" class="zoomBtn">×3</button>
+      </span>
+      <label class="chk"><input type="checkbox" id="snapChk" checked> Magnétisme 8 px</label>
+      <label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>
+    </div>
+    <div class="toolbar">
+      <button id="btnFlip">Retourner</button>
+      <button id="btnDup">Dupliquer</button>
+      <button id="btnFront">Devant</button>
+      <button id="btnBack">Derrière</button>
+      <button id="btnDel">Supprimer</button>
+      <button id="btnReset">Layout d’origine</button>
+      <button id="btnClear">Tout effacer</button>
+      <button id="btnJSON" class="primary">Exporter JSON</button>
+      <button id="btnPNG" class="primary">Exporter PNG</button>
+    </div>
+    <div id="stageWrap"><div id="stage"><img id="mapImg" alt="Map du Marché noir"><div id="gridOverlay"></div><div id="itemsLayer"></div><div id="ghost"><img alt=""></div></div></div>
+    <div class="statusbar">
+      <span>Curseur : <b id="coords">—</b></span>
+      <span>Sélection : <b id="selInfo">aucune</b></span>
+      <span>Meubles posés : <b id="count">0</b></span>
+      <span id="msg"></span>
+    </div>
+  </main>
+</div>
+<footer>
+  <b>Sources (dernière version PMDO Destiny 0.9.9, branche release/0.9.9)</b> — Marché noir : éléments détourés du dépôt
+  (<code>artwork/reverie-marche-noir/elements/</code> + <code>positions.json</code>, pré-chargés ci-dessus ; ce sont des guides, leurs bas/coins peuvent être incomplets).
+  Reverie : banques d’objets natives du Café Métano (<code>Town_Town_Cafe_Objects / _Over</code>, commit Reverie da6c213…) découpées par composantes connexes ; les banques Under/Fringe (dessus de table, franges) ne sont pas incluses.
+  L’export JSON donne les coordonnées natives (coin haut-gauche, grille 8 px) pour intégration ; l’export PNG compose la map 672 × 448 avec l’ambiance choisie (teinte des meubles approximée). <b>Non testé en jeu.</b> Aucun token n’est utilisé ni stocké.
+</footer>
+<script>
+"use strict";
+const W=672,H=448,GRID=8;
+const CATALOG = [{"id": "ectoplasma_stand", "name": "Stand Ectoplasma", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/ectoplasma_stand.png", "w": 123, "h": 85}, {"id": "ectoplasma_comptoir", "name": "Comptoir Ectoplasma", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/ectoplasma_comptoir.png", "w": 95, "h": 34}, {"id": "ectoplasma_caisse_gauche", "name": "Caisse Ectoplasma (gauche)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/ectoplasma_caisse_gauche.png", "w": 29, "h": 29}, {"id": "ectoplasma_caisse_droite", "name": "Caisse Ectoplasma (droite)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/ectoplasma_caisse_droite.png", "w": 30, "h": 29}, {"id": "corboss_stand", "name": "Stand Corboss", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/corboss_stand.png", "w": 123, "h": 84}, {"id": "corboss_comptoir", "name": "Comptoir Corboss", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/corboss_comptoir.png", "w": 86, "h": 35}, {"id": "corboss_caisse_gauche", "name": "Caisse Corboss (gauche)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/corboss_caisse_gauche.png", "w": 25, "h": 25}, {"id": "corboss_caisse_droite", "name": "Caisse Corboss (droite)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/corboss_caisse_droite.png", "w": 25, "h": 27}, {"id": "mimiqui_stand", "name": "Stand Mimiqui", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/mimiqui_stand.png", "w": 123, "h": 86}, {"id": "mimiqui_comptoir", "name": "Comptoir Mimiqui", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/mimiqui_comptoir.png", "w": 93, "h": 33}, {"id": "mimiqui_caisse_gauche", "name": "Caisse Mimiqui (gauche)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/mimiqui_caisse_gauche.png", "w": 29, "h": 28}, {"id": "mimiqui_caisse_droite", "name": "Caisse Mimiqui (droite)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/mimiqui_caisse_droite.png", "w": 29, "h": 26}, {"id": "brasero_haut_gauche", "name": "Brasero (haut, gauche)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/brasero_haut_gauche.png", "w": 31, "h": 57}, {"id": "brasero_haut_droit", "name": "Brasero (haut, droit)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/brasero_haut_droit.png", "w": 30, "h": 58}, {"id": "brasero_bas_gauche", "name": "Brasero (bas, gauche)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/brasero_bas_gauche.png", "w": 32, "h": 58}, {"id": "brasero_bas_droit", "name": "Brasero (bas, droit)", "section": "Marché noir — PMDO Destiny 0.9.9", "src": "assets/mobilier/marche-noir/brasero_bas_droit.png", "w": 31, "h": 57}, {"id": "reverie_town_01", "name": "Plante + étagère (groupe de la planche)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_01.png", "w": 88, "h": 64}, {"id": "reverie_town_02", "name": "Tonneaux (paire)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_02.png", "w": 42, "h": 45}, {"id": "reverie_town_03", "name": "Plante en pot", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_03.png", "w": 40, "h": 54}, {"id": "reverie_town_04", "name": "Comptoir long en bois", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_04.png", "w": 129, "h": 48}, {"id": "reverie_town_05", "name": "Panneau chevalet", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_05.png", "w": 35, "h": 45}, {"id": "reverie_town_06", "name": "Tapis vert", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_06.png", "w": 96, "h": 40}, {"id": "reverie_town_07", "name": "Table ronde + gobelets", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_07.png", "w": 46, "h": 44}, {"id": "reverie_town_08", "name": "Table ronde + gobelets (2)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_08.png", "w": 45, "h": 44}, {"id": "reverie_town_09", "name": "Table ronde", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_09.png", "w": 46, "h": 44}, {"id": "reverie_town_10", "name": "Table ronde (2)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_10.png", "w": 46, "h": 44}, {"id": "reverie_town_11", "name": "Pile de caisses", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_11.png", "w": 50, "h": 56}, {"id": "reverie_town_12", "name": "Table ronde + gobelets (3)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_12.png", "w": 45, "h": 44}, {"id": "reverie_town_13", "name": "Petite plante", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_13.png", "w": 27, "h": 29}, {"id": "reverie_town_14", "name": "Plante en pot (2)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_14.png", "w": 40, "h": 51}, {"id": "reverie_town_15", "name": "Tapis rouge", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town_15.png", "w": 56, "h": 32}, {"id": "reverie_town-over_01", "name": "Bandeau de comptoir Over (1)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town-over_01.png", "w": 40, "h": 10}, {"id": "reverie_town-over_02", "name": "Bandeau de comptoir Over (2)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town-over_02.png", "w": 40, "h": 10}, {"id": "reverie_town-over_03", "name": "Bandeau de comptoir Over (3)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town-over_03.png", "w": 40, "h": 10}, {"id": "reverie_town-over_04", "name": "Étagère à bocaux (Over)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town-over_04.png", "w": 121, "h": 37}, {"id": "reverie_town-over_05", "name": "Plante en pot (Over, bord de planche)", "section": "Reverie — Café Métano", "src": "assets/mobilier/reverie/reverie_town-over_05.png", "w": 40, "h": 52}];
+const DEFS={}; CATALOG.forEach(d=>DEFS[d.id]=d);
+const FILTERS={jour:"none",aube:"sepia(0.22) saturate(1.08) brightness(1.02)",crepuscule:"sepia(0.5) saturate(1.3) hue-rotate(-14deg) brightness(0.97)",nuit:"brightness(0.6) saturate(0.8) sepia(0.3) hue-rotate(168deg)"};
+// Layout d'origine du Marché noir (positions.json du dépôt Destiny 0.9.9, coin haut-gauche)
+const DEFAULT_LAYOUT=[
+ ["ectoplasma_stand",101,77],["ectoplasma_caisse_gauche",103,148],["ectoplasma_caisse_droite",194,147],["ectoplasma_comptoir",116,161],
+ ["corboss_stand",275,67],["corboss_caisse_gauche",284,137],["corboss_caisse_droite",364,137],["corboss_comptoir",293,149],
+ ["mimiqui_stand",460,76],["mimiqui_caisse_gauche",461,148],["mimiqui_caisse_droite",550,148],["mimiqui_comptoir",474,161]
+];
+let scale=2, ambiance="jour", snap=true, items=[], selectedUid=null, armedDef=null, uidSeq=1, maxZ=0;
+const $=id=>document.getElementById(id);
+const stage=$("stage"),mapImg=$("mapImg"),itemsLayer=$("itemsLayer"),gridOv=$("gridOverlay"),ghost=$("ghost"),ghostImg=ghost.querySelector("img");
+
+function defLayout(){ return DEFAULT_LAYOUT.map(([id,x,y])=>({id,x,y,flip:false})); }
+function mkItem(id,x,y,flip){ const d=DEFS[id]; return {uid:uidSeq++,id,x,y,flip:!!flip,z:++maxZ,w:d.w,h:d.h}; }
+function clampPos(it){ it.x=Math.max(-it.w+8,Math.min(W-8,it.x)); it.y=Math.max(-it.h+8,Math.min(H-8,it.y)); return it; }
+function selected(){ return items.find(i=>i.uid===selectedUid)||null; }
+function snapV(v){ return snap?Math.round(v/GRID)*GRID:Math.round(v); }
+
+function saveLS(){ try{ localStorage.setItem("marcheNoirEditorV1",JSON.stringify({ambiance,items:items.map(({id,x,y,flip,z})=>({id,x,y,flip,z}))})); }catch(e){} }
+function loadLS(){ try{ const s=JSON.parse(localStorage.getItem("marcheNoirEditorV1")); if(s&&Array.isArray(s.items)){ ambiance=s.ambiance||"jour"; maxZ=0; uidSeq=1; items=s.items.filter(i=>DEFS[i.id]).map(i=>{const it=mkItem(i.id,i.x,i.y,i.flip); it.z=i.z||++maxZ; maxZ=Math.max(maxZ,it.z); return it;}); return true; } }catch(e){} return false; }
+
+function renderPalette(){
+  const body=$("paletteBody"); body.innerHTML="";
+  const sections=[...new Set(CATALOG.map(d=>d.section))];
+  for(const sec of sections){
+    const h=document.createElement("h2"); h.textContent=sec; body.appendChild(h);
+    for(const d of CATALOG.filter(x=>x.section===sec)){
+      const b=document.createElement("button"); b.className="item"+(armedDef&&armedDef.id===d.id?" armed":""); b.draggable=true; b.dataset.id=d.id;
+      b.innerHTML=`<span class="thumb"><img src="${d.src}" alt=""></span><span><span class="nm">${d.name}</span><br><span class="sz">${d.w} × ${d.h} px</span></span>`;
+      b.addEventListener("click",()=>{ arm(armedDef&&armedDef.id===d.id?null:d); });
+      b.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text/plain",d.id); e.dataTransfer.effectAllowed="copy"; });
+      body.appendChild(b);
+    }
+  }
+}
+function arm(def){ if(def&&wallMode) setWallMode(null); armedDef=def; stage.classList.toggle("armed",!!def); ghost.style.display="none";
+  if(def){ ghostImg.src=def.src; ghostImg.style.width=(def.w*scale)+"px"; setMsg(`Pose de « ${def.name} » : cliquez la map (${def.w}×${def.h}). Échap pour annuler.`); } else setMsg("");
+  renderPalette(); }
+function setMsg(t){ $("msg").textContent=t; }
+
+function renderItems(){
+  itemsLayer.innerHTML="";
+  const sorted=[...items].sort((a,b)=>a.z-b.z);
+  for(const it of sorted){
+    const d=DEFS[it.id]; const el=document.createElement("div");
+    el.className="placed"+(it.uid===selectedUid?" selected":""); el.dataset.uid=it.uid;
+    el.style.left=(it.x*scale)+"px"; el.style.top=(it.y*scale)+"px"; el.style.zIndex=it.z;
+    el.innerHTML=`<img src="${d.src}" style="width:${it.w*scale}px;height:${it.h*scale}px;transform:scaleX(${it.flip?-1:1})">`;
+    el.addEventListener("pointerdown",ev=>startDrag(ev,it,el));
+    itemsLayer.appendChild(el);
+  }
+  $("count").textContent=items.length;
+  const s=selected(); $("selInfo").textContent=s?`${DEFS[s.id].name} — x${s.x}, y${s.y} (${Math.round(s.x/8)}, ${Math.round(s.y/8)} cases)${s.flip?" · retourné":""}`:"aucune";
+}
+function applyStage(){
+  stage.style.width=(W*scale)+"px"; stage.style.height=(H*scale)+"px";
+  mapImg.src=`assets/maps/reverie_marche_noir_${ambiance}.png`;
+  itemsLayer.style.filter=FILTERS[ambiance];
+  gridOv.style.backgroundSize=`${GRID*scale}px ${GRID*scale}px`;
+  gridOv.style.display=$("gridChk").checked?"block":"none";
+  document.querySelectorAll(".ambBtn").forEach(b=>b.classList.toggle("on",b.dataset.amb===ambiance));
+  document.querySelectorAll(".zoomBtn").forEach(b=>b.classList.toggle("on",+b.dataset.zoom===scale));
+  if(armedDef){ ghostImg.style.width=(armedDef.w*scale)+"px"; }
+  renderItems();
+  if(typeof renderWalls==="function")renderWalls();
+}
+function nativePos(ev){ const r=stage.getBoundingClientRect(); return {x:(ev.clientX-r.left)/scale, y:(ev.clientY-r.top)/scale}; }
+function snappedPos(ev,def){ const p=nativePos(ev); let x=snapV(p.x),y=snapV(p.y); x=Math.max(-def.w+8,Math.min(W-8,x)); y=Math.max(-def.h+8,Math.min(H-8,y)); return {x,y}; }
+
+stage.addEventListener("pointermove",ev=>{
+  const p=nativePos(ev);
+  $("coords").textContent=`x ${Math.round(p.x)} · y ${Math.round(p.y)} px — case (${Math.floor(p.x/8)}, ${Math.floor(p.y/8)})`;
+  if(armedDef){ const s=snappedPos(ev,armedDef); ghost.style.display="block"; ghost.style.left=(s.x*scale)+"px"; ghost.style.top=(s.y*scale)+"px"; }
+});
+stage.addEventListener("pointerleave",()=>{ ghost.style.display="none"; });
+stage.addEventListener("click",ev=>{
+  if(!armedDef) return;
+  const s=snappedPos(ev,armedDef); const it=clampPos(mkItem(armedDef.id,s.x,s.y,false));
+  items.push(it); selectedUid=it.uid; renderItems(); saveLS();
+  setMsg(`« ${armedDef.name} » posé en x${it.x}, y${it.y}. Cliquez encore pour poser un autre exemplaire, Échap pour arrêter.`);
+});
+stage.addEventListener("dragover",ev=>{ ev.preventDefault(); if(armedDef){} });
+stage.addEventListener("drop",ev=>{
+  ev.preventDefault(); const id=ev.dataTransfer.getData("text/plain"); const d=DEFS[id]; if(!d) return;
+  const s=snappedPos(ev,d); const it=clampPos(mkItem(d.id,s.x,s.y,false)); items.push(it); selectedUid=it.uid; renderItems(); saveLS();
+});
+
+function startDrag(ev,it,el){
+  ev.preventDefault(); ev.stopPropagation(); selectedUid=it.uid; renderItems();
+  const start=nativePos(ev), ox=it.x, oy=it.y;
+  function move(e){ const p=nativePos(e); it.x=snapV(ox+(p.x-start.x)); it.y=snapV(oy+(p.y-start.y)); clampPos(it);
+    el.style.left=(it.x*scale)+"px"; el.style.top=(it.y*scale)+"px";
+    $("coords").textContent=`x ${it.x} · y ${it.y} px — case (${Math.floor(it.x/8)}, ${Math.floor(it.y/8)})`; }
+  function up(){ window.removeEventListener("pointermove",move); window.removeEventListener("pointerup",up); renderItems(); saveLS(); }
+  window.addEventListener("pointermove",move); window.addEventListener("pointerup",up);
+}
+
+function act(fn){ const s=selected(); if(!s){ setMsg("Sélectionnez d’abord un meuble posé sur la map."); return; } fn(s); renderItems(); saveLS(); }
+$("btnFlip").onclick=()=>act(s=>{s.flip=!s.flip;});
+$("btnDup").onclick=()=>act(s=>{ const n=mkItem(s.id,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).x,clampPos({x:s.x+16,y:s.y+16,w:s.w,h:s.h}).y,s.flip); items.push(n); selectedUid=n.uid; });
+$("btnFront").onclick=()=>act(s=>{s.z=++maxZ;});
+$("btnBack").onclick=()=>act(s=>{ const min=Math.min(...items.map(i=>i.z)); s.z=min-1; });
+$("btnDel").onclick=()=>act(s=>{ items=items.filter(i=>i.uid!==s.uid); selectedUid=null; });
+$("btnReset").onclick=()=>{ maxZ=0; uidSeq=1; items=defLayout().map(([id,x,y])=>mkItem(id,x,y,false)); selectedUid=null; renderItems(); saveLS(); setMsg("Layout d’origine du Marché noir rechargé (positions.json)."); };
+$("btnClear").onclick=()=>{ items=[]; selectedUid=null; renderItems(); saveLS(); setMsg("Map vidée. Cliquez un meuble de la palette pour recommencer."); };
+document.querySelectorAll(".ambBtn").forEach(b=>b.onclick=()=>{ ambiance=b.dataset.amb; applyStage(); saveLS(); });
+document.querySelectorAll(".zoomBtn").forEach(b=>b.onclick=()=>{ scale=+b.dataset.zoom; applyStage(); });
+$("snapChk").onchange=e=>snap=e.target.checked;
+$("gridChk").onchange=()=>applyStage();
+
+window.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"&&armedDef){ arm(null); return; }
+  const s=selected(); if(!s) return;
+  const st=ev.shiftKey?1:GRID;
+  if(ev.key==="Delete"||ev.key==="Backspace"){ items=items.filter(i=>i.uid!==s.uid); selectedUid=null; renderItems(); saveLS(); }
+  else if((ev.key==="d"||ev.key==="D")&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); $("btnDup").click(); }
+  else if(ev.key.startsWith("Arrow")){ ev.preventDefault();
+    if(ev.key==="ArrowLeft")s.x-=st; if(ev.key==="ArrowRight")s.x+=st; if(ev.key==="ArrowUp")s.y-=st; if(ev.key==="ArrowDown")s.y+=st;
+    clampPos(s); renderItems(); saveLS(); }
+});
+
+function loadImg(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+$("btnJSON").onclick=()=>{
+  const out={source:"Editeur Marche noir — mobilier Destiny 0.9.9 (Marche noir) + Reverie Cafe Town",map:{largeur:W,hauteur:H,grille:8,ambiance},items:[...items].sort((a,b)=>a.z-b.z).map(i=>({nom:DEFS[i.id].name,fichier:DEFS[i.id].src.replace("assets/mobilier/",""),section:DEFS[i.id].section,x:i.x,y:i.y,largeur:i.w,hauteur:i.h,retourne:i.flip,z:i.z}))};
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})); a.download="placements_marche_noir.json"; a.click(); URL.revokeObjectURL(a.href);
+  setMsg(`JSON exporté : ${out.items.length} meubles (coordonnées natives, coin haut-gauche).`);
+};
+$("btnPNG").onclick=async()=>{
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const cx=cv.getContext("2d");
+  cx.imageSmoothingEnabled=false;
+  cx.drawImage(await loadImg(`assets/maps/reverie_marche_noir_${ambiance}.png`),0,0);
+  cx.filter=FILTERS[ambiance];
+  for(const it of [...items].sort((a,b)=>a.z-b.z)){
+    const im=await loadImg(DEFS[it.id].src);
+    cx.save(); if(it.flip){ cx.translate(it.x+it.w,it.y); cx.scale(-1,1); cx.drawImage(im,0,0);} else cx.drawImage(im,it.x,it.y);
+    cx.restore();
+  }
+  cx.filter="none";
+  cv.toBlob(bl=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=`marche_noir_${ambiance}_meuble.png`; a.click(); URL.revokeObjectURL(a.href); setMsg("PNG 672 × 448 exporté (teinte des meubles approximée via le filtre d’ambiance)."); },"image/png");
+};
+
+if(!loadLS()){ items=defLayout().map(([id,x,y])=>mkItem(id,x,y,false)); }
+renderPalette(); applyStage(); saveLS();
+</script>
+</body>
+</html>
