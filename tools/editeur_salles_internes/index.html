@@ -797,6 +797,7 @@ window.addEventListener("keydown", function(ev){
 var CHIPS = [
   { id: "tous", label: "Tous" },
   { id: "guilde", label: "Guilde / PMU", test: function(e){ return /guilde|pmu/i.test(e.section || ""); } },
+  { id: "immobilier", label: "Immobilier guilde Destiny", test: function(e){ return /guilde destiny — immobilier/i.test(e.section || ""); } },
   { id: "reverie", label: "Réverie Town", test: function(e){ return /r[eé]verie/i.test(e.section || ""); } },
   { id: "pokemon", label: "Pokémon PNJ", test: function(e){ return e.type === "pokemon"; } },
   { id: "marche", label: "Marché noir", test: function(e){ return /march[eé] noir/i.test(e.section || ""); } },

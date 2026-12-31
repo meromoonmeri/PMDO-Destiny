@@ -3,7 +3,7 @@
 Éditeur de placement pour les **salles intérieures** synchronisées depuis
 les maps Kingambit (`tools/editeur_maps_destiny/maps_kingambit.json`),
 sur le même modèle que l’éditeur du Marché noir (port 8124) et celui du
-couloir (port 8126) : même catalogue de pièces (4445 entrées, servi depuis
+couloir (port 8126) : même catalogue de pièces (4580 entrées — dont les 135 ombres de la banque d'immobilier guilde Destiny, récupérées le 2026-12-31 — servi depuis
 `editeur-complet/catalogue.json` sans copie), magnétisme 8 px, grille,
 collisions (auto, libres, murs peints), directions PNJ, sauvegarde serveur.
 

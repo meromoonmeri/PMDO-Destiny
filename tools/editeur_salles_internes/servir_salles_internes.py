@@ -9,7 +9,7 @@ synchronisées dans tools/editeur_maps_destiny/maps_kingambit.json
 - GET  /                       : l'éditeur (index.html)
 - GET  /api/salles             : les salles internes + métadonnées (grille,
                                  natives px = grille x 16, calques, entités)
-- GET  /api/catalogue          : le catalogue du Marché noir (4445 pièces),
+- GET  /api/catalogue          : le catalogue du Marché noir (4580 pièces, dont les 135 ombres de l'immobilier guilde Destiny),
                                  servi avec les src réécrits vers
                                  /assets-editeur/... (même stock d'images,
                                  aucun doublon copié)
