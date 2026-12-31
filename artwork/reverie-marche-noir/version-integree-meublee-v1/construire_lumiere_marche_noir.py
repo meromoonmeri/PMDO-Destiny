@@ -180,18 +180,21 @@ def lumiere(amb_img: Image.Image, jour_img: Image.Image, amb: str, items: list[d
     warm = np.zeros((H, W, 3), np.float32)
     chaud = np.array([1.0, 0.60, 0.20], np.float32)
     for it in items:
-        if not str(it.get("id", "")).startswith("brasero_"):
+        _id = str(it.get("id", ""))
+        _torche = _id.startswith("town_home_fire_06")
+        _esc = 0.55 if _torche else 1.0
+        if not (_id.startswith("brasero_") or _torche):
             continue
         cx = it["x"] + (it.get("largeur") or 0) / 2
         cy = it["y"] + (it.get("hauteur") or 0) * 0.40
         fac = 1.0 + 0.12 * float(np.sin(2.0 * np.pi * (phase_brasero(it) % 6) / 6.0 - np.pi / 2))
         d2 = (xx - cx) ** 2 + (yy - cy) ** 2
-        r = float(cfg["rayon"])
+        r = float(cfg["rayon"]) * _esc
         tt = np.clip(1.0 - d2 / (r * r), 0.0, 1.0)
         fall = tt * tt * (3.0 - 2.0 * tt)
         mask = np.maximum(mask, np.clip(cfg["restore"] * fac * fall, 0.0, 1.0))
-        fall_g = np.exp(-d2 / (2.0 * 34.0 ** 2))
-        warm += (chaud * (cfg["glow"] * fac)) * fall_g[:, :, None]
+        fall_g = np.exp(-d2 / (2.0 * (34.0 * _esc) ** 2))
+        warm += (chaud * (cfg["glow"] * fac * _esc)) * fall_g[:, :, None]
     m = mask[:, :, None]
     rgb = (1.0 - m) * rgb + m * jr
     if amb == "nuit" and FENETRE_MASK is not None:

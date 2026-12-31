@@ -10,6 +10,8 @@
 """
 import argparse
 import json
+import os
+from urllib.parse import unquote
 import re
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,10 +19,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-GROUND = ROOT / "game" / "Data" / "Ground"
+GROUND = Path(os.environ.get("MAPS_GROUND_DIR", HERE / "maps_kingambit" if (HERE / "maps_kingambit").is_dir() else ROOT / "game" / "Data" / "Ground"))
 THUMBS = HERE / "thumbs"
 SELECTION = HERE / "selection_a_retirer.json"
-STEM_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+STEM_RE = re.compile(r"^[\w-]+$")
 
 
 def info_map(path: Path) -> dict:
@@ -54,6 +56,12 @@ def info_map(path: Path) -> dict:
 
 
 def scan() -> list[dict]:
+    pre = HERE / "maps_kingambit.json"
+    if pre.is_file():
+        try:
+            return json.loads(pre.read_text(encoding="utf-8"))
+        except Exception:
+            pass
     return [info_map(p) for p in sorted(GROUND.rglob("*.rsground"))]
 
 
@@ -79,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        path = self.path.split("?")[0]
+        path = unquote(self.path.split("?")[0])
         if path in ("/", "/index.html"):
             body = (HERE / "index.html").read_bytes()
             self.send_response(200)

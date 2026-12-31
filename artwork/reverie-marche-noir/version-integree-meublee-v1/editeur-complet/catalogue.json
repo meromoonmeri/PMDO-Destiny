@@ -5792,14 +5792,14 @@
   "id": "town_home_fire_06",
   "name": "Réverie Town — home fire 06",
   "section": "Reverie — Réverie Town (banques Destiny)",
-  "src": "assets/mobilier/reverie-town/town_home_fire_06.png",
+  "src": "assets/mobilier/reverie-town/town_home_fire_06.gif",
   "w": 18,
   "h": 21,
   "type": "meuble",
   "col": null,
   "mode": "bloc",
   "source_dir": "game/Content/Tile/Reverie_Town_Fire_Home_Objects.tile",
-  "note": "Extrait de la banque game/Content/Tile/Reverie_Town_Fire_Home_Objects.tile (planche 1re frame, composante connexe dédupliquée ; assets Reverie Réverie Town convertis dans Destiny)."
+  "note": "Extrait de la banque game/Content/Tile/Reverie_Town_Fire_Home_Objects.tile (planche 1re frame, composante connexe dédupliquée ; assets Reverie Réverie Town convertis dans Destiny).; ANIMEE : GIF 6 poses canoniques 150 ms (bandeau extrait de torches_bank_animated.tile ligne y90 : meme bol, flamme variable) ; bassin de lumiere lumiere_torche (screen) pre-place ; source de lumiere jour comme les braseros (rayon x0.55)"
  },
  {
   "id": "town_home_grass_01",
@@ -54362,5 +54362,32 @@
   "col": null,
   "mode": "sol",
   "source_dir": "Style a-plats du couloir (generer_ombre_brasero.py : niveaux 45/90/138/160, brun (30,18,6)) adapte a l'empreinte du tripode Sky Temple (pieds x69-90)"
+ },
+ {
+  "id": "town_home_fire_06_droit",
+  "name": "Réverie Town — home fire 06 (droite, déphasée)",
+  "section": "Reverie — Réverie Town (banques Destiny)",
+  "src": "assets/mobilier/reverie-town/town_home_fire_06_droit.gif",
+  "w": 18,
+  "h": 21,
+  "type": "meuble",
+  "col": null,
+  "mode": "bloc",
+  "source_dir": "game/Content/Tile/Reverie_Town_Fire_Home_Objects.tile",
+  "note": "Copie déphasée (pose de départ 3) de la torche animée town_home_fire_06 : les deux torches d’Ectoplasma ne battent pas en synchronisation, comme les braseros Sky Temple."
+ },
+ {
+  "id": "lumiere_torche",
+  "name": "Lumière de torche — bassin chaud (fondu écran, à poser sur une torche)",
+  "section": "Marché noir — PMDO Destiny 0.9.9",
+  "src": "assets/mobilier/marche-noir/lumiere_torche.png",
+  "w": 76,
+  "h": 48,
+  "type": "meuble",
+  "col": null,
+  "mode": "overlay",
+  "blend": "screen",
+  "source_dir": "Profil du bassin brasero Sky Temple (pic alpha 26, RVB 255,182,100) réduit à l’échelle d’une torche (76x48), silhouette de la torche masquée",
+  "note": "Bassin screen stable pré-placé sur les deux torches d’Ectoplasma (centré sur la flamme). La restauration des couleurs du jour près de la flamme passe par isFlameItem (éditeur, rayon ×0.55) et lumiere() (cuisson, rayon/glow ×0.55)."
  }
 ]
