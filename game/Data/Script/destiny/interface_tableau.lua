@@ -68,9 +68,9 @@ local function objectif_de(m)
     return 'Rapporter ' .. nom_objet(m.Cible, m.NomCible) .. '.'
   elseif t == 'speciale' then
     return 'Secourir ' .. nom_espece(m.Cible, m.NomCible) ..
-      ' et rapporter ' .. nom_objet(m.Cible2, m.NomCible2) .. '.'
+      ' + ' .. nom_objet(m.Cible2, m.NomCible2) .. '.'
   elseif t == 'contrat' then
-    return 'Contrat : ' .. nom_espece(m.Cible, m.NomCible) ..
+    return nom_espece(m.Cible, m.NomCible) ..
       ' + ' .. nom_objet(m.Cible2, m.NomCible2) .. '.'
   end
   return m.Titre or 'Mission'
@@ -216,12 +216,12 @@ function interface.Ouvrir(board_id)
     texte(fiche, 'Lieu :', 16, 82)
     texte(fiche, 'Difficulté :', 16, 96)
     texte(fiche, 'Récompense :', 16, 110)
-    texte(fiche, cyan(m.Client or '?'), 68, 54)
-    texte(fiche, objectif_de(m), 68, 68)
-    texte(fiche, lieu_de(m), 68, 82)
+    texte(fiche, cyan(m.Client or '?'), 88, 54)
+    texte(fiche, objectif_de(m), 88, 68)
+    texte(fiche, lieu_de(m), 88, 82)
     texte(fiche, (DIFF_COL[m.Difficulte] or '') .. (m.Difficulte or 'E') ..
-      '[color]   (' .. tostring(points) .. ')', 68, 96)
-    texte(fiche, recompense, 68, 110)
+      '[color]   (' .. tostring(points) .. ')', 88, 96)
+    texte(fiche, recompense, 88, 110)
     _MENU:AddMenu(fiche, false)
   end
 

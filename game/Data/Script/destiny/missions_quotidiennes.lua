@@ -513,7 +513,7 @@ function M.TitreCourt(m)
   elseif t == 'prime' or t == 'prime_noire' then
     return 'Vaincre un ' .. m.NomCible .. ' !'
   elseif t == 'exploration' then
-    return 'Atteindre B' .. tostring(m.Etage) .. 'F : ' .. m.NomDonjon .. '.'
+    return 'B' .. tostring(m.Etage) .. 'F : ' .. m.NomDonjon .. '.'
   elseif t == 'speciale' then return 'Double demande de ' .. (m.Client or 'un client') .. '.'
   elseif t == 'contrat' then return 'Contrat anonyme.'
   end
