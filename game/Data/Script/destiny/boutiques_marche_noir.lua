@@ -439,11 +439,11 @@ function boutiques.Ouvrir(personnage, cle, map)
   pcall(function() if hero then GROUND:CharTurnToCharAnimated(personnage, hero, 8) end end)
   pcall(function() local tp = CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp, personnage, 8) end end)
   if map ~= nil and hero ~= nil and maisonX ~= 0 then
-    -- Avance pas a pas vers le joueur (max 32 px), en s'arretant sur la
+    -- Avance pas a pas vers le joueur (max 48 px), en s'arretant sur la
     -- premiere case bloquee : le marchand vient jusqu'au comptoir sans
     -- jamais le traverser, de quelque cote qu'on l'aborde.
     local cx, cy = maisonX, maisonY
-    for _ = 1, 4 do
+    for _ = 1, 6 do
       local dxh = hero.Position.X - cx
       local dyh = hero.Position.Y - cy
       if dxh == 0 and dyh == 0 then break end

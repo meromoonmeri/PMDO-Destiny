@@ -43,11 +43,20 @@ depuis la 1.0.3 ; le reste du contenu 1.0.3 est dans
 
 ### Marchands qui viennent au comptoir (commit de lancement)
 - `boutiques.Ouvrir` : le marchand avance pas à pas vers le joueur
-  (max 32 px), s'arrêtant sur la première case bloquée via
+  (max 48 px), s'arrêtant sur la première case bloquée via
   `map:GetObstacle` — il vient jusqu'à son comptoir sans jamais le
   traverser, de quelque côté qu'on l'aborde (avant : simple
   glissement horizontal le long du stand). Retour à sa place à la
   fermeture.
+
+### Braseros de la falaise de guilde (commit de lancement)
+- `tools/poser_braseros_guilde_cliff.py` : deux braseros posés de part
+  et d'autre de la PorteGuilde sur `guilde_cliff` (4 phases). Flammes
+  et coupe copiées du calque « Premier plan » du Marché noir ; lumière
+  de nuit alignée sur celle du Marché (éclaircissement radial chaud du
+  calque Floor, multiplicateurs mesurés sur le composite du Marché par
+  phase — le calque « Lumières » du Marché, fait pour son sol de grotte,
+  n'est pas copié tel quel). Emprise des coupes bloquée au sol.
 
 ### Documentation
 - `4418c4d1` : état réel du §14 dans `PREPARATION_1.0.3.md`,
@@ -57,8 +66,9 @@ depuis la 1.0.3 ; le reste du contenu 1.0.3 est dans
 ## Audit de lancement 1.0.4
 - Lua : 21 scripts Destiny, 0 erreur de syntaxe.
 - Générateur : 540 répliques (54 entrées × 10), harnais mission OK.
-- Maps/tuiles/objets inchangés depuis l'audit 1.0.3
-  (renders 0 case orpheline ×8) ; seul ajout : `Destiny_BoutonGrille.dir`.
+- Maps inchangées depuis l'audit 1.0.3 (renders 0 orpheline ×8),
+  sauf `guilde_cliff` ×4 phases (braseros ci-dessus, renders
+  re-vérifiés 0 orpheline après pose).
 - Éditeurs : 8124/8127/8130/8135 HTTP 200, 8126 redirection (302).
 
 ## Reste à valider en PMDO Dev (non coché)
