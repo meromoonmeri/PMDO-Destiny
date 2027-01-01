@@ -438,7 +438,7 @@ function S.make(k,defs)
       end
      end
     end
-    -- Le partenaire commente la nuit, une fois par jour (façon Halcyon).
+    -- Le partenaire commente la nuit, une fois par jour (à la manière de la guilde de référence).
     if (SV.Destiny.PartenaireJour or -1)~=jour then
      local nb=0; pcall(function() nb=GAME:GetPlayerPartyCount() end)
      if nb and nb>1 then

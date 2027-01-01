@@ -25,7 +25,7 @@ en PMDO Dev avant tout passage en « finale ».
 - **Éditeurs** : 8124 / 8126 / 8127 / 8130 / 8135 répondent (200 ; 8126 = 302).
   Screenshot 8124 : disposition restaurée, **109 objets**, PNJ et les 3 marchands
   placés (`apercus_1.0.2/screenshot_editeur_8124_marche_noir_jour.png`).
-- **Guilde** : fond bleu partout (`48a61a4e`), porte FV échelle Halcyon
+- **Guilde** : fond bleu partout (`48a61a4e`), porte FV échelle de la guilde de référence
   (`a682d7b1`), échelle BOX+palette (`7b55add3`), bureau du maître pristine.
 
 ## Contenu 1.0.3 (détail dans la note exhaustive)

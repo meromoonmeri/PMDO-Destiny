@@ -1,13 +1,13 @@
 # Audit interactions PNJ — Marché noir, couloir & Rêverie Town
 
 Date : 2027-01-01. Référence : comportements des PNJ/marchands de la
-guilde Halcyon (scripts ground PMDO + `docs/GUIDE_CUTSCENE_COULOIR.md`),
+guilde de référence (scripts ground PMDO + `docs/GUIDE_CUTSCENE_COULOIR.md`),
 comparés à nos scripts Destiny (`souterrain_scene.lua`,
 `couloir_scene.lua`, `boutiques_marche_noir.lua`,
 `ground/reverie_marche_noir`, `ground/reverie_defile`,
 `ground/reverie_couloir`, `ground/guilde_destiny_*`).
 
-## Comportements de référence (Halcyon)
+## Comportements de référence (guilde de référence)
 
 1. **Parler à un PNJ** : le PNJ se retourne vers le héros
    (`GROUND:CharTurnToCharAnimated`) avant sa réplique ; le partenaire

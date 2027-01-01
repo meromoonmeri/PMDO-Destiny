@@ -1710,7 +1710,7 @@ def generer_md():
     rows.append("- **Variante mission/prime** (10ᵉ variante) : si une mission ou une")
     rows.append("  prime active du joueur vise ce PNJ (Cible = son espèce), il joue")
     rows.append("  sa ligne de mission avec un emote `exclaim`, avant nuit/jour.")
-    rows.append("- **Lignes de contexte** (façon topics Halcyon) : certains PNJ réagissent")
+    rows.append("- **Lignes de contexte** (façon topics de référence) : certains PNJ réagissent")
     rows.append("  à ce que tu as déjà fait — parlé à un rival 3 fois, surpris leur dispute…")
     rows.append("  C'est l'« interruption » : la conversation d'avant te reconnaît.")
     rows.append("- **Le partenaire commente la nuit** à l'arrivée (une fois par nuit), et")
@@ -1858,7 +1858,7 @@ def generer_md():
     MD_OUT.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 # ---------------------------------------------------------------- CONTEXTES
-# Lignes de contexte (façon topics Halcyon : prédicat + priorité) : jouées
+# Lignes de contexte (façon topics de référence : prédicat + priorité) : jouées
 # en priorité sur les pools jour/nuit/répétition quand la condition est
 # remplie. cond : a_parle_a (ent, min), a_vu_scene (scene), partenaire,
 # premiere_nuit. Clés = noms d'entité (ou slug pour les PNJ sans nom).
@@ -1905,7 +1905,7 @@ CONTEXTES = {
 }
 
 # Le partenaire commente l'arrivée au marché, une fois par nuit (façon
-# dialogues contextuels du partenaire chez Halcyon : lieu + progression).
+# dialogues contextuels du partenaire dans la guilde de référence : lieu + progression).
 PARTENAIRE = {
  "nuits": [
   "Ce Miasmax à la place de Cornebre… Le marché change de visage chaque nuit, j’aime ça.",

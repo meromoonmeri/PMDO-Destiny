@@ -1,7 +1,7 @@
 require 'origin.common'
 
 -- Salle des missions de la guilde (guilde_destiny_missions, 72x54 cases).
--- Modele Halcyon (guild_second_floor) : deux tableaux au mur nord
+-- modèle de la guilde de référence (guild_second_floor) : deux tableaux au mur nord
 -- (guilde a gauche, primes a droite) et, a l'entree dans la salle comme
 -- au comptoir apres consultation, la cinematique de remise d'une mission
 -- accomplie : le pokemon commanditaire et le pokemon sauve (ou le
@@ -76,7 +76,7 @@ local function emote(char, nom)
   pcall(function() GROUND:CharSetEmote(char, nom, 0) end)
 end
 
--- Remise d'une mission accomplie, facon Hand_In_Missions d'Halcyon.
+-- Remise d'une mission accomplie, facon Hand_In_Missions de la guilde de référence.
 local function jouer_remise(board_id)
   local core = require 'destiny.missions_quotidiennes'
   local mission = core.Active(board_id)

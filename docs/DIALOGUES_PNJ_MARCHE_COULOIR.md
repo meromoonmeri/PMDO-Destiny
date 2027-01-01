@@ -21,7 +21,7 @@ catalogue du générateur ; diffusion en jeu :
 - **Variante mission/prime** (10ᵉ variante) : si une mission ou une
   prime active du joueur vise ce PNJ (Cible = son espèce), il joue
   sa ligne de mission avec un emote `exclaim`, avant nuit/jour.
-- **Lignes de contexte** (façon topics Halcyon) : certains PNJ réagissent
+- **Lignes de contexte** (façon topics de référence) : certains PNJ réagissent
   à ce que tu as déjà fait — parlé à un rival 3 fois, surpris leur dispute…
   C'est l'« interruption » : la conversation d'avant te reconnaît.
 - **Le partenaire commente la nuit** à l'arrivée (une fois par nuit), et

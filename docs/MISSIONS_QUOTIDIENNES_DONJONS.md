@@ -68,22 +68,22 @@ ne périment pas (les offres, elles, changent chaque jour).
   (le moteur n'expose pas d'événement « ennemi vaincu » aux scripts de
   terrain) ; le recrutement de la cible vaut preuve directe.
 
-## Affichage (modele Halcyon)
+## Affichage (modèle de la guilde de référence)
 
-Repris de Palikadude/Halcyon (`Data/Script/mission_gen.lua`) : BoardMenu
+Repris de la référence externe (`Data/Script/mission_gen.lua`) : BoardMenu
 (liste) et JobMenu (fiche), menus natifs PMDO ScriptableMenu + MenuCursor,
 aucune modification de l'UI du moteur. Positions/glyphes/couleurs identiques :
 titre + page `(1/1)`, pied `Acceptées : X/1`, ligne = glyphe papier
 (`\uE10E`, fermée = disponible) / lettre ouverte (`\uE10F`, prise) / coche (`\uE10A`) ; le papier (`\uE110`) reste reserve aux news/gazettes/tracts, titre, lieu
 (nom de zone colore du moteur, etage cyan `[color=#00FFFF]B3[color]F`),
-difficulte coloree a droite (table Halcyon E #F8F8F8, D #F8C8C8, C #40F840,
+difficulte coloree a droite (table de la guilde de référence E #F8F8F8, D #F8C8C8, C #40F840,
 B #F8C060, A #00F8F8, S #F80000), ligne prise en rouge. Fiche
 « Résumé de la mission » : phrase du client, Client (cyan) / Objectif /
 Lieu / Difficulté `lettre (points)` / Récompense (montant cyan + glyphe
 piece `\uE024`, bonus mystère « + ? »). Le badge/rang Destiny s'affiche
 dans le menu de choix avant le tableau officiel.
 Reste propre a Destiny : preuves par instantanes au tableau et 1 mission
-active par tableau (Halcyon : validation dans les donjons via les missions
+active par tableau (guilde de référence : validation dans les donjons via les missions
 COMMON du moteur, jusqu'a 8 missions prises, recompenses chez un PNJ).
 
 ## IDs des donjons (confirmés dans le code)

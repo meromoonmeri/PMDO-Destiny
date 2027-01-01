@@ -1,10 +1,10 @@
 -- Interface des tableaux de missions, sur le modele de l'affichage
--- Halcyon (Palikadude/Halcyon, Data/Script/mission_gen.lua) : BoardMenu
+-- la guilde de référence (la référence externe, Data/Script/mission_gen.lua) : BoardMenu
 -- (liste) et JobMenu ("Resume de la mission"), menus natifs PMDO
 -- ScriptableMenu + MenuCursor, textes MenuText avec balises couleur
 -- [color=...], glyphes STRINGS (\uE10E lettre fermee = disponible, \uE10F lettre ouverte = prise,
 -- \uE10A coche, \uE024 piece PokeDollars), noms colores du moteur
--- (GetColoredName), positions identiques a Halcyon.
+-- (GetColoredName), positions identiques a la guilde de référence.
 -- Aucune modification de l'UI du moteur : tout passe par son API menu.
 local interface = {}
 local core = require 'destiny.missions_quotidiennes'

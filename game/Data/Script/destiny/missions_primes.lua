@@ -1,5 +1,5 @@
 -- Tableau des primes de la guilde (facade) : le deuxieme tableau de la
--- salle des missions (modele Outlaw Notice Board d'Halcyon). Primes et
+-- salle des missions (modèle Outlaw Notice Board de la guilde de référence). Primes et
 -- arrestations officielles : Pokedollars + points d'explorateur.
 -- La remise se fait au comptoir (cinematique de la salle), jamais ici.
 local missions = {}

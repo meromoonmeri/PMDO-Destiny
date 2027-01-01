@@ -429,7 +429,7 @@ local function boites_scellees(personnage)
 end
 
 function boutiques.Ouvrir(personnage, cle, map)
-  -- Patron Halcyon : le marchand se retourne vers le client (et son
+  -- Patron de la guilde de référence : le marchand se retourne vers le client (et son
   -- partenaire le regarde), puis avance vers le joueur jusqu'a son
   -- comptoir (pas a pas, arrete par les obstacles).
   local hero = CH('PLAYER')

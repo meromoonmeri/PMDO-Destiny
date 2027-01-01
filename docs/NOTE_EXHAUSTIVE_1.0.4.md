@@ -20,7 +20,7 @@ depuis la 1.0.3 ; le reste du contenu 1.0.3 est dans
   (sweatdrop avant les répliques nerveuses, exclaim sonné au STOP,
   sweating quand Escroco se dégonfle).
 
-### Interactions façon Halcyon (`9b81a466`, audit dans `docs/AUDIT_INTERACTIONS_PNJ.md`)
+### Interactions à la manière de la guilde de référence (`9b81a466`, audit dans `docs/AUDIT_INTERACTIONS_PNJ.md`)
 - Parler à un PNJ : il se retourne vers le héros ; le partenaire
   regarde l'interlocuteur (marché, défilé, couloir).
 - Marchands : face au joueur à l'ouverture ; les animations
@@ -61,7 +61,7 @@ depuis la 1.0.3 ; le reste du contenu 1.0.3 est dans
 ### Documentation
 - `4418c4d1` : état réel du §14 dans `PREPARATION_1.0.3.md`,
   sélection 8130 revalidée, IDs des donjons documentés.
-- `docs/AUDIT_INTERACTIONS_PNJ.md` : audit Halcyon vs Rêverie.
+- `docs/AUDIT_INTERACTIONS_PNJ.md` : audit de référence vs Rêverie.
 
 ## Audit de lancement 1.0.4
 - Lua : 21 scripts Destiny, 0 erreur de syntaxe.

@@ -4,7 +4,7 @@
 *Cette note fait foi pour la 1.0.3 : elle intègre le bilan précédent (`BILAN_v1.0.3.md`) **et tous les systèmes
 mentionnés le 2027-01-01 qui n'y figuraient pas** : émoticônes du Marché noir, Méga-Gemmes, animations des
 marchands, PNJ, retranscription ingame de l'aperçu (walls, cutscenes, dialogues, disposition par nuit),
-remplacement des anciennes maps par les nouvelles, nouvelle cinématique d'arrivée qualité Halcyon dans le
+remplacement des anciennes maps par les nouvelles, nouvelle cinématique d'arrivée qualité de référence dans le
 couloir (les Crocodib'e), **10 variantes de dialogues par PNJ**, missions et système de primes.*
 
 ---
@@ -21,7 +21,7 @@ couloir (les Crocodib'e), **10 variantes de dialogues par PNJ**, missions et sys
    reste dans l'historique git (et les `.bak` de travail existants, ex. `couloir_scene.lua.avant-*.bak`), mais
    le runtime ne charge que la nouvelle. La sélection 8130 est mise à jour dans le même mouvement (le fichier
    `selection_a_retirer.json`, untracked, matérialise les retraits à traiter).
-3. **Qualité Halcyon comme barre de finition** : timing des cinématiques, émoticônes synchronisées, sons
+3. **qualité de référence comme barre de finition** : timing des cinématiques, émoticônes synchronisées, sons
    natifs, pixels nets (8 px/case, jamais de flou), fond bleu prévu pour la guilde.
 4. **Sources de vérité dans le code, pas à la main** : dialogues générés (`tools/generer_dialogues_pnj.py` →
    `dialogues_pnj_data.lua`, « NE PAS ÉDITER À LA MAIN »), prix/stocks dans `boutiques_marche_noir.lua`,
@@ -152,7 +152,7 @@ des PNJ présents priment sur les variantes de jour.
 
 ---
 
-## 7. Nouvelle cinématique d'arrivée — couloir Rêverie → Marché noir (qualité Halcyon)
+## 7. Nouvelle cinématique d'arrivée — couloir Rêverie → Marché noir (qualité de référence)
 
 **Existant à retravailler.** Le défilé d'arrivée actuel (`ground/reverie_defile/init.lua`) place Mascaïman,
 Crocorible et Escroco devant la grille (x160/184/208, y104) avec leurs répliques d'accueil, grille qui se
@@ -160,7 +160,7 @@ lève pour laisser passer. Le guide de référence est `docs/GUIDE_CUTSCENE_COUL
 `docs/AUDIT_CINEMATIQUE_REVERIE_054.md`). Les gardes sont **les Crocodib'e** : Crocorible (krookodile, chef)
 et ses Escroco (krokorok) + le jeune sandile.
 
-**Refonte 1.0.3, niveau de finition Halcyon** (mêmes standards que la cinématique de remise guilde) :
+**Refonte 1.0.3, niveau de finition de référence** (mêmes standards que la cinématique de remise guilde) :
 1. **Approche** : le joueur débouche dans le couloir, le portail du couloir s'anime derrière lui (`.dir`
    16 frames, §12) ; la grille du marché est baissée, les braseros éclairent le passage.
 2. **Interception des Crocodib'e** : Crocorible `exclaim` (« Halte ! …Ah non, c'est toi. Le portail veille.
@@ -184,7 +184,7 @@ et l'arrivée suivante tombe directement sur la disposition de nuit correcte.
 
 Accord explicite : **ce qui est disposé dans les éditeurs est retranscrit en jeu**, système par système.
 
-- **Immobilier & meubles** : les objets plaçables (catalogue 8135/8127, immobilier Halcyon/PMU, tapis
+- **Immobilier & meubles** : les objets plaçables (catalogue 8135/8127, immobilier de référence/PMU, tapis
   emblème…) deviennent des objets des maps PMDO sur les bons calques (Objects / Objects_Over), aux positions
   validées (snap 8 px), sans réalignement manuel.
 - **Walls & collisions** : la peinture de murs des éditeurs (`sol_modifie` / `murs_peints`, collisions
@@ -220,7 +220,7 @@ Accord explicite : **ce qui est disposé dans les éditeurs est retranscrit en j
 ## 10. Système de primes (guilde)
 
 Façade `missions_primes.lua` (moteur partagé `missions_quotidiennes.lua`, tableau `primes_guilde` sérialisé
-séparément) — modèle **Outlaw Notice Board d'Halcyon**, deuxième tableau de la salle des missions :
+séparément) — modèle **Outlaw Notice Board de la guilde de référence**, deuxième tableau de la salle des missions :
 - Récompense : **Pokédollars + points d'explorateur** (les deux tableaux partagent points et rang).
 - **Prime** : vaincre la cible en donjon (compteur de combat) **ou** la recruter.
 - **Arrestation** : même preuve, compteur au maximum — **la plus grosse prime de la guilde**.
@@ -236,11 +236,11 @@ séparément) — modèle **Outlaw Notice Board d'Halcyon**, deuxième tableau d
 
 ## 11. Guilde Final Version — état consolidé (rappel exhaustif)
 
-- **15 salles** à l'échelle Halcyon (BOX + palette dilatée, `368` images ; tailles §Bilan), **fond bleu**
+- **15 salles** à l'échelle de la guilde de référence (BOX + palette dilatée, `368` images ; tailles §Bilan), **fond bleu**
   prévu partout depuis `48a61a4e` (fond brun opaque retiré par inondation, bases transparentes autour des
   salles, les 4 ambiances s'affichent donc correctement), fenêtres corrigées, nettoyage pixels (résidu
   **186 px** — cible < 50 px en 1.0.3).
-- **Porte du bureau** : patch d'origine Final Version ouvert, réduit à l'échelle Halcyon (`a682d7b1`,
+- **Porte du bureau** : patch d'origine Final Version ouvert, réduit à l'échelle de la guilde de référence (`a682d7b1`,
   ouverture **32 px** mesurée = gate `[192,104,32,8]`), objet sur son layer, fermée = base d'origine ;
   bureau du maître **restauré pristine, intouché**.
 - **Grille accueil** animée 16 frames (verrouille EscalierNord/Sud tant que non levée) — en 1.0.3 : entité
@@ -248,7 +248,7 @@ séparément) — modèle **Outlaw Notice Board d'Halcyon**, deuxième tableau d
 - **Escalier des missions** restauré aspect 0.9.9 (obscurité retirée, cet escalier précis uniquement).
 - **Tapis emblème œuf ailé** : 8 couleurs en `.dir` 176×96 (Noirmarche, Rubis, Saphir, Émeraude,
   Améthyste, Topaze, Ardoise, Turquoise), plaçables en 8127/8135, à poser en jeu en 1.0.3.
-- **Banque 8135** : 1355 objets (halcyon 490, pmucomplet 327, pnj 120…).
+- **Banque 8135** : 1355 objets (la guilde de référence 490, pmucomplet 327, pnj 120…).
 
 ---
 
@@ -265,7 +265,7 @@ séparément) — modèle **Outlaw Notice Board d'Halcyon**, deuxième tableau d
 | Torches/braseros/ombres | ⚠️ à revalider en jeu | halos chauds, rendu nuit, ombres d'objets, dalles |
 | Lianes (guilde nuit) | ✅ données | points lumineux `illuminate()`, halos d'origine ; effet bourgeons **retiré** (ne pas réintroduire) |
 | Porte du bureau (guilde) | ⚠️ statique 2 états | ouverte patch FV / fermée base ; animation `.dir` 16 frames = 1.0.3 (patron portail) |
-| Film d'aperçu `film.webm` | ⚠️ anciennes tailles | à réenregistrer aux échelles Halcyon (1.0.3) |
+| Film d'aperçu `film.webm` | ⚠️ anciennes tailles | à réenregistrer aux échelles de la guilde de référence (1.0.3) |
 | Ambiances 4 phases | ✅ | LUT teintes + fonds bleu nuit par salle (`balade_nuit.fonds`) |
 
 ---
@@ -298,9 +298,9 @@ séparément) — modèle **Outlaw Notice Board d'Halcyon**, deuxième tableau d
 - [ ] Tapis emblème `.dir` en jeu (8 couleurs, calques, collisions nulles).
 - [ ] Torches/ombres/dalles (marché + guilde), lianes de nuit.
 - [ ] Grille accueil en jeu : entité + bouton, verrouillage des escaliers tant que baissée.
-- [ ] Porte du bureau en jeu (ouverte FV Halcyon, puis animée si P1) ; bureau du maître inchangé.
+- [ ] Porte du bureau en jeu (ouverte FV de la guilde de référence, puis animée si P1) ; bureau du maître inchangé.
 - [ ] IDs donjons FR confirmés (`lost_wood`, `falaises`, `grotte_cascade`) et reportés dans `docs/MISSIONS_QUOTIDIENNES_DONJONS.md`.
-- [ ] Musique : jingle de remise valide branché (Halcyon n'a que `Shady Shop.ogg` ; l'appel actuel est en `pcall`).
+- [ ] Musique : jingle de remise valide branché (la guilde de référence n'a que `Shady Shop.ogg` ; l'appel actuel est en `pcall`).
 - [ ] Ctrl+F5 des éditeurs 8124/8127/8135 ; sélection maps 8130 à jour (anciennes maps remplacées retirées).
 
 ---
@@ -316,7 +316,7 @@ dispositions par nuit fidèles ; dialogues 10 variantes générés et branchés 
 **P1 — Animations finalisées.**
 Idle vivants et distincts des 3 marchands ; porte du bureau animée (`.dir` 16 frames type portail :
 fermée base d'origine → ouverte patch FV, sens rabattu lisible) ; torches animées + ombres dynamiques
-vérifiées en jeu ; idle PNJ 8 directions confirmés ; `film.webm` réenregistré aux échelles Halcyon.
+vérifiées en jeu ; idle PNJ 8 directions confirmés ; `film.webm` réenregistré aux échelles de la guilde de référence.
 *Acceptation : aucune animation « sprite figé » restante sur les systèmes du tableau §12.*
 
 **P1 — Qualité pixel.**
@@ -338,10 +338,10 @@ IDs donjons reportés en doc ; cette note cochée section par section devient la
   absents/visiteurs/déplacements/promeneur) ; `docs/DIALOGUES_PNJ_MARCHE_COULOIR.md`.
 - Couloir & arrivée : `couloir_pnj_data.lua`, `couloir_scene.lua`, `ground/reverie_defile/init.lua`
   (Mascaïman/Crocorible/Escroco à la grille), `docs/GUIDE_CUTSCENE_COULOIR.md`, `docs/AUDIT_CINEMATIQUE_REVERIE_054.md`.
-- Primes : `missions_primes.lua` (façade primes guilde, modèle Outlaw Halcyon, remise au comptoir).
+- Primes : `missions_primes.lua` (façade primes guilde, modèle Outlaw de la guilde de référence, remise au comptoir).
 - Missions : `missions_quotidiennes.lua`, `missions_marche_noir.lua`, `interface_tableau*.lua`,
   `docs/MISSIONS_QUOTIDIENNES_DONJONS.md`, `docs/INTEGRATION_STARTERS_MEGA.md`, `docs/ICONES_OBJETS_REVERIE.md`.
-- Guilde FV : HEAD `48a61a4e` (fond bleu), `a682d7b1` (porte FV Halcyon), échelle `7b55add3` ;
+- Guilde FV : HEAD `48a61a4e` (fond bleu), `a682d7b1` (porte FV de la guilde de référence), échelle `7b55add3` ;
   `56f8d5bc` planches Marché noir runtime (rendus moteur 8/8 maps, 0 case orpheline — planche
   `apercus_1.0.2/preuve_ingame_marche_couloir.png`, screenshot éditeur 8124
   `apercus_1.0.2/screenshot_editeur_8124_marche_noir_jour.png`). · planches
