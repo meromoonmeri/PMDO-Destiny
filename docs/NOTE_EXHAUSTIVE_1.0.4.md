@@ -20,7 +20,7 @@ depuis la 1.0.3 ; le reste du contenu 1.0.3 est dans
   (sweatdrop avant les répliques nerveuses, exclaim sonné au STOP,
   sweating quand Escroco se dégonfle).
 
-### Interactions à la manière de la guilde de référence (`9b81a466`, audit dans `docs/AUDIT_INTERACTIONS_PNJ.md`)
+### Interactions à la manière de la guilde de référence (`97d2c83b`, audit dans `docs/AUDIT_INTERACTIONS_PNJ.md`)
 - Parler à un PNJ : il se retourne vers le héros ; le partenaire
   regarde l'interlocuteur (marché, défilé, couloir).
 - Marchands : face au joueur à l'ouverture ; les animations
