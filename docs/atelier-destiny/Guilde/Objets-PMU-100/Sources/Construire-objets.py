@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One exact 10×10 atlas, from 20 native PMU silhouettes and 5 generated Halcyon-style rugs."""
+"""One exact 10×10 atlas, from 20 native PMU silhouettes and 5 generated référence-style rugs."""
 from pathlib import Path
 from io import BytesIO
 from collections import Counter

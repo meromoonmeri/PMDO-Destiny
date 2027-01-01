@@ -37,7 +37,7 @@ index 835d0b2..7590e53 100644
  ### Références de mise en scène
  
  - [Val Silencieux — Équipe de Secours Rouge (GIF de l'approche et de la révélation)](https://lparchive.org/Pokmon-Mystery-Dungeon-Red-Rescue-Team/Update%2026/) : l'arrivée de Cotovol puis le déplacement vers Tengalice construisent l'espace avant l'apparition d'Électhor. Ici : seuil, terrasse, voix non identifiée puis révélation, sans reprendre les répliques ni le noir complet.
- - [Searing Crucible — Halcyon, `FirstPreBossScene`](https://github.com/Palikadude/Halcyon/blob/1522c7a8b7a34d70078e11ed605b21d563b0dc51/Data/Script/halcyon/ground/searing_crucible/searing_crucible_ch_5.lua) : avance du groupe, caméra en retard, interruption de la musique et signes du décor avant l'arrivée de Magcargo. Le décor et le Lua de Destiny ne copient pas de ressource de cette scène.
+ - [Searing Crucible — référence, `FirstPreBossScene`](https://github.com/Palikadude/référence/blob/1522c7a8b7a34d70078e11ed605b21d563b0dc51/Data/Script/référence/ground/searing_crucible/searing_crucible_ch_5.lua) : avance du groupe, caméra en retard, interruption de la musique et signes du décor avant l'arrivée de Magcargo. Le décor et le Lua de Destiny ne copient pas de ressource de cette scène.
 +- [Le Passage du Temps — Explorateurs du Ciel](https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Mystery_Dungeon:_Explorers_of_Sky/Chapter_15) : les Ténéfix resserrent le cercle ; ici, une menace lisible par les positions et les mouvements, avec les ressources natives de PMDO.
  
  ## Netteté, sans retouche de la carte

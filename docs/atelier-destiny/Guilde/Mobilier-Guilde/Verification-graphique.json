@@ -7,7 +7,7 @@
     "guilde": 420,
     "metano": 70
   },
-  "alpha": "strictement identique au sprite Halcyon découpé",
+  "alpha": "strictement identique au sprite reference découpé",
   "atlas": "toutes les cellules égales aux PNG",
   "audit": [
     {

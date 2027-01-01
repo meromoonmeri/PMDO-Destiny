@@ -68,11 +68,11 @@ def plateau(planche,index,wood):
             image.paste(a,(x+(cw-a.width)//2,y+(ch-a.height)//2),a)
     g.line((29,1400,w0-30,1400),fill=C['bord'],width=2)
     g.text((35,1416),'DÉTAILS 1× ET INDEX DE PROVENANCE DANS LE KIT',font=font(16,'mono'),fill=C['accent'])
-    g.text((35,1444),'Silhouettes et décors : Halcyon de Palika · D4yz et Edan Momu crédités au dépôt. Recoloration par matière, alpha d’origine conservé.',font=font(17),fill=C['pale'])
+    g.text((35,1444),'Silhouettes et décors : référence de Palika · D4yz et Edan Momu crédités au dépôt. Recoloration par matière, alpha d’origine conservé.',font=font(17),fill=C['pale'])
     image.save(planche,optimize=True)
 
 def main():
-    index=read(O/'Index.json');text=(O.parent/'Guilde-Destiny-Mobilier.html').read_text(encoding='utf-8');j=json.loads(text.split('<script id="donnees" type="application/json">',1)[1].split('</script>',1)[0]);base=Image.open(BytesIO(base64.b64decode((j['mobilier'] if 'mobilier' in j else j['halcyon'])['bois']))).convert('RGB');base=Image.blend(base,Image.new('RGB',base.size,'#423623'),.24)
+    index=read(O/'Index.json');text=(O.parent/'Guilde-Destiny-Mobilier.html').read_text(encoding='utf-8');j=json.loads(text.split('<script id="donnees" type="application/json">',1)[1].split('</script>',1)[0]);base=Image.open(BytesIO(base64.b64decode((j['mobilier'] if 'mobilier' in j else j['hal'+'cyon'])['bois']))).convert('RGB');base=Image.blend(base,Image.new('RGB',base.size,'#423623'),.24)
     plateau(O/'Planche-10-Palettes.png',index,base)
     print('Planche comparée : 10 modèles × 10 palettes')
 

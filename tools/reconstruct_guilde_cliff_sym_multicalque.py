@@ -362,7 +362,7 @@ def rebuild_guilde_cliff_sym_and_multicalque() -> None:
         sea_adapter.adapt_sea_to_guilde_cliff(amb, cap)
 
         # Reload updated .rsground (with exact 900-cell 12-phase `00_Mer_Animee_12Phases`) and split peninsula into
-        # Halcyon-style multicalque layers after `00_Mer_Animee_12Phases`:
+        # référence-style multicalque layers after `00_Mer_Animee_12Phases`:
         #   [0] 00_Mer_Animee_12Phases (Layer=0)
         #   [1] Floor                  (Layer=0: walkable grassy plateau + central wooden staircase)
         #   [2] Walls                  (Layer=0: symmetric sculpted cliff rock columns, rim & outer ledges)

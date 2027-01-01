@@ -980,9 +980,15 @@ local saw_kirlia_termine = false
 for _, e in ipairs(events) do if e[1] == 'dlg' and tostring(e[2]):find('Nilo est rentré', 1, true) then saw_kirlia_termine = true end end
 assert(saw_kirlia_termine)
 
+GAME.GetPlayerBagCount = GAME.GetPlayerBagCount or function() return 0 end
+GAME.GetPlayerBagItem = GAME.GetPlayerBagItem or function() return nil end
+GAME.AddToPlayerMoney = GAME.AddToPlayerMoney or function(_, n) end
+GAME.GivePlayerItem = GAME.GivePlayerItem or function() return true end
 local missions = package.preload['destiny.missions_reverie']()
 unlocked.lost_wood = true
-assert(missions.ZoneOffre() == 'grotte_verdoyante' and missions.Accepter())
+assert(missions.ZoneOffre() == 'grotte_verdoyante')
+assert(missions.Accepter(0))
+SV.Destiny.Missions.Reverie.Active.Donjon = 'grotte_verdoyante'
 assert(missions.Actuelle().Zone == 'grotte_verdoyante')
 
 print('PASS test_grotte_verdoyante.lua : cascade 24f synchrone, zone 9F, boss, sauvetage Nilo, ville et missions.')

@@ -15,6 +15,7 @@ DrawLayer = { Normal=0 }
 _ZONE = { CurrentGround = { Layers = { Count=0 } } }
 RogueEssence = { Data = { GameProgress = { ResultType={Cleared=2,Downed=0,Failed=1,GaveUp=5,Escaped=3}, DungeonStakes={Risk=2} } } }
 SV = {Destiny={}}
+_DATA={Save={ActiveTeam={Players={Count=1,[0]={BaseForm={Species='ekans'}}},Assembly={Count=0}}}}
 LTBL = function(ch) return ch and ch.data end
 CH = function(n) return actors[n] end
 MRKR = function(n)
@@ -25,6 +26,8 @@ MRKR = function(n)
 end
 local function actor(ch,x,y) return {Data=ch,Position={X=x or 0,Y=y or 0}} end
 GAME = {
+ GetPlayerBagCount=function() return 0 end,
+ GetPlayerBagItem=function() return nil end,
  GetPlayerPartyCount=function() return #party end,
  GetPlayerPartyMember=function(_,i) assert(party[i+1]);return party[i+1] end,
  GetPlayerAssemblyCount=function() return #assembly end,
@@ -204,13 +207,15 @@ end
 -- En visite libre : le même bilan natif, la même mise à jour de mission,
 -- mais ni drapeaux d'histoire ni cadeau automatique.
 for _,result in ipairs({R.Cleared, R.Downed, R.Escaped}) do
-  events={}; SV={Destiny={ExplorationReverie=true,LostWoodTrip='termine',MissionReverie={Zone='lost_wood',Etat='en_cours'}}}
+  _DATA={Save={ActiveTeam={Players={Count=1,[0]={BaseForm={Species='ekans'}}},Assembly={Count=0}}}}
+  events={}; SV={Destiny={ExplorationReverie=true,LostWoodTrip='termine',Missions={Reverie={Active={Donjon='lost_wood',Etat='en_cours',Type='capture',Cible='ekans',NomCible='Ekans',DepartEquipe={},DepartSac={},DepartExp=0,DepartEtage=0,Jour=0,Slot=0}}}}}
   zone.ExitSegment(nil,result,false,0,6)
   assert(#events==2 and events[1][1]=='end' and events[1][2]==result)
   assert(events[2][1]=='enter' and events[2][2]=='town02_waterfallvillage')
   assert(not SV.Destiny.ExplorationReverie and SV.Destiny.LostWoodTrip=='termine')
-  assert((SV.Destiny.MissionReverie.Etat=='reussie')==(result==R.Cleared))
-  assert((SV.Destiny.MissionReverie.AvisRetour==true)==(result==R.Cleared))
+  local act=SV.Destiny.Missions.Reverie.Active
+  assert((act.Etat=='reussie')==(result==R.Cleared))
+  assert((act.AvisRetour==true)==(result==R.Cleared))
 end
 
 -- Prologue : ouverture à Y=136 (vue 16..256), descente vers le panorama,

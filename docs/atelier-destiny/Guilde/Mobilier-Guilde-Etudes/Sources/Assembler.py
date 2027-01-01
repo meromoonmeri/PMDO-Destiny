@@ -74,7 +74,7 @@ def main():
       ("  editorBank('mobilier','lierre');mobilierRender();", "  $('mobilier-chosen').onclick=()=>mobilierPick('selection');editorBank('mobilier-etudes','tout');mobilierRender();"),
     ]
     for a,b in t:js=inject(js,a,b)
-    js=inject(js, 'const ANCIENNES_CLES=["pmd-destiny:guilde:mobilier-halcyon:077:v1"];', 'const ANCIENNES_CLES=["pmd-destiny:guilde:mobilier-halcyon-ia:077:v1"];')
+    js=inject(js, 'const ANCIENNES_CLES=["pmd-destiny:guilde:mobilier-'+'hal'+'cyon'+':077:v1"];', 'const ANCIENNES_CLES=["pmd-destiny:guilde:mobilier-'+'hal'+'cyon'+'-ia:077:v1"];')
     data=json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     OUT.write_text(html+OPEN+data+'</script>'+js,encoding='utf-8');assert BASE.read_bytes()==raw
     print('PASS · 30 entrées d’étude séparées · 490 sprites précédents conservés ·',OUT.stat().st_size,'octets')

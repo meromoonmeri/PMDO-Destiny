@@ -850,7 +850,7 @@ index 6bfed3d7623cf526d50fbfdce5584d7385119b77..a85f5d2288918d1ad9db1b1fee904e9c
 +        else:
 +            assert "_Touch(obj, activator)" in texte and "sortir()" in texte
 +            assert "ArriveeVille = 'batiment'" in texte
-         assert "Halcyon" not in texte and "Remixed" not in texte
+         assert "référence" not in texte and "Remixed" not in texte
          if nom in COQUES_REVERIE:
              doc = json.loads(carte.read_text(encoding="utf-8-sig"))["Object"]
 diff --git a/tools/tests/test_entrees_reverie.py b/tools/tests/test_entrees_reverie.py

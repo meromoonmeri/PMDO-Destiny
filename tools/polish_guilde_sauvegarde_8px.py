@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Polish anti-pixels-parasites des 15 salles intérieures `guilde_destiny_*` de la SAUVEGARDE c2766e5
-+ intégration de la nouvelle verdure autonome (673e05b) + garantie grille 8 px « comme Halcyon ».
++ intégration de la nouvelle verdure autonome (673e05b) + garantie grille 8 px « comme référence ».
 
 Base : SAUVEGARDE c2766e5 (bois/fenêtres cintrées d'origine, 203 couleurs, lissés).
   * Nettoie les pixels parasites de chaque calque sauvegardé (amas <= 8 px de couleurs aberrantes
     hors palette dominante / famille prune-magenta -> remplacés par la couleur voisine majoritaire).
-  * Recompose le schéma 8 calques Halcyon :
+  * Recompose le schéma 8 calques référence :
         [0] Floor         <- sauvegarde L0 (fond) + L1 (parquet)
         [1] Walls         <- sauvegarde L2 (profondeur arche) + L3 (parois + fenêtres cintrées)
         [2] Shadows       <- vide
@@ -16,8 +16,8 @@ Base : SAUVEGARDE c2766e5 (bois/fenêtres cintrées d'origine, 203 couleurs, lis
         [6] Fringe        <- nouvelle verdure autonome `Destiny_Guilde_Verdure` (DrawLayer 4)
         [7] Supports      <- sauvegarde L7 (couronne de racines avant-plan)
   * Réécrit une banque `.tile` par salle en disposition 2D visuelle, dédupliquée.
-  * GRID 8 px « comme Halcyon » : dimensions multiples exacts de 8 px (44x44, 60x46... comme les
-    maps `guild_*` de Halcyon), calques/obstacles/entités/décorations strictement sur la grille de 8 px.
+  * GRID 8 px « comme référence » : dimensions multiples exacts de 8 px (44x44, 60x46... comme les
+    maps `guild_*` de la référence), calques/obstacles/entités/décorations strictement sur la grille de 8 px.
 """
 from __future__ import annotations
 
@@ -216,7 +216,7 @@ def verdure_from_current():
 def build_room(room: str, sheet: str, verdure_refs: dict, stats: list):
     d, o = load_map(SAVE_SRC / f"Data/Ground/{room}.rsground")
     nx, ny_src = map_dims(o)
-    ny = ny_src                          # grille Halcyon = multiple exact de 8 px (pas besoin de parité)
+    ny = ny_src                          # grille référence = multiple exact de 8 px (pas besoin de parité)
 
     src_sheets = set()
     for li in range(len(o["Layers"])):
@@ -235,7 +235,7 @@ def build_room(room: str, sheet: str, verdure_refs: dict, stats: list):
         repaired += rep
         cleaned.append(arr2)
 
-    # extension d'une ligne (grille Halcyon paire) : on duplique la dernière ligne de sol/murs
+    # extension d'une ligne (grille référence paire) : on duplique la dernière ligne de sol/murs
     def extend(arr):
         if arr is None:
             return None
@@ -280,7 +280,7 @@ def build_room(room: str, sheet: str, verdure_refs: dict, stats: list):
         layer_refs.append(refs)
     n_tiles = write_tilesheet(GAME / f"Content/Tile/{sheet}.tile", cells_out)
 
-    # ---- .rsground : 8 calques Halcyon ----
+    # ---- .rsground : 8 calques référence ----
     obstacles = []
     for x in range(nx):
         col = [dict(c) for c in o["obstacles"][x]]
@@ -304,7 +304,7 @@ def build_room(room: str, sheet: str, verdure_refs: dict, stats: list):
         new_layers.append({"Name": LAYER_NAMES[li], "Layer": LAYER_DRAW[li], "Visible": True, "Tiles": tiles})
     o["Layers"] = new_layers
 
-    # entités : alignement 8 px (comme Halcyon)
+    # entités : alignement 8 px (comme référence)
     for grp in o.get("Entities") or []:
         for key in ("GroundObjects", "Markers", "Spawners"):
             for e in grp.get(key) or []:
@@ -315,7 +315,7 @@ def build_room(room: str, sheet: str, verdure_refs: dict, stats: list):
 
     o["Comment"] = (
         "Base visuelle SAUVEGARDE c2766e5, polish anti-pixels-parasites (0 magenta), "
-        "verdure autonome 673e05b sur Fringe, organisation 8 calques Halcyon, grille 8 px stricte."
+        "verdure autonome 673e05b sur Fringe, organisation 8 calques référence, grille 8 px stricte."
     )
     save_map(GAME / f"Data/Ground/{room}.rsground", d)
 
@@ -400,7 +400,7 @@ def main() -> int:
     print("Débordement verdure/supports    :", sum(s[6] for s in stats))
 
     problems = verify_grid()
-    print("\n=== VÉRIFICATION GRILLE 8 px (comme Halcyon) ===")
+    print("\n=== VÉRIFICATION GRILLE 8 px (comme référence) ===")
     if problems:
         for p in problems[:40]:
             print("  KO", p)

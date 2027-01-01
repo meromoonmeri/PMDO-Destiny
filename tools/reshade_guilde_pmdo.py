@@ -248,7 +248,7 @@ def main() -> int:
 
         o["Comment"] = (
             "Version PMDO : formes DS 673e05b conservees, re-shading enrichi (degrades, volume, "
-            "occlusion) + nettoyage des pixels parasites, 8 calques Halcyon, grille 8 px."
+            "occlusion) + nettoyage des pixels parasites, 8 calques référence, grille 8 px."
         )
         save_map(GAME / f"Data/Ground/{room}.rsground", d)
 

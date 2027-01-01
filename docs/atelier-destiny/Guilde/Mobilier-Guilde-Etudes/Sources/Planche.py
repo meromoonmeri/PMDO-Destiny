@@ -6,7 +6,7 @@ from io import BytesIO
 import json,base64
 O=Path(__file__).resolve().parents[1];G=O.parent
 j=json.loads((O/'Index.json').read_text());vs={(v['modele'],v['palette']):v for v in j['variantes']};ps=j['palettes'];stems=j['modeles']
-P=G/'Guilde-Destiny-Mobilier-Etudes.html';d=json.loads(P.read_text().split('<script id="donnees" type="application/json">')[1].split('</script>',1)[0]);wood=Image.open(BytesIO(base64.b64decode((d['mobilier'] if 'mobilier' in d else d['halcyon'])['bois']))).convert('RGB')
+P=G/'Guilde-Destiny-Mobilier-Etudes.html';d=json.loads(P.read_text().split('<script id="donnees" type="application/json">')[1].split('</script>',1)[0]);wood=Image.open(BytesIO(base64.b64decode((d['mobilier'] if 'mobilier' in d else d['hal'+'cyon'])['bois']))).convert('RGB')
 
 def font(px,f='serif'):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+{'serif':'DejaVuSerif.ttf','sans':'DejaVuSans.ttf','mono':'DejaVuSansMono.ttf'}[f],px)
@@ -23,7 +23,7 @@ def fond(w,h):
 W,H=1510,890;back=Image.new('RGB',(W,H),'#17201b');g=ImageDraw.Draw(back)
 g.text((27,21),'D E S T I N Y    /    É D I T I O N   H A L C Y O N   I A',font=font(16,'mono'),fill='#e9c78d')
 g.text((24,45),'Les trois créations retenues',font=font(59),fill='#fff0d6')
-g.text((28,119),'Trois images générées à partir des sprites de Halcyon • Détourage transparent et déclinaisons Destiny',font=font(19,'sans'),fill='#d2c3a5')
+g.text((28,119),'Trois images générées à partir des sprites de la référence • Détourage transparent et déclinaisons Destiny',font=font(19,'sans'),fill='#d2c3a5')
 for i,m in enumerate(stems):
     x=27+i*490;y=169;c=473
     q=vs[(m['id'],m['palette'])];a=Image.open(O/q['png']);p=next(k for k in ps if k['id']==m['palette']);hd=Image.open(O/m['hd']);

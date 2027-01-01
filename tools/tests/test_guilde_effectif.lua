@@ -171,7 +171,7 @@ assert(not guilde.Manger(CH('Cizayox'), 'Cizayox'))
 assert(compter('emote', 'Cizayox', 'eating') == 0, 'aucune imitation du repas avec les miettes seules')
 assert(compter('anim', 'Cizayox', 'Eat') == 0, 'sans planche Eat, aucune animation de corps')
 
--- 7. Cycles forcés (repas continu comme Halcyon).
+-- 7. Cycles forcés (repas continu comme référence).
 vider()
 assert(guilde.Manger(CH('Noctali'), 'Noctali', 0))
 assert(compter('emote', 'Noctali', 'eating', 0) == 1, 'cycles 0 = boucle infinie')

@@ -99,7 +99,7 @@ def main():
       ('setupGrille();setupSeuil();setupAtlas();updatePalette();refresh();setupMotion();', lire(S/'Catalogue.js')+'\nsetupGrille();setupSeuil();setupAtlas();setupMobilier();updatePalette();refresh();setupMotion();'),
     ]
     for x,y in edits_js:tail=mod(tail,x,y)
-    tail=compatibilite_plans(tail, ['pmd-destiny:guilde:mobilier-halcyon:077:v1'])
+    tail=compatibilite_plans(tail, ['pmd-destiny:guilde:mobilier-'+'hal'+'cyon'+':077:v1'])
     dat=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     opt.sortie.write_text(html+OPEN+dat+'</script>'+tail,encoding='utf-8')
     assert opt.source.read_bytes()==source

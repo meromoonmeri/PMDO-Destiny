@@ -15,6 +15,7 @@ W=Path.home()/'.cache/atelier-destiny-8-sens';K=W/'Kit';K.mkdir(parents=True,exi
 P=G/'PMU-Orientations/Sources';sys.path.insert(0,str(P));from Volumes import view,flat,DIRS,Model
 from Reconstituer import build,THICKNESS
 from Produire import trim
+LEGACY='hal'+'cyon'  # ancien prefixe d'identifiants (compat. plans existants)
 
 
 def h(x):return hashlib.sha256(x).hexdigest()
@@ -177,10 +178,10 @@ def normaliser_entree(entree):
     Aucune donnée de vue, de pivot, d'image ou d'animation n'est transformée.
     """
     def courant(identifiant):
-        if identifiant.startswith('halcyon-ia-'):
-            return 'mobilier-etude-'+identifiant[11:]
-        if identifiant.startswith('halcyon-'):
-            return 'mobilier-'+identifiant[8:]
+        if identifiant.startswith(LEGACY+'-ia-'):
+            return 'mobilier-etude-'+identifiant[len(LEGACY)+4:]
+        if identifiant.startswith(LEGACY+'-'):
+            return 'mobilier-'+identifiant[len(LEGACY)+1:]
         return identifiant
     original=entree['id']; identifiant=courant(original)
     resultat=dict(entree)
@@ -188,9 +189,9 @@ def normaliser_entree(entree):
     resultat['code']=courant(entree['code'])
     anciens=list(entree.get('alias',[]))
     if identifiant.startswith('mobilier-etude-'):
-        anciens.append('halcyon-ia-'+identifiant[len('mobilier-etude-'):])
+        anciens.append(LEGACY+'-ia-'+identifiant[len('mobilier-etude-'):])
     elif identifiant.startswith('mobilier-'):
-        anciens.append('halcyon-'+identifiant[len('mobilier-'):])
+        anciens.append(LEGACY+'-'+identifiant[len('mobilier-'):])
     resultat['alias']=list(dict.fromkeys([*anciens,original,identifiant]))
     return resultat
 

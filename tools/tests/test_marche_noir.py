@@ -3,7 +3,7 @@
 « Le Marché Noir » ; ne remplace pas l'essai dans PMDO (aucun binaire moteur ici).
 
 Périmètre verrouillé :
-- réseau réduit au seul chemin sud→nord v19 validé (sol + grille réproduite,
+- réseau réduit au seul chemin sud→nord v19 validé (sol + grille régénérée,
   calque séparé), avec Mascaïman / Crocorible / Escroco comme bodyguards
   devant la grille — géométrie v19 inchangée, seuls les MapChars sont ajoutés ;
 - salle du Marché noir = recuit v3 1.0.1 depuis la disposition courante de
@@ -43,8 +43,6 @@ SCENE = ROOT / 'game/Data/Script/destiny/souterrain_scene.lua'
 COLLISIONS_8124 = ART / 'collisions_marche_noir_8124.json'
 PLACEMENTS_8124 = ART / 'placements_marche_noir_8124.json'
 DISPO_8124 = ART / 'editeur-complet/disposition_validee_8124.json'
-CATALOGUE = ART / 'editeur-complet/catalogue.json'
-MURS_REFAITS = ART / 'editeur-complet/murs_refaits_8124.json'
 CAND_DEFILE = RESEAU / 'carte_v19_bodyguards/reverie_defile.rsground'
 CAND_DEFILE_TILE = RESEAU / 'carte_v19_bodyguards/Destiny_reverie_defile.tile'
 V19_GROUND = RESEAU / 'carte_v19/reverie_defile.rsground'
@@ -272,76 +270,36 @@ def test_marche_8124_installe() -> None:
     assert obj['AssetName'] == 'reverie_marche_noir' and obj['TexSize'] == 1
     assert obj['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
-    # Recuit v3 : 5 calques = calques logiques de l'éditeur. « Objets »
-    # (Layer 0/Under) est dessiné AVANT les personnages ; seul « Premier plan »
-    # (Layer 4/Front) passe devant, et il ne contient plus que les pièces
-    # over/overlay. Halos en fondu écran sur « Lumières » (Layer 5/Top).
+    # Recuit v3 : 4 calques (halos de brasiers en fondu écran sur « Lumières »),
+    # planche jour dédiée, 6 frames GIF 150 ms -> FrameLength 9 uniforme.
     assert [(l['Name'], l['Layer']) for l in obj['Layers']] == [
-        ('Sol', 0), ('Eau', 0), ('Objets', 0), ('Premier plan', 4), ('Lumières', 5)]
+        ('Sol', 0), ('Eau', 0), ('Premier plan', 4), ('Lumières', 5)]
     feuilles = {fr['Sheet'] for l in obj['Layers'] for col in l['Tiles'] for c in col
                 for tr in (c.get('Layers') or []) for fr in tr['Frames']}
     assert feuilles == {'Destiny_reverie_marche_noir_jour'}
     longueurs = {l['Name']: {len(c['Layers'][0]['Frames']) for col in l['Tiles'] for c in col
                              if c.get('Layers')} for l in obj['Layers']}
-    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Objets': {6},
-                         'Premier plan': {1}, 'Lumières': {6}}, longueurs
+    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Premier plan': {6}, 'Lumières': {6}}, longueurs
     durees = {l['Name']: {c['Layers'][0]['FrameLength'] for col in l['Tiles'] for c in col
                           if c.get('Layers')} for l in obj['Layers']}
-    assert durees == {'Sol': {1}, 'Eau': {9}, 'Objets': {9},
-                      'Premier plan': {1}, 'Lumières': {9}}, durees
+    assert durees == {'Sol': {1}, 'Eau': {9}, 'Premier plan': {9}, 'Lumières': {9}}, durees
     assert struct.unpack_from('<i', MARCHE_TILE.read_bytes(), 0)[0] == 8
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
 
-    # Couche de murs refaite : géométrie validée 8124 (référence + couloir
-    # sud libéré + ancien couloir ouest scellé) PLUS les empreintes des
-    # pièces solides du calque objets ET les empreintes du calque
-    # premier_plan (retour de test en jeu : on traversait stands, brasiers,
-    # caisses, meubles et bandeaux over). 230 cellules ajoutées,
-    # 3075/4704 bloquées ; sol/halos/PNJ restent praticables.
+    # Grille d'obstacles = référence 8124 (2835/4704 bloquées) SAUF deux
+    # rectangles bornés de la cinématique : couloir sud libéré (entrée par
+    # le sud, gx40-43 gy50-55) et ancien couloir ouest scellé (gx1-10
+    # gy27-28, gx4-10 gy29).
     doc_c = json.loads(COLLISIONS_8124.read_text(encoding='utf-8'))
     grille = np.array([[ch == '1' for ch in row] for row in doc_c['grille']])
     assert grille.shape == (56, 84)
-    murs = json.loads(MURS_REFAITS.read_text(encoding='utf-8'))
-    attendu = np.array([[ch == '1' for ch in row] for row in murs['grille_finale']])
-    base = grille.copy()
-    base[50:56, 40:44] = False
+    attendu = grille.copy()
+    attendu[50:56, 40:44] = False
     for gy in (27, 28):
-        base[gy, 1:11] = True
-    base[29, 4:11] = True
-    assert int((attendu & ~base).sum()) == murs['cellules_ajoutees'] == 230
-    assert int(attendu.sum()) == murs['cellules_bloquees'] == 3075
-    assert np.array_equal(blocked, attendu), 'murs refaits non cuits dans le ground'
-    # Aucune empreinte `col` d'une pièce du calque objets ne reste libre.
-    cat = {d['id']: d for d in json.loads(CATALOGUE.read_text(encoding='utf-8'))}
-    disp = json.loads(DISPO_8124.read_text(encoding='utf-8-sig'))
-    solides = 0
-    for it in disp['items']:
-        d = cat[it['id']]
-        if d.get('type') == 'pokemon' or not d.get('col'):
-            continue
-        if d.get('mode') in ('sol', 'overlay', 'panneau'):
-            continue
-        c = d['col']
-        x, y, w, h = it['x'] + c['x'], it['y'] + c['y'], c['w'], c['h']
-        zone = blocked[y // 8:(y + h - 1) // 8 + 1, x // 8:(x + w - 1) // 8 + 1]
-        assert zone.size and zone.all(), f"traversable : {it['id']}"
-        solides += 1
-    assert solides == len(murs['pieces_solides']) == 27, solides
-    # Premier plan (Layer 4/Front) : aucune pièce ne peut être traversée.
-    prem = set()
-    for it in disp['items']:
-        d = cat[it['id']]
-        if d.get('type') == 'pokemon' or d.get('mode') not in ('overlay', 'sol'):
-            continue
-        if it['id'] not in murs['pieces_premier_plan']:
-            continue
-        x, y, w, h = it['x'], it['y'], it['largeur'], it['hauteur']
-        zone = blocked[y // 8:(y + h - 1) // 8 + 1, x // 8:(x + w - 1) // 8 + 1]
-        assert zone.size and zone.all(), f"premier plan traversable : {it['id']}"
-        prem.add(it['id'])
-    assert prem == set(murs['pieces_premier_plan']) and len(prem) == 2, prem
-    assert murs['cellules_premier_plan'] == 9
+        attendu[gy, 1:11] = True
+    attendu[29, 4:11] = True
+    assert np.array_equal(blocked, attendu)
 
     # Chaîne 1.0.0 + cinématique : entrée/sortie au sud uniquement (le
     # couloir de la grille débouche sur le sud de la salle) ; plus d'entrée

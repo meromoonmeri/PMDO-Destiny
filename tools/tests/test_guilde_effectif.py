@@ -86,7 +86,7 @@ def verifier_scripts() -> None:
         assert attendu in source, f'{attendu} manquant dans guilde_effectif.lua'
     assert "EMOTE_POSE = 'pose_infirmiere'" in source
     assert "EMOTE_REVEIL = 'reveil'" in source
-    # La pose reprend le mécanisme de la pose d'Audino dans Halcyon.
+    # La pose reprend le mécanisme de la pose d'Audino dans référence.
     assert 'PoseGroundAction' in source, 'pose via PoseGroundAction'
     assert 'Maîtresse de guilde' in source, 'libellés français conservés'
 

@@ -207,9 +207,9 @@ index b5871428a8d08a8891b38e4c9b032919d1cb0d17..fae3cf25f489012aa8d3ede5dad82a5d
  # Guilde de Réverie Town — effectif et émotes de repas (v0.7.5)
  
 -Dix membres, dix caractères, et **une émote de repas pour chacun**, calquée sur
--celle d'Halcyon (`Data/Emote/eating.json` + `Content/Particle/Emote_Eating.dir`).
+-celle d'référence (`Data/Emote/eating.json` + `Content/Particle/Emote_Eating.dir`).
 +**État intégré : dix convives au réfectoire, chacun avec un vrai `Eat`.**
-+L’émote de miettes, reprise d’Halcyon (`Data/Emote/eating.json` +
++L’émote de miettes, reprise d’référence (`Data/Emote/eating.json` +
 +`Content/Particle/Emote_Eating.dir`), s’ajoute au mouvement du corps.
 +Les explications du premier lot d’émotes et des planches source sont conservées
 +ci-dessous ; elles ne décrivent pas toutes l’état final des ressources natives.
@@ -257,7 +257,7 @@ index b5871428a8d08a8891b38e4c9b032919d1cb0d17..fae3cf25f489012aa8d3ede5dad82a5d
 -`ground/guilde_destiny_refectoire/init.lua` (47 lignes → 56) appelle
 -`guilde_effectif.RepasImmediat()` dans `Init`, `Enter` et `GameLoad`, sous `pcall` :
 -la salle s'ouvre **repas déjà en cours**, chacun mâchant en boucle, comme la salle à
--manger d'Halcyon. Tant que les PNJ ne sont pas posés sur la carte, l'appel ne fait
+-manger d'référence. Tant que les PNJ ne sont pas posés sur la carte, l'appel ne fait
 -rien (aucun acteur trouvé) — le comportement actuel du réfectoire est inchangé.
 +`ground/guilde_destiny_refectoire/init.lua` installe les dix PNJ sur le
 +plancher existant dans `Enter` et `GameLoad`. `InstallerConvive` réutilise le
@@ -9839,7 +9839,7 @@ index cacce9380494473b80b5b2a18c4af346fcd71d2f..9b6277b88d4154c021a6c65499d3817e
    end
    missions_reverie.Completer('grotte_verdoyante', true)
  
--  -- Journal de victoire (style Halcyon) : texte centré sur écran noir accompagné de "Job Clear!.ogg".
+-  -- Journal de victoire (style référence) : texte centré sur écran noir accompagné de "Job Clear!.ogg".
 -  UI:ResetSpeaker(false)
 -  if UI.SetCenter ~= nil then pcall(function() UI:SetCenter(true) end) end
 -  SOUND:PlayBGM('Job Clear!.ogg', false)
@@ -10079,7 +10079,7 @@ index 449d16793488e2be75c8294446cd27052b414988..da7ad946812daa68efcc9245bf5daf5e
 +  return acteur
 +end
 +
- -- Pose figée de service : mécanisme exact de la pose d'Audino dans Halcyon.
+ -- Pose figée de service : mécanisme exact de la pose d'Audino dans référence.
  function guilde_effectif.Poser(acteur, avec_calot)
    if acteur == nil then return false end
 @@ -275,29 +307,23 @@ function guilde_effectif.PoseDeService(acteur, reference)
@@ -10151,7 +10151,7 @@ index 449d16793488e2be75c8294446cd27052b414988..da7ad946812daa68efcc9245bf5daf5e
  --[[
    Repas déjà en cours à l'ouverture de la salle : chaque membre présent démarre
 -  son émote en boucle, sans coroutine ni délai (`Enter`/`Init` d'une carte ne
--  sont pas des coroutines). Halcyon fait exactement cela dans sa salle à manger.
+-  sont pas des coroutines). référence fait exactement cela dans sa salle à manger.
 +  son Eat et ses miettes en boucle, sans attendre ni lancer de tâche séparée.
  ]]
  function guilde_effectif.RepasImmediat(liste)
@@ -10693,7 +10693,7 @@ index 45d70eaeb4e8d0d908f09916a556e3306fb9e123..36a491d5e52ac638c04fba3fe7d9f32d
 +  assert(not (e[1] == 'dlg' and tostring(e[2]):find('Journal d’Exploration', 1, true)), 'aucun faux journal')
 +  if e[1] == 'end_day' then fins = fins + 1 end
  end
--assert(saw_lyra_reunion and saw_job_clear and saw_journal and saw_center_on and saw_center_off, 'retrouvailles Lyra ou Journal de Victoire Halcyon manquants')
+-assert(saw_lyra_reunion and saw_job_clear and saw_journal and saw_center_on and saw_center_off, 'retrouvailles Lyra ou Journal de Victoire référence manquants')
 +assert(saw_lyra_reunion and fins == 1 and SV.Destiny.AvisOuvertureFosse, 'retrouvailles puis une seule clôture PMDO')
  assert(events[#events][1] == 'end_day' and events[#events][2] == 'Cleared' and events[#events][3] == 'town02_waterfallvillage')
  
@@ -10833,7 +10833,7 @@ index a717a7fda64d4929c437f70a318df6089122c2a9..01feef4fa40c297d4ae1af8330d8ae66
 +assert(compter('emote', 'Cizayox', 'eating') == 0, 'aucune imitation du repas avec les miettes seules')
  assert(compter('anim', 'Cizayox', 'Eat') == 0, 'sans planche Eat, aucune animation de corps')
  
- -- 7. Cycles forcés (repas continu comme Halcyon).
+ -- 7. Cycles forcés (repas continu comme référence).
 @@ -176,10 +181,12 @@ vider()
  assert(guilde.Manger(nil, 'Draby') == false, 'acteur absent')
  

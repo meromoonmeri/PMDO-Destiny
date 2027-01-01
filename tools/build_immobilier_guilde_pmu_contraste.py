@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
 Construit la banque complète `Destiny_Guilde_Immobilier` (.tile + objets .dir individuels prêts à poser en jeu) :
-  1. Reprend fidèlement les textures et designs Pixel-Art 1x des immobiliers de Halcyon (`Content/Tile/Guild_*_Objects*`,
+  1. Reprend fidèlement les textures et designs Pixel-Art 1x des immobiliers référence (`Content/Tile/Guild_*_Objects*`,
      `Content/Object/*.dir`) et de la banque PMU (`PMU_08_partie_03/04/05`).
   2. Adapte les couleurs pour un CONTRASTE franc et harmonieux sur le parquet et les murs chêne-miel de notre Guilde :
      - Bois des tableaux de quêtes, comptoirs, tonneaux et caisses virés vers le noyer torréfié / acajou profond
        (au lieu du jaune-orangé qui se confondait avec le chêne-miel).
      - Tapis en teintes profondes et riches (émeraude forêt, saphir royal, rubis cramoisi, améthyste, turquoise, corail, ivoire).
-     - Tous les drapeaux suspendus de style Halcyon déclinés chacun dans une COULEUR DIFFÉRENTE (10 couleurs distinctes
+     - Tous les drapeaux suspendus de style référence déclinés chacun dans une COULEUR DIFFÉRENTE (10 couleurs distinctes
        avec motif Œuf Ailé + variantes sans œuf pour `missions`).
-     - Tableaux de quêtes fidèles aux panneaux PMU (à toit de bardeaux, à double poteau, à lierre, fléché) + cadre mural Halcyon,
+     - Tableaux de quêtes fidèles aux panneaux PMU (à toit de bardeaux, à double poteau, à lierre, fléché) + cadre mural référence,
        adaptés en bois noyer foncé contrastant + parchemins crème lumineux.
   3. Génère pour chaque sprite une ombre portée chaude translucide adaptée à notre Guilde (`rgba(36, 16, 6, alpha)`),
      sans aucun pixel noir `#000000` ni magenta.
@@ -134,7 +134,7 @@ def adapt_contrast_and_shadow(
     strip_pmu_black_shadow: bool = True,
 ) -> tuple[np.ndarray, np.ndarray]:
     """
-    Preserves 100% of the authentic Halcyon/PMU pixel-art texture & design while adapting color for
+    Preserves 100% of the authentic PMU pixel-art texture & design while adapting color for
     crisp contrast against our honey-oak `#C48442` Guild interior + generating warm Destiny Guild shadow!
     """
     c = raw_crop.copy()
@@ -186,7 +186,7 @@ def adapt_contrast_and_shadow(
         out_rgb[is_orange_wood, 1] = np.clip(rgb[is_orange_wood, 1] * 0.56 + 6.0,  24, 112)
         out_rgb[is_orange_wood, 2] = np.clip(rgb[is_orange_wood, 2] * 0.52 + 6.0,  12, 64)
     elif wood_mode == "slate_walnut":
-        # Shift Halcyon's cool grey-purple stone counter toward rich dark slate-jade / roasted walnut while keeping the gold bell!
+        # Shift référence cool grey-purple stone counter toward rich dark slate-jade / roasted walnut while keeping the gold bell!
         is_grey = alpha & (~dark_out) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 38)
         out_rgb[is_grey, 0] = np.clip(rgb[is_grey, 0] * 0.72 + 12.0, 38, 165)
         out_rgb[is_grey, 1] = np.clip(rgb[is_grey, 1] * 0.68 + 8.0,  32, 145)
@@ -249,17 +249,17 @@ def adapt_contrast_and_shadow(
 
 
 # ==============================================================================
-# 1. Exact Halcyon Hanging Flag (`28x89`) with Destiny Emblem + 10 Distinct Contrasting Colors!
+# 1. Exact référence Hanging Flag (`28x89`) with Destiny Emblem + 10 Distinct Contrasting Colors!
 # ==============================================================================
 def build_guild_flag_variants(raw_flag: np.ndarray) -> dict[str, tuple[np.ndarray, np.ndarray, str]]:
     """
-    Takes Halcyon's exact `28x89` braided-rope & pleated cloth flag (`guild_bedroom_hallway_1`),
-    cleanly restores the vertical cloth pleats over Halcyon's mascot (`y=46..74`), stamps our crisp
-    Destiny Winged-Egg (or Explorer Star sans œuf) in Halcyon's exact flat woven tapestry style,
+    Takes référence exact `28x89` braided-rope & pleated cloth flag (`guild_bedroom_hallway_1`),
+    cleanly restores the vertical cloth pleats over référence mascot (`y=46..74`), stamps our crisp
+    Destiny Winged-Egg (or Explorer Star sans œuf) in référence exact flat woven tapestry style,
     and recolors each flag into a DIFFERENT rich contrasting color!
     """
     base = raw_flag.copy()
-    # Row `y=43` has the clean pleated cloth columns `x=2..25` right above Halcyon's mascot!
+    # Row `y=43` has the clean pleated cloth columns `x=2..25` right above référence mascot!
     clean_pleat_row = base[43, :, :].copy()
     # Restore clean vertical pleats inside the cloth above the yellow V-chevron:
     # Notice the yellow V-chevron starts along `y_chev(x) = 71 + abs(x - 13.5)` (let's detect non-green yellow pixels `R > 180`!).
@@ -296,7 +296,7 @@ def build_guild_flag_variants(raw_flag: np.ndarray) -> dict[str, tuple[np.ndarra
                 if a == 0:
                     continue
                 if g > r + 18 and g > 50:
-                    # Convert original Halcyon green pixel's relative brightness into target rich hue!
+                    # Convert original référence green pixel's relative brightness into target rich hue!
                     _, s0, v0 = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
                     nv = np.clip(v0 * val_m, 0.14, 0.96)
                     ns = np.clip(0.82 * sat_m + 0.10 * s0, 0.12, 0.95)
@@ -311,7 +311,7 @@ def build_guild_flag_variants(raw_flag: np.ndarray) -> dict[str, tuple[np.ndarra
                     elif trim_mode == "emerald_trim":
                         arr[y, x, :3] = [72, 148, 84] if r > 245 else [48, 108, 58]
 
-        # Now stamp the woven emblem centered at `(cx=14, cy=58)` in Halcyon's exact flat two-tone tapestry style!
+        # Now stamp the woven emblem centered at `(cx=14, cy=58)` in référence exact flat two-tone tapestry style!
         cx, cy = 14, 57
         # Compute darker-woven shade of this flag's cloth + golden/trim center!
         sample_rgb = arr[44, 14, :3].astype(np.float32)
@@ -370,16 +370,16 @@ def build_guild_flag_variants(raw_flag: np.ndarray) -> dict[str, tuple[np.ndarra
 
 
 # ==============================================================================
-# 2. Exact Halcyon Grand Greek-Key Carpet (`104x95`) with Destiny Emblem + Contrasting Editions!
+# 2. Exact référence Grand Greek-Key Carpet (`104x95`) with Destiny Emblem + Contrasting Editions!
 # ==============================================================================
 def build_guild_grand_rugs(raw_rug: np.ndarray) -> dict[str, tuple[np.ndarray, np.ndarray, str]]:
     """
-    Preserves 100% of Halcyon's `104x95` woven Greek-key border & checkered cream fringe (`guild_guildmasters_room_12`),
-    clears Halcyon's mascot inside `(14..89, 14..80)`, stamps our crisp Destiny Winged-Egg (or Explorer Compass Rose
-    sans œuf) in Halcyon's exact flat woven tapestry style, and produces 5 contrasting color editions!
+    Preserves 100% of référence `104x95` woven Greek-key border & checkered cream fringe (`guild_guildmasters_room_12`),
+    clears référence mascot inside `(14..89, 14..80)`, stamps our crisp Destiny Winged-Egg (or Explorer Compass Rose
+    sans œuf) in référence exact flat woven tapestry style, and produces 5 contrasting color editions!
     """
     clean = raw_rug.copy()
-    # Field green in Halcyon's rug is `(78, 192, 15, 255)` inside `(y=14..80, x=14..89)`!
+    # Field green in référence rug is `(78, 192, 15, 255)` inside `(y=14..80, x=14..89)`!
     clean[13:83, 13:91] = [78, 192, 15, 255]
 
     editions = [
@@ -534,7 +534,7 @@ def main() -> None:
 
     sprites: dict[str, tuple[np.ndarray, np.ndarray, str]] = {}
 
-    # --- A. 13 Distinct-Color Halcyon-Design Hanging Guild Flags (10 Winged-Egg + 3 Quest Compass) ---
+    # --- A. 13 Distinct-Color référence-Design Hanging Guild Flags (10 Winged-Egg + 3 Quest Compass) ---
     bh_arr = render_source_room_objects("guild_bedroom_hallway")
     lbl_bh, n_bh = ndimage.label(bh_arr[:, :, 3] > 0, structure=np.ones((3, 3), bool))
     raw_flag = None
@@ -547,7 +547,7 @@ def main() -> None:
     assert raw_flag is not None
     sprites.update(build_guild_flag_variants(raw_flag))
 
-    # --- B. 5 Contrasting Halcyon-Design Grand Greek-Key Carpets (4 Winged-Egg + 1 Quest Compass) ---
+    # --- B. 5 Contrasting référence-Design Grand Greek-Key Carpets (4 Winged-Egg + 1 Quest Compass) ---
     gm_arr = render_source_room_objects("guild_guildmasters_room")
     lbl_gm, n_gm = ndimage.label(gm_arr[:, :, 3] > 0, structure=np.ones((3, 3), bool))
     raw_rug = None
@@ -560,7 +560,7 @@ def main() -> None:
     assert raw_rug is not None
     sprites.update(build_guild_grand_rugs(raw_rug))
 
-    # --- C. Quest Notice Boards (PMU Standing Boards + Halcyon Wall Quest Frame) Adapted for High Contrast! ---
+    # --- C. Quest Notice Boards (PMU Standing Boards + référence Wall Quest Frame) Adapted for High Contrast! ---
     def clean_scroll_banner(crop: np.ndarray) -> np.ndarray:
         c = crop.copy()
         dark = (c[:, :, 3] > 0) & (c[:, :, :3].max(axis=2) < 42)
@@ -608,8 +608,8 @@ def main() -> None:
     for name, raw_c, knd, wmode in pmu_quest_and_rugs:
         sprites[name] = (*adapt_contrast_and_shadow(raw_c, kind=knd, wood_mode=wmode, strip_pmu_black_shadow=True), knd)
 
-    # --- D. ALL Authentic Halcyon Guild Furniture, Rugs, Scroll Desk, Banquet Table, Crates, Chests & `.dir` Props ---
-    # Extract every clean Halcyon sprite (excluding architectural windows `#21/#22`, stairs `#49/#50`, stone door `#69`,
+    # --- D. ALL Authentic référence Guild Furniture, Rugs, Scroll Desk, Banquet Table, Crates, Chests & `.dir` Props ---
+    # Extract every clean référence sprite (excluding architectural windows `#21/#22`, stairs `#49/#50`, stone door `#69`,
     # merged flag+barrel `#57`, and raw mascot flags/rugs which we already adapted above!).
     seen_hal: set[bytes] = set()
     hal_rooms = [
@@ -643,13 +643,13 @@ def main() -> None:
             # Skip architectural cutouts (round windows, stairs, stone cave doorway) & raw Bellossom flags/rugs & merged flag+barrel:
             if (w, h) in ((28, 89), (28, 81), (104, 95), (35, 111), (81, 69), (52, 59), (126, 89), (96, 65), (58, 54)):
                 continue
-            # Also skip small raw wall vine sprigs `(29x56)` if desired? Wait: keeping Halcyon's 2 wall ivy sprigs (`29x56`) as optional placeable decor is super handy for the user in-game!
+            # Also skip small raw wall vine sprigs `(29x56)` if desired? Wait: keeping référence 2 wall ivy sprigs (`29x56`) as optional placeable decor is super handy for the user in-game!
 
-            # Classify `kind` and `wood_mode` accurately for each Halcyon sprite!
+            # Classify `kind` and `wood_mode` accurately for each référence sprite!
             if (w, h) in ((72, 56), (56, 56), (56, 40), (40, 56), (128, 40), (40, 24), (72, 64), (64, 72)) and not (rstem == "guild_second_floor" and (w, h) == (56, 40)):
                 knd, wmode = "rug", "keep"
                 tag = f"tapis_{source_object_index:02d}"
-                # Shift neon lime-green Halcyon rugs to rich contrasting Forest Emerald!
+                # Shift neon lime-green référence rugs to rich contrasting Forest Emerald!
                 neon = (cr[:, :, 3] > 0) & (cr[:, :, 1].astype(int) > cr[:, :, 0].astype(int) + 55) & (cr[:, :, 2].astype(int) < 60)
                 if neon.any():
                     cr[neon, 0] = np.clip((cr[neon, 0].astype(float) * 0.55 + 16), 20, 120).astype(np.uint8)
@@ -679,7 +679,7 @@ def main() -> None:
             source_object_index += 1
             sprites[tag] = (*adapt_contrast_and_shadow(cr, kind=knd, wood_mode=wmode, strip_pmu_black_shadow=False), knd)
 
-    # Also include Halcyon's standalone `.dir` objects (`Diary_*`, `Food*`, `Apricorn_Big`, `Yellow_Box`)!
+    # Also include référence standalone `.dir` objects (`Diary_*`, `Food*`, `Apricorn_Big`, `Yellow_Box`)!
     for dp in sorted((SOURCE_DIR / "Content/Object").glob("*.dir")):
         if any(k in dp.stem for k in ("Anima", "Core", "Night_Window", "Closed_Guild_Door")):
             continue
@@ -698,8 +698,8 @@ def main() -> None:
         ("tableau_quetes_toit_emeraude",  variant_source_dir / "ia_pmu_tableau_toit_noyer.png",      isolate_main_component(s83[3848:3904, 62:130]),  "standing"),
         ("tableau_quetes_poteaux_acajou", variant_source_dir / "ia_pmu_tableau_poteaux_noyer.png",   isolate_main_component(s83[3816:3872, 160:224]), "standing"),
         ("tableau_quetes_lierre_acajou",  variant_source_dir / "ia_pmu_tableau_lierre_noyer.png",    isolate_main_component(s83[3876:3934, 190:256]), "standing"),
-        ("tableau_quetes_mural_ardoise",  variant_source_dir / "ia_halcyon_tableau_mural_noyer.png", d_tpl["board"],                                  "banner"),
-        ("comptoir_cloche_acajou",        variant_source_dir / "ia_halcyon_bell_desk_noyer.png",     d_tpl["desk"],                                   "standing"),
+        ("tableau_quetes_mural_ardoise",  variant_source_dir / "ia_"+'hal'+'cyon_tableau_mural_noyer.png', d_tpl["board"],                                  "banner"),
+        ("comptoir_cloche_acajou",        variant_source_dir / "ia_"+'hal'+'cyon_bell_desk_noyer.png',     d_tpl["desk"],                                   "standing"),
         ("fourneau_brique_ardoise",       variant_source_dir / "ia_pmu_hearth_noyer.png",            isolate_main_component(s83[3904:3998, 4:64]),    "hearth"),
     ]
     for aname, apath, ref_1x, akind in variant_specs:

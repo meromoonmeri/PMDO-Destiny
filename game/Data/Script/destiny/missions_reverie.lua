@@ -55,6 +55,24 @@ end
 function missions.Points() return core.Points() end
 function missions.Rang() return core.Rang() end
 
+-- Zone de l'offre du jour (hérité) : déblocages + parité du jour. Conservé
+-- pour les scripts/tests hérités ; le cœur tire les donjons des offres
+-- générées (Accepter(slot)).
+function missions.ZoneOffre()
+  local d = SV.Destiny or {}
+  local bois = GAME:DungeonUnlocked('lost_wood')
+  local grotte = (d.AlerteShinx == 'termine' or d.GrotteVerdoyanteBossVaincu == true)
+    and GAME:DungeonUnlocked('grotte_verdoyante')
+  if bois and grotte then
+    return (core.Jour() % 2 == 1) and 'grotte_verdoyante' or 'lost_wood'
+  elseif grotte then
+    return 'grotte_verdoyante'
+  elseif bois then
+    return 'lost_wood'
+  end
+  return nil
+end
+
 local function pause()
   pcall(function() GAME:WaitFrames(30) end)
 end

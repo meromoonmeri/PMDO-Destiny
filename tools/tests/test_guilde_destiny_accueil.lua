@@ -76,6 +76,8 @@ local function make_mock_ground(name)
     } or {},
   }
   local go_list = { Count = 0 }
+  function g:FindObject(n) return self.SpawnedList[n] end
+  function g:AddObject(o) self.SpawnedList[o.EntName] = o end
   function go_list:Add(obj)
     self[self.Count] = obj
     self.Count = self.Count + 1

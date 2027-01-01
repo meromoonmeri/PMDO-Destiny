@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'\nReconstruction pixel par pixel style Nintendo DS (Explorers of Sky) + Décomposition Multicalque Halcyon\npour l\'intégralité des 15 cartes intérieures `guilde_destiny_*`, la double porte `Guilde_Destiny_Porte_Salon_{Fermee,Ouverte}`\net les 60 fenêtres `Guilde_Fenetre_*` (4 ambiances) :\n\n- ZÉRO régénération IA (`generate_image`), ZÉRO texture reprise de la Guilde.\n- Préservation à 100 % de l\'architecture, des proportions, des ouvertures, des marqueurs, des capteurs et des collisions BFS.\n- Palettes Nintendo DS harmonieuses (~24-28 couleurs chaudes par salle : chêne miel, cèdre sculpté, cordages sisal,\n  profondeurs d\'arches étagées, sel-out acajou chaud sans noir `#000000`, clusters cohérents sans flou ni mixels).\n- Organisation Multicalque canonique style Halcyon sur les 15 `.rsground` :\n    [0] "Floor"         (Layer = 0, plancher chêne miel, seuils & escaliers avec jupe sous-paroi)\n    [1] "Walls"         (Layer = 0, parois verticales cèdre, plinthes, piliers cordés, encadrements & fond #68482F)\n    [2] "Shadows"       (Layer = 0, ombres portées DS 2 paliers alpha au pied des parois & piliers)\n    [3] "Objects Under" (Layer = 0, vierge — 0 tuile, prêt pour tapis/nattes en jeu)\n    [4] "Objects"       (Layer = 0, vierge — 0 tuile, prêt pour mobilier/tableaux en jeu)\n    [5] "Objects Over"  (Layer = 0, vierge — 0 tuile, prêt pour objets sur tables en jeu)\n    [6] "Fringe"        (Layer = 4, guirlandes de verdure DS sur `Destiny_Guilde_Verdure`, hors sol praticable)\n    [7] "Supports"      (Layer = 4, couronne haute & racines avant-plan Sud sculptées alpha, hors sol praticable)\n'
+'\nReconstruction pixel par pixel style Nintendo DS (Explorers of Sky) + Décomposition Multicalque référence\npour l\'intégralité des 15 cartes intérieures `guilde_destiny_*`, la double porte `Guilde_Destiny_Porte_Salon_{Fermee,Ouverte}`\net les 60 fenêtres `Guilde_Fenetre_*` (4 ambiances) :\n\n- ZÉRO régénération IA (`generate_image`), ZÉRO texture reprise de la Guilde.\n- Préservation à 100 % de l\'architecture, des proportions, des ouvertures, des marqueurs, des capteurs et des collisions BFS.\n- Palettes Nintendo DS harmonieuses (~24-28 couleurs chaudes par salle : chêne miel, cèdre sculpté, cordages sisal,\n  profondeurs d\'arches étagées, sel-out acajou chaud sans noir `#000000`, clusters cohérents sans flou ni mixels).\n- Organisation Multicalque canonique style référence sur les 15 `.rsground` :\n    [0] "Floor"         (Layer = 0, plancher chêne miel, seuils & escaliers avec jupe sous-paroi)\n    [1] "Walls"         (Layer = 0, parois verticales cèdre, plinthes, piliers cordés, encadrements & fond #68482F)\n    [2] "Shadows"       (Layer = 0, ombres portées DS 2 paliers alpha au pied des parois & piliers)\n    [3] "Objects Under" (Layer = 0, vierge — 0 tuile, prêt pour tapis/nattes en jeu)\n    [4] "Objects"       (Layer = 0, vierge — 0 tuile, prêt pour mobilier/tableaux en jeu)\n    [5] "Objects Over"  (Layer = 0, vierge — 0 tuile, prêt pour objets sur tables en jeu)\n    [6] "Fringe"        (Layer = 4, guirlandes de verdure DS sur `Destiny_Guilde_Verdure`, hors sol praticable)\n    [7] "Supports"      (Layer = 4, couronne haute & racines avant-plan Sud sculptées alpha, hors sol praticable)\n'
 from __future__ import annotations
 
 import io
@@ -37,7 +37,7 @@ WORLD_TINTS = {
 
 EXT_RGB = np.array([104, 72, 47], dtype=np.uint8)
 
-# Handcrafted Nintendo DS (Explorers of Sky) Warm Honey-Oak & Cedar Ramps (100% Destiny identity, 0 Halcyon textures)
+# Handcrafted Nintendo DS (Explorers of Sky) Warm Honey-Oak & Cedar Ramps (100% Destiny identity, 0 référence textures)
 DS_RECESS = np.array([
     [22, 11, 7],     # 0: deepest stairwell shadow
     [38, 20, 12],    # 1: dark archway recess
@@ -235,7 +235,7 @@ def reconstruct_ds_pixels(
     is_floor_px: np.ndarray,
     scale: int = 1,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Deterministic Nintendo DS (Explorers of Sky) pixel-by-pixel reconstructor (~25 warm colors, 0 Halcyon, 0 AI)."""
+    """Deterministic Nintendo DS (Explorers of Sky) pixel-by-pixel reconstructor (~25 warm colors, 0 référence, 0 AI)."""
     h, w, _ = rgb.shape
     fg = ~is_ext
 
@@ -345,7 +345,7 @@ def decompose_room_layers(
     scale: int = 1,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
-    Produces alpha-separated RGBA canvases for Halcyon's architectural layers:
+    Produces alpha-separated RGBA canvases for de la référence architectural layers:
       - Floor    (Layer = 0): floor planks & stairs + 6px under-wall skirt
       - Walls    (Layer = 0): vertical walls, pillars, baseboards, window frames & #68482F surround
       - Shadows  (Layer = 0): 2-step DS ambient contact shadows on the floor
@@ -824,7 +824,7 @@ def main() -> None:
         su_n = sum(1 for col in g["Layers"][7]["Tiles"] for t in col if t.get("Layers"))
         print(f"[OK] {map_id:32s}: {n_col} DS colors, {n_arch:4d} arch tiles, Fringe={fr_n:3d}, Supports={su_n:3d}")
 
-    # 2. Reconstruct `guilde_destiny_accueil` (`1536x1152`, `192x144` tiles, `scale=3`) in DS + Halcyon 8-layer schema!
+    # 2. Reconstruct `guilde_destiny_accueil` (`1536x1152`, `192x144` tiles, `scale=3`) in DS + référence 8-layer schema!
     acc_rs_path = GROUND_DIR / "guilde_destiny_accueil.rsground"
     acc_doc = json.loads(acc_rs_path.read_text(encoding="utf-8-sig"))
     acc_g = acc_doc["Object"]

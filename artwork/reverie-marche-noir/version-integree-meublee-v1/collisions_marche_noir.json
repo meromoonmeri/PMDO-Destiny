@@ -63,8 +63,8 @@
  "derivation": "geometrie validee (jour) : alpha + eau + texture sol lisse + flood-fill centre ; empreintes meubles ; boites des marchands ; surcharge couloir d'entree ouest (cols 1-6, rangees 27-28 forcees libres, sol visible entre les lobes).",
  "pnj": {
   "Cornebre": {
-   "x": 251,
-   "y": 208,
+   "x": 256,
+   "y": 200,
    "boite_h": 16
   },
   "Gloupti": {
@@ -73,33 +73,33 @@
    "boite_h": 16
   },
   "Farfuret": {
-   "x": 251,
-   "y": 248,
+   "x": 248,
+   "y": 240,
    "boite_h": 16
   },
   "Roublenard": {
-   "x": 397,
-   "y": 208,
+   "x": 400,
+   "y": 200,
    "boite_h": 16
   },
   "Scorvol": {
-   "x": 424,
-   "y": 224,
+   "x": 416,
+   "y": 208,
    "boite_h": 16
   },
   "Tenefix": {
-   "x": 397,
-   "y": 248,
+   "x": 392,
+   "y": 240,
    "boite_h": 16
   },
   "Ectoplasma": {
-   "x": 160,
+   "x": 152,
    "y": 152,
    "boite_h": 48
   },
   "Corboss": {
    "x": 328,
-   "y": 144,
+   "y": 136,
    "boite_h": 48
   },
   "Mimiqui": {
@@ -108,13 +108,13 @@
    "boite_h": 48
   },
   "CornebreGuet": {
-   "x": 118,
-   "y": 272,
+   "x": 120,
+   "y": 264,
    "boite_h": 16
   },
   "Fouinar": {
    "x": 152,
-   "y": 336,
+   "y": 328,
    "boite_h": 16
   },
   "Cradopaud": {

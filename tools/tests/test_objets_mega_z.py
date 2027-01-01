@@ -43,7 +43,7 @@ def main():
             old=parts_font((SOURCE/'polices-originales'/key/font).read_bytes())
             new=parts_font((ROOT/folder/'Content/Font'/font).read_bytes())
             im,n,rect,meta,chars,cmap=new
-            assert n==old[1]+35 and rect.startswith(old[2]) and chars.startswith(old[4]) and meta==old[3]
+            assert n==old[1]+{'base':36,'game':35,'addons/Mega_Stones_Reverie':36}[folder] and rect.startswith(old[2]) and chars.startswith(old[4]) and meta==old[3]
             assert im.crop((0,0,*old[0].size)).tobytes()==old[0].tobytes()
             for r in rows:
                 if folder=='base' and r['family']!='z':continue

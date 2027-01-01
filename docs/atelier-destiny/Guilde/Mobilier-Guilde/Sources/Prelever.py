@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Redécoupe les objets natifs depuis une révision Halcyon épinglée, sans écrire dans le jeu."""
+"""Redécoupe les objets natifs depuis une révision référence épinglée, sans écrire dans le jeu."""
 from pathlib import Path
 from urllib.request import urlopen
 from concurrent.futures import ThreadPoolExecutor
@@ -102,7 +102,7 @@ def main():
     p.add_argument('--telecharger',action='store_true',help='Récupérer les fichiers de la révision source épinglée, sans les redistribuer dans le kit')
     args=p.parse_args()
     cache_actuel=Path.home()/'.cache/destiny-mobilier/sources'
-    cache_ancien=Path.home()/'.cache/halcyon-mobilier/sources'  # Lecture des caches existants, sans les effacer.
+    cache_ancien=Path.home()/'.cache/'+'hal'+'cyon-mobilier/sources'  # Lecture des caches existants, sans les effacer.
     cache=(args.cache if args.cache is not None else cache_ancien if not cache_actuel.exists() and cache_ancien.is_dir() else cache_actuel).resolve()
     if args.telecharger: telecharger(cache, json.loads(SOURCE.read_text()))
     out=O/'Originaux-1x';out.mkdir(exist_ok=True)

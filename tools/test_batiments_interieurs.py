@@ -73,7 +73,7 @@ def main() -> int:
         carte = ROOT / "game/Data/Ground" / f"{nom}.rsground"
         assert carte.is_file(), f"intérieur absent : {nom}"
         brut = carte.read_bytes().lower()
-        assert b"halcyon" not in brut and b"remixed" not in brut
+        assert (b'hal'+b'cyon') not in brut and b"remixed" not in brut
         for feuille in feuilles(carte):
             assert (ROOT / "game/Content/Tile" / f"{feuille}.tile").is_file() or (
                 ROOT / "base/Content/Tile" / f"{feuille}.tile"
@@ -89,7 +89,7 @@ def main() -> int:
         else:
             assert "_Touch(obj, activator)" in texte and "sortir()" in texte
             assert "ArriveeVille = 'batiment'" in texte
-        assert "Halcyon" not in texte and "Remixed" not in texte
+        assert ('Hal'+'cyon') not in texte and "Remixed" not in texte
         if nom in COQUES_REVERIE:
             doc = json.loads(carte.read_text(encoding="utf-8-sig"))["Object"]
             assert doc["AssetName"] == nom

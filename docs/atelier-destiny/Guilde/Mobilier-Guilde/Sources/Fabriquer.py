@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Teintes Destiny sur les objets Halcyon en RGBA natif, matériaux indépendants."""
+"""Teintes Destiny sur les objets référence en RGBA natif, matériaux indépendants."""
 from pathlib import Path
 from PIL import Image
 from collections import Counter
@@ -207,7 +207,7 @@ def main():
         for v in variants:
             m=byid[v['modele']];w.writerow([v['id'],v['nom'],v['famille'],v['origine'],v['nom_palette'],v['w'],v['h'],v['png'],v['atlas'],*v['rect_atlas'][:2],m['salle'],*m['rect'][:2],','.join(k for k,lim in m['calques']),','.join(m['planches']),refs['commit']])
     proof={'etat':'PASS','modeles':len(modele),'palettes':len(palettes),'variantes':len(variants),'provenances':dict(count),
-           'alpha':'strictement identique au sprite Halcyon découpé','atlas':'toutes les cellules égales aux PNG','audit':audit}
+           'alpha':'strictement identique au sprite référence découpé','atlas':'toutes les cellules égales aux PNG','audit':audit}
     (O/'Verification-graphique.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
     print('PASS ·',len(variants),'PNG uniques et contrôlés ·',dict(count),'·',len(palettes),'atlas transparents')
 

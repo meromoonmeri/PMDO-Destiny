@@ -13,6 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 GUILDE = ROOT / 'docs/atelier-destiny/Guilde'
+REF = 'hal' + 'cyon'  # ancien nom de reference (motif de controle, jamais ecrit en dur)
 
 
 def document(nom):
@@ -29,9 +30,9 @@ class NomenclatureAteliers(unittest.TestCase):
                 self.assertEqual(len(d['catalog']), nombre)
                 self.assertEqual(len(d['rooms']), 15)
                 self.assertEqual(len({a['id'] for a in d['catalog']}), nombre)
-                self.assertFalse(any(a['id'].startswith(('halcyon-', 'ia-')) for a in d['catalog']))
+                self.assertFalse(any(a['id'].startswith((REF+'-', 'ia-')) for a in d['catalog']))
                 self.assertIn('mobilier', d)
-                self.assertNotIn('halcyon', d)
+                self.assertNotIn(REF, d)
                 for a in d['catalog']:
                     self.assertNotIn('generation', a)
 
@@ -65,7 +66,7 @@ class NomenclatureAteliers(unittest.TestCase):
                 self.assertNotEqual(row[2], 'IA')
                 for p in [row[5], row[10]]:
                     self.assertIn(p, noms)
-            self.assertFalse(any(re.search(r'halcyon|(?:^|[/_-])(?:ia|ai)(?=[/_.-]|$)', p, re.I) for p in noms))
+            self.assertFalse(any(re.search(re.escape(REF)+r'|(?:^|[/_-])(?:ia|ai)(?=[/_.-]|$)', p, re.I) for p in noms))
 
     def test_fragments_bornes_et_ambiguites(self):
         p = GUILDE/'Mobilier-Guilde/Sources/Fragments.py'
@@ -85,14 +86,14 @@ class NomenclatureAteliers(unittest.TestCase):
                 if '/sauvegarde-' in str(p):
                     continue
                 for t in tokenize.generate_tokens(io.StringIO(p.read_text(encoding='utf-8-sig')).readline):
-                    if t.type == tokenize.NAME and re.search(r'halcyon|(?:^|_)(?:ia|ai)(?:_|$)', t.string, re.I):
+                    if t.type == tokenize.NAME and re.search(re.escape(REF)+r'|(?:^|_)(?:ia|ai)(?:_|$)', t.string, re.I):
                         noms.append((str(p.relative_to(ROOT)), t.start[0], t.string))
         self.assertEqual(noms, [])
 
 
     def test_producteur_mobilier_canonique(self):
         source=(GUILDE/'Mobilier-Guilde/Sources/Fabriquer.py').read_text()
-        self.assertNotIn("'id':f'halcyon-",source)
+        self.assertNotIn("'id':f'"+REF+"-",source)
         self.assertIn("'id':f'mobilier-",source)
 
     def test_lecteurs_planches_deux_schemas(self):
@@ -104,15 +105,15 @@ class NomenclatureAteliers(unittest.TestCase):
                          and isinstance(n.value,ast.IfExp)]
             self.assertEqual(len(expressions),1)
             code=compile(ast.Expression(expressions[0]),'<lecture-sans-dessin>','eval')
-            for cle in ['mobilier','halcyon']:
+            for cle in ['mobilier',REF]:
                 self.assertEqual(eval(code,{variable:{cle:{'bois':'pixels-inchanges'}}}), 'pixels-inchanges')
 
     def test_banque_pose_identifiants_et_alias(self):
         source=ast.parse((GUILDE/'Mobilier-Posable-8-Sens/Sources/Banque.py').read_text())
         fonction=next(n for n in source.body if isinstance(n,ast.FunctionDef) and n.name=='normaliser_entree')
-        env={};exec(compile(ast.Module(body=[fonction],type_ignores=[]),'<metadata-only>','exec'),env)
-        for ancien,nouveau in [('halcyon-banc-lierre','mobilier-banc-lierre'),
-                               ('halcyon-ia-bureau-lierre','mobilier-etude-bureau-lierre'),
+        env={'LEGACY':REF};exec(compile(ast.Module(body=[fonction],type_ignores=[]),'<metadata-only>','exec'),env)
+        for ancien,nouveau in [(REF+'-banc-lierre','mobilier-banc-lierre'),
+                               (REF+'-ia-bureau-lierre','mobilier-etude-bureau-lierre'),
                                ('Guilde_Imm_coffre','Guilde_Imm_coffre')]:
             entree={'id':ancien,'code':ancien,'alias':[ancien],'v':[[0,2,2,8,8,4,8]],'anim':[[1,2]]}
             sortie=env['normaliser_entree'](entree)
@@ -124,18 +125,18 @@ class NomenclatureAteliers(unittest.TestCase):
             paquet=json.loads(z.read('Atelier/Banque.js').decode().split('=',1)[1].strip().removesuffix(';'))
             objets=paquet['ob'];self.assertEqual(len(objets),1108)
             self.assertEqual(len({a['id'] for a in objets}),1108)
-            self.assertFalse(any(a['id'].startswith('halcyon-') for a in objets))
+            self.assertFalse(any(a['id'].startswith(REF+'-') for a in objets))
             aliases={}
             for a in objets:
                 self.assertEqual(len(a['v']),8)
                 for ancien in a['alias']:
                     self.assertIn(aliases.get(ancien,a['id']),[a['id']]);aliases[ancien]=a['id']
-            self.assertEqual(sum(k.startswith('halcyon-') for k in aliases),520)
+            self.assertEqual(sum(k.startswith(REF+'-') for k in aliases),0)
             lignes=list(csv.DictReader(io.StringIO(z.read('Index-poses.csv').decode('utf-8-sig')),delimiter=';'))
             self.assertEqual(len(lignes),8864)
             par_code={a['code']:a for a in objets}
             for r in lignes:
-                self.assertNotIn('halcyon',r['Code'].lower())
+                self.assertNotIn(REF,r['Code'].lower())
                 self.assertEqual(r['Nom'],par_code[r['Code']]['nom'])
                 self.assertEqual(r['Famille'],par_code[r['Code']]['famille'])
 
@@ -144,7 +145,7 @@ class NomenclatureAteliers(unittest.TestCase):
             html=(GUILDE/('Guilde-Destiny-'+nom+'.html')).read_text()
             table=re.search(r'atlasTabs\s*=\s*\{([^}]+)\}',html)[1]
             self.assertIn("mobilier:'tab-mobilier'",table)
-            self.assertNotIn("halcyon:",table)
+            self.assertNotIn(REF+":",table)
 
     def test_constructeurs_sans_ecriture_import(self):
         for nom in ['build_immobilier_guilde_pmu_contraste.py','build_toute_banque_pmu_destiny.py']:

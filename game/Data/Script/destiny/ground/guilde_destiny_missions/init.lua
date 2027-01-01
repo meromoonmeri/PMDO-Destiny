@@ -1,4 +1,6 @@
 require 'origin.common'
+local suivi_interieurs = require 'destiny.suivi_interieurs'
+local guilde_decors = require 'destiny.guilde_destiny_decors'
 
 -- Salle des missions de la guilde (guilde_destiny_missions, 72x54 cases).
 -- modèle de la guilde de référence (guild_second_floor) : deux tableaux au mur nord
@@ -12,6 +14,7 @@ require 'origin.common'
 -- un premier passage en PMDO Dev si le mobilier/escaliers bougent.
 local m = {}
 local busy, leaving = false, false
+local sortie_en_cours = false
 
 local RECT_GUILDE = {286, 138, 64, 13}
 local RECT_PRIMES = {802, 138, 64, 13}
@@ -218,25 +221,60 @@ end
 function m.Init(map)
   creer_tableau(map, 'TableauGuilde', RECT_GUILDE)
   creer_tableau(map, 'TableauPrimes', RECT_PRIMES)
+  pcall(guilde_decors.AppliquerAmbianceEtFenetres, map, 'guilde_destiny_missions')
+  if map ~= nil and RogueEssence ~= nil and RogueEssence.Dungeon ~= nil and RogueEssence.Dungeon.BaseMap ~= nil then
+    map.EdgeView = RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
+  end
 end
 
 function m.Enter(map)
+  pcall(guilde_decors.AppliquerAmbianceEtFenetres, map, 'guilde_destiny_missions')
+  suivi_interieurs.Activer(map)
+  sortie_en_cours = false; GAME:FadeIn(20)
   if busy or leaving then return end
-  local joue = false
-  local ok, err = pcall(function() joue = verifier_remises() end)
+  local ok, err = pcall(function() verifier_remises() end)
   if not ok then print('[Destiny] guilde, remise auto : ' .. tostring(err)) end
-  if not joue then pcall(function() GAME:FadeIn(20) end) end
 end
 
 function m.GameLoad(map)
   m.Init(map)
-  m.Enter(map)
+  pcall(guilde_decors.AppliquerAmbianceEtFenetres, map, 'guilde_destiny_missions')
+  suivi_interieurs.Activer(map)
+  sortie_en_cours = false; GAME:FadeIn(20)
+  if busy or leaving then return end
+  local ok, err = pcall(function() verifier_remises() end)
+  if not ok then print('[Destiny] guilde, remise auto : ' .. tostring(err)) end
 end
 
 function m.GameSave(map) end
 
 function m.Exit(map)
   leaving = true
+  sortie_en_cours = true
+end
+
+function m.EscalierSud_Touch(obj, activator)
+  if sortie_en_cours then return end
+  if activator == nil or activator.EntName ~= 'PLAYER' then return end
+  sortie_en_cours = true
+  GAME:FadeOut(false, 20)
+  if GAME.EnterGroundMap ~= nil then
+    GAME:EnterGroundMap('guilde_destiny_interieur', 'guilde_destiny_accueil', 'EscalierNordMarker', true)
+  else
+    GAME:EnterZone('guilde_destiny_interieur', -1, 0, 0)
+  end
+end
+
+function m.EscalierNord_Touch(obj, activator)
+  if sortie_en_cours then return end
+  if activator == nil or activator.EntName ~= 'PLAYER' then return end
+  sortie_en_cours = true
+  GAME:FadeOut(false, 20)
+  if GAME.EnterGroundMap ~= nil then
+    GAME:EnterGroundMap('guilde_destiny_interieur', 'guilde_destiny_grand_salon', 'ArriveeSudMarker', true)
+  else
+    GAME:EnterZone('guilde_destiny_interieur', -1, 2, 0)
+  end
 end
 
 function m.TableauGuilde_Action(obj, hero)

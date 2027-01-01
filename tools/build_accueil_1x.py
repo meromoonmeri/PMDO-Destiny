@@ -5,7 +5,7 @@ cohérente avec `guilde_destiny_missions` (`576x432`) et les 14 autres salles de
   - Base : `art/guilde_destiny_reseau/cartes_base_sans_decors/01_accueil_1x_base.png` (`512x384`, coin `#68482F`)
   - Verdure autonome : `art/guilde_destiny_reseau/guirlandes_verdure/guilde_destiny_accueil_verdure_1x.png`
     encodée sur `Layers[4]` (`Destiny_Guilde_Verdure.tile`, ajout sans altérer les indices des 14 autres salles)
-  - 8 calques Halcyon (`Floor`, `Walls`, `Shadows`, `Objects Under`, `04 verdure separee`,
+  - 8 calques référence (`Floor`, `Walls`, `Shadows`, `Objects Under`, `04 verdure separee`,
     `05 ombres mobilier guilde`, `06 immobilier guilde`, `Supports` en `Layer=4` sans débord sur tuile praticable)
   - Fenêtres 1x (`48x88` px) 4 ambiances (`Guilde_Fenetre_Accueil_{Gauche,Droite}_{Jour,Aube,Crepuscule,Nuit}.dir`)
     extraites sans perte (`[::3, ::3]`, diff=0) de la révision 3x NEAREST `120c6c7b`, posées en `(112, 56)` et `(352, 56)`

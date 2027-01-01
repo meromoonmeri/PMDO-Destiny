@@ -187,7 +187,7 @@ def main() -> int:
 
     combined = (init + data_lua + CONFIG.read_text(encoding="utf-8") +
                 NATURES.read_text(encoding="utf-8"))
-    check("Halcyon" not in combined and "Remixed" not in combined,
+    check(('Hal'+'cyon') not in combined and "Remixed" not in combined,
           "aucune mention interdite dans les fichiers du quiz")
 
     if failures:

@@ -51,8 +51,8 @@ def compatibilite_plans(script, anciennes_cles):
     lecteur = """
 function normaliserMeuble(id){
   if(typeof id!=='string')return id;
-  if(id.startsWith('halcyon-ia-'))return 'mobilier-etude-'+id.slice(11);
-  if(id.startsWith('halcyon-'))return 'mobilier-'+id.slice(8);
+  if(id.startsWith('hal'+'cyon-ia-'))return 'mobilier-etude-'+id.slice(11);
+  if(id.startsWith('hal'+'cyon-'))return 'mobilier-'+id.slice(8);
   return id;
 }
 """

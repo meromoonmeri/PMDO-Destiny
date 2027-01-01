@@ -54,7 +54,7 @@ def main():
         text(dr,(x+15,y+247),room,heavy(22));text(dr,(x+433,y+257),dirn,mono(15),gold,anchor='ra')
     dr.line((47,1151,1427,1151),fill='#556756')
     text(dr,(47,1176),'SPRITES À L’ÉCHELLE 2× SUR CETTE PLANCHE · FICHIERS INDIVIDUELS EN 1×',mono(15),dim)
-    text(dr,(47,1205),'Destiny 0.7.7 · étude d’après Halcyon · trépieds extraits de l’extérieur de Grodoudou',sans(15),'#c1b79f')
+    text(dr,(47,1205),'Destiny 0.7.7 · étude d’après référence · trépieds extraits de l’extérieur de Grodoudou',sans(15),'#c1b79f')
     page.save(ROOT/'Planche-Comptoirs.png',optimize=True)
     # Pack entries in explicit, equally sized cells so pivots remain deterministic.
     a=Image.new('RGBA',(4*96,2*80));m=[]

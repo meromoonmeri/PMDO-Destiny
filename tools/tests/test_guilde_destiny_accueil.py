@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tests structurels, graphiques (0 magenta, 0 Halcyon, verdure séparée, calques, collisions BFS 16x16),
+Tests structurels, graphiques (0 magenta, 0 référence, verdure séparée, calques, collisions BFS 16x16),
 objets `.dir` indépendants (fenêtres 4 ambiances + double porte battante extérieure style PMD EoS)
 et simulation comportementale Lua des 15 salles de `guilde_destiny_interieur` (avec filtre de luminosité
 `SetDestinyAmbiance(moment, true)`).
