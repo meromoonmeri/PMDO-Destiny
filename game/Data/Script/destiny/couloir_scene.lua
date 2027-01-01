@@ -153,6 +153,8 @@ function M.make(defs)
   end
 
   function m.Enter(map)
+    if synchroniser_ambiance_couloir(false) then return end
+    restaurer_passage_couloir(map)
     GAME:FadeIn(20)
   end
 
@@ -363,6 +365,24 @@ function M.make(defs)
         cinematic_portail(map)
       end
     end
+  end
+
+  -- Sorties du couloir (GUIDE_CUTSCENE_COULOIR §6) : nord, par le
+  -- portail ouvert, vers le Marché noir dans la variante d'ambiance
+  -- courante ; sud, retour au centre de Réverie (même destination que
+  -- la sortie sud du défilé dans souterrain_scene).
+  function m.PassageNord_Touch(obj, hero)
+    if busy or leaving or (hero and hero.EntName ~= 'PLAYER') then return end
+    leaving = true
+    GAME:FadeOut(false, 20)
+    GAME:EnterGroundMap('reverie', meteo_reverie.CarteMarcheNoir(), 'entrance')
+  end
+
+  function m.PassageSud_Touch(obj, hero)
+    if busy or leaving or (hero and hero.EntName ~= 'PLAYER') then return end
+    leaving = true
+    GAME:FadeOut(false, 20)
+    GAME:EnterGroundMap('town02_waterfallvillage', 'reverie_centre', 'entrance')
   end
 
   return m

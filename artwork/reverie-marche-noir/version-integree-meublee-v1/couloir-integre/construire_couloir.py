@@ -14,8 +14,8 @@ Sorties (dossier runtime/ du présent dossier, staging) :
   par ambiance, modèle d'affichage FIDÈLE de l'éditeur (pile prémultipliée
   base->portail->objets->teinte #tint, puis filtre CSS du groupe #scene ;
   positions exactes sans snap ; brasiers GIF multi-frames) ;
-- reverie_couloir_{amb}.rsground : template Marché (même AssetName
-  « reverie_couloir »), calque Sol unique, obstacles dérivés de la
+- reverie_couloir_{amb}.rsground : template Marché (AssetName propre
+  reverie_couloir_{amb}), calque Sol unique, obstacles dérivés de la
   base + empreintes des pièces, PNJ en MapChars (espèce + direction du
   pavé éditeur), objet PortailCouloir (planche 16 frames fermé/ouvert,
   bascule brutale) + passages Nord/Sud + marqueur entrance ;

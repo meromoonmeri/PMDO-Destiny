@@ -13,4 +13,4 @@ return require('destiny.souterrain_scene').make(2,{
 {"Fouinar", "Moi, c’est [color=#705746]Paulin[color]... Chut ! La caisse qui sent la Baie Oran...", 152,328,152,328},
 {"Cradopaud", "Moi, c’est [color=#A33EA1]Roger[color] ! La serrure ? C’est encore moi.", 512,240,512,240},
 {"Miaouss", "Moi, c’est [color=#A8A77A]Mistigri[color] ! La finition ! Regarde-moi cette finition !", 496,232,496,232}
-})
+},'reverie_marche_noir')
