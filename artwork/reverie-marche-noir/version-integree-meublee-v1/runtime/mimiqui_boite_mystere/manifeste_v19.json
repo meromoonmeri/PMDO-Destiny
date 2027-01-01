@@ -1,0 +1,30 @@
+{
+  "version": "v19 sans griffes d'ombre, disparition ninja",
+  "demande": "étoiles losange calées sur les vrais yeux du sprite frame par frame, retournement dos, disparition NINJA à toute vitesse en une frame avec image rémanente (fantôme qui s'estompe) + amas de fumée de l'ancienne version (bouffées natives en éclatement), retour de face",
+  "frames": 22,
+  "duree_ms": 2485,
+  "sequence": [
+    "face, regard neutre",
+    "les étoiles losange se dessinent sur les yeux",
+    "ÉTOILES SUR LES YEUX !",
+    "scintillement gauche",
+    "scintillement droite",
+    "ÉTOILES SUR LES YEUX ! (éclat)",
+    "il se retourne",
+    "profil, les étoiles glissent",
+    "dos 3/4, plus d'étoiles",
+    "dos au client",
+    "accroupi, prêt à partir",
+    "POUF ! disparu comme un ninja !",
+    "l'image rémanente s'estompe dans la fumée…",
+    "l'amas de fumée, toujours personne…",
+    "la fumée se dissipe doucement…",
+    "il revient de face, à toute vitesse !",
+    "il fonce de face !",
+    "il arrive de face !",
+    "atterrissage de face !",
+    "il se relève, les étoiles reviennent",
+    "ÉTOILES SUR LES YEUX, de retour !",
+    "de face, calme (il a fini)"
+  ]
+}

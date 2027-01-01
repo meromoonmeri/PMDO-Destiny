@@ -9,8 +9,8 @@
 > un JSON de coordonnées natives. Ne régénérez pas une nouvelle géométrie sans demande explicite.
 
 Branche de dépôt : `wip/reverie-integration-kingambit-cafe` (PMDO-Destiny).
-Génération : aperçu généré d’après la texture rocheuse de référence, le sprite d’eau et l’aperçu
-du layout (fenêtre + eau), master dans `source/marche-noir-regeneree.png`, détourage magenta par
+Génération : aperçu produit d’après la texture rocheuse de référence, le sprite d’eau et l’aperçu
+du layout (fenêtre + eau), master dans `source/marche-noir-redu_pack.png`, détourage magenta par
 rapport de canaux avec désmélange de la frange, réduction uniforme à 672 × 448 px
 (84 × 56 cases de 8 px). Script de post-traitement reproductible : `source/appliquer_ambiances_eau.py`
 (chemins relatifs à adapter ; les paramètres des ambiances sont dans le dictionnaire `AMBIANCES`).
@@ -53,8 +53,8 @@ Mobilier récupérable dans l’éditeur :
   (`artwork/reverie-marche-noir/elements/` : stands, comptoirs et caisses Ectoplasma/Corboss/Mimiqui,
   4 braseros). Le layout d’origine (`elements/positions.json`) est pré-chargé dans l’éditeur.
   ⚠️ Ces éléments sont des guides : leurs bas et coins peuvent être incomplets.
-- **Halcyon (20 pièces)** : banques natives du Café Métano
-  (`Metano_Town_Cafe_Objects` et `_Objects_Over`, Halcyon commit `da6c2130…`, via
+- **Réverie (20 pièces)** : banques natives du Café Métano
+  (`Town_Town_Cafe_Objects` et `_Objects_Over`, Réverie commit `da6c2130…`, via
   `projet-creation-pmdo`) découpées par composantes connexes, pixels natifs inchangés :
   tables rondes, comptoir long, étagère à bocaux, tonneaux, plantes, tapis, panneau, caisses.
   Les banques Under/Fringe ne sont pas incluses. Styles plus clairs que la roche sombre : à doser.

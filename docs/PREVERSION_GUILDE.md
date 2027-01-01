@@ -3,7 +3,7 @@
 **Version :** 0.8.7 (préversion)  
 **Canal :** préversion de test Windows x64  
 **Périmètre :** mise à jour des 15 salles intérieures de la Grande Guilde Destiny  
-**Distribution :** archive complète autonome générée par le workflow GitHub Actions « Build Windows »; ce n’est pas un patch incrémental ni un installateur.
+**Distribution :** archive complète autonome produite par le workflow GitHub Actions « Build Windows »; ce n’est pas un patch incrémental ni un installateur.
 
 ## Changements
 

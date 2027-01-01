@@ -15,7 +15,7 @@ pas rendues : c'est un aperçu statique, pas une capture du moteur.
 Sorties (dossier --out, par défaut import_work/apercus_site, hors Git) :
 - full/<carte>.png   rendu pleine résolution
 - thumbs/<carte>.jpg vignette (<= 560 px)
-- manifest.json      métadonnées pour la galerie (index.html généré à côté)
+- manifest.json      métadonnées pour la galerie (index.html produit à côté)
 
 Usage : python tools/preview_maps.py [--only substr] [--out DIR] [--no-html]
 Nécessite Pillow. Sert ensuite par ex. : python -m http.server --directory <out>
@@ -371,7 +371,7 @@ fetch('manifest.json').then(r=>r.json()).then(d=>{DATA=d;render();});
 function allMaps(){return DATA.maps;}
 function render(){
   document.getElementById('subtitle').textContent =
-    DATA.maps.length + " rendus statiques générés par tools/preview_maps.py — " + DATA.generated +
+    DATA.maps.length + " rendus statiques produits par tools/preview_maps.py — " + DATA.pack +
     " · fonds + calques de tuiles (pose 0) ; animations, PNJ et parallaxe non rendus.";
   const zones=[...new Set(allMaps().map(m=>m.zone||'autres'))].sort((a,b)=>ZONE_ORDER.indexOf(a)-ZONE_ORDER.indexOf(b));
   const chips=document.getElementById('chips'); chips.innerHTML='';
@@ -469,7 +469,7 @@ def main():
     zone_titles["autres"] = "Hors zone"
 
     manifest = {
-        "generated": time.strftime("%d/%m/%Y %H:%M"),
+        "pack": time.strftime("%d/%m/%Y %H:%M"),
         "zone_titles": zone_titles,
         "maps": results,
         "renderer_notes": "Apercus statiques (pose 0) ; animations/PNJ/parallaxe non rendus.",

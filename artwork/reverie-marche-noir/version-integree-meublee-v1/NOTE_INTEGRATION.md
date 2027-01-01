@@ -155,7 +155,7 @@ python3 tools/tests/test_marche_noir_integration.py
   (le tapis rouge de l'ancienne map n'y est pas) et du pré-chargement.
   Les trios de PNJ conservent leurs positions sur le sol nu ; les textes
   qui parlent de « table » sont à revalider visuellement.
-- **Pièces Halcyon** : aucune placée (le pré-chargement ne contient que
+- **Pièces Réverie** : aucune placée (le pré-chargement ne contient que
   du Marché noir) — choix de l'auteur dans l'éditeur.
 - **Ambiances en jeu** : les candidats gardent le même `AssetName`
   (`reverie_marche_noir`, installation d'une ambiance à la fois). Le

@@ -2,7 +2,7 @@
 """Couloir de Rêverie — cuisson PMDO de la disposition de l'éditeur couloir.
 
 Même chaîne que le Marché noir (construire_integration.py, qualité
-Halcyon) adaptée au canvas couloir 384x672 (grille 48x84 cellules de 8px) :
+Reverie) adaptée au canvas couloir 384x672 (grille 48x84 cellules de 8px) :
 
 Entrée : disposition_couloir.json (export de l'éditeur couloir, bouton
 « Sauvegarder (serveur) » du port 8126 — les dépôts navigateur seuls ne
@@ -22,12 +22,12 @@ Sorties (dossier runtime/ du présent dossier, staging) :
 - objets/PortailCouloir_{amb}.dir : planches portail teintées par ambiance ;
 - placements_couloir.json / collisions_couloir.json (traçabilité) ;
 - apercu_couloir_jour.png / apercu_collisions_couloir.png (revue humaine) ;
-- couloir_pnj_data.lua : définitions PNJ générées pour destiny.couloir_scene.
+- couloir_pnj_data.lua : définitions PNJ produites pour destiny.couloir_scene.
 
 --install : copie tiles/rsgrounds/.dir/données PNJ dans game/ (PMDO),
 avec sauvegardes .avant-couloir-2026-12-30.bak si un fichier existe déjà.
 Les scripts de scène (destiny/couloir_scene.lua, ground/reverie_couloir/
-init.lua) sont écrits à la main dans game/ et ne sont pas régénérés ici.
+init.lua) sont écrits à la main dans game/ et ne sont pas réproduits ici.
 """
 from __future__ import annotations
 
@@ -67,16 +67,20 @@ AMBIANCES = ["jour", "aube", "crepuscule", "nuit"]
 # à #scene (groupe entier) ; #tint (fondu overlay/multiply) est DANS le groupe,
 # donc fondu AVANT le filtre. Aucune teinte Marché réappliquée par pièce.
 CSS_AMBIANCES = {
-    "jour":       {"filter": [], "tint": None},
+    "jour":       {"filter": [], "tint": None, "glow": 0.0, "restore": 0.0, "rayon": 105, "ombre_var": 0.07},
     "aube":       {"filter": [("brightness", 1.06), ("sepia", 0.30),
                               ("saturate", 1.18), ("hue", -10.0)],
-                   "tint": ((255, 158, 181), "overlay", 0.35)},
+                   "tint": ((255, 158, 181), "overlay", 0.35), "glow": 0.08, "restore": 0.35, "rayon": 95, "ombre_var": 0.09},
     "crepuscule": {"filter": [("brightness", 0.93), ("sepia", 0.45),
                               ("saturate", 1.28), ("hue", -18.0), ("contrast", 1.06)],
-                   "tint": ((255, 123, 51), "overlay", 0.38)},
-    "nuit":       {"filter": [("brightness", 0.60), ("saturate", 0.75),
-                              ("hue", 16.0), ("contrast", 1.10)],
-                   "tint": ((29, 50, 96), "multiply", 0.45)},
+                   "tint": ((255, 123, 51), "overlay", 0.38), "glow": 0.12, "restore": 0.55, "rayon": 100, "ombre_var": 0.11},
+    # Nuit adaptee au couloir (interieur grotte/bois) : moins de bleu
+    # "exterieur", moins de rotation de teinte (qui verdissait), couleurs
+    # gardees ; pres des braseros, retour local aux couleurs du jour.
+    "nuit":       {"filter": [("brightness", 0.62), ("saturate", 0.82),
+                              ("hue", 6.0), ("contrast", 1.05)],
+                   "tint": ((24, 34, 66), "multiply", 0.30), "glow": 0.18,
+                   "restore": 0.92, "rayon": 105, "ombre_var": 0.13},
 }
 # FLAME_ANIM de l'éditeur : les flammes statiques sont affichées (et sauvées)
 # en version animée — la cuisson suit l'affichage.
@@ -105,7 +109,7 @@ FLAME_OFFSETS = {"haut_gauche": 0, "haut_droit": 2, "bas_gauche": 4, "bas_droit"
 
 # Ombre portée des braseros (référence joueur : capture du brasero avec son
 # ombre brune sous la coupe). Aplat pixel 56x20 à 4 niveaux d'alpha, AUCUN
-# dégradé/flou : généré par generer_ombre_brasero.py. L'ombre est ajoutée
+# dégradé/flou : produit par generer_ombre_brasero.py. L'ombre est ajoutée
 # automatiquement sous chaque brasero (mode "sol" : aucune collision),
 # juste avant lui dans l'ordre de la pile, à l'identique dans l'éditeur.
 OMBRE_SRC = "assets/couloir-base/ombre_brasero_couloir.png"
@@ -135,7 +139,7 @@ def piece_ombre(base: dict, it: dict, numero: int) -> dict:
             "blend": None, "col": None, "type": None,
             "frames": [ombre], "offset": 0}
 
-# Dialogues génériques des PNJ au clic (éditables ici, régénérés à chaque
+# Dialogues génériques des PNJ au clic (éditables ici, réproduits à chaque
 # cuisson dans couloir_pnj_data.lua). Ton aligné sur le Marché noir.
 DIALOGUES_ESPECE = {
     "sandile": "Chut… on garde le couloir, alors on voit tout, tout, tout.",
@@ -400,6 +404,62 @@ def _filtre(p, amb):
     return p
 
 
+def _phase_brasero(cx, cy, largeur, hauteur):
+    """Phase de scintillement (0/2/3/4, convention FLAME_OFFSETS) selon le quadrant."""
+    haut, gauche = cy < hauteur / 2, cx < largeur / 2
+    return {(True, True): 0, (True, False): 2, (False, True): 4, (False, False): 3}[(haut, gauche)]
+
+
+def _lumiere_braseros(st, amb, pieces, i, jour_pm=None):
+    """Lumiere des braseros sur l'image DEJA teinte/filtree de l'ambiance.
+
+    Deux effets, centres sur chaque flamme, scintillement synchronise
+    (cycle de 6 frames, phase du quadrant) :
+    - "restore" : interpolation locale vers la meme pile en ambiance jour
+      (jour_pm) — pres du brasero, la lumiere rend les couleurs du jour ;
+    - "glow" : voile chaud screen par-dessus (faible, juste la chaleur).
+    Le rayon est une chute douce (smoothstep) d'environ "rayon" px.
+    """
+    cfg = CSS_AMBIANCES[amb]
+    restore = float(cfg.get("restore", 0.0))
+    glow = float(cfg.get("glow", 0.0))
+    if (restore <= 0 and glow <= 0) or amb == "jour":
+        return st
+    hh, ww = st.shape[:2]
+    yy, xx = np.mgrid[0:hh, 0:ww]
+    mask = np.zeros((hh, ww), np.float32)
+    src = None
+    chaud = np.array([1.0, 0.60, 0.20], np.float32)
+    for p in pieces:
+        if not est_brasero(p["id"]):
+            continue
+        cx = p["x"] + p["w"] / 2
+        cy = p["y"] + p["h"] * 0.40
+        sc = float(p.get("scale") or 1.0)
+        off = _phase_brasero(cx, cy, ww, hh)
+        fac = 1.0 + 0.12 * float(np.sin(2.0 * np.pi * ((i + off) % 6) / 6.0 - np.pi / 2))
+        d2 = (xx - cx) ** 2 + (yy - cy) ** 2
+        if restore > 0:
+            r = float(cfg.get("rayon", 105)) * sc
+            tt = np.clip(1.0 - d2 / (r * r), 0.0, 1.0)
+            fall = tt * tt * (3.0 - 2.0 * tt)
+            mask = np.maximum(mask, np.clip(restore * fac * fall, 0.0, 1.0))
+        if glow > 0:
+            if src is None:
+                src = np.zeros((hh, ww, 3), np.float32)
+            fall_g = np.exp(-d2 / (2.0 * (34.0 * sc) ** 2))
+            src += (chaud * (glow * fac)) * fall_g[:, :, None]
+    if restore > 0 and jour_pm is not None and float(mask.max()) > 0.0:
+        m = mask[:, :, None]
+        st = (1.0 - m) * st + m * jour_pm
+    if src is not None:
+        src = np.clip(src, 0.0, 1.0)
+        ab = st[:, :, 3:4]
+        cbs = np.where(ab > 0, st[:, :, :3] / np.maximum(ab, 1e-6), 0.0)
+        st[:, :, :3] = (1.0 - (1.0 - cbs) * (1.0 - src)) * ab
+    return st
+
+
 def _pile(amb, pieces, base_pm, i, portail_pm=None):
     """Pile éditeur (prémultiplié) : base -> portail -> objets -> teinte -> filtre."""
     st = base_pm.copy()
@@ -408,12 +468,26 @@ def _pile(amb, pieces, base_pm, i, portail_pm=None):
     for p in pieces:
         fr = p["frames"]
         frame = fr[(i + p.get("offset", 0)) % len(fr)] if len(fr) > 1 else fr[0]
-        if p.get("blend") == "screen":
+        if p["id"].startswith("ombre_brasero_couloir_"):
+            # Variation subtile de l'ombre du brasero (danse de la flamme),
+            # amplitude selon l'ambiance ("ombre_var"), phase du quadrant.
+            amp = CSS_AMBIANCES[amb].get("ombre_var", 0.07)
+            hh, ww = st.shape[:2]
+            off = _phase_brasero(p["x"] + p["w"] / 2, p["y"] + p["h"] / 2, ww, hh)
+            fac = 1.0 + amp * float(np.sin(2.0 * np.pi * ((i + off) % 6) / 6.0 - np.pi / 2))
+            _over(st, np.clip(_premult(frame) * fac, 0.0, 1.0), p["x"], p["y"])
+        elif p.get("blend") == "screen":
             _screen_over(st, frame, p["x"], p["y"])
         else:
             _over(st, _premult(frame), p["x"], p["y"])
-    st = _blend_tint(st, amb)
-    return _filtre(st, amb)
+    st = _filtre(_blend_tint(st, amb), amb)
+    if amb == "jour":
+        return st
+    # Reference "jour" : meme pile, meme frame, ambiance jour (sans lumiere).
+    jour_pm = None
+    if CSS_AMBIANCES[amb].get("restore", 0.0) > 0:
+        jour_pm = _pile("jour", pieces, base_pm, i, portail_pm)
+    return _lumiere_braseros(st, amb, pieces, i, jour_pm)
 
 
 def composer(amb: str, pieces: list[dict], n_frames: int, base_img: Image.Image):
@@ -604,8 +678,8 @@ def lua_str(s: str) -> str:
 
 
 def ecrire_pnj_data(pnj: list[dict], dest: Path) -> None:
-    lignes = ["-- Généré par construire_couloir.py — NE PAS ÉDITER À LA MAIN",
-              "-- (régénéré à chaque cuisson depuis la disposition de l'éditeur).",
+    lignes = ["-- Produit par construire_couloir.py — NE PAS ÉDITER À LA MAIN",
+              "-- (réproduit à chaque cuisson depuis la disposition de l'éditeur).",
               "-- Textes des dialogues génériques : DIALOGUES_ESPECE du script",
               "-- de cuisson, ou édition directe ici entre deux cuissons.",
               "return {"]

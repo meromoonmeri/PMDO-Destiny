@@ -1,0 +1,13 @@
+{
+  "date": "20261231-165645",
+  "source_serveur": "editeur-complet/disposition_validee_8124.json (port 8124)",
+  "items": 61,
+  "murs_peints": 3132,
+  "collisions_libres_rectangles_walls": 198,
+  "collisions_objets": 0,
+  "md5_disposition": "f1ff4f1deccba87a9795b9d6e7ff2fe7",
+  "md5_rsground_avant": "f08256e62d4d6afd3685fed9e4c79c83",
+  "regle_parite": "moteur = murs_peints + rectangles walls, sauf cases PNJ protégées (toujours libres) — tools/integrer_collisions_marche_noir.py",
+  "md5_rsground_apres": "b08432e7337b72b6579f986770960671",
+  "integration": "tools/integrer_collisions_marche_noir.py --apply exécuté après instantané; dry-run de contrôle ensuite (0 nouvelle cellule bloquée = parité)"
+}

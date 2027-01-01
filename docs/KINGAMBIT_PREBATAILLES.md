@@ -34,7 +34,7 @@ Les quatre textures 256 × 64 et leurs miroirs sont dans chaque `Kingambit_Preba
 | Acier | Métalosse | Rails d’argent |
 | Fée | Gardevoir | Poudre d’étoiles |
 
-Douze textures utilisent un dessin généré dédié. Vol, Psy, Insecte, Roche, Spectre et Ténèbres adaptent une texture générée en variant sa silhouette, ses détails et sa vitesse. Le [dossier de l’aperçu](../art/previews/kingambit_wooshes_pmd/) inclut les sources et la provenance des textures.
+Douze textures utilisent un dessin produit dédié. Vol, Psy, Insecte, Roche, Spectre et Ténèbres adaptent une texture produite en variant sa silhouette, ses détails et sa vitesse. Le [dossier de l’aperçu](../art/previews/kingambit_wooshes_pmd/) inclut les sources et la provenance des textures.
 
 ```sh
 python art/previews/kingambit_wooshes_pmd/Sources/texturer_wooshes_pmd.py --pmdo base --out /tmp/wooshes-pmd

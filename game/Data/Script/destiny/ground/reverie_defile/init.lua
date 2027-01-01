@@ -1,6 +1,6 @@
 require 'origin.common'
 return require('destiny.souterrain_scene').make(1,{
-{"Mascaïman","Halte. Derrière cette grille, c’est le marché noir. On ne passe pas sans se tenir correctement.",160,104,160,104}
-{"Crocorible","La grille ne s’ouvre pas pour tout le monde. Lui seul décide qui entre.",184,104,184,104}
-{"Escroco","Reste poli, reste loin de la grille… et tout ira bien.",208,104,208,104}
+{"Mascaïman","Moi, c’est [color=#E2BF65]Lino[color] ! On surveille la grille !",160,104,160,104},
+{"Crocorible","STOP ! Moi, c’est [color=#E2BF65]Bastos[color], le chef ! Circulation, les ptits !",184,104,184,104},
+{"Escroco","Moi, c’est [color=#E2BF65]Bibi[color] ! Tes baskets... je les croque après l’avertissement, chef.",208,104,208,104}
 })

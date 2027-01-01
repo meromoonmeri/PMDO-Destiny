@@ -1714,6 +1714,12 @@
       "Released": true,
       "Comment": "",
       "SortOrder": 1
+    },
+    "black_ticket": {
+      "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+      "Icon": 771,
+      "UsageType": 0,
+      "States": []
     }
   }
 }

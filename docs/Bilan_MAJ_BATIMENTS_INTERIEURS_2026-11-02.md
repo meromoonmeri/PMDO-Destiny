@@ -12,18 +12,18 @@ house → house, réserve → réserve, café → café…**
 | Bâtiment | Intérieur |
 |---|---|
 | Poste Bekipan | `post_office` (deux Bekipan au comptoir) |
-| Maisons citrouille (nord-ouest et sud) | `metano_fire_home` |
-| Hutte nord-est | `metano_water_home` |
-| Hutte sud | `metano_electric_home` |
-| Maisons plante (sud et ouest) | `metano_grass_home` |
-| Maison de Pierre | `metano_rock_home` |
-| Maison d'Alakazam | `metano_normal_home` |
+| Maisons citrouille (nord-ouest et sud) | `town_fire_home` |
+| Hutte nord-est | `town_water_home` |
+| Hutte sud | `town_electric_home` |
+| Maisons plante (sud et ouest) | `town_grass_home` |
+| Maison de Pierre | `town_rock_home` |
+| Maison d'Alakazam | `town_normal_home` |
 | Maison ronde du sud-ouest (maison de l'équipe) | `guild_heros_room` |
 | Boutique Kecleon | `guild_storage_room` (réserve du marché) |
 | Banque au coffre | `guild_storage_room` (salle des coffres) |
 | Réserve Kangourex | `guild_storage_room` |
 | Forge de Tinkaton | `dojo_ossatueur` (atelier provisoire) |
-| Tente du centre | `metano_inn` (campement/auberge) |
+| Tente du centre | `town_inn` (campement/auberge) |
 | Tente de l'est | `ledian_dojo` (dojo, sensei Ledian) |
 | Café Spinda | accueil + étage + salle (déjà intégré) |
 
@@ -31,7 +31,7 @@ house → house, réserve → réserve, café → café…**
 
 - 12 cartes d'intérieur town02 importées (fichiers LFS récupérés depuis le
   dépôt public town02) et 36 Tilesheets réellement manquantes ajoutées ;
-  `game/Content/Tile/index.idx` régénéré (95 587 053 octets, sous la limite
+  `game/Content/Tile/index.idx` réproduit (95 587 053 octets, sous la limite
   GitHub) et vérifié par `tools/build_tile_index.py --check`.
 - Les intérieurs sont déclarés à la suite du café dans
   `town02_waterfallvillage` (indices du café inchangés) ; index des zones

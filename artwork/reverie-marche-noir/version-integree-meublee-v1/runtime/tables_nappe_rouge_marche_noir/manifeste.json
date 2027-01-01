@@ -1,0 +1,260 @@
+[
+  {
+    "id": "ancienne_table_nappe_rouge_gauche",
+    "name": "Table à nappe rouge (gauche)",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_table_nappe_rouge_gauche.png",
+    "w": 46,
+    "h": 44,
+    "type": "meuble",
+    "col": {
+      "x": 2,
+      "y": 34,
+      "w": 42,
+      "h": 9
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      24,
+      32,
+      76,
+      81
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_table_nappe_rouge_gauche.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près",
+    "peaufinage": "outil de production du projet option 2, POV 3/4 dessus / 46×44 gabarit table café Spinda, palette canonique, frange et nappe réparées, aucun pixel rogné"
+  },
+  {
+    "id": "ancienne_table_nappe_rouge_droite",
+    "name": "Table à nappe rouge (droite)",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_table_nappe_rouge_droite.png",
+    "w": 46,
+    "h": 44,
+    "type": "meuble",
+    "col": {
+      "x": 2,
+      "y": 34,
+      "w": 42,
+      "h": 9
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      179,
+      32,
+      230,
+      81
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_table_nappe_rouge_droite.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près",
+    "peaufinage": "outil de production du projet option 2, POV 3/4 dessus / 46×44 gabarit table café Spinda, palette canonique, frange et nappe réparées, aucun pixel rogné"
+  },
+  {
+    "id": "ancienne_chaise_rouge_g_haut",
+    "name": "Chaise rouge — table gauche, haut",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_chaise_rouge_g_haut.png",
+    "w": 21,
+    "h": 22,
+    "type": "meuble",
+    "col": {
+      "x": 1,
+      "y": 16,
+      "w": 19,
+      "h": 6
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      40,
+      16,
+      61,
+      38
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_chaise_rouge_g_haut.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près"
+  },
+  {
+    "id": "ancienne_chaise_rouge_g_gauche",
+    "name": "Chaise rouge — table gauche, côté",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_chaise_rouge_g_gauche.png",
+    "w": 23,
+    "h": 22,
+    "type": "meuble",
+    "col": {
+      "x": 1,
+      "y": 16,
+      "w": 21,
+      "h": 6
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      9,
+      46,
+      32,
+      68
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_chaise_rouge_g_gauche.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près"
+  },
+  {
+    "id": "ancienne_chaise_rouge_g_bas",
+    "name": "Chaise rouge — table gauche, bas",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_chaise_rouge_g_bas.png",
+    "w": 21,
+    "h": 23,
+    "type": "meuble",
+    "col": {
+      "x": 1,
+      "y": 17,
+      "w": 19,
+      "h": 6
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      40,
+      77,
+      61,
+      100
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_chaise_rouge_g_bas.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près"
+  },
+  {
+    "id": "ancienne_chaise_rouge_d_haut",
+    "name": "Chaise rouge — table droite, haut",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_chaise_rouge_d_haut.png",
+    "w": 21,
+    "h": 22,
+    "type": "meuble",
+    "col": {
+      "x": 1,
+      "y": 16,
+      "w": 19,
+      "h": 6
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      194,
+      16,
+      215,
+      38
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_chaise_rouge_d_haut.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près"
+  },
+  {
+    "id": "ancienne_chaise_rouge_d_droite",
+    "name": "Chaise rouge — table droite, côté",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_chaise_rouge_d_droite.png",
+    "w": 23,
+    "h": 23,
+    "type": "meuble",
+    "col": {
+      "x": 1,
+      "y": 17,
+      "w": 21,
+      "h": 6
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      222,
+      45,
+      245,
+      68
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_chaise_rouge_d_droite.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près"
+  },
+  {
+    "id": "ancienne_chaise_rouge_d_bas",
+    "name": "Chaise rouge — table droite, bas",
+    "section": "Marché noir — ancien sol (tables nappe rouge + 3 chaises)",
+    "src": "assets/mobilier/ancien-nappe-rouge/ancienne_chaise_rouge_d_bas.png",
+    "w": 23,
+    "h": 23,
+    "type": "meuble",
+    "col": {
+      "x": 1,
+      "y": 17,
+      "w": 21,
+      "h": 6
+    },
+    "source_dir": "assets/mobilier/ancien/ancien_tapis_central.png.avant-marowak.bak (découpe §16)",
+    "note": "Ancien carpet du Marché noir : 2 tables nappées de rouge, 3 chaises/tabourets chacune ; sprite net, aucun flou ni ombre ajoutée.",
+    "catalogue": true,
+    "variantes_ambiance": [
+      "jour",
+      "aube",
+      "crepuscule",
+      "nuit"
+    ],
+    "origine_asset": [
+      192,
+      77,
+      215,
+      100
+    ],
+    "recupere": "/home/user/PMDO-Destiny/artwork/reverie-marche-noir/version-integree-meublee-v1/runtime/tables_nappe_rouge_marche_noir/ancienne_chaise_rouge_d_bas.png",
+    "nettoyage": "ombre portée + croissant bordeaux + résidus de broderie/galons de l'ancien carpet retirés ; frange, galons, liseré d'or et PIÈTEMENT EN BOIS complet conservés ; micro-trous rebouchés au pixel près"
+  }
+]

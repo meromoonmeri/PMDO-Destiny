@@ -53,7 +53,7 @@ Les binaires `.dir`/PNG n'étaient commités dans aucun dépôt (ZIP livrés en
 artefacts de session) : ils ont été **reconstruits le 27/10/2026** avec le
 pipeline d'origine (`source/moteur_pmd_destiny_fangame.py`, mêmes fonctions et
 paramètres que `source/pmd_destiny_fangame_v1/build.py`), à partir des quatre
-images générées par l'auteur (`bruts/` : logo, nuages, mer jour, mer nuit sur
+images produites par l'auteur (`bruts/` : logo, nuages, mer jour, mer nuit sur
 fond magenta — aucun pixel d'une référence commerciale n'entre dans les
 sorties ; les `references/` de l'atelier ne servent qu'à la composition).
 

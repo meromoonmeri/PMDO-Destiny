@@ -4,9 +4,9 @@
 
 Les sept étages conservent leurs leçons françaises, leurs rencontres, leurs événements particuliers et `Tiny Woods.ogg`. La génération utilise deux rives et une rivière : les passages de sol traversent l'eau, tandis que des galets décoratifs apparaissent sur l'eau près des berges. L'eau reste bloquée pour les déplacements ordinaires. Les sentiers sont sur une couche sous les personnages et ne changent pas les collisions.
 
-Les six types de vestiges sont disposés avec un stencil natif évitant les étranglements. Leurs feuilles, inspirées de références et issues d'images originales générées pour cette version, ne sont pas des dessins officiels ; les six fragments PMDO et leurs collisions rectangulaires ont été créés pour ces dessins. Les sprites éditables sont dans `art/lost_wood_ruines`. Aucune carte ou feuille de ruines du projet étudié n'est livrée.
+Les six types de vestiges sont disposés avec un stencil natif évitant les étranglements. Leurs feuilles, inspirées de références et issues d'images originales produites pour cette version, ne sont pas des dessins officiels ; les six fragments PMDO et leurs collisions rectangulaires ont été créés pour ces dessins. Les sprites éditables sont dans `art/lost_wood_ruines`. Aucune carte ou feuille de ruines du projet étudié n'est livrée.
 
-Le DTEF `art/dtef/LostWoodLucioles` vient de l'atelier Treehouse de l'utilisateur : 47 raccords, variantes et deux couches de douze phases. Les PNG sont conservés pour permettre l'édition ; les matériaux générés sur géométrie native ne sont pas présentés comme des sprites canoniques. Les ressources de tiers et la franchise restent soumises aux droits de leurs titulaires.
+Le DTEF `art/dtef/LostWoodLucioles` vient de l'atelier Treehouse de l'utilisateur : 47 raccords, variantes et deux couches de douze phases. Les PNG sont conservés pour permettre l'édition ; les matériaux produits sur géométrie native ne sont pas présentés comme des sprites canoniques. Les ressources de tiers et la franchise restent soumises aux droits de leurs titulaires.
 
 ## Contrôles
 

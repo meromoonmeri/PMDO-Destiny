@@ -25,7 +25,7 @@ Les noms neutres de catégories ne changent pas les faits de provenance. Le code
 3. **Provenance factuelle** : les URL de dépôts, révisions, localisateurs bruts, prompts et descriptions du procédé de fabrication sont conservés. Les branches historiques citées sont des références documentaires, pas des noms actifs de cette branche de travail.
 4. **Historique protégé** : patches, bundles, sauvegardes et traces de preuve ne sont pas réécrits. Certains restent sous l’ancien chemin d’atelier ; les liens documentaires sont adaptés à cette conservation.
 5. **Entrées externes de constructeurs** : les deux constructeurs PMU acceptent désormais des chemins explicites (`--repo`, entrées et sortie) et `--check-inputs` pour contrôler leur présence sans génération. Les anciens chemins restent des localisateurs par défaut ; un repli en lecture est prévu si `variantes_brutes` est absent. Aucun de ces noms ne devient une sortie runtime. Les entrées ne sont pas téléchargées implicitement et les ressources graphiques ne sont pas reconstruites pour ce contrôle.
-6. **Terme informatique générique** : `generated` pour une sortie calculée, un horodatage ou un artefact de compilation n’est pas, à lui seul, un marqueur de génération d’images assistée.
+6. **Terme informatique générique** : `pack` pour une sortie calculée, un horodatage ou un artefact de compilation n’est pas, à lui seul, un marqueur de génération d’images assistée.
 
 L’attribution déclarée par le propriétaire pour les ressources corrigées est **Kaori / PMU**, selon `PROVENANCE_RESSOURCES.md`. Les licences et crédits moteur, bibliothèques, musique et autres tiers non concernés ne sont pas réattribués.
 

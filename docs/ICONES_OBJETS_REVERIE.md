@@ -17,7 +17,7 @@ Les versions de `text.font` et `text.zh-hans.font` sont **identiques dans `game/
 
 `game/Data/Item/index.idx` conserve ses résumés de gelées. C’est un overlay de **quête**, pas l’index global d’un jeu autonome. Pour un build compilé, laisser la fusion d’index à PMDO ; ne pas écraser l’index compilé avec ce fichier partiel.
 
-## Reproduire les banques générées
+## Reproduire les banques produites
 
 Depuis un checkout complet, avec Python 3, `Pillow` et `numpy` :
 

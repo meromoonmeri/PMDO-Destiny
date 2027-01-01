@@ -40,7 +40,7 @@ python tools/tests/test_cristaux_z_080.py
 python tools/tests/test_regles_z_080.py
 ```
 
-Le générateur part des polices sources conservées, ce qui évite l’empilement des glyphes lors d’une seconde exécution. Les anciens dessins et fichiers de Méga-Gemmes ne sont pas régénérés ou remplacés : leurs PNG sont exportés pour le catalogue.
+Le générateur part des polices sources conservées, ce qui évite l’empilement des glyphes lors d’une seconde exécution. Les anciens dessins et fichiers de Méga-Gemmes ne sont pas réproduits ou remplacés : leurs PNG sont exportés pour le catalogue.
 
 Les contrats conservés sous `Contrats-originaux.json`, issus du commit `b9730c17b03d774aefbd59b569d31ac9e55aa7b2`, contrôlent que les changements des fiches Z se limitent à `Sprite` et `Icon`. Les 48 objets Méga/Delta gardent exactement leurs données et banques de départ. Tests de structure et de pixels : **pas une nouvelle validation visuelle native ni une preuve d’activation de toutes les formes**.
 

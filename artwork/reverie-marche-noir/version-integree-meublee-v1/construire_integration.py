@@ -23,7 +23,7 @@ Sorties (nouveau dossier version-integree-meublee-v1/) :
   marchands alignées sur les comptoirs, textes/noms/passages inchangés)
 - apercu_comparatif.png, apercu_collisions.png
 
-Aucun rendu généré n'est inventé ici : les géométries sont celles des maps
+Aucun rendu produit n'est inventé ici : les géométries sont celles des maps
 validées ; seules les teintes d'ambiance de ../source/appliquer_ambiances_eau.py
 sont appliquées aux pièces de mobilier, comme l'éditeur le fait pour ses
 aperçus (filtres AMBIANCES repris à l'identique).

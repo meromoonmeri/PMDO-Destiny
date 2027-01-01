@@ -13,7 +13,7 @@ branche `dest==4`/promontoire de la scène).
 
 ### Défilé — chemin sud→nord v19 + grille + bodyguards
 
-- Sol et grille régénérée exactement comme la v19 validée (« tel quel » +
+- Sol et grille réproduite exactement comme la v19 validée (« tel quel » +
   ombre derrière la grille) : `carte_v19/` inchangée, obstacles inchangés.
   Dérivation reproductible des gardes :
   `reseau-souterrain-v1/preparer_defile_v19_bodyguards_100.py` →
@@ -79,4 +79,4 @@ L'ancien `tools/tests/test_marche_noir.py` a été **remplacé** par ce contrat
    servir en jeu ; sinon l'ambiance jour installée suffit.
 4. En checkout complet seulement : régénérer `game/Content/Tile/index.idx`
    (`tools/build_tile_index.py`) — il n'est pas versionné et ne doit pas être
-   généré depuis ce checkout partiel.
+   produit depuis ce checkout partiel.

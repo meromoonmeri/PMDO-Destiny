@@ -9,7 +9,7 @@
 
 ## Origine et reconstruction
 
-Les trois images dans `art/lost_wood_sources/` sont des matières et un guide **générés à la demande pour ce projet** ; il s’agit d’une interprétation visuelle, pas de tuiles canoniques. Les 47 masques de raccord sont calculés selon le voisinage PMDO ; des détails ont été dessinés en pixels par-dessus. L’eau vient des ressources Lost Wood déjà présentes dans la quête, et non de ces générations. Les autres cartes et leurs ressources ne sont pas modifiées.
+Les trois images dans `art/lost_wood_sources/` sont des matières et un guide **produits à la demande pour ce projet** ; il s’agit d’une interprétation visuelle, pas de tuiles canoniques. Les 47 masques de raccord sont calculés selon le voisinage PMDO ; des détails ont été dessinés en pixels par-dessus. L’eau vient des ressources Lost Wood déjà présentes dans la quête, et non de ces générations. Les autres cartes et leurs ressources ne sont pas modifiées.
 
 Avec Python 3 et Pillow installés, depuis la racine d’un clone complet :
 

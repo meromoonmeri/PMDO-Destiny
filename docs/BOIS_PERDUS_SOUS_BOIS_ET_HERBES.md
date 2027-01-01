@@ -16,7 +16,7 @@ Terrain **local** `lost_wood_grass`, dérivé de `base/Data/Terrain/grass.json`.
 - `OnRefresh` utilise deux `PMDC.Dungeon.SetSightEvent` : `TileSight` et `CharSight = Murky (2)`, soit la case occupée et ses huit voisines.
 - Hooks locaux de carte `OnWalks`, `OnMapStarts`, `OnTurnStarts`, `OnTurnEnds` : `RefreshTraits()`, puis `UpdateExploration()`. Le hook reste présent **hors** des herbes pour que sortir rétablisse les passifs/valeurs habituels, au lieu de forcer arbitrairement `Clear` et d'effacer un effet de statut.
 - Pas de statut persistant ni changement global des valeurs de vision des Bois Perdus. Mémoire d'exploration et vision partagée restent gérées par PMDO ; ce n'est pas un écran noir qui efface la carte.
-- Massifs elliptiques irréguliers, tirages déterministes via `map.Rand`. Pas de remplacement de l'eau, des murs, des sols à texture stable, des décors ou des sentiers. Rayon de deux cases réservé autour des entrées et escaliers déjà générés. Effets présents protégés via `HasTileEffect` et `TrySetTile`.
+- Massifs elliptiques irréguliers, tirages déterministes via `map.Rand`. Pas de remplacement de l'eau, des murs, des sols à texture stable, des décors ou des sentiers. Rayon de deux cases réservé autour des entrées et escaliers déjà produits. Effets présents protégés via `HasTileEffect` et `TrySetTile`.
 - Aucun nouveau combat aléatoire, malus de statistiques ou règle de rencontre ajouté. Les interactions normales du feuillage natif restent celles du moteur.
 
 ## Sources et reproduction

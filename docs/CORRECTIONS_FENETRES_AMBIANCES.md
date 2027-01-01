@@ -13,7 +13,7 @@ C'était le cas pour **les 13 fenêtres**, pas seulement l'accueil — c'est sim
 
 ## Ce que fait le nouveau générateur
 
-`tools/refaire_fenetres_ambiances.py` — 56 `.dir` régénérés.
+`tools/refaire_fenetres_ambiances.py` — 56 `.dir` réproduits.
 
 | Avant | Après |
 |---|---|
@@ -48,7 +48,7 @@ Deux défauts trouvés en chemin, corrigés aussi :
 - audit : **15/15** salles couvertes, **56/56** `.dir`, **14/14** variantes distinctes, **14/14** fenêtres lumineuses la nuit, **0** anomalie, **0** avertissement ;
 - **129** fichiers Lua compilés sans erreur ;
 - tests au vert : `test_guilde_destiny_accueil`, `test_suivi_interieurs`, `test_guilde_enrolement`, `test_batiments_interieurs` ;
-- `index.idx` régénéré ;
+- `index.idx` réproduit ;
 - serveur d'aperçu resynchronisé (112/112 variantes à jour ; la version « sauvegarde c2766e5 » garde volontairement ses anciens assets).
 
 ## Pièces jointes

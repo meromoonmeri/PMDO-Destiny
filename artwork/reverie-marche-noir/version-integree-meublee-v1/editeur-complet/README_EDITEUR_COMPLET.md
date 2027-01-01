@@ -10,12 +10,12 @@ sur la map validée 672 × 448 (grille 8 px, 4 ambiances).
 
 | Section | Pièces | Source |
 |---|---|---|
-| Marché noir — PMDO Destiny 0.9.9 | 26 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets générés (socle assorti, ombre, lumière) + 4 braseros animés à flamme de base + leur bassin de lumière (voir ci-dessous) |
-| Halcyon — Café Métano | 20 | `assets/mobilier/halcyon/` (copiés) |
-| Halcyon — Café Métano (Under/Fringe) | 7 | Banques `Metano_Town_Cafe_Objects_Under/Fringe.png` du dossier source Halcyon, segmentées et dédupliquées (cache `assets/sources-halcyon/`) |
-| Halcyon — Metano Town (banques Destiny) | 386 | Tous les objets des banques `Reverie_Town_*Objects*` / `Reverie_Cafe_*` / maisons `*_Home_Objects` de `game/Content/Tile/`, extraits par segmentation comme le dojo de Ledian (Under = sol, Over/Fringe/Rideau = premier plan) |
+| Marché noir — PMDO Destiny 0.9.9 | 26 | `assets/mobilier/marche-noir/` (copiés de l'éditeur validé) + 4 braseros complets produits (socle assorti, ombre, lumière) + 4 braseros animés à flamme de base + leur bassin de lumière (voir ci-dessous) |
+| Réverie — Café Métano | 20 | `assets/mobilier/reverie/` (copiés) |
+| Réverie — Café Métano (Under/Fringe) | 7 | Banques `Town_Town_Cafe_Objects_Under/Fringe.png` du dossier source Réverie, segmentées et dédupliquées (cache `assets/sources-reverie/`) |
+| Réverie — Réverie Town (banques Destiny) | 386 | Tous les objets des banques `Reverie_Town_*Objects*` / `Reverie_Cafe_*` / maisons `*_Home_Objects` de `game/Content/Tile/`, extraits par segmentation comme le dojo de Ledian (Under = sol, Over/Fringe/Rideau = premier plan) |
 | Marché noir — ancien sol (extrait) | 1 | Ancien tapis central ovale à tête de mort + ses 2 tables et 6 tabourets, extrait du calque Sol de l'ancien ground `reverie_marche_noir.rsground` (une seule pièce, 257 × 126, sans collision) |
-| Marché noir — tapis assortis aux stands | 3 | Recolorisations simples du tapis vert 96×40 Halcyon (`halcyon_metano_06`, taille native) aux couleurs des stands (voir ci-dessous) |
+| Marché noir — tapis assortis aux stands | 3 | Recolorisations simples du tapis vert 96×40 Réverie (`reverie_town_06`, taille native) aux couleurs des stands (voir ci-dessous) |
 | Dojo de Ledian — objets des banques | 20 | Objets extraits des banques de tuiles `Ledian_Dojo_*.tile` par segmentation (voir ci-dessous) |
 | PMU — Guilde nommé (Imm_pmu) | 33 | Objets décoratifs nommés de l'atelier Guilde |
 | PMU — Mobilier (Mob) | 128 | Banques PMU Destiny (sources originales) |
@@ -103,12 +103,12 @@ tailles sont celles des planches reconstruites (pixels natifs de la banque).
 
 ### Tapis assortis aux stands
 
-Le **tapis vert 96 × 40** (Halcyon, `halcyon_metano_06`) existe en
+Le **tapis vert 96 × 40** (Réverie, `reverie_town_06`) existe en
 **3 recolorisations** aux couleurs dominantes des stands — violet Ectoplasma,
 bleu Corboss, doré Mimikyu — par simple rotation de teinte à taille native
 (même image, aucun élargissement ; le motif et la frange sont préservés).
 Poser la variante assortie devant le stand correspondant ; le tapis vert
-d'origine reste au catalogue (section Halcyon). Sans collision
+d'origine reste au catalogue (section Réverie). Sans collision
 (`mode: "sol"`), donc toujours sous les meubles via les calques logiques.
 
 ### Dojo Kingambit — portail et source animés (2)
@@ -130,19 +130,19 @@ d'ambiance sont teintées frame par frame.
 Mode `overlay` (calque `premier_plan`), sans collision.
 
 
-### Halcyon complet — Metano Town, Café Under/Fringe (393 pièces)
+### Réverie complet — Réverie Town, Café Under/Fringe (393 pièces)
 
 En plus des 20 pièces du Café Métano de l'éditeur validé, la liste inclut
-maintenant **tous les objets Metano Town / Halcyon** plaçables pour les
+maintenant **tous les objets Réverie Town / Réverie** plaçables pour les
 comptoirs et le mobilier :
 
-- **Café Métano (Under/Fringe)** : les banques `Metano_Town_Cafe_Objects_Under.png`
+- **Café Métano (Under/Fringe)** : les banques `Town_Town_Cafe_Objects_Under.png`
   (dessus de table, calque `sol` — 6 variantes dédupliquées) et
-  `Metano_Town_Cafe_Objects_Fringe.png` (frange de toit, `premier_plan` —
-  1 pièce) du dossier source Halcyon (`cafe_multietage_v1/references/`,
+  `Town_Town_Cafe_Objects_Fringe.png` (frange de toit, `premier_plan` —
+  1 pièce) du dossier source Réverie (`cafe_multietage_v1/references/`,
   dépôt projet-creation-pmdo ; caches commitées dans
-  `assets/sources-halcyon/`, repli téléchargement public sans token).
-- **Metano Town (banques Destiny)** : les objets cuits dans les banques
+  `assets/sources-reverie/`, repli téléchargement public sans token).
+- **Réverie Town (banques Destiny)** : les objets cuits dans les banques
   `.tile` converties de Destiny (`Reverie_Town_Objects`,
   `_Objects_Under`, `_Objects_Over`, `_Fringe`, `Reverie_Cafe_Inn_Objects`,
   `Reverie_Cafe_Dojo`, `Reverie_Cafe_Kiosque`, `Reverie_Cafe_Qulbuto_Stand`,
@@ -177,9 +177,13 @@ de l'éditeur validé, **flamme animée des braseros de base** : les 4 poses
 **échantillonnées aux pixels natifs dans les APNG runtime de la v0.9.8**
 (cache `assets/sources-098/`, nuit/crépuscule extraits par différence au fond
 statique avec filtrage des pixels mélangés aux bords ; jour/aube dérivés par
-gains inverses), GIF **4 poses × 50 ms** — la flamme bouge bien, comme dans
-les versions précédentes de base (priorité) ; la lumière passe en second
-plan. **Aucun socle** : le tripode pose à même le sol (minuscules ombres sous
+gains inverses), nettoyées de leurs étincelles détachées (composantes de
+4 à 24 px loin du corps de flamme) puis GIF **boucle aller-retour 6 poses
+× 150 ms** (tri par aire croissante puis retour, désynchronisée par
+brasero, `disposal=2` par pose) — l'ancien ordre 4 × 50 ms gonflait en
+continu puis repartait brutalement à chaque boucle de 200 ms, avec des
+étincelles qui sautaient de position : impression d'animation collée sur
+le bol statique. **Aucun socle** : le tripode pose à même le sol (minuscules ombres sous
 les pointes des pieds) — seules les dalles, pièce séparée, restent dessous.
 
 La **lumière est une pièce séparée** `lumiere_brasero_skytemple`
@@ -188,9 +192,9 @@ profil **mesuré** sur cette map (gain du sol autour des braseros : pic
 d'alpha écran ~0,27 au centre, épaules 0,25 à r=0,5 / 0,17 à r=0,7 / 0,085 à
 r=0,9, extinction vers r=1,4 sur ellipse 54 × 30 ; couleur ~(255,185,105)
 en fondu écran) — très loin de l'ancien bassin EoS (pic 125) jugé trop fort
-et rejeté. Intensité par ambiance (jour 0,38 → nuit 1,0), **frémissement
-CSS** doux dans l'aperçu éditeur (l'export PNG est le rendu fixe, facteur
-1). **Tout brasero posé reçoit automatiquement sa lumière** : à chaque
+et rejeté. Intensité par ambiance (jour 0,38 → nuit 1,0), **lumière stable** dans l'aperçu éditeur (aucune pulsation CSS : l'ancien
+frémissement .6s à paliers, désynchronisé de la flamme, rendait le bassin
+« collé » par-dessus le sol). **Tout brasero posé reçoit automatiquement sa lumière** : à chaque
 chargement, l'éditeur ajoute/recentre le bassin sur chaque brasero du
 layout enregistré dans le navigateur (migration `migrateLights`, qui
 réaligne aussi les braseros des layouts EoS/0.9.8 de 16 px), et chaque
@@ -207,13 +211,13 @@ dans le layout aux places de la 0.9.8 (centres x 260/414 en haut, 266/412
 en bas) ; les braseros statiques (nus ou complets) restent au catalogue mais sont **retirés des layouts enregistrés au chargement** : seuls les braseros animés restent placés sur la map. Ils se
 déplacent, se retournent et se dupliquent comme n'importe quelle pièce.
 Aperçus : `apercu_braseros_base_{jour,crepuscule,nuit}.png` (+ zooms),
-`apercu_lumiere_reference_map.gif` (nuit, flammes animées 50 ms).
+`apercu_lumiere_reference_map.gif` (nuit, flammes animées — artefact d'aperçu figé à l'ancienne cadence 50 ms, non réproduit).
 
 ### Dalles de pierre sous les braseros — assorties au sol + jaune (47 × 33)
 
-L'**anneau de petites dalles de pierre** 47 × 33 des banques Metano Town
-(`metano_objects_under_25`, calque sol, et son doublon exact
-`metano_objects_38`, banque Objects) — celui placé sous les braseros dans
+L'**anneau de petites dalles de pierre** 47 × 33 des banques Réverie Town
+(`town_objects_under_25`, calque sol, et son doublon exact
+`town_objects_38`, banque Objects) — celui placé sous les braseros dans
 l'éditeur 8124 — est **recoloré assorti au sol** : les deux seuls plats de
 la pièce (dessus (200,168,136), bord (192,152,96)) deviennent des dérivés
 de la médiane du sable de la map validée (×1,38 dessus, ×1,02 bord, même
@@ -282,7 +286,7 @@ logiques**, pour qu'un tapis posé en dernier ne passe jamais devant un stand :
   **triés par profondeur** — l'objet dont le bas est le plus bas à l'écran
   passe devant (un marchand reste ainsi derrière son comptoir, placé plus
   haut).
-- **Calque `premier_plan`** (au-dessus) : bandeaux Halcyon « over » et
+- **Calque `premier_plan`** (au-dessus) : bandeaux Réverie « over » et
   effets/lumières (`mode: "overlay"`).
 
 Les boutons **Calque ↑ / Calque ↓** forcent le calque d'un objet (sauvegardé
@@ -318,7 +322,7 @@ exporté suit le même ordre, et le JSON exporté contient le champ **`layer`**
   (`version-integree-meublee-v1/apercu_map_complete_animee.png`) et zoom
   des bassins (`apercu_bassins_ancienne_eau.png`). (Les
   générations précédentes — APNG fond complet, banques procédurales,
-  échantillonnage Kingambit et essais générés — sont supprimées par le
+  échantillonnage Kingambit et essais produits — sont supprimées par le
   builder ; la pièce catalogue `kingambit_dojo_source_eau` reste un meuble
   plaçable ordinaire.)
 - **Teintes canoniques** : les filtres CSS approximatifs d'origine sont
@@ -421,3 +425,36 @@ un autre emplacement du dossier (racine du dépôt déduite du chemin du script)
 **Non testé en jeu** (l'éditeur est un outil de placement ; l'intégration des
 nouveaux placements — collisions PMU, directions PNJ, braseros — restera à
 valider en jeu comme en v1).
+
+
+## Layout restauré (2026-12-30)
+
+Le placement utilisateur de l'éditeur (40 pièces, ambiance crépuscule) avait été perdu au rechargement : il ne vivait qu'en `localStorage`, et `migrateLights()` retirait en outre les brasiers statiques au chargement. Il a été reconstruit pixel par pixel depuis la capture `uploads/image-14.png` (comparaison aux sprites crépuscule du catalogue, exactitude ~100 % hors lignes de grille) et est désormais le `DEFAULT_LAYOUT` de `index.html` (40 pièces ; les 4 bassins de lumière sont rajoutés automatiquement au chargement, comme dans la session d'origine). Fichiers : `disposition_restauree_2026-12-30.json` (format `DEFAULT_LAYOUT`, prime au rebuild via `build_layout()`), `disposition_validee_8124.json` (même disposition, schéma validé), `layout_restaure_2026-12-30.png` (composite crépuscule de contrôle). Le `localStorage` est versionné (`v:3`) : les anciens placements enregistrés sont ignorés pour recharger ce layout. `migrateLights()` ne retire plus les brasiers statiques. Lumière : sur un brasero animé `*_skytemple`, le bassin pulse en phase avec la flamme (CSS `lumiereSync`, cycle 6×150 ms déphasé par brasero comme les GIF) ; sur un brasero statique, bassin stable.
+
+
+## Mise à jour — brasiers animés, tapis et comptoirs (2026-12-30)
+
+À la demande de l'utilisateur : les 4 brasiers statiques du layout restauré sont remplacés par les versions animées `*_skytemple` (boucle aller-retour 6 poses × 150 ms), alignées sur les mêmes bols ; les tapis assortis `tapis_assorti_*_reverievert` et les comptoirs `*_comptoir` sont ajoutés devant les trois stands (positions relatives du layout d'origine, tapis centrés sur les stands). Le layout passe à 46 pièces et le `localStorage` à `v:4` (les placements v3 enregistrés sont ignorés). Composites de contrôle : `layout_restaure_v2_crepuscule.png`, `layout_restaure_v2_nuit.png`.
+
+
+## Correction — bandes des stands (2026-12-30)
+
+L'utilisateur précise que dans sa version, les stands n'ont pas leurs comptoirs classiques : à la base de chaque stand se trouve une **bande tissée** (les « tapis » de la capture), identifiée par comparaison pixel-par-pixel comme `town_objects_over_03` (80×16, même fichier que `town_cafe_inn_12`), présente en trois exemplaires alignés à y=160 devant les trois stands. Les comptoirs classiques `*_comptoir` et tapis verts `tapis_assorti_*` ajoutés précédemment sont retirés (46 → 42 pièces, `localStorage` v5). Composite de contrôle : `layout_restaure_v3_crepuscule.png`.
+
+
+## Peinture de murs façon mode dev (2026-12-30) — la map du jeu n'est plus jamais retouchée
+
+À la demande de l'utilisateur : **aucun outil ne modifie plus `game/Data/Ground/reverie_marche_noir.rsground`** (le précédent script de synchronisation a été supprimé et le fichier restauré à l'identique, md5 vérifié — la map validée par l'utilisateur est celle de l'éditeur). À la place, l'éditeur gagne une peinture de murs ergonomique façon mode dev : boutons **« Peindre les murs »** / **« Effacer les murs »**, glisser sur la map pour peindre/effacer des cellules de 8 px (clic droit ou Maj = effacer en peignant, Échap pour quitter), rendu sur canvas dédié. Les murs sont sauvegardés dans le `localStorage` (v6, les v5 restent acceptés) et exportés dans le JSON : `murs_peints` (liste de cellules) + rectangles fusionnés ajoutés à `collisions_libres`. Les anciens outils (collision libre rectangulaire, collision tracée par objet, collision auto) restent disponibles.
+
+
+## Rectangle de murs (2026-12-30)
+
+Complément façon mode dev à la peinture de murs : boutons **« Rectangle de murs »** / **« Effacer un rectangle »** — glisser pour tracer un rectangle (aperçu rouge, orange en effacement), relâcher pour remplir/effacer toutes les cellules de 8 px du rectangle (clic droit ou Maj pendant le tracé = effacer). Même stockage/export que la peinture cellule par cellule (`murs_peints` + rectangles fusionnés dans `collisions_libres`), toujours sans toucher au `.rsground` du jeu.
+
+
+## Intégration jeu 2026-12-30 — grille sud, cinématique immobile, collisions
+
+- **Grille du couloir sud retirée** dans `game/Data/Ground/reverie_marche_noir.rsground` : la grille claire au sol du couloir vers le sud (cellules Sol x36–47, y46–55) est remplacée par du sol normal raccordé aux bords voisins (synthèse : tuiles donneuses du sol brun des lignes 36–44, choisies par continuité des bords). Sauvegarde : `../reverie_marche_noir.rsground.avant-grille-2026-12-30`. Ni les obstacles ni les passages ne sont touchés par ce retrait.
+- **Cinématique de première visite retravaillée** (guide Réverie / esprit Réverie PMDO) dans `game/Data/Script/destiny/souterrain_scene.lua` (`cinematic_marche`) : le héros et son partenaire **ne se déplacent plus** — ils restent à l’entrée, seuls Cornebre (qui descend de son poste et guide la visite), les figurants (émotes désynchronisées de 6 frames) et la caméra (panoramiques horizontale puis verticale, pauses de 12–24 frames) font vivre la scène.
+- **Dialogues réécrits en langage familier et enfantin** (esprit Pokémon Donjon Mystère) : interactions des 13 PNJ dans `game/Data/Script/destiny/ground/reverie_marche_noir/init.lua` et répliques de la cinématique, phrases courtes et orales.
+- **Collisions peintes dans l’éditeur → jeu** : le script `tools/integrer_collisions_marche_noir.py` applique `murs_peints` + rectangles de `collisions_libres` (+ collisions tracées `extra.col`) du fichier serveur `disposition_validee_8124.json` sur la grille d’obstacles du `.rsground`, en laissant **libre l’espace des PNJ** (cellules de leur `serializationLoc`) et en vérifiant l’accessibilité (entrée → chaque PNJ et passages). Dry-run par défaut ; `--apply` pour écrire (sauvegarde horodatée dans `artwork/.../runtime/`). **Prérequis** : cliquer « Sauvegarder la disposition (serveur) » dans l’éditeur après avoir peint les murs, sinon le fichier serveur ne les contient pas.

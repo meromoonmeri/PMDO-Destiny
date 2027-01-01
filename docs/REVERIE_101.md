@@ -16,19 +16,19 @@
   le ground par défaut `reverie_marche_noir`.
 - **Couloir de Rêverie intégré depuis la disposition réelle de
   l'éditeur** (39 pièces décor, 8 PNJ) : base postérisée 256 couleurs
-  (aplats nets anti-flou « généré », validée par l'auteur), couches du
+  (aplats nets anti-flou « produit », validée par l'auteur), couches du
   portail en pack net (pixels sources exacts), cuisson par ambiance
   au **modèle d'affichage fidèle de l'éditeur** (pile prémultipliée
   base → portail → objets → fondu `#tint` → filtre CSS du groupe
   `#scene`), tuiles du portail résolues sur la pile complète.
   **Ombres portées des braseros** : aplat pixel 56×20 à quatre
-  niveaux d'alpha (aucun dégradé ni flou), généré par
+  niveaux d'alpha (aucun dégradé ni flou), produit par
   `generer_ombre_brasero.py` et ajouté automatiquement sous chaque
   brasero par l'éditeur et la cuisson, sans toucher à la disposition
   ni aux collisions (mode `sol`).
   Preuve moteur : sol + portail à 0 px (jour) / ≤31 px à ±1 LSB
   (autres ambiances), frames de flammes à 0 px, 0 damier.
-- **Cinématique du portail câblée** sur le patron Halcyon/Marché
+- **Cinématique du portail câblée** sur le patron Réverie/Marché
   (`destiny.couloir_scene` + bibliothèque `destiny.cinematique`) :
   seuil devant l'arche, caméra, rotations désynchronisées
   (héros/partenaire face au portail, deux PNJ les plus proches en
@@ -36,7 +36,7 @@
   (bascule brutale de la planche 16 frames, `Passable`), gardes
   écartés, **une seule fois par sauvegarde**
   (`SV.Destiny.PortailCouloirOuvert`). PNJ interactifs au clic
-  (dialogues par espèce régénérés dans `destiny.couloir_pnj_data`).
+  (dialogues par espèce réproduits dans `destiny.couloir_pnj_data`).
   Guide mis à jour : `docs/GUIDE_CUTSCENE_COULOIR.md`.
 - **Éditeur couloir** : base adapt256 par défaut, bouton
   « Sauvegarder (serveur) » avec repli automatique en téléchargement

@@ -4,7 +4,7 @@
 Référence : capture joueur (uploads/image-26.png) — ombre brune elliptique
 sous la coupe et les pieds du brasero, bords en marches d'escalier nettes.
 Trois niveaux d'opacité seulement + un noyau de contact plus sombre :
-aucune interpolation, aucun flou gaussien, aucun élément « généré par IA ».
+aucune interpolation, aucun flou gaussien, aucun élément « produit par le projet ».
 """
 from pathlib import Path
 

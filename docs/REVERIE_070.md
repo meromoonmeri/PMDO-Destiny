@@ -24,4 +24,4 @@ Base : commit `b4deaa9`, branche `wip/reverie-integration-kingambit-cafe`. Cette
 
 ## Limites
 
-Les contrôles de cette mise à jour sont automatisés : audit des fenêtres et des ambiances (0 anomalie, 0 avertissement), tests des bâtiments et des intérieurs, reproduction à l'octet des ressources régénérées, CI Windows. **Le rendu n'a pas été vérifié manuellement en jeu ni dans l'éditeur.** Les ombres, la bordure rocheuse et le rendu des fenêtres à chaque ambiance restent à confirmer en jeu, de même que la lisibilité des scènes sous chaque ambiance. Sauvegarder ses parties avant de mettre à jour.
+Les contrôles de cette mise à jour sont automatisés : audit des fenêtres et des ambiances (0 anomalie, 0 avertissement), tests des bâtiments et des intérieurs, reproduction à l'octet des ressources réproduites, CI Windows. **Le rendu n'a pas été vérifié manuellement en jeu ni dans l'éditeur.** Les ombres, la bordure rocheuse et le rendu des fenêtres à chaque ambiance restent à confirmer en jeu, de même que la lisibilité des scènes sous chaque ambiance. Sauvegarder ses parties avant de mettre à jour.

@@ -28,14 +28,14 @@ Dossier : artwork/reverie-marche-noir/version-validee-ambiances-vides/
     passage ouest, entrée sud.
 - ambiances/reverie_marche_noir_<ambiance>_eau-animee.png : eau animée APNG 5×180 ms.
 - ambiances/calque_eau_anime.png : calque eau seul animé (transparent hors eau).
-- source/marche-noir-regeneree.png : master généré ; source/appliquer_ambiances_eau.py :
+- source/marche-noir-redu_pack.png : master produit ; source/appliquer_ambiances_eau.py :
   détourage magenta + filtres d’ambiance + animation d’eau (paramètres en tête de script).
 
 ## Éditeur de placement (l’immobilier se place là, pas à la main dans le code)
 Dossier : artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/
 - Lancer : python3 -m http.server 8123 --bind 0.0.0.0  (depuis ce dossier), ouvrir index.html.
 - Palette : 16 pièces Marché noir (elements/ du dépôt, layout d’origine pré-chargé)
-  + 20 pièces Halcyon Café Métano (découpées des banques natives, pixels inchangés).
+  + 20 pièces Réverie Café Métano (découpées des banques natives, pixels inchangés).
 - Export attendu de l’auteur : placements_marche_noir.json
   (coordonnées natives coin haut-gauche, grille 8 px, z, retournement, fichier source).
   → Demande ce JSON à l’auteur s’il n’est pas dans le dépôt. À défaut, repars du layout
@@ -57,12 +57,12 @@ Dossier : artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/
    Lance les tests sans les affaiblir. Teste en jeu si possible, sinon écris « non testé en jeu ».
 
 ## Méthode (rappel projet-création)
-- Références au générateur d’images ; si tu n’en as pas, dis-le : ne simule pas le rendu en code.
+- Références au outil de production du projets ; si tu n’en as pas, dis-le : ne simule pas le rendu en code.
 - Sol complet séparément, puis décor sur magenta ; mobilier sur planches magenta.
 - Détourage par rapport de canaux avec frange antialiasée ; réduction à facteur uniforme,
   par classe, palette commune sans dither ; sortie native 8 px sans rééchantillonnage flou.
 - Calques séparés : sol, eau, roche, tapis, ombres, premier plan.
-- Le rendu généré brut n’est jamais livré tel quel.
+- Le rendu produit brut n’est jamais livré tel quel.
 
 ## Sécurité
 - N’écris aucun token/secret dans les fichiers, commits ou réponses.
@@ -84,7 +84,7 @@ Dossier : artwork/reverie-marche-noir/version-validee-ambiances-vides/editeur/
 - Grounds runtime actuels (à ne pas écraser avant validation) :
   `game/Data/Ground/reverie_marche_noir*.rsground`, tuile `game/Content/Tile/Destiny_reverie_marche_noir.tile`
 - Scripts de la map : `game/Data/Script/destiny/ground/reverie_marche_noir*/init.lua`
-- Halcyon Café Métano : banques natives `Metano_Town_Cafe_Objects*` (Halcyon commit `da6c2130…`),
+- Réverie Café Métano : banques natives `Town_Town_Cafe_Objects*` (Réverie commit `da6c2130…`),
   références conservées dans `projet-creation-pmdo/source/cafe_multietage_v1/references/`
 - Méthode : `projet-creation-pmdo` — `GUIDE_CREATION_DE_MAP.md`,
   `METHODE_MAGENTA_ET_GENERATEUR.md`, `AGENTS.md`, `REPRISE_MAPS.md`

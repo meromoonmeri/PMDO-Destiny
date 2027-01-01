@@ -1,0 +1,2524 @@
+[
+ {
+  "stem": "caféspindaaccueil",
+  "fichier": "caféspindaaccueil.rsground",
+  "chemin": "game/Data/Ground/caféspindaaccueil.rsground",
+  "taille_octets": 1748647,
+  "vignette": "/thumbs/caféspindaaccueil.png",
+  "asset_name": "caféspindaaccueil",
+  "layers": [
+   "New Layer",
+   "Layer 2",
+   "Layer 3",
+   "Layer 1"
+  ],
+  "grille": {
+   "x": 75,
+   "y": 56
+  },
+  "nb_mapchars": 7,
+  "nb_groundobjects": 16
+ },
+ {
+  "stem": "carrefour_falaises_reverie",
+  "fichier": "carrefour_falaises_reverie.rsground",
+  "chemin": "game/Data/Ground/carrefour_falaises_reverie.rsground",
+  "taille_octets": 1425360,
+  "vignette": "/thumbs/carrefour_falaises_reverie.png",
+  "asset_name": "carrefour_falaises_reverie",
+  "layers": [
+   "Terrain",
+   "Fleurs animées"
+  ],
+  "grille": {
+   "x": 54,
+   "y": 104
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "clairiere",
+  "fichier": "clairiere.rsground",
+  "chemin": "game/Data/Ground/clairiere.rsground",
+  "taille_octets": 2550369,
+  "vignette": "/thumbs/clairiere.png",
+  "asset_name": "clairiere",
+  "layers": [
+   "Base",
+   "Eau",
+   "Lumiere Rayon",
+   "Lumiere Etincelles"
+  ],
+  "grille": {
+   "x": 70,
+   "y": 60
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "cliffdaytest",
+  "fichier": "cliffdaytest.rsground",
+  "chemin": "game/Data/Ground/cliffdaytest.rsground",
+  "taille_octets": 11905260,
+  "vignette": "/thumbs/cliffdaytest.png",
+  "asset_name": "cliffdaytest",
+  "layers": [
+   "Ciel — jour",
+   "Mer — animation 8 phases",
+   "Terrain — animation 4 phases",
+   "Canopée — avant-plan",
+   "Avant-plan — objets avec collision"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "cliffdaytest_aube",
+  "fichier": "cliffdaytest_aube.rsground",
+  "chemin": "game/Data/Ground/cliffdaytest_aube.rsground",
+  "taille_octets": 13342036,
+  "vignette": "/thumbs/cliffdaytest_aube.png",
+  "asset_name": "cliffdaytest_aube",
+  "layers": [
+   "Ciel — jour",
+   "Mer — animation 8 phases",
+   "Terrain — animation 4 phases",
+   "Canopée — avant-plan",
+   "Avant-plan — objets avec collision"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "cliffdaytest_crepuscule",
+  "fichier": "cliffdaytest_crepuscule.rsground",
+  "chemin": "game/Data/Ground/cliffdaytest_crepuscule.rsground",
+  "taille_octets": 13342084,
+  "vignette": "/thumbs/cliffdaytest_crepuscule.png",
+  "asset_name": "cliffdaytest_crepuscule",
+  "layers": [
+   "Ciel — jour",
+   "Mer — animation 8 phases",
+   "Terrain — animation 4 phases",
+   "Canopée — avant-plan",
+   "Avant-plan — objets avec collision"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "cliffdaytest_nuit",
+  "fichier": "cliffdaytest_nuit.rsground",
+  "chemin": "game/Data/Ground/cliffdaytest_nuit.rsground",
+  "taille_octets": 11502264,
+  "vignette": "/thumbs/cliffdaytest_nuit.png",
+  "asset_name": "cliffdaytest_nuit",
+  "layers": [
+   "Mer — animation 8 phases",
+   "Terrain — animation 4 phases",
+   "Canopée — avant-plan",
+   "Avant-plan — objets avec collision"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "cliffdaytest_source",
+  "fichier": "cliffdaytest_source.rsground",
+  "chemin": "game/Data/Ground/cliffdaytest_source.rsground",
+  "taille_octets": 7686294,
+  "vignette": "/thumbs/cliffdaytest_source.png",
+  "asset_name": "cliffdaytest_source",
+  "layers": [
+   "New Layer",
+   "Layer 2",
+   "Layer 2",
+   "Layer 4",
+   "Layer 3",
+   "Cloud/nuage"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "cliffnordouesttest1",
+  "fichier": "cliffnordouesttest1.rsground",
+  "chemin": "game/Data/Ground/cliffnordouesttest1.rsground",
+  "taille_octets": 7815956,
+  "vignette": "/thumbs/cliffnordouesttest1.png",
+  "asset_name": "cliffnordouesttest1",
+  "layers": [
+   "Layer 2",
+   "Layer 1",
+   "New Layer",
+   "Layer 3"
+  ],
+  "grille": {
+   "x": 138,
+   "y": 98
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "cliffnordouesttest1_nuit",
+  "fichier": "cliffnordouesttest1_nuit.rsground",
+  "chemin": "game/Data/Ground/cliffnordouesttest1_nuit.rsground",
+  "taille_octets": 5476980,
+  "vignette": "/thumbs/cliffnordouesttest1_nuit.png",
+  "asset_name": "cliffnordouesttest1_nuit",
+  "layers": [
+   "00_Scene_Nuit_Complete_Town02",
+   "01_Vos_Ajouts_Sol",
+   "02_Vos_Objets",
+   "03_Votre_Canopee_Avant_Plan"
+  ],
+  "grille": {
+   "x": 138,
+   "y": 98
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "creux_verdoyant_entree",
+  "fichier": "creux_verdoyant_entree.rsground",
+  "chemin": "game/Data/Ground/creux_verdoyant_entree.rsground",
+  "taille_octets": 1915875,
+  "vignette": "/thumbs/creux_verdoyant_entree.png",
+  "asset_name": "creux_verdoyant_entree",
+  "layers": [
+   "Terrain",
+   "Ruisseau et reflets",
+   "Arbres RVT2"
+  ],
+  "grille": {
+   "x": 63,
+   "y": 81
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "creux_verdoyant_source",
+  "fichier": "creux_verdoyant_source.rsground",
+  "chemin": "game/Data/Ground/creux_verdoyant_source.rsground",
+  "taille_octets": 1499385,
+  "vignette": "/thumbs/creux_verdoyant_source.png",
+  "asset_name": "creux_verdoyant_source",
+  "layers": [
+   "Terrain",
+   "Ruisseau et reflets",
+   "Arbres RVT2"
+  ],
+  "grille": {
+   "x": 63,
+   "y": 63
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "crossroadreverietown2",
+  "fichier": "crossroadreverietown2.rsground",
+  "chemin": "game/Data/Ground/crossroadreverietown2.rsground",
+  "taille_octets": 11561872,
+  "vignette": "/thumbs/crossroadreverietown2.png",
+  "asset_name": "crossroadreverietown2",
+  "layers": [
+   "New Layer",
+   "Layer 2",
+   "Layer 3",
+   "Layer 1",
+   "Layer 4",
+   "Layer 5"
+  ],
+  "grille": {
+   "x": 120,
+   "y": 120
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 5
+ },
+ {
+  "stem": "destiny_bourg_ecume_port",
+  "fichier": "destiny_bourg_ecume_port.rsground",
+  "chemin": "game/Data/Ground/destiny_bourg_ecume_port.rsground",
+  "taille_octets": 7971089,
+  "vignette": "/thumbs/destiny_bourg_ecume_port.png",
+  "asset_name": "destiny_bourg_ecume_port",
+  "layers": [
+   "00 Assise Sous-Marine du Port (0 % Ciel)",
+   "01 Eau Portuaire Réverie Turquoise (4×10t) (4 phases)",
+   "02 Scintillements Marins Natifs Reverie Town 1× (4×10t) (4 phases)",
+   "03 Quai en Bois des Explorateurs sur le Port",
+   "04 Parvis Pavé Central & Fontaine de l'Œuf Ailé",
+   "05 Pelouse Vast Steppe, Huttes Pokémon & Tableau de Missions",
+   "06 Falaise Étagée Altere Pond (0 % Ciel) & Grand Escalier Nord",
+   "07 Fleurs Sauvages Animées Canoniques 1× Vast Steppe (4×12t) (4 phases)",
+   "08 VFX Multi-Frames : Jet & Ondes de la Fontaine + Ressac Pilotis (24×5t) (24 phases)",
+   "09 Toits Feuillus + VFX Lanternes Portuaires & Bulles d'Écume Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_caldeira_coeur_solaire_boss",
+  "fichier": "destiny_caldeira_coeur_solaire_boss.rsground",
+  "chemin": "game/Data/Ground/destiny_caldeira_coeur_solaire_boss.rsground",
+  "taille_octets": 8873880,
+  "vignette": "/thumbs/destiny_caldeira_coeur_solaire_boss.png",
+  "asset_name": "destiny_caldeira_coeur_solaire_boss",
+  "layers": [
+   "00 Assise Abyssale de la Caldeira Solaire (0 % Ciel)",
+   "01 Mer Annulaire de Magma Canonique 1× H26P01 (10×9t) (10 phases)",
+   "02 Bordure Visqueuse Incandescente du Gouffre (8×8t) (8 phases)",
+   "03 Orgues Basaltiques d'Obsidienne & Autel du Cristal Igné",
+   "04 Plateforme Octogonale de Basalte du Cœur Solaire",
+   "05 Pont Massif de Pierre Volcanique Sud",
+   "06 Cascades Cylindriques de Lave 1× H26P01 (8×4t) (8 phases)",
+   "07 VFX Sceau Solaire Incandescent, Cristal Rubis & Rives (8×8t) (8 phases)",
+   "08 Braises Volcaniques Montantes Canoniques GBA W04 Top (16×7t) (16 phases)",
+   "09 VFX Vortex d'Étincelles Solaires & Éclats Ignés Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_clairiere_source_lumineuse",
+  "fichier": "destiny_clairiere_source_lumineuse.rsground",
+  "chemin": "game/Data/Ground/destiny_clairiere_source_lumineuse.rsground",
+  "taille_octets": 8425220,
+  "vignette": "/thumbs/destiny_clairiere_source_lumineuse.png",
+  "asset_name": "destiny_clairiere_source_lumineuse",
+  "layers": [
+   "00 Assise Sacrée de la Source (0 % Ciel)",
+   "01 Eau Sacrée Émeraude-Turquoise Canonique 1× (4×10t) (4 phases)",
+   "02 Ondes Lumineuses Concentriques de la Source P14P01A (16×6t) (16 phases)",
+   "03 Scintillements Cristallins Natifs 1× (4×10t) (4 phases)",
+   "04 Pelouse Émeraude P14P01A & Sous-Bois Ancien",
+   "05 Promontoire en Escalier & Stèles Runiques Moussues",
+   "06 Paroi Rocheuse Nord & Stèle Cristalline d'Évolution",
+   "07 Cascades Cristallines Canoniques 1× P03P01A (3×10t) (3 phases)",
+   "08 Fleurs Sauvages Animées Canoniques 1× Vast Steppe (4×12t) (4 phases)",
+   "09 Cimes Anciennes + VFX Rayon Sacré Zénithal & Aura d'Évolution Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_gorge_basaltique_magma_entree",
+  "fichier": "destiny_gorge_basaltique_magma_entree.rsground",
+  "chemin": "game/Data/Ground/destiny_gorge_basaltique_magma_entree.rsground",
+  "taille_octets": 9624490,
+  "vignette": "/thumbs/destiny_gorge_basaltique_magma_entree.png",
+  "asset_name": "destiny_gorge_basaltique_magma_entree",
+  "layers": [
+   "00 Assise Basaltique des Sources Brûlantes (0 % Ciel)",
+   "01 Magma en Fusion Canonique 1× H26P01 GBA (12×8t) (12 phases)",
+   "02 Bordure Visqueuse Incandescente du Magma (8×8t) (8 phases)",
+   "03 Chaussée Centrale en Dalles Volcaniques D09P01",
+   "04 Parois Étagées Extérieures de Basalte Gris-Cendré",
+   "05 Bouche Caverneuse du 2e Donjon & Piliers à Cristaux Ignés",
+   "06 Cascades Cylindriques de Lave 1× H26P01 (8×4t) (8 phases)",
+   "07 Lueur Rocheuse des Rives & Pulsation des Cristaux Ignés (16×6t) (16 phases)",
+   "08 Braises Volcaniques Montantes Canoniques GBA W04 Top (16×7t) (16 phases)",
+   "09 VFX Étincelles Ignées & Souffle Brûlant du Donjon Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_grotte_maree_boss",
+  "fichier": "destiny_grotte_maree_boss.rsground",
+  "chemin": "game/Data/Ground/destiny_grotte_maree_boss.rsground",
+  "taille_octets": 8623664,
+  "vignette": "/thumbs/destiny_grotte_maree_boss.png",
+  "asset_name": "destiny_grotte_maree_boss",
+  "layers": [
+   "00 Fosse Rocheuse Abyssale Sous-Marine (0 % Ciel)",
+   "01 Eau Abyssale Bioluminescente Réverie (4×10t) (4 phases)",
+   "02 Scintillements Abyssaux Natifs Reverie Town 1× (4×10t) (4 phases)",
+   "03 Rempart Rocheux Externe & Stalagmites Boulder Cave (0 % Ciel)",
+   "04 Autel Rocheux Étagé Nord & Sceau Spiral de l'Écho Marin",
+   "05 2 Cascades Géantes Natives 1× Foggy Forest P03P01A (3×10t) (3 phases)",
+   "06 Grande Arène Circulaire Nue en Roche Humide (0 Obstacle)",
+   "07 Seuil Rocheux Sud & Escalier Franchissant la Douve",
+   "08 VFX Multi-Frames : Spirale Pulsante, Onde d'Arène & Geysers (24×5t) (24 phases)",
+   "09 VFX Multi-Frames : Anneaux Soniques d'Écho Marin & Bulles Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_grotte_maree_entree",
+  "fichier": "destiny_grotte_maree_entree.rsground",
+  "chemin": "game/Data/Ground/destiny_grotte_maree_entree.rsground",
+  "taille_octets": 7892273,
+  "vignette": "/thumbs/destiny_grotte_maree_entree.png",
+  "asset_name": "destiny_grotte_maree_entree",
+  "layers": [
+   "00 Abîme Sous-Marin de la Grotte Côtière (0 % Ciel)",
+   "01 Courants de Marée Réverie Saphir (4×10t) (4 phases)",
+   "02 Scintillements Marins Natifs Reverie Town 1× (4×10t) (4 phases)",
+   "03 Haute Paroi Stratifiée Brine Cave (0 % Ciel) & Bouche du Donjon",
+   "04 Parvis Rocheux, Stalagmites Boulder Cave & Cristaux de Marée",
+   "05 Chaussée Rocheuse Sud→Nord & Marches Humides",
+   "06 4 Cascades Souterraines Natives 1× Foggy Forest P03P01A (3×10t) (3 phases)",
+   "07 Îlots Rocheux Sud-Ouest / Sud-Est & Berges de Marée",
+   "08 VFX Multi-Frames : 2 Tourbillons en Spirale & Halo Cristaux (24×5t) (24 phases)",
+   "09 VFX Multi-Frames : Gouttes Tombantes, Impacts & Étoiles Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_hub",
+  "fichier": "destiny_hub.rsground",
+  "chemin": "game/Data/Ground/destiny_hub.rsground",
+  "taille_octets": 428513,
+  "vignette": "/thumbs/destiny_hub.png",
+  "asset_name": "destiny_hub",
+  "layers": [
+   "New Layer"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 39
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 6
+ },
+ {
+  "stem": "destiny_passe_rocheuse_ecumes",
+  "fichier": "destiny_passe_rocheuse_ecumes.rsground",
+  "chemin": "game/Data/Ground/destiny_passe_rocheuse_ecumes.rsground",
+  "taille_octets": 7730355,
+  "vignette": "/thumbs/destiny_passe_rocheuse_ecumes.png",
+  "asset_name": "destiny_passe_rocheuse_ecumes",
+  "layers": [
+   "00 Lit Rocheux Submergé du Canyon (0 % Ciel)",
+   "01 Torrent Vif Réverie Émeraude-Azur (4×10t) (4 phases)",
+   "02 Scintillements Natifs Reverie Town 1× (4×10t) (4 phases)",
+   "03 Parois Rocheuses Stratifiées Mt. Cleft / Altere Pond (0 % Ciel)",
+   "04 Terrasses Rocheuses Étagées & Cristaux d'Aigue-Marine",
+   "05 Escalier Sud Taillé dans le Roc & Promontoire Médian",
+   "06 Arche Rocheuse Naturelle Franchissant le Torrent",
+   "07 3 Cascades Rocheuses Natives 1× Foggy Forest P03P01A (3×10t) (3 phases)",
+   "08 VFX Multi-Frames : Rapides d'Écume & Halo des Cristaux (24×5t) (24 phases)",
+   "09 VFX Multi-Frames : Rubans de Brise Côtière & Étoiles Cristallines Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "destiny_source_irisee",
+  "fichier": "destiny_source_irisee.rsground",
+  "chemin": "game/Data/Ground/destiny_source_irisee.rsground",
+  "taille_octets": 671823,
+  "vignette": "/thumbs/destiny_source_irisee.png",
+  "asset_name": "destiny_source_irisee",
+  "layers": [
+   "New Layer",
+   ""
+  ],
+  "grille": {
+   "x": 75,
+   "y": 75
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "destiny_sous_bois_mycelien",
+  "fichier": "destiny_sous_bois_mycelien.rsground",
+  "chemin": "game/Data/Ground/destiny_sous_bois_mycelien.rsground",
+  "taille_octets": 7832296,
+  "vignette": "/thumbs/destiny_sous_bois_mycelien.png",
+  "asset_name": "destiny_sous_bois_mycelien",
+  "layers": [
+   "00 Assise Sous-Fluviale du Sous-Bois (0 % Ciel)",
+   "01 Ruisseau Sylvestre Canonique Reverie 1× (4×10t) (4 phases)",
+   "02 Scintillements Aquatiques Canoniques 1× (4×10t) (4 phases)",
+   "03 Sentier Humide & Pelouse Moussue H07P06",
+   "04 Arche de Racines, Corniches & Grands Champignons H07P05",
+   "05 Pont de Tronc Creux Moussu sur le Ruisseau",
+   "06 Cascades Sylvestres Canoniques 1× P03P01A (3×10t) (3 phases)",
+   "07 Flore Sauvage Animée Canonique 1× Vast Steppe (4×12t) (4 phases)",
+   "08 VFX Bioluminescence des Chapeaux Fongiques H07P05 (16×6t) (16 phases)",
+   "09 Canopée Haute + VFX Spores Bioluminescentes & Lucioles Top (24×5t) (24 phases)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "dojo_kingambit",
+  "fichier": "dojo_kingambit.rsground",
+  "chemin": "game/Data/Ground/dojo_kingambit.rsground",
+  "taille_octets": 7539565,
+  "vignette": "/thumbs/dojo_kingambit.png",
+  "asset_name": "dojo_kingambit",
+  "layers": [
+   "jour",
+   "Texture du sol Ossatueur",
+   "aube",
+   "crepuscule",
+   "nuit",
+   "Brasero ouest",
+   "Brasero NO",
+   "Brasero NE",
+   "Brasero est",
+   "Verrou Gauche 0",
+   "Verrou Gauche 1",
+   "Verrou Gauche 2",
+   "Verrou Droite 0",
+   "Verrou Droite 1",
+   "Verrou Droite 2",
+   "Seuil"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "dojo_kingambit_arene",
+  "fichier": "dojo_kingambit_arene.rsground",
+  "chemin": "game/Data/Ground/dojo_kingambit_arene.rsground",
+  "taille_octets": 5516591,
+  "vignette": "/thumbs/dojo_kingambit_arene.png",
+  "asset_name": "dojo_kingambit_arene",
+  "layers": [
+   "00 sol complet",
+   "01 sol",
+   "02 ombres",
+   "03 parois",
+   "04 blocs",
+   "05 flammes braseros 12 phases",
+   "06 reflets cristaux 12 phases",
+   "07 lueur sceau 12 phases",
+   "08 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "dojo_kingambit_reliques",
+  "fichier": "dojo_kingambit_reliques.rsground",
+  "chemin": "game/Data/Ground/dojo_kingambit_reliques.rsground",
+  "taille_octets": 5654286,
+  "vignette": "/thumbs/dojo_kingambit_reliques.png",
+  "asset_name": "dojo_kingambit_reliques",
+  "layers": [
+   "00 sol complet",
+   "01 sol",
+   "02 ombres",
+   "03 parois",
+   "04 blocs",
+   "05 flammes braseros 12 phases",
+   "06 reflets cristaux 12 phases",
+   "07 lueur sceau 12 phases",
+   "08 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 8
+ },
+ {
+  "stem": "dojo_kingambit_sanctuaire",
+  "fichier": "dojo_kingambit_sanctuaire.rsground",
+  "chemin": "game/Data/Ground/dojo_kingambit_sanctuaire.rsground",
+  "taille_octets": 385266,
+  "vignette": "/thumbs/dojo_kingambit_sanctuaire.png",
+  "asset_name": "dojo_kingambit_sanctuaire",
+  "layers": [
+   "Portail et source"
+  ],
+  "grille": {
+   "x": 63,
+   "y": 54
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "dojo_ossatueur",
+  "fichier": "dojo_ossatueur.rsground",
+  "chemin": "game/Data/Ground/dojo_ossatueur.rsground",
+  "taille_octets": 750426,
+  "vignette": "/thumbs/dojo_ossatueur.png",
+  "asset_name": "dojo_ossatueur",
+  "layers": [
+   "Main",
+   "Rock Wall"
+  ],
+  "grille": {
+   "x": 63,
+   "y": 54
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "etangdudoyen_aube",
+  "fichier": "etangdudoyen_aube.rsground",
+  "chemin": "game/Data/Ground/etangdudoyen_aube.rsground",
+  "taille_octets": 5945359,
+  "vignette": "/thumbs/etangdudoyen_aube.png",
+  "asset_name": "etangdudoyen_aube",
+  "layers": [
+   "01_sol_herbe_reverie",
+   "02_eau_reverie_animee",
+   "03_scintillements_reverie",
+   "04_herbe_reverie",
+   "05_chemin_sable_reverie",
+   "06_rochers_etang_reverie",
+   "07_cascades_pmu_reverie",
+   "08_falaises_reverie",
+   "09_ecume_pmu_canonique"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "etangdudoyen_crepuscule",
+  "fichier": "etangdudoyen_crepuscule.rsground",
+  "chemin": "game/Data/Ground/etangdudoyen_crepuscule.rsground",
+  "taille_octets": 6078985,
+  "vignette": "/thumbs/etangdudoyen_crepuscule.png",
+  "asset_name": "etangdudoyen_crepuscule",
+  "layers": [
+   "01_sol_herbe_reverie",
+   "02_eau_reverie_animee",
+   "03_scintillements_reverie",
+   "04_herbe_reverie",
+   "05_chemin_sable_reverie",
+   "06_rochers_etang_reverie",
+   "07_cascades_pmu_reverie",
+   "08_falaises_reverie",
+   "09_ecume_pmu_canonique"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "etangdudoyen_jour",
+  "fichier": "etangdudoyen_jour.rsground",
+  "chemin": "game/Data/Ground/etangdudoyen_jour.rsground",
+  "taille_octets": 5945359,
+  "vignette": "/thumbs/etangdudoyen_jour.png",
+  "asset_name": "etangdudoyen_jour",
+  "layers": [
+   "01_sol_herbe_reverie",
+   "02_eau_reverie_animee",
+   "03_scintillements_reverie",
+   "04_herbe_reverie",
+   "05_chemin_sable_reverie",
+   "06_rochers_etang_reverie",
+   "07_cascades_pmu_reverie",
+   "08_falaises_reverie",
+   "09_ecume_pmu_canonique"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "etangdudoyen_nuit",
+  "fichier": "etangdudoyen_nuit.rsground",
+  "chemin": "game/Data/Ground/etangdudoyen_nuit.rsground",
+  "taille_octets": 5945359,
+  "vignette": "/thumbs/etangdudoyen_nuit.png",
+  "asset_name": "etangdudoyen_nuit",
+  "layers": [
+   "01_sol_herbe_reverie",
+   "02_eau_reverie_animee",
+   "03_scintillements_reverie",
+   "04_herbe_reverie",
+   "05_chemin_sable_reverie",
+   "06_rochers_etang_reverie",
+   "07_cascades_pmu_reverie",
+   "08_falaises_reverie",
+   "09_ecume_pmu_canonique"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "ewc3_entree_waterfall_cave",
+  "fichier": "ewc3_entree_waterfall_cave.rsground",
+  "chemin": "game/Data/Ground/ewc3_entree_waterfall_cave.rsground",
+  "taille_octets": 12339565,
+  "vignette": "/thumbs/ewc3_entree_waterfall_cave.png",
+  "asset_name": "ewc3_entree_waterfall_cave",
+  "layers": [
+   "00 eau 4 phases",
+   "01 scintillements 4 phases",
+   "02 sol complet",
+   "03 sable",
+   "04 cailloux",
+   "05 touffes",
+   "06 plateaux",
+   "07 berge",
+   "08 falaises",
+   "09 roche derriere",
+   "10 arbres",
+   "11 entree sombre",
+   "12 cascade fermee 12 phases",
+   "13 cascade ouverture 24 phases",
+   "14 cascade ouverte 12 phases",
+   "15 ecume pied",
+   "16 ecume 12 phases",
+   "17 ecume porte fermee 12 phases",
+   "18 ecume porte ouverture 24 phases",
+   "19 embruns 12 phases",
+   "20 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "falaise_promontoire_aube",
+  "fichier": "falaise_promontoire_aube.rsground",
+  "chemin": "game/Data/Ground/falaise_promontoire_aube.rsground",
+  "taille_octets": 1972375,
+  "vignette": "/thumbs/falaise_promontoire_aube.png",
+  "asset_name": "falaise_promontoire_aube",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "01_Promontoire_Terrain",
+   "Sentier vers le pont Rive Est",
+   "Pont vers Rive Est",
+   "Avant-plan du pont Rive Est"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "falaise_promontoire_crepuscule",
+  "fichier": "falaise_promontoire_crepuscule.rsground",
+  "chemin": "game/Data/Ground/falaise_promontoire_crepuscule.rsground",
+  "taille_octets": 2067075,
+  "vignette": "/thumbs/falaise_promontoire_crepuscule.png",
+  "asset_name": "falaise_promontoire_crepuscule",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "01_Promontoire_Terrain",
+   "Sentier vers le pont Rive Est",
+   "Pont vers Rive Est",
+   "Avant-plan du pont Rive Est"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "falaise_promontoire_jour",
+  "fichier": "falaise_promontoire_jour.rsground",
+  "chemin": "game/Data/Ground/falaise_promontoire_jour.rsground",
+  "taille_octets": 1972093,
+  "vignette": "/thumbs/falaise_promontoire_jour.png",
+  "asset_name": "falaise_promontoire_jour",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "01_Promontoire_Terrain",
+   "Sentier vers le pont Rive Est",
+   "Pont vers Rive Est",
+   "Avant-plan du pont Rive Est"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "falaise_promontoire_nuit",
+  "fichier": "falaise_promontoire_nuit.rsground",
+  "chemin": "game/Data/Ground/falaise_promontoire_nuit.rsground",
+  "taille_octets": 1973085,
+  "vignette": "/thumbs/falaise_promontoire_nuit.png",
+  "asset_name": "falaise_promontoire_nuit",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "01_Promontoire_Terrain",
+   "Sentier vers le pont Rive Est",
+   "Pont vers Rive Est",
+   "Avant-plan du pont Rive Est"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "fgv1_fin_grotte_vasques",
+  "fichier": "fgv1_fin_grotte_vasques.rsground",
+  "chemin": "game/Data/Ground/fgv1_fin_grotte_vasques.rsground",
+  "taille_octets": 4185053,
+  "vignette": "/thumbs/fgv1_fin_grotte_vasques.png",
+  "asset_name": "fgv1_fin_grotte_vasques",
+  "layers": [
+   "00 sol complet",
+   "01 sol",
+   "02 ombres",
+   "03 vasques",
+   "04 parois",
+   "05 fond",
+   "06 reflets vasques 12 phases",
+   "07 bulles source 24 phases",
+   "08 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 72,
+   "y": 66
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "guild_heros_room",
+  "fichier": "guild_heros_room.rsground",
+  "chemin": "game/Data/Ground/guild_heros_room.rsground",
+  "taille_octets": 240691,
+  "vignette": "/thumbs/guild_heros_room.png",
+  "asset_name": "guild_heros_room",
+  "layers": [
+   "Fond vide"
+  ],
+  "grille": {
+   "x": 44,
+   "y": 44
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "guild_path",
+  "fichier": "guild_path.rsground",
+  "chemin": "game/Data/Ground/guild_path.rsground",
+  "taille_octets": 1074844,
+  "vignette": "/thumbs/guild_path.png",
+  "asset_name": "guild_path",
+  "layers": [
+   "New Layer"
+  ],
+  "grille": {
+   "x": 51,
+   "y": 93
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "guild_storage_room",
+  "fichier": "guild_storage_room.rsground",
+  "chemin": "game/Data/Ground/guild_storage_room.rsground",
+  "taille_octets": 240229,
+  "vignette": "/thumbs/guild_storage_room.png",
+  "asset_name": "guild_storage_room",
+  "layers": [
+   "Fond vide"
+  ],
+  "grille": {
+   "x": 44,
+   "y": 44
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "guilde_cliff_aube",
+  "fichier": "guilde_cliff_aube.rsground",
+  "chemin": "game/Data/Ground/guilde_cliff_aube.rsground",
+  "taille_octets": 3467622,
+  "vignette": "/thumbs/guilde_cliff_aube.png",
+  "asset_name": "guilde_cliff_aube",
+  "layers": [
+   "00_Mer_Animee_12Phases",
+   "Floor",
+   "Walls",
+   "Shadows",
+   "Objects Under",
+   "Objects",
+   "Objects Over",
+   "Fringe",
+   "Supports"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 65
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_cliff_crepuscule",
+  "fichier": "guilde_cliff_crepuscule.rsground",
+  "chemin": "game/Data/Ground/guilde_cliff_crepuscule.rsground",
+  "taille_octets": 3544099,
+  "vignette": "/thumbs/guilde_cliff_crepuscule.png",
+  "asset_name": "guilde_cliff_crepuscule",
+  "layers": [
+   "00_Mer_Animee_12Phases",
+   "Floor",
+   "Walls",
+   "Shadows",
+   "Objects Under",
+   "Objects",
+   "Objects Over",
+   "Fringe",
+   "Supports"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 65
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_cliff_jour",
+  "fichier": "guilde_cliff_jour.rsground",
+  "chemin": "game/Data/Ground/guilde_cliff_jour.rsground",
+  "taille_octets": 3467876,
+  "vignette": "/thumbs/guilde_cliff_jour.png",
+  "asset_name": "guilde_cliff_jour",
+  "layers": [
+   "00_Mer_Animee_12Phases",
+   "Floor",
+   "Walls",
+   "Shadows",
+   "Objects Under",
+   "Objects",
+   "Objects Over",
+   "Fringe",
+   "Supports"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 65
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_cliff_nuit",
+  "fichier": "guilde_cliff_nuit.rsground",
+  "chemin": "game/Data/Ground/guilde_cliff_nuit.rsground",
+  "taille_octets": 3468124,
+  "vignette": "/thumbs/guilde_cliff_nuit.png",
+  "asset_name": "guilde_cliff_nuit",
+  "layers": [
+   "00_Mer_Animee_12Phases",
+   "Floor",
+   "Walls",
+   "Shadows",
+   "Objects Under",
+   "Objects",
+   "Objects Over",
+   "Fringe",
+   "Supports"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 65
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_accueil",
+  "fichier": "guilde_destiny_accueil.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_accueil.rsground",
+  "taille_octets": 2791480,
+  "vignette": "/thumbs/guilde_destiny_accueil.png",
+  "asset_name": "guilde_destiny_accueil",
+  "layers": [
+   "Floor",
+   "Walls",
+   "Shadows",
+   "Objects Under",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "Supports",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 64,
+   "y": 48
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "guilde_destiny_bureau_maitre",
+  "fichier": "guilde_destiny_bureau_maitre.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_bureau_maitre.rsground",
+  "taille_octets": 3794763,
+  "vignette": "/thumbs/guilde_destiny_bureau_maitre.png",
+  "asset_name": "guilde_destiny_bureau_maitre",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan",
+   "10 architecture générée · fenêtre centrale",
+   "11 Verdure · overlay de référence",
+   "12 Bibliothèques encastrées · quatre pans ajustés"
+  ],
+  "grille": {
+   "x": 64,
+   "y": 48
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_carrefour",
+  "fichier": "guilde_destiny_carrefour.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_carrefour.rsground",
+  "taille_octets": 2452966,
+  "vignette": "/thumbs/guilde_destiny_carrefour.png",
+  "asset_name": "guilde_destiny_carrefour",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 45
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "guilde_destiny_chambre_heros",
+  "fichier": "guilde_destiny_chambre_heros.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_chambre_heros.rsground",
+  "taille_octets": 2461031,
+  "vignette": "/thumbs/guilde_destiny_chambre_heros.png",
+  "asset_name": "guilde_destiny_chambre_heros",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 45
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_couloir_est",
+  "fichier": "guilde_destiny_couloir_est.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_couloir_est.rsground",
+  "taille_octets": 2476368,
+  "vignette": "/thumbs/guilde_destiny_couloir_est.png",
+  "asset_name": "guilde_destiny_couloir_est",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 45
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "guilde_destiny_couloir_ouest",
+  "fichier": "guilde_destiny_couloir_ouest.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_couloir_ouest.rsground",
+  "taille_octets": 2466605,
+  "vignette": "/thumbs/guilde_destiny_couloir_ouest.png",
+  "asset_name": "guilde_destiny_couloir_ouest",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 45
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "guilde_destiny_cuisine",
+  "fichier": "guilde_destiny_cuisine.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_cuisine.rsground",
+  "taille_octets": 2859708,
+  "vignette": "/thumbs/guilde_destiny_cuisine.png",
+  "asset_name": "guilde_destiny_cuisine",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Fond bleu — aperçu serveur",
+   "Architecture et parquet — source PMDO",
+   "Lianes arrière — référence serveur",
+   "Lianes premier plan — référence serveur"
+  ],
+  "grille": {
+   "x": 60,
+   "y": 45
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_dortoir_nord_1",
+  "fichier": "guilde_destiny_dortoir_nord_1.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_dortoir_nord_1.rsground",
+  "taille_octets": 2142492,
+  "vignette": "/thumbs/guilde_destiny_dortoir_nord_1.png",
+  "asset_name": "guilde_destiny_dortoir_nord_1",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 56,
+   "y": 42
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_dortoir_nord_2",
+  "fichier": "guilde_destiny_dortoir_nord_2.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_dortoir_nord_2.rsground",
+  "taille_octets": 2143096,
+  "vignette": "/thumbs/guilde_destiny_dortoir_nord_2.png",
+  "asset_name": "guilde_destiny_dortoir_nord_2",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 56,
+   "y": 42
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_dortoir_sud_1",
+  "fichier": "guilde_destiny_dortoir_sud_1.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_dortoir_sud_1.rsground",
+  "taille_octets": 2139014,
+  "vignette": "/thumbs/guilde_destiny_dortoir_sud_1.png",
+  "asset_name": "guilde_destiny_dortoir_sud_1",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 56,
+   "y": 42
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_dortoir_sud_2",
+  "fichier": "guilde_destiny_dortoir_sud_2.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_dortoir_sud_2.rsground",
+  "taille_octets": 2139154,
+  "vignette": "/thumbs/guilde_destiny_dortoir_sud_2.png",
+  "asset_name": "guilde_destiny_dortoir_sud_2",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 56,
+   "y": 42
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_grand_salon",
+  "fichier": "guilde_destiny_grand_salon.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_grand_salon.rsground",
+  "taille_octets": 3533323,
+  "vignette": "/thumbs/guilde_destiny_grand_salon.png",
+  "asset_name": "guilde_destiny_grand_salon",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 72,
+   "y": 54
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "guilde_destiny_missions",
+  "fichier": "guilde_destiny_missions.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_missions.rsground",
+  "taille_octets": 3527981,
+  "vignette": "/thumbs/guilde_destiny_missions.png",
+  "asset_name": "guilde_destiny_missions",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 72,
+   "y": 54
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "guilde_destiny_refectoire",
+  "fichier": "guilde_destiny_refectoire.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_refectoire.rsground",
+  "taille_octets": 3532201,
+  "vignette": "/thumbs/guilde_destiny_refectoire.png",
+  "asset_name": "guilde_destiny_refectoire",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 72,
+   "y": 54
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "guilde_destiny_reserve",
+  "fichier": "guilde_destiny_reserve.rsground",
+  "chemin": "game/Data/Ground/guilde_destiny_reserve.rsground",
+  "taille_octets": 2125059,
+  "vignette": "/thumbs/guilde_destiny_reserve.png",
+  "asset_name": "guilde_destiny_reserve",
+  "layers": [
+   "00 fond marron clair et assise",
+   "01 parquet chene dore pixel-art pur",
+   "02 profondeur arche escalier nord",
+   "03 parois bois escalier et fenetres cintrees",
+   "04 verdure separee",
+   "05 ombres mobilier guilde",
+   "06 immobilier guilde",
+   "Apercu jour - fond bleu et mobilier",
+   "07 couronne avant-plan racines (Top)",
+   "Apercu jour - premier plan"
+  ],
+  "grille": {
+   "x": 56,
+   "y": 42
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "intro_halo",
+  "fichier": "intro_halo.rsground",
+  "chemin": "game/Data/Ground/intro_halo.rsground",
+  "taille_octets": 286572,
+  "vignette": "/thumbs/intro_halo.png",
+  "asset_name": "intro_halo",
+  "layers": [
+   "New Layer"
+  ],
+  "grille": {
+   "x": 40,
+   "y": 30
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "ledian_dojo",
+  "fichier": "ledian_dojo.rsground",
+  "chemin": "game/Data/Ground/ledian_dojo.rsground",
+  "taille_octets": 1332926,
+  "vignette": "/thumbs/ledian_dojo.png",
+  "asset_name": "ledian_dojo",
+  "layers": [
+   "Floor",
+   "Objects Under",
+   "Objects",
+   "Objects Over",
+   "Shadows",
+   "Ceiling"
+  ],
+  "grille": {
+   "x": 51,
+   "y": 39
+  },
+  "nb_mapchars": 2,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "maison_equipe_falaise",
+  "fichier": "maison_equipe_falaise.rsground",
+  "chemin": "game/Data/Ground/maison_equipe_falaise.rsground",
+  "taille_octets": 141401,
+  "vignette": "/thumbs/maison_equipe_falaise.png",
+  "asset_name": "maison_equipe_falaise",
+  "layers": [
+   "New Layer"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 39
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "passage_aquatique_fond",
+  "fichier": "passage_aquatique_fond.rsground",
+  "chemin": "game/Data/Ground/passage_aquatique_fond.rsground",
+  "taille_octets": 514952,
+  "vignette": "/thumbs/passage_aquatique_fond.png",
+  "asset_name": "passage_aquatique_fond",
+  "layers": [
+   "Terrain"
+  ],
+  "grille": {
+   "x": 57,
+   "y": 60
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "personality_test",
+  "fichier": "personality_test.rsground",
+  "chemin": "game/Data/Ground/personality_test.rsground",
+  "taille_octets": 180870,
+  "vignette": "/thumbs/personality_test.png",
+  "asset_name": "personality_test",
+  "layers": [
+   "New Layer"
+  ],
+  "grille": {
+   "x": 40,
+   "y": 30
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "plage_sablefin_aube",
+  "fichier": "plage_sablefin_aube.rsground",
+  "chemin": "game/Data/Ground/plage_sablefin_aube.rsground",
+  "taille_octets": 3959240,
+  "vignette": "/thumbs/plage_sablefin_aube.png",
+  "asset_name": "plage_sablefin_aube",
+  "layers": [
+   "00_Plage_Base",
+   "01_Vagues_Animes",
+   "02_Palmiers_Premier_Plan"
+  ],
+  "grille": {
+   "x": 88,
+   "y": 59
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "plage_sablefin_crepuscule",
+  "fichier": "plage_sablefin_crepuscule.rsground",
+  "chemin": "game/Data/Ground/plage_sablefin_crepuscule.rsground",
+  "taille_octets": 4215179,
+  "vignette": "/thumbs/plage_sablefin_crepuscule.png",
+  "asset_name": "plage_sablefin_crepuscule",
+  "layers": [
+   "00_Plage_Base",
+   "01_Vagues_Animes",
+   "02_Palmiers_Premier_Plan"
+  ],
+  "grille": {
+   "x": 88,
+   "y": 59
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "plage_sablefin_jour",
+  "fichier": "plage_sablefin_jour.rsground",
+  "chemin": "game/Data/Ground/plage_sablefin_jour.rsground",
+  "taille_octets": 3959172,
+  "vignette": "/thumbs/plage_sablefin_jour.png",
+  "asset_name": "plage_sablefin_jour",
+  "layers": [
+   "00_Plage_Base",
+   "01_Vagues_Animes",
+   "02_Palmiers_Premier_Plan"
+  ],
+  "grille": {
+   "x": 88,
+   "y": 59
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "plage_sablefin_nuit",
+  "fichier": "plage_sablefin_nuit.rsground",
+  "chemin": "game/Data/Ground/plage_sablefin_nuit.rsground",
+  "taille_octets": 3959796,
+  "vignette": "/thumbs/plage_sablefin_nuit.png",
+  "asset_name": "plage_sablefin_nuit",
+  "layers": [
+   "00_Plage_Base",
+   "01_Vagues_Animes",
+   "02_Palmiers_Premier_Plan"
+  ],
+  "grille": {
+   "x": 88,
+   "y": 59
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "pmd_destiny_menu_jour",
+  "fichier": "pmd_destiny_menu_jour.rsground",
+  "chemin": "game/Data/Ground/pmd_destiny_menu_jour.rsground",
+  "taille_octets": 12037250,
+  "vignette": "/thumbs/pmd_destiny_menu_jour.png",
+  "asset_name": "pmd_destiny_menu_jour",
+  "layers": [
+   "00 Ciel Azur Ensoleillé Statique (1p)",
+   "01 Faisceau Solaire Zénithal Respirant (24 phases)",
+   "02 Oiseaux Marins Lointains & Éclats Solaires (24 phases)",
+   "03 Mer Pixel-Art Générée Diurne (Houle Perspective) (24 phases)",
+   "04 Écume Scintillante & Reflets Solaires sur la Mer (24 phases)",
+   "05 Bancs de Nuages d'Horizon (Jour)",
+   "06 Cumulus Cathédrale Gauche (Jour)",
+   "07 Cumulus Cathédrale Droite (Jour)",
+   "08 Franges Lumineuses & Brise Céleste (Jour) (24 phases)",
+   "09 Blason Pokémon Mystery Dungeon : Destiny (Œuf & 2 Ailes/Côté, Centré)",
+   "10 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "pmd_petal_clearing",
+  "fichier": "pmd_petal_clearing.rsground",
+  "chemin": "game/Data/Ground/pmd_petal_clearing.rsground",
+  "taille_octets": 2452211,
+  "vignette": "/thumbs/pmd_petal_clearing.png",
+  "asset_name": "pmd_petal_clearing",
+  "layers": [
+   "00 Sol — herbe Vast Steppe",
+   "01 Chemin — sable natif Reverie",
+   "02 Parois — falaises Vast Steppe",
+   "03 Sous-bois — végétation basse native",
+   "04 Arbres, fleurs et rochers natifs",
+   "05 Franges et avant-plan natifs"
+  ],
+  "grille": {
+   "x": 64,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "pont_reverie_aube",
+  "fichier": "pont_reverie_aube.rsground",
+  "chemin": "game/Data/Ground/pont_reverie_aube.rsground",
+  "taille_octets": 1718495,
+  "vignette": "/thumbs/pont_reverie_aube.png",
+  "asset_name": "pont_reverie_aube",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "pont_reverie_crepuscule",
+  "fichier": "pont_reverie_crepuscule.rsground",
+  "chemin": "game/Data/Ground/pont_reverie_crepuscule.rsground",
+  "taille_octets": 1817519,
+  "vignette": "/thumbs/pont_reverie_crepuscule.png",
+  "asset_name": "pont_reverie_crepuscule",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "pont_reverie_jour",
+  "fichier": "pont_reverie_jour.rsground",
+  "chemin": "game/Data/Ground/pont_reverie_jour.rsground",
+  "taille_octets": 1718279,
+  "vignette": "/thumbs/pont_reverie_jour.png",
+  "asset_name": "pont_reverie_jour",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "pont_reverie_nuit",
+  "fichier": "pont_reverie_nuit.rsground",
+  "chemin": "game/Data/Ground/pont_reverie_nuit.rsground",
+  "taille_octets": 1719361,
+  "vignette": "/thumbs/pont_reverie_nuit.png",
+  "asset_name": "pont_reverie_nuit",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "ponton_sablefin_aube",
+  "fichier": "ponton_sablefin_aube.rsground",
+  "chemin": "game/Data/Ground/ponton_sablefin_aube.rsground",
+  "taille_octets": 1114832,
+  "vignette": "/thumbs/ponton_sablefin_aube.png",
+  "asset_name": "ponton_sablefin_aube",
+  "layers": [
+   "Rivage et fleurs"
+  ],
+  "grille": {
+   "x": 57,
+   "y": 57
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "ponton_sablefin_crepuscule",
+  "fichier": "ponton_sablefin_crepuscule.rsground",
+  "chemin": "game/Data/Ground/ponton_sablefin_crepuscule.rsground",
+  "taille_octets": 1185512,
+  "vignette": "/thumbs/ponton_sablefin_crepuscule.png",
+  "asset_name": "ponton_sablefin_crepuscule",
+  "layers": [
+   "Rivage et fleurs"
+  ],
+  "grille": {
+   "x": 57,
+   "y": 57
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "ponton_sablefin_jour",
+  "fichier": "ponton_sablefin_jour.rsground",
+  "chemin": "game/Data/Ground/ponton_sablefin_jour.rsground",
+  "taille_octets": 1114832,
+  "vignette": "/thumbs/ponton_sablefin_jour.png",
+  "asset_name": "ponton_sablefin_jour",
+  "layers": [
+   "Rivage et fleurs"
+  ],
+  "grille": {
+   "x": 57,
+   "y": 57
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "ponton_sablefin_nuit",
+  "fichier": "ponton_sablefin_nuit.rsground",
+  "chemin": "game/Data/Ground/ponton_sablefin_nuit.rsground",
+  "taille_octets": 1114832,
+  "vignette": "/thumbs/ponton_sablefin_nuit.png",
+  "asset_name": "ponton_sablefin_nuit",
+  "layers": [
+   "Rivage et fleurs"
+  ],
+  "grille": {
+   "x": 57,
+   "y": 57
+  },
+  "nb_mapchars": 1,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "reveil_nuit",
+  "fichier": "reveil_nuit.rsground",
+  "chemin": "game/Data/Ground/reveil_nuit.rsground",
+  "taille_octets": 13897162,
+  "vignette": "/thumbs/reveil_nuit.png",
+  "asset_name": "reveil_nuit",
+  "layers": [
+   "Mer — animation 8 phases",
+   "Terrain — animation 4 phases",
+   "Canopée — avant-plan",
+   "Avant-plan — objets avec collision"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "reverie_couloir_aube",
+  "fichier": "reverie_couloir_aube.rsground",
+  "chemin": "game/Data/Ground/reverie_couloir_aube.rsground",
+  "taille_octets": 866486,
+  "vignette": "/thumbs/reverie_couloir_aube.png",
+  "asset_name": "reverie_couloir",
+  "layers": [
+   "Sol"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 84
+  },
+  "nb_mapchars": 8,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "reverie_couloir_crepuscule",
+  "fichier": "reverie_couloir_crepuscule.rsground",
+  "chemin": "game/Data/Ground/reverie_couloir_crepuscule.rsground",
+  "taille_octets": 891384,
+  "vignette": "/thumbs/reverie_couloir_crepuscule.png",
+  "asset_name": "reverie_couloir",
+  "layers": [
+   "Sol"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 84
+  },
+  "nb_mapchars": 8,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "reverie_couloir_jour",
+  "fichier": "reverie_couloir_jour.rsground",
+  "chemin": "game/Data/Ground/reverie_couloir_jour.rsground",
+  "taille_octets": 775849,
+  "vignette": "/thumbs/reverie_couloir_jour.png",
+  "asset_name": "reverie_couloir",
+  "layers": [
+   "Sol"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 84
+  },
+  "nb_mapchars": 8,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "reverie_couloir_nuit",
+  "fichier": "reverie_couloir_nuit.rsground",
+  "chemin": "game/Data/Ground/reverie_couloir_nuit.rsground",
+  "taille_octets": 865859,
+  "vignette": "/thumbs/reverie_couloir_nuit.png",
+  "asset_name": "reverie_couloir",
+  "layers": [
+   "Sol"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 84
+  },
+  "nb_mapchars": 8,
+  "nb_groundobjects": 3
+ },
+ {
+  "stem": "reverie_defile",
+  "fichier": "reverie_defile.rsground",
+  "chemin": "game/Data/Ground/reverie_defile.rsground",
+  "taille_octets": 847752,
+  "vignette": "/thumbs/reverie_defile.png",
+  "asset_name": "reverie_defile",
+  "layers": [
+   "Sol",
+   "Grille"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 72
+  },
+  "nb_mapchars": 3,
+  "nb_groundobjects": 4
+ },
+ {
+  "stem": "reverie_electric_home",
+  "fichier": "reverie_electric_home.rsground",
+  "chemin": "game/Data/Ground/reverie_electric_home.rsground",
+  "taille_octets": 500805,
+  "vignette": "/thumbs/reverie_electric_home.png",
+  "asset_name": "reverie_electric_home",
+  "layers": [
+   "Base",
+   "Objects"
+  ],
+  "grille": {
+   "x": 43,
+   "y": 34
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_fire_home",
+  "fichier": "reverie_fire_home.rsground",
+  "chemin": "game/Data/Ground/reverie_fire_home.rsground",
+  "taille_octets": 535375,
+  "vignette": "/thumbs/reverie_fire_home.png",
+  "asset_name": "reverie_fire_home",
+  "layers": [
+   "Base",
+   "Objects"
+  ],
+  "grille": {
+   "x": 43,
+   "y": 34
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_grass_home",
+  "fichier": "reverie_grass_home.rsground",
+  "chemin": "game/Data/Ground/reverie_grass_home.rsground",
+  "taille_octets": 546367,
+  "vignette": "/thumbs/reverie_grass_home.png",
+  "asset_name": "reverie_grass_home",
+  "layers": [
+   "Base",
+   "Objects"
+  ],
+  "grille": {
+   "x": 46,
+   "y": 35
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_hutte_aquatique",
+  "fichier": "reverie_hutte_aquatique.rsground",
+  "chemin": "game/Data/Ground/reverie_hutte_aquatique.rsground",
+  "taille_octets": 380107,
+  "vignette": "/thumbs/reverie_hutte_aquatique.png",
+  "asset_name": "reverie_hutte_aquatique",
+  "layers": [
+   "Hutte et fontaine animée"
+  ],
+  "grille": {
+   "x": 49,
+   "y": 36
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_inn",
+  "fichier": "reverie_inn.rsground",
+  "chemin": "game/Data/Ground/reverie_inn.rsground",
+  "taille_octets": 1360533,
+  "vignette": "/thumbs/reverie_inn.png",
+  "asset_name": "reverie_inn",
+  "layers": [
+   "Base",
+   "Floor Decor",
+   "Shadows",
+   "Objects",
+   "Objects Over"
+  ],
+  "grille": {
+   "x": 56,
+   "y": 44
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_marche_noir",
+  "fichier": "reverie_marche_noir.rsground",
+  "chemin": "game/Data/Ground/reverie_marche_noir.rsground",
+  "taille_octets": 2435984,
+  "vignette": "/thumbs/reverie_marche_noir.png",
+  "asset_name": "reverie_marche_noir",
+  "layers": [
+   "Sol",
+   "Eau",
+   "Premier plan",
+   "Lumières"
+  ],
+  "grille": {
+   "x": 84,
+   "y": 56
+  },
+  "nb_mapchars": 13,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_marche_noir_aube",
+  "fichier": "reverie_marche_noir_aube.rsground",
+  "chemin": "game/Data/Ground/reverie_marche_noir_aube.rsground",
+  "taille_octets": 2469908,
+  "vignette": "/thumbs/reverie_marche_noir_aube.png",
+  "asset_name": "reverie_marche_noir",
+  "layers": [
+   "Sol",
+   "Eau",
+   "Premier plan",
+   "Lumières"
+  ],
+  "grille": {
+   "x": 84,
+   "y": 56
+  },
+  "nb_mapchars": 13,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_marche_noir_crepuscule",
+  "fichier": "reverie_marche_noir_crepuscule.rsground",
+  "chemin": "game/Data/Ground/reverie_marche_noir_crepuscule.rsground",
+  "taille_octets": 2584084,
+  "vignette": "/thumbs/reverie_marche_noir_crepuscule.png",
+  "asset_name": "reverie_marche_noir",
+  "layers": [
+   "Sol",
+   "Eau",
+   "Premier plan",
+   "Lumières"
+  ],
+  "grille": {
+   "x": 84,
+   "y": 56
+  },
+  "nb_mapchars": 13,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_marche_noir_jour",
+  "fichier": "reverie_marche_noir_jour.rsground",
+  "chemin": "game/Data/Ground/reverie_marche_noir_jour.rsground",
+  "taille_octets": 2435984,
+  "vignette": "/thumbs/reverie_marche_noir_jour.png",
+  "asset_name": "reverie_marche_noir",
+  "layers": [
+   "Sol",
+   "Eau",
+   "Premier plan",
+   "Lumières"
+  ],
+  "grille": {
+   "x": 84,
+   "y": 56
+  },
+  "nb_mapchars": 13,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_marche_noir_nuit",
+  "fichier": "reverie_marche_noir_nuit.rsground",
+  "chemin": "game/Data/Ground/reverie_marche_noir_nuit.rsground",
+  "taille_octets": 2495957,
+  "vignette": "/thumbs/reverie_marche_noir_nuit.png",
+  "asset_name": "reverie_marche_noir",
+  "layers": [
+   "Sol",
+   "Eau",
+   "Premier plan",
+   "Lumières"
+  ],
+  "grille": {
+   "x": 84,
+   "y": 56
+  },
+  "nb_mapchars": 13,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_normal_home",
+  "fichier": "reverie_normal_home.rsground",
+  "chemin": "game/Data/Ground/reverie_normal_home.rsground",
+  "taille_octets": 606454,
+  "vignette": "/thumbs/reverie_normal_home.png",
+  "asset_name": "reverie_normal_home",
+  "layers": [
+   "Base",
+   "Objects"
+  ],
+  "grille": {
+   "x": 45,
+   "y": 35
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_post_office",
+  "fichier": "reverie_post_office.rsground",
+  "chemin": "game/Data/Ground/reverie_post_office.rsground",
+  "taille_octets": 178497,
+  "vignette": "/thumbs/reverie_post_office.png",
+  "asset_name": "reverie_post_office",
+  "layers": [
+   "New Layer"
+  ],
+  "grille": {
+   "x": 48,
+   "y": 39
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_rock_home",
+  "fichier": "reverie_rock_home.rsground",
+  "chemin": "game/Data/Ground/reverie_rock_home.rsground",
+  "taille_octets": 506385,
+  "vignette": "/thumbs/reverie_rock_home.png",
+  "asset_name": "reverie_rock_home",
+  "layers": [
+   "Base",
+   "Objects"
+  ],
+  "grille": {
+   "x": 44,
+   "y": 34
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "reverie_water_home",
+  "fichier": "reverie_water_home.rsground",
+  "chemin": "game/Data/Ground/reverie_water_home.rsground",
+  "taille_octets": 770864,
+  "vignette": "/thumbs/reverie_water_home.png",
+  "asset_name": "reverie_water_home",
+  "layers": [
+   "Base",
+   "Objects"
+  ],
+  "grille": {
+   "x": 43,
+   "y": 34
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "rive_est_reverie_aube",
+  "fichier": "rive_est_reverie_aube.rsground",
+  "chemin": "game/Data/Ground/rive_est_reverie_aube.rsground",
+  "taille_octets": 2916312,
+  "vignette": "/thumbs/rive_est_reverie_aube.png",
+  "asset_name": "rive_est_reverie_aube",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain",
+   "Promontoire (miroir)",
+   "Chemin Promontoire",
+   "Pont Rive Est",
+   "Pont Avant-plan"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "rive_est_reverie_crepuscule",
+  "fichier": "rive_est_reverie_crepuscule.rsground",
+  "chemin": "game/Data/Ground/rive_est_reverie_crepuscule.rsground",
+  "taille_octets": 3028218,
+  "vignette": "/thumbs/rive_est_reverie_crepuscule.png",
+  "asset_name": "rive_est_reverie_crepuscule",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain",
+   "Promontoire (miroir)",
+   "Chemin Promontoire",
+   "Pont Rive Est",
+   "Pont Avant-plan"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "rive_est_reverie_jour",
+  "fichier": "rive_est_reverie_jour.rsground",
+  "chemin": "game/Data/Ground/rive_est_reverie_jour.rsground",
+  "taille_octets": 2916709,
+  "vignette": "/thumbs/rive_est_reverie_jour.png",
+  "asset_name": "rive_est_reverie_jour",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain",
+   "Promontoire (miroir)",
+   "Chemin Promontoire",
+   "Pont Rive Est",
+   "Pont Avant-plan"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "rive_est_reverie_nuit",
+  "fichier": "rive_est_reverie_nuit.rsground",
+  "chemin": "game/Data/Ground/rive_est_reverie_nuit.rsground",
+  "taille_octets": 2921783,
+  "vignette": "/thumbs/rive_est_reverie_nuit.png",
+  "asset_name": "rive_est_reverie_nuit",
+  "layers": [
+   "00_Mer_Sharpedo_Animes",
+   "Terrain",
+   "Promontoire (miroir)",
+   "Chemin Promontoire",
+   "Pont Rive Est",
+   "Pont Avant-plan"
+  ],
+  "grille": {
+   "x": 80,
+   "y": 64
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 1
+ },
+ {
+  "stem": "rvt2_ne_jour",
+  "fichier": "rvt2_ne_jour.rsground",
+  "chemin": "game/Data/Ground/rvt2_ne_jour.rsground",
+  "taille_octets": 5377593,
+  "vignette": "/thumbs/rvt2_ne_jour.png",
+  "asset_name": "rvt2_ne_jour",
+  "layers": [
+   "00 sol",
+   "01 falaises",
+   "02 anim",
+   "03 objets"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "rvt2_ne_nuit",
+  "fichier": "rvt2_ne_nuit.rsground",
+  "chemin": "game/Data/Ground/rvt2_ne_nuit.rsground",
+  "taille_octets": 5439972,
+  "vignette": "/thumbs/rvt2_ne_nuit.png",
+  "asset_name": "rvt2_ne_nuit",
+  "layers": [
+   "00 sol",
+   "01 falaises",
+   "02 anim",
+   "03 objets"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "rvt2_no_jour",
+  "fichier": "rvt2_no_jour.rsground",
+  "chemin": "game/Data/Ground/rvt2_no_jour.rsground",
+  "taille_octets": 5351098,
+  "vignette": "/thumbs/rvt2_no_jour.png",
+  "asset_name": "rvt2_no_jour",
+  "layers": [
+   "00 sol",
+   "01 falaises",
+   "02 anim",
+   "03 objets"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "rvt2_no_nuit",
+  "fichier": "rvt2_no_nuit.rsground",
+  "chemin": "game/Data/Ground/rvt2_no_nuit.rsground",
+  "taille_octets": 5413908,
+  "vignette": "/thumbs/rvt2_no_nuit.png",
+  "asset_name": "rvt2_no_nuit",
+  "layers": [
+   "00 sol",
+   "01 falaises",
+   "02 anim",
+   "03 objets"
+  ],
+  "grille": {
+   "x": 123,
+   "y": 99
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "sentier_boise_reverie",
+  "fichier": "sentier_boise_reverie.rsground",
+  "chemin": "game/Data/Ground/sentier_boise_reverie.rsground",
+  "taille_octets": 644560,
+  "vignette": "/thumbs/sentier_boise_reverie.png",
+  "asset_name": "sentier_boise_reverie",
+  "layers": [
+   "Terrain",
+   "Fleurs animées"
+  ],
+  "grille": {
+   "x": 51,
+   "y": 52
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 2
+ },
+ {
+  "stem": "spindacaféétage1",
+  "fichier": "spindacaféétage1.rsground",
+  "chemin": "game/Data/Ground/spindacaféétage1.rsground",
+  "taille_octets": 1216533,
+  "vignette": "/thumbs/spindacaféétage1.png",
+  "asset_name": "spindacaféétage1",
+  "layers": [
+   "New Layer",
+   "Layer 1"
+  ],
+  "grille": {
+   "x": 75,
+   "y": 56
+  },
+  "nb_mapchars": 3,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "spindacaféétage1salle2",
+  "fichier": "spindacaféétage1salle2.rsground",
+  "chemin": "game/Data/Ground/spindacaféétage1salle2.rsground",
+  "taille_octets": 1779211,
+  "vignette": "/thumbs/spindacaféétage1salle2.png",
+  "asset_name": "spindacaféétage1salle2",
+  "layers": [
+   "New Layer",
+   "Layer 1",
+   "Layer 2",
+   "Layer 3"
+  ],
+  "grille": {
+   "x": 75,
+   "y": 56
+  },
+  "nb_mapchars": 11,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "waterfall_cave_1",
+  "fichier": "waterfall_cave_1.rsground",
+  "chemin": "game/Data/Ground/waterfall_cave_1.rsground",
+  "taille_octets": 1817738,
+  "vignette": "/thumbs/waterfall_cave_1.png",
+  "asset_name": "waterfall_cave_1",
+  "layers": [
+   "Base"
+  ],
+  "grille": {
+   "x": 69,
+   "y": 54
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "zrv2_zone_reveil_aube",
+  "fichier": "zrv2_zone_reveil_aube.rsground",
+  "chemin": "game/Data/Ground/zrv2_zone_reveil_aube.rsground",
+  "taille_octets": 23586206,
+  "vignette": "/thumbs/zrv2_zone_reveil_aube.png",
+  "asset_name": "zrv2_zone_reveil_aube",
+  "layers": [
+   "00 sol complet",
+   "01 ciel",
+   "03 astre",
+   "04 nuages 384 phases",
+   "05 montagne",
+   "06 mer",
+   "07 ondes 12 phases",
+   "08 scintillement 16 phases",
+   "09 houle 12 phases",
+   "10 reflet 12 phases",
+   "11 ecume 10 phases",
+   "12 bulles 24 phases",
+   "13 herbe",
+   "14 chemin",
+   "15 fleurs 4 phases",
+   "16 rochers",
+   "17 buissons",
+   "18 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "zrv2_zone_reveil_crepuscule",
+  "fichier": "zrv2_zone_reveil_crepuscule.rsground",
+  "chemin": "game/Data/Ground/zrv2_zone_reveil_crepuscule.rsground",
+  "taille_octets": 23586389,
+  "vignette": "/thumbs/zrv2_zone_reveil_crepuscule.png",
+  "asset_name": "zrv2_zone_reveil_crepuscule",
+  "layers": [
+   "00 sol complet",
+   "01 ciel",
+   "03 astre",
+   "04 nuages 384 phases",
+   "05 montagne",
+   "06 mer",
+   "07 ondes 12 phases",
+   "08 scintillement 16 phases",
+   "09 houle 12 phases",
+   "10 reflet 12 phases",
+   "11 ecume 10 phases",
+   "12 bulles 24 phases",
+   "13 herbe",
+   "14 chemin",
+   "15 fleurs 4 phases",
+   "16 rochers",
+   "17 buissons",
+   "18 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "zrv2_zone_reveil_jour",
+  "fichier": "zrv2_zone_reveil_jour.rsground",
+  "chemin": "game/Data/Ground/zrv2_zone_reveil_jour.rsground",
+  "taille_octets": 23392805,
+  "vignette": "/thumbs/zrv2_zone_reveil_jour.png",
+  "asset_name": "zrv2_zone_reveil_jour",
+  "layers": [
+   "00 sol complet",
+   "01 ciel",
+   "04 nuages 384 phases",
+   "05 montagne",
+   "06 mer",
+   "07 ondes 12 phases",
+   "08 scintillement 16 phases",
+   "09 houle 12 phases",
+   "11 ecume 10 phases",
+   "12 bulles 24 phases",
+   "13 herbe",
+   "14 chemin",
+   "15 fleurs 4 phases",
+   "16 rochers",
+   "17 buissons",
+   "18 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ },
+ {
+  "stem": "zrv2_zone_reveil_nuit",
+  "fichier": "zrv2_zone_reveil_nuit.rsground",
+  "chemin": "game/Data/Ground/zrv2_zone_reveil_nuit.rsground",
+  "taille_octets": 23709895,
+  "vignette": "/thumbs/zrv2_zone_reveil_nuit.png",
+  "asset_name": "zrv2_zone_reveil_nuit",
+  "layers": [
+   "00 sol complet",
+   "01 ciel",
+   "02 etoiles 24 phases",
+   "03 astre",
+   "04 nuages 384 phases",
+   "05 montagne",
+   "06 mer",
+   "07 ondes 12 phases",
+   "08 scintillement 16 phases",
+   "09 houle 12 phases",
+   "10 reflet 12 phases",
+   "11 ecume 10 phases",
+   "12 bulles 24 phases",
+   "13 herbe",
+   "14 chemin",
+   "15 fleurs 4 phases",
+   "16 rochers",
+   "17 buissons",
+   "18 Vos elements avant-plan (Top)"
+  ],
+  "grille": {
+   "x": 96,
+   "y": 72
+  },
+  "nb_mapchars": 0,
+  "nb_groundobjects": 0
+ }
+]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Post-traitement de la map generee (marche-noir-regeneree.png) :
+Post-traitement de la map du_pack (marche-noir-redu_pack.png) :
 1) Retrait du magenta par rapport de canaux + desmelange de la frange antialiasée
 2) Reduction uniforme a 672x448 (84x56 cases de 8 px), geometrie identique pour les 4 ambiances
 3) Filtre coloré par ambiance + couleur des vitres :
@@ -12,7 +12,7 @@ Sortie dans ambiances-4/ (ancienne version non ecrasee).
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np, os
 
-SRC = "source/marche-noir-regeneree.png"  # chemin relatif a adapter
+SRC = "source/marche-noir-redu_pack.png"  # chemin relatif a adapter
 OUT = "ambiances"  # chemin relatif a adapter
 os.makedirs(OUT, exist_ok=True)
 W, H = 672, 448
@@ -24,7 +24,7 @@ a = np.asarray(im).astype(np.float32)
 M = np.median(a[:20, :20].reshape(-1, 3), axis=0)
 print("magenta ref:", M)
 minRB = np.minimum(a[:, :, 0], a[:, :, 2])
-# d : ~0.8-1.0 pour le magenta (son G n'est pas a 0 dans l'image generee),
+# d : ~0.8-1.0 pour le magenta (son G n'est pas a 0 dans l'image du_pack),
 # negatif pour la roche/le sol. Seuil agressif pour ne garder aucune frange.
 d = (minRB - a[:, :, 1]) / 255.0
 alpha = np.clip(1.0 - d / 0.55, 0, 1)

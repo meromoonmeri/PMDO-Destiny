@@ -1,6 +1,6 @@
 # Guide — Cinématique du portail du couloir (cutscene)
 
-Scène du ground **reverie_couloir**, calquée sur le patron Halcyon de
+Scène du ground **reverie_couloir**, calquée sur le patron Réverie de
 Destiny : module de scène par ground (`destiny.souterrain_scene` pour le
 Marché noir et le défilé) + bibliothèque partagée
 `destiny.cinematique`. Tout le code moteur incertain est protégé par
@@ -18,7 +18,7 @@ Marché noir et le défilé) + bibliothèque partagée
 | Fichier | Rôle |
 |---|---|
 | `game/Data/Script/destiny/couloir_scene.lua` | Scène du couloir : cinématique du portail, PNJ, boucle d'ambiance. **C'est LE fichier à éditer pour la cutscene.** |
-| `game/Data/Script/destiny/couloir_pnj_data.lua` | Définitions PNJ générées par la cuisson (positions, directions, textes). Régénéré à chaque cuisson. |
+| `game/Data/Script/destiny/couloir_pnj_data.lua` | Définitions PNJ produites par la cuisson (positions, directions, textes). Réproduit à chaque cuisson. |
 | `game/Data/Script/destiny/ground/reverie_couloir/init.lua` | Point d'entrée du ground (charge la scène + les PNJ). |
 | `game/Data/Script/destiny/cinematique.lua` | Bibliothèque partagée (rien à éditer ici pour le couloir). |
 | `artwork/reverie-marche-noir/version-integree-meublee-v1/couloir-integre/construire_couloir.py` | Cuisson : disposition éditeur → fichiers PMDO. |
@@ -32,7 +32,7 @@ Marché noir et le défilé) + bibliothèque partagée
    `Update`), la cinématique démarre — **une seule fois par sauvegarde**
    (`SV.Destiny.PortailCouloirOuvert == 'oui'` ensuite ; à l'entrée
    suivante, le portail est rouvert immédiatement dans `Init`).
-2. `CutsceneMode(true)`, IA du partenaire coupée, caméra sur le portail
+2. `CutsceneMode(true)`, Pilotage automatique du partenaire coupé, caméra sur le portail
    (`GAME:MoveCamera(192, 110)`), fondu entrant 20 frames, attente 30.
 3. Rotations **désynchronisées** (`TournerGroupe`, délais 0/6/12 frames,
    vitesse 5) : héros et partenaire face au portail (Up), gardes face
@@ -84,7 +84,7 @@ position = centre éditeur snap8 − 8. Au clic : dialogue générique par
 espèce (`DIALOGUES_ESPECE` dans `construire_couloir.py`, écrit dans
 `couloir_pnj_data.lua`) via le hook `<EntName>_Action`, même patron que
 le Marché noir. `EntName` doit être unique : doublon d'espèce →
-suffixe ` 2`, ` 3`, … (les hooks suivent le nom généré).
+suffixe ` 2`, ` 3`, … (les hooks suivent le nom produit).
 Note : le Lanssorien « endormi » de l'éditeur devient un Dragapult
 ordinaire en jeu (animation Idle du moteur) ; son texte de clic garde
 le ton somnolent.
@@ -161,7 +161,7 @@ fidèle à l'ordre de l'éditeur (pas de bande premier plan).
 - **Le portail reste visuellement fermé mais on passe** : séquence
   `Open` absente des données d'animation de l'objet (voir §5).
 - **Un PNJ de l'éditeur est absent en jeu** : vérifier
-  `couloir_pnj_data.lua` (régénéré à la cuisson) et l'espèce (slug
+  `couloir_pnj_data.lua` (réproduit à la cuisson) et l'espèce (slug
   catalogue → espèce PMDO ; cas particulier `lanssorien_sleep`).
 - **Le héros traverse un meuble** : empreinte trop faible — forcer un
   rect `col` dans l'entrée catalogue du mobilier, ou ajuster la règle

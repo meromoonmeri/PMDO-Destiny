@@ -24,7 +24,7 @@ des 13 fenêtres, pas seulement l'accueil.
 
 ### Le générateur retenu
 
-`tools/refaire_fenetres_ambiances.py` — 56 `.dir` régénérés.
+`tools/refaire_fenetres_ambiances.py` — 56 `.dir` réproduits.
 
 | Avant | Après |
 |---|---|

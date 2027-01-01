@@ -231,7 +231,7 @@
   {
     "id": "buzzy_buzz",
     "atelier": "Evo-Dynamo",
-    "prototype": "Capacites-de-base/Evo-Dynamo/V2-generee/buzzy-buzz-v2-test-only.json",
+    "prototype": "Capacites-de-base/Evo-Dynamo/V2-du_pack/buzzy-buzz-v2-test-only.json",
     "champs_vfx": [
       "HitboxAction/PreActions",
       "HitboxAction/ActionFX",
@@ -244,7 +244,7 @@
       "base/Content/Particle/EvoDynamoV2_Zone.dir"
     ],
     "journaux_historiques": [
-      "Capacites-de-base/Evo-Dynamo/V2-generee/journal-v2.txt"
+      "Capacites-de-base/Evo-Dynamo/V2-du_pack/journal-v2.txt"
     ]
   },
   {

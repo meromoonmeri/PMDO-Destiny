@@ -11,7 +11,7 @@ Branche cumulative issue de `wip/reverie-integration-kingambit-cafe` au commit `
 | Méga-Gemmes | Addon de Deeshura adapté à Réverie, 47 Méga-Gemmes + Météorite Delta, animation et cadence retouchées, mécaniques d’origine. | [Addon facultatif](../addons/Mega_Stones_Reverie/DESTINY.md), séparé de `game/` |
 | Éclipse X — Prisme fendu | Fusion validée : progression d’une seule sphère vers la vraie spirale de Prisme fendu, fracture V2, ouverture latérale, sans colonnes. | [Aperçu et sources](../art/previews/mega_eclipse_x_prisme/), **non intégré au moteur** |
 
-**Aperçu animé :** [les 18 wooshes et l’original PMDO](../art/previews/kingambit_wooshes_pmd/Apercu-18-wooshes-PMD.mp4), un chapitre par type. La [provenance](../art/previews/kingambit_wooshes_pmd/Provenance-des-textures.json) identifie les images générées et les adaptations.
+**Aperçu animé :** [les 18 wooshes et l’original PMDO](../art/previews/kingambit_wooshes_pmd/Apercu-18-wooshes-PMD.mp4), un chapitre par type. La [provenance](../art/previews/kingambit_wooshes_pmd/Provenance-des-textures.json) identifie les images produites et les adaptations.
 
 ## Installation et validation
 

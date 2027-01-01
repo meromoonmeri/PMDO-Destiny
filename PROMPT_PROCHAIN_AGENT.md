@@ -20,7 +20,7 @@ Constat utilisateur : **les collisions ne sont pas les bonnes**. Les objets-tuil
 5. **Problème visuel confirmé (screenshot utilisateur)** : sur le marché noir, Ectoplasma en (128,160) derrière son comptoir n'est plus que deux yeux et des pieds sous la bande du comptoir (Premier plan rows 19–20). Corriger **sans le déplacer pendant les cinématiques** : soit le placer juste devant la face avant du comptoir (box collée à la face avant, sprite entier visible), soit ajuster la position/layer pour que tête et buste dépassent proprement du comptoir. Mettre à jour `tools/tests/test_marche_noir.py` en conséquence (position attendue, contact dialogue, cases du marchand) et re-vérifier le BFS.
 6. Ne **jamais** « réparer » un trajet en ajoutant/retirant une collision sur un Pokémon : en cutscene, les positions scriptées doivent rester celles prévues. On corrige la carte (Tags/positions), pas les boîtes des acteurs en scène. Partenaire suiveur = non-bloquant (`CollisionDisabled=true` après `Suivre`, comportement validé) ; héros = collisions réactivées à l'entrée de carte (`hero.CollisionDisabled=false` dans `Init`).
 
-## 2. Cutscenes Étang + marché noir — appliquer le guide Palika
+## 2. Cutscenes Étang + marché noir — appliquer le guide Réverie
 
 Références à relire avant de toucher au moindre staging :
 - Guide : `/home/user/cine_guide/guide_paras.txt` (copie de `/home/user/google_drive/Cutscene Scripting Guide`).

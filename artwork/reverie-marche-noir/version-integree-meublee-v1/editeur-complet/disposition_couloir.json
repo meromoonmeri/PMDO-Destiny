@@ -44,9 +44,9 @@
    "z": 1
   },
   {
-   "id": "metano_objects_38",
-   "name": "Metano Town — objects 38 — dalles de pierre assorties au sol",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_38.png",
+   "id": "town_objects_38",
+   "name": "Réverie Town — objects 38 — dalles de pierre assorties au sol",
+   "src": "assets/mobilier/reverie-town/town_objects_38.png",
    "x": 192,
    "y": 152,
    "case8_x": 24,
@@ -188,9 +188,9 @@
    "z": 10
   },
   {
-   "id": "metano_objects_185",
-   "name": "Metano Town — objects 185",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_185.png",
+   "id": "town_objects_185",
+   "name": "Réverie Town — objects 185",
+   "src": "assets/mobilier/reverie-town/town_objects_185.png",
    "x": 312,
    "y": 368,
    "case8_x": 39,
@@ -284,9 +284,9 @@
    "z": 16
   },
   {
-   "id": "metano_objects_97",
-   "name": "Metano Town — objects 97",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_97.png",
+   "id": "town_objects_97",
+   "name": "Réverie Town — objects 97",
+   "src": "assets/mobilier/reverie-town/town_objects_97.png",
    "x": 112,
    "y": 288,
    "case8_x": 14,
@@ -316,9 +316,9 @@
    "z": 18
   },
   {
-   "id": "metano_objects_106",
-   "name": "Metano Town — objects 106",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_106.png",
+   "id": "town_objects_106",
+   "name": "Réverie Town — objects 106",
+   "src": "assets/mobilier/reverie-town/town_objects_106.png",
    "x": 112,
    "y": 256,
    "case8_x": 14,
@@ -332,9 +332,9 @@
    "z": 19
   },
   {
-   "id": "metano_objects_106",
-   "name": "Metano Town — objects 106",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_106.png",
+   "id": "town_objects_106",
+   "name": "Réverie Town — objects 106",
+   "src": "assets/mobilier/reverie-town/town_objects_106.png",
    "x": 112,
    "y": 328,
    "case8_x": 14,
@@ -364,9 +364,9 @@
    "z": 21
   },
   {
-   "id": "metano_objects_36",
-   "name": "Metano Town — objects 36",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_36.png",
+   "id": "town_objects_36",
+   "name": "Réverie Town — objects 36",
+   "src": "assets/mobilier/reverie-town/town_objects_36.png",
    "x": 304,
    "y": 336,
    "case8_x": 38,
@@ -380,9 +380,9 @@
    "z": 22
   },
   {
-   "id": "pokemon_krokorok",
-   "name": "Escroco (krokorok)",
-   "src": "assets/pokemon/krokorok_idle_0.gif",
+   "id": "pokemon_krookodile",
+   "name": "Crocorible (krookodile)",
+   "src": "assets/pokemon/krookodile_idle_0.gif",
    "x": 192,
    "y": 200,
    "case8_x": 24,
@@ -398,22 +398,38 @@
    "z": 23
   },
   {
-   "id": "pokemon_krookodile",
-   "name": "Crocorible (krookodile)",
-   "src": "assets/pokemon/krookodile_idle_0.gif",
+   "id": "pokemon_scrafty",
+   "name": "Baggaïd (scrafty)",
+   "src": "assets/pokemon/scrafty_idle_0.png",
    "x": 112,
-   "y": 248,
+   "y": 242,
    "case8_x": 14,
-   "case8_y": 31,
+   "case8_y": 30.3,
    "tile_x": 4.7,
-   "tile_y": 10.3,
-   "width": 32,
-   "height": 56,
+   "tile_y": 10.1,
+   "width": 23,
+   "height": 32,
    "scale": 1,
    "flip": false,
    "pdir": 0,
    "direction": "Bas",
    "z": 24
+  },
+  {
+   "id": "ombre_buche_pmu",
+   "name": "Ombre portée — piles de bûches PMU (DecA 204/205)",
+   "src": "assets/couloir-base/ombre_buche_pmu.png",
+   "x": 136,
+   "y": 414,
+   "case8_x": 17,
+   "case8_y": 51.8,
+   "tile_x": 5.7,
+   "tile_y": 17.3,
+   "width": 54,
+   "height": 20,
+   "scale": 1,
+   "flip": false,
+   "z": 25
   },
   {
    "id": "Guilde_PMU_DecA_204",
@@ -429,7 +445,7 @@
    "height": 41,
    "scale": 1,
    "flip": false,
-   "z": 25
+   "z": 26
   },
   {
    "id": "Guilde_Imm_pmu_panneau_bois_double",
@@ -445,7 +461,23 @@
    "height": 39,
    "scale": 1,
    "flip": false,
-   "z": 26
+   "z": 27
+  },
+  {
+   "id": "ombre_buche_pmu",
+   "name": "Ombre portée — piles de bûches PMU (DecA 204/205)",
+   "src": "assets/couloir-base/ombre_buche_pmu.png",
+   "x": 248,
+   "y": 414,
+   "case8_x": 31,
+   "case8_y": 51.8,
+   "tile_x": 10.3,
+   "tile_y": 17.3,
+   "width": 54,
+   "height": 20,
+   "scale": 1,
+   "flip": false,
+   "z": 28
   },
   {
    "id": "Guilde_PMU_DecA_205",
@@ -461,12 +493,12 @@
    "height": 41,
    "scale": 1,
    "flip": false,
-   "z": 27
+   "z": 29
   },
   {
-   "id": "metano_objects_106",
-   "name": "Metano Town — objects 106",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_106.png",
+   "id": "town_objects_106",
+   "name": "Réverie Town — objects 106",
+   "src": "assets/mobilier/reverie-town/town_objects_106.png",
    "x": 152,
    "y": 288,
    "case8_x": 19,
@@ -477,12 +509,12 @@
    "height": 16,
    "scale": 1,
    "flip": false,
-   "z": 28
+   "z": 30
   },
   {
-   "id": "metano_objects_185",
-   "name": "Metano Town — objects 185",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_185.png",
+   "id": "town_objects_185",
+   "name": "Réverie Town — objects 185",
+   "src": "assets/mobilier/reverie-town/town_objects_185.png",
    "x": 104,
    "y": 208,
    "case8_x": 13,
@@ -493,7 +525,7 @@
    "height": 29,
    "scale": 1,
    "flip": false,
-   "z": 29
+   "z": 31
   },
   {
    "id": "pokemon_lanssorien_sleep",
@@ -509,9 +541,9 @@
    "height": 72,
    "scale": 1,
    "flip": false,
-   "pdir": 6,
-   "direction": "Gauche",
-   "z": 30
+   "pdir": 2,
+   "direction": "Droite",
+   "z": 32
   },
   {
    "id": "pokemon_scizor",
@@ -529,7 +561,7 @@
    "flip": false,
    "pdir": 6,
    "direction": "Gauche",
-   "z": 31
+   "z": 33
   },
   {
    "id": "pokemon_weavile",
@@ -547,48 +579,48 @@
    "flip": false,
    "pdir": 4,
    "direction": "Haut",
-   "z": 32
+   "z": 34
   },
   {
-   "id": "pokemon_sandile",
-   "name": "Mascaïman (sandile)",
-   "src": "assets/pokemon/sandile_idle_0.gif",
+   "id": "pokemon_krokorok",
+   "name": "Escroco (krokorok)",
+   "src": "assets/pokemon/krokorok_idle_0.png",
    "x": 160,
    "y": 176,
    "case8_x": 20,
    "case8_y": 22,
    "tile_x": 6.7,
    "tile_y": 7.3,
-   "width": 40,
-   "height": 48,
+   "width": 29,
+   "height": 27,
    "scale": 1,
    "flip": false,
    "pdir": 0,
    "direction": "Bas",
-   "z": 33
+   "z": 35
   },
   {
-   "id": "pokemon_sandile",
-   "name": "Mascaïman (sandile)",
-   "src": "assets/pokemon/sandile_idle_0.gif",
+   "id": "pokemon_krokorok",
+   "name": "Escroco (krokorok)",
+   "src": "assets/pokemon/krokorok_idle_0.png",
    "x": 224,
    "y": 176,
    "case8_x": 28,
    "case8_y": 22,
    "tile_x": 9.3,
    "tile_y": 7.3,
-   "width": 40,
-   "height": 48,
+   "width": 29,
+   "height": 27,
    "scale": 1,
    "flip": false,
    "pdir": 0,
    "direction": "Bas",
-   "z": 34
+   "z": 36
   },
   {
-   "id": "metano_objects_106",
-   "name": "Metano Town — objects 106",
-   "src": "assets/mobilier/halcyon-metano/metano_objects_106.png",
+   "id": "town_objects_106",
+   "name": "Réverie Town — objects 106",
+   "src": "assets/mobilier/reverie-town/town_objects_106.png",
    "x": 80,
    "y": 288,
    "case8_x": 10,
@@ -599,7 +631,7 @@
    "height": 16,
    "scale": 1,
    "flip": false,
-   "z": 35
+   "z": 37
   },
   {
    "id": "pokemon_zangoose",
@@ -617,7 +649,7 @@
    "flip": false,
    "pdir": 2,
    "direction": "Droite",
-   "z": 36
+   "z": 38
   },
   {
    "id": "Guilde_Imm_diary_red_closing",
@@ -633,7 +665,7 @@
    "height": 13,
    "scale": 1,
    "flip": false,
-   "z": 37
+   "z": 39
   },
   {
    "id": "Guilde_Imm_food",
@@ -649,7 +681,7 @@
    "height": 13,
    "scale": 1,
    "flip": false,
-   "z": 38
+   "z": 40
   },
   {
    "id": "Guilde_Imm_objet_26",
@@ -665,7 +697,7 @@
    "height": 27,
    "scale": 1,
    "flip": false,
-   "z": 39
+   "z": 41
   },
   {
    "id": "Guilde_Imm_objet_39",
@@ -681,7 +713,7 @@
    "height": 80,
    "scale": 1,
    "flip": false,
-   "z": 40
+   "z": 42
   },
   {
    "id": "Guilde_Imm_objet_50",
@@ -697,7 +729,7 @@
    "height": 21,
    "scale": 1,
    "flip": false,
-   "z": 41
+   "z": 43
   },
   {
    "id": "Guilde_Imm_objet_62",
@@ -713,7 +745,7 @@
    "height": 25,
    "scale": 1,
    "flip": false,
-   "z": 42
+   "z": 44
   },
   {
    "id": "Guilde_Imm_objet_29",
@@ -729,7 +761,7 @@
    "height": 31,
    "scale": 1,
    "flip": false,
-   "z": 43
+   "z": 45
   },
   {
    "id": "Guilde_Imm_objet_38",
@@ -745,7 +777,7 @@
    "height": 26,
    "scale": 1,
    "flip": false,
-   "z": 44
+   "z": 46
   },
   {
    "id": "Guilde_Imm_objet_51",
@@ -761,7 +793,7 @@
    "height": 13,
    "scale": 1,
    "flip": false,
-   "z": 45
+   "z": 47
   },
   {
    "id": "ledian_dojo_objet_03",
@@ -777,7 +809,25 @@
    "height": 13,
    "scale": 1,
    "flip": false,
-   "z": 46
+   "z": 48
+  },
+  {
+   "id": "pokemon_seviper",
+   "name": "Séviper (seviper)",
+   "src": "assets/pokemon/seviper_idle_0.png",
+   "x": 279,
+   "y": 246,
+   "case8_x": 34.9,
+   "case8_y": 30.8,
+   "tile_x": 11.6,
+   "tile_y": 10.3,
+   "width": 31,
+   "height": 30,
+   "scale": 1,
+   "flip": false,
+   "pdir": 0,
+   "direction": "Bas",
+   "z": 49
   }
  ]
 }

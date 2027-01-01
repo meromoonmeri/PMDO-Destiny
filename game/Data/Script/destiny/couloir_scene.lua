@@ -1,6 +1,6 @@
 -- Couloir de Rêverie — scène du ground et cinématique du portail.
 --
--- Qualité Halcyon : même patron que destiny.souterrain_scene (Init /
+-- Qualité Reverie : même patron que destiny.souterrain_scene (Init /
 -- Enter / Exit / Update, acteurs PNJ, hooks d'action, partenaire qui
 -- suit) et dialogues via la bibliothèque partagée destiny.cinematique
 -- (portraits PMDO/EoS, rotations désynchronisées, respirations de
@@ -16,11 +16,11 @@
 --   grille), gardes écartés, centre libéré. Une seule fois par
 --   sauvegarde (SV.Destiny.PortailCouloirOuvert == 'oui').
 --
--- Les PNJ interactifs viennent de destiny.couloir_pnj_data (généré par
+-- Les PNJ interactifs viennent de destiny.couloir_pnj_data (produit par
 -- construire_couloir.py à partir de la disposition de l'éditeur) :
 -- { ent = 'Mascaïman', espece = 'sandile', x = ..., y = ..., dir = ...,
 --   texte = '...' }. Leurs dialogues génériques sont éditables dans ce
--- fichier généré (régénéré à chaque cuisson) ou dans la table
+-- fichier produit (réproduit à chaque cuisson) ou dans la table
 -- DIALOGUES_PNJ ci-dessous si le fichier est absent.
 --
 -- Voir docs/GUIDE_CUTSCENE_COULOIR.md pour le réglage fin (timings,
@@ -39,11 +39,11 @@ M.SEUIL = { y_max = 172, x_half = 56 }
 -- Dialogues de la cinématique (portraits standard PMDO, \n = retour ligne).
 -- Ton aligné sur la cinématique de la grille (destiny.souterrain_scene).
 M.DIALOGUES_PORTAIL = {
-  garde = "Halte ! Le portail est scellé,\nles ptits. Règle du couloir :\non passe qu'en silence.",
+  garde = "STOP ! Le portail s'ouvre pas comme ça, les ptits !\nRègle du couloir : doucement...\net en silence !",
   garde2 = "Chef, ils ont l'air bien élevés…\nOn laisse passer ?",
   heros = "On vient en paix !\nOn veut juste traverser.",
   partenaire = "Oui ! Promis, on touche à rien !",
-  ouverture = "Alors… passez. Et que ça saute !",
+  ouverture = "Bon... passez. Mais doucement, hein !\nEt sans courir !",
 }
 
 -- Répliques génériques au clic (repli si couloir_pnj_data.lua est absent).
@@ -164,20 +164,38 @@ function M.make(defs)
     for name, s in pairs(actors) do stop(CH(name), s) end
   end
 
-  -- PNJ interactifs : dialogue générique au clic (même patron que le
-  -- hook de souterrain_scene). Le texte vient de couloir_pnj_data.lua.
+  -- PNJ interactifs : dialogue au clic (même patron que le Marché noir).
+  -- Le catalogue dialogues_pnj_data.lua fournit accueil/cutscene/variantes ;
+  -- le texte de couloir_pnj_data.lua reste le repli.
+  local function jouer_dialogue(a, ent, espece, repli)
+    pcall(function() local hero=CH('PLAYER'); if hero then GROUND:CharTurnToCharAnimated(a,hero,8) end end)
+    pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,a,8) end end)
+    local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
+    if ok and res and res.lignes then
+      if res.emote then
+        pcall(function() GROUND:CharSetEmote(a, res.emote, 1); GAME:WaitFrames(10) end)
+      end
+      UI:SetSpeaker(a)
+      for _, ln in ipairs(res.lignes) do UI:WaitShowDialogue(ln) end
+      UI:ResetSpeaker()
+      return true
+    end
+    if repli and repli ~= '' then
+      UI:SetSpeaker(a)
+      UI:WaitShowDialogue(repli)
+      UI:ResetSpeaker()
+      return true
+    end
+    return false
+  end
+  -- Le texte de repli vient de couloir_pnj_data.lua.
   for _, d in ipairs(defs) do
     m[d.ent .. '_Action'] = function(a, hero)
       if busy or leaving then return end
       busy = true
       local s = actors[d.ent]
       stop(a, s)
-      local texte = d.texte or M.DIALOGUES_PNJ.default
-      if texte ~= '' then
-        UI:SetSpeaker(a)
-        UI:WaitShowDialogue(texte)
-        UI:ResetSpeaker()
-      end
+      jouer_dialogue(a, d.ent, d.espece, d.texte or M.DIALOGUES_PNJ.default)
       s.next = tick + 105
       busy = false
     end
@@ -211,7 +229,7 @@ function M.make(defs)
       cinematique.TournerGroupe(tours)
       cinematique.Respirer(20)
       if garde1 ~= nil then
-        cinematique.Emote(garde1, 'notice', nil)
+        cinematique.Emote(garde1, 'exclaim', 'EVT_Emote_Exclaim')
         cinematique.Respirer(12)
         dire(garde1, hero, 'Normal', M.DIALOGUES_PORTAIL.garde)
         cinematique.Respirer(20)
@@ -222,6 +240,8 @@ function M.make(defs)
           dire(gardes[2], hero, 'Worried', M.DIALOGUES_PORTAIL.garde2)
           cinematique.Respirer(16)
         end
+        cinematique.Emote(garde1, 'sweating', nil)
+        cinematique.Respirer(10)
         dire(garde1, hero, 'Normal', M.DIALOGUES_PORTAIL.ouverture)
         cinematique.Respirer(20)
       end
@@ -231,6 +251,8 @@ function M.make(defs)
         dire(partenaire, hero, 'Worried', M.DIALOGUES_PORTAIL.partenaire)
         cinematique.Respirer(16)
       end
+      cinematique.Emote(hero, 'sweatdrop', nil)
+      cinematique.Respirer(10)
       dire(hero, hero, 'Normal', M.DIALOGUES_PORTAIL.heros)
       cinematique.Respirer(16)
       -- Le portail tremble, puis s'ouvre (bascule brutale de la planche).
@@ -298,6 +320,42 @@ function M.make(defs)
         end
       end
     end
+    if tick % 15 == 0 then pcall(function()
+      local hero = CH('PLAYER')
+      if hero then
+        local dlg = require 'destiny.dialogues_pnj_data'
+        local jour = dlg.Journee()
+        for _, sc in ipairs(dlg.SCENES_COULOIR or {}) do
+          if not dlg.SceneDejaVue(sc.id, jour) then
+            local dx = hero.Position.X - sc.x; local dy = hero.Position.Y - sc.y
+            if dx*dx + dy*dy <= sc.rayon * sc.rayon then
+              local a1 = CH(sc.a); local a2 = CH(sc.b)
+              if a1 and a2 then
+                dlg.MarquerScene(sc.id, jour)
+                busy = true
+                local s1 = actors[sc.a]; local s2 = actors[sc.b]
+                if s1 then stop(a1, s1) end
+                if s2 then stop(a2, s2) end
+                local ok = pcall(function()
+                  local version = sc.versions[(dlg.NuitActuelle() % 2) + 1]
+                  for _, ln in ipairs(version) do
+                    local spk = ln[1] == 'a' and a1 or a2
+                    pcall(function() GROUND:CharSetEmote(spk, ln[2], 1) end)
+                    UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+                    GAME:WaitFrames(8)
+                  end
+                end)
+                if not ok then print('[Destiny] scene couloir: ' .. sc.id) end
+                if s1 then s1.next = tick + 105 end
+                if s2 then s2.next = tick + 105 end
+                busy = false
+                break
+              end
+            end
+          end
+        end
+      end
+    end) end
     if not portail_ouvert_sv() then
       local hero = CH('PLAYER')
       if hero ~= nil and hero.Position.Y <= M.SEUIL.y_max

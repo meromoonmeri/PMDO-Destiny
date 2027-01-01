@@ -1,13 +1,13 @@
 # Réverie Town : décors dans l'herbe nue
 
-Comparaison avec Metano Town (PMU) : 5,7 petits décors isolés pour 1 000 cases, contre 3,3 à Réverie.
+Comparaison avec Réverie Town (PMU) : 5,7 petits décors isolés pour 1 000 cases, contre 3,3 à Réverie.
 L'herbe de Réverie restait nue sur de larges plages (pelouses ouvertes, abords des chemins).
 
 ## Ce qui est posé
 - 166 motifs copiés depuis la ville elle-même : bouquets orange et rose, fleurs blanches, buissons,
   touffes d'herbe, rocher et souche. Aucun nouvel asset.
 - Calques d'objets 4 à 9 : 463 cases modifiées par carte, 454 pistes ajoutées nettes.
-- Buissons épais, rocher et souche : 51 cases bloquées (comme dans Metano Town) ; le reste est
+- Buissons épais, rocher et souche : 51 cases bloquées (comme dans Réverie Town) ; le reste est
   traversable.
 
 ## Garde-fous

@@ -55,10 +55,10 @@ ROOT = Path("/home/user")
 INPUT_LAYOUT = ROOT / "uploads/image-16.png"
 PROJET = Path("/var/tmp/projet_creation_pmdo")
 T7_PATH = Path("/var/tmp/pmu_sheets/Tiles7.png")
-APC_PATH = Path("/var/tmp/halcyon_tiles/Altere_Pond_Cliffs.png")
-RTB_PATH = Path("/var/tmp/halcyon_tiles/Reverie_Town_Base.png")
-RTC_PATH = Path("/var/tmp/halcyon_tiles/Reverie_Town_Cliffs.png")
-RTA_PATH = Path("/var/tmp/halcyon_tiles/Reverie_Town_Animation_Tileset.png")
+APC_PATH = Path("/var/tmp/reverie_tiles/Altere_Pond_Cliffs.png")
+RTB_PATH = Path("/var/tmp/reverie_tiles/Reverie_Town_Base.png")
+RTC_PATH = Path("/var/tmp/reverie_tiles/Reverie_Town_Cliffs.png")
+RTA_PATH = Path("/var/tmp/reverie_tiles/Reverie_Town_Animation_Tileset.png")
 CC_CLEAN_PATH = Path("/var/tmp/cc_clean_cliffs.png")
 REVERIE_ETANG_PATH = ROOT / "PMDO-Destiny/payload/reverie_etang.rsground.gz"
 REVERIE_SHEETS_DIR = ROOT / "PMDO-Destiny/art/reverie/tilesheets"
@@ -102,15 +102,15 @@ REVERIE_CASCADE_RAMP = np.array([
     [247, 255, 255],  # #F7FFFF bright white spray
 ], dtype=np.uint8)
 
-# Authentic Metano Town Sandy Path Palette (Metano_Town_Base.tile)
-METANO_PATH_PAL = {
+# Authentic Réverie Town Sandy Path Palette (Town_Town_Base.tile)
+TOWN_PATH_PAL = {
     "sand_main":   np.array([248, 216, 152], dtype=np.uint8),  # #F8D898 warm cream sand body
     "sand_warm":   np.array([248, 208, 144], dtype=np.uint8),  # #F8D090 subtle sand pebble
     "sand_rim":    np.array([248, 200, 128], dtype=np.uint8),  # #F8C880 warm edge sand
     "bank_mid":    np.array([240, 192, 120], dtype=np.uint8),  # #F0C078 mid bank shade
     "bank_shade":  np.array([224, 152,  96], dtype=np.uint8),  # #E09860 scalloped terracotta bank
     "grass_edge":  np.array([160, 188,  54], dtype=np.uint8),  # #A0BC36 crisp grass blade edge
-    "grass_dark":  np.array([184, 208,  64], dtype=np.uint8),  # #B8D040 Metano/Reverie grass tuft
+    "grass_dark":  np.array([184, 208,  64], dtype=np.uint8),  # #B8D040 Town/Reverie grass tuft
     "grass_mid":   np.array([200, 216,  80], dtype=np.uint8),  # #C8D850 base grass blend
     "grass_hi":    np.array([216, 224, 104], dtype=np.uint8),  # #D8E068 sunlit grass tooth
 }
@@ -551,7 +551,7 @@ def segment_and_expand_768():
             )
             grass_arr[sh_mask & ~already, :3] = sh_col
 
-    path_arr = apply_metano_path_style(masks, sand, cm_fin)
+    path_arr = apply_town_path_style(masks, sand, cm_fin)
 
     masks["cliffs"] = cm_fin
     masks["grass"] = grass_arr[:, :, 3] > 0
@@ -565,12 +565,12 @@ def segment_and_expand_768():
     return masks, layers
 
 
-def apply_metano_path_style(
+def apply_town_path_style(
     masks: dict[str, np.ndarray],
     sand_mask: np.ndarray,
     cliff_mask: np.ndarray,
 ) -> np.ndarray:
-    """Render all paths, beach clearing, grass-sand AND water-sand/bank transitions in authentic Metano Town style."""
+    """Render all paths, beach clearing, grass-sand AND water-sand/bank transitions in authentic Réverie Town style."""
     yy, xx = np.mgrid[:H, :W]
     water_m = masks["basin"] | masks["chute_L"] | masks["chute_C"] | masks["chute_R"]
     sm = nd.binary_closing(sand_mask, structure=np.ones((5, 5)))
@@ -588,13 +588,13 @@ def apply_metano_path_style(
         sm |= tiny_gw
         grass_walk &= ~tiny_gw
 
-    # Directional Metano embankment: top/left edges cast warm scalloped terracotta-amber shade, bottom/right stay soft sunlit gold
+    # Directional Town embankment: top/left edges cast warm scalloped terracotta-amber shade, bottom/right stay soft sunlit gold
     sd_smooth = nd.gaussian_filter(sm.astype(float), 3.0)
     sy_g, sx_g = np.gradient(sd_smooth)
     g_mag = np.hypot(sx_g, sy_g) + 1e-6
     dir_shade = (sx_g + sy_g) / (1.414 * g_mag)
 
-    # Richer organic Metano grass-tuft scalloping (Metano_Town_Base.tile amplitude ~3.5-4.5px)
+    # Richer organic Town grass-tuft scalloping (Town_Town_Base.tile amplitude ~3.5-4.5px)
     tuft_wave = 1.6 * np.sin(xx * 0.28 + yy * 0.17) + 1.2 * np.cos(yy * 0.31 - xx * 0.19)
     tuft_n = tuft_wave + (_hash_noise(yy, xx, 53) - 0.5) * 2.4 + (_hash_noise(yy // 2, xx // 2, 79) - 0.5) * 2.4
     d_to_grass = nd.distance_transform_edt(~grass_walk)
@@ -607,15 +607,15 @@ def apply_metano_path_style(
 
     path_met = np.zeros((H, W, 4), dtype=np.uint8)
     fill_sand = (sm | (nd.binary_dilation(sm, iterations=4) & cliff_mask)) & ~water_m
-    path_met[fill_sand, :3] = METANO_PATH_PAL["sand_main"]
+    path_met[fill_sand, :3] = TOWN_PATH_PAL["sand_main"]
     path_met[fill_sand, 3] = 255
 
-    # Authentic Metano sand specks + slightly denser warm grains near borders
+    # Authentic Town sand specks + slightly denser warm grains near borders
     n_speck = _hash_noise(yy // 2, xx // 2, 131) * 0.65 + _hash_noise(yy, xx, 173) * 0.35
     warm_dot = fill_sand & (d_to_grass > 4.5) & (n_speck > 0.68) & (((xx + yy * 2) % 3) == 0)
     rim_dot  = fill_sand & (d_to_grass > 5.0) & (n_speck > 0.84) & (((xx * 2 - yy) % 5) == 0)
-    path_met[warm_dot, :3] = METANO_PATH_PAL["sand_warm"]
-    path_met[rim_dot, :3]  = METANO_PATH_PAL["sand_rim"]
+    path_met[warm_dot, :3] = TOWN_PATH_PAL["sand_warm"]
+    path_met[rim_dot, :3]  = TOWN_PATH_PAL["sand_rim"]
 
     shade_bank = dir_shade >= -0.10
     d_pix = _hash_noise(yy, xx, 97)
@@ -623,34 +623,34 @@ def apply_metano_path_style(
     outside_border = grass_border_zone & (sd < -2.4)
     path_met[outside_border] = 0
 
-    # Shaded top/left Metano embankment: deep terracotta -> apricot -> warm gold -> cream sand + scattered border pebbles
+    # Shaded top/left Town embankment: deep terracotta -> apricot -> warm gold -> cream sand + scattered border pebbles
     in_b_shade = grass_border_zone & shade_bank & (sd >= -0.2) & (sd < 1.6)
     in_b_mid   = grass_border_zone & shade_bank & (sd >= 1.6)  & (sd < 3.2)
     in_b_rim   = grass_border_zone & shade_bank & (sd >= 3.2)  & (sd < 4.7)
     in_b_warm  = grass_border_zone & shade_bank & (sd >= 4.7)  & (sd < 6.2) & (d_pix > 0.35)
 
-    # Sunlit bottom/right Metano embankment
+    # Sunlit bottom/right Town embankment
     in_l_mid   = grass_border_zone & ~shade_bank & (sd >= 0.0) & (sd < 1.4)
     in_l_rim   = grass_border_zone & ~shade_bank & (sd >= 1.4) & (sd < 2.8)
     in_l_warm  = grass_border_zone & ~shade_bank & (sd >= 2.8) & (sd < 4.2) & (d_pix > 0.32)
 
-    # Dense organic Metano grass tuft blades overlapping onto sand edge
+    # Dense organic Town grass tuft blades overlapping onto sand edge
     in_tuft_edge = grass_border_zone & (sd >= -1.4) & (sd < 0.2)
     in_tuft_tip  = grass_border_zone & (sd >= -2.4) & (sd < -1.1) & (d_pix > 0.36)
 
-    path_met[in_b_warm, :3]    = METANO_PATH_PAL["sand_warm"];  path_met[in_b_warm, 3]    = 255
-    path_met[in_b_rim, :3]     = METANO_PATH_PAL["sand_rim"];   path_met[in_b_rim, 3]     = 255
-    path_met[in_b_mid, :3]     = METANO_PATH_PAL["bank_mid"];   path_met[in_b_mid, 3]     = 255
-    path_met[in_b_shade, :3]   = np.where(d_pix[in_b_shade, None] > 0.38, METANO_PATH_PAL["bank_shade"], METANO_PATH_PAL["bank_mid"]); path_met[in_b_shade, 3] = 255
+    path_met[in_b_warm, :3]    = TOWN_PATH_PAL["sand_warm"];  path_met[in_b_warm, 3]    = 255
+    path_met[in_b_rim, :3]     = TOWN_PATH_PAL["sand_rim"];   path_met[in_b_rim, 3]     = 255
+    path_met[in_b_mid, :3]     = TOWN_PATH_PAL["bank_mid"];   path_met[in_b_mid, 3]     = 255
+    path_met[in_b_shade, :3]   = np.where(d_pix[in_b_shade, None] > 0.38, TOWN_PATH_PAL["bank_shade"], TOWN_PATH_PAL["bank_mid"]); path_met[in_b_shade, 3] = 255
 
-    path_met[in_l_warm, :3]    = METANO_PATH_PAL["sand_warm"];  path_met[in_l_warm, 3]    = 255
-    path_met[in_l_rim, :3]     = METANO_PATH_PAL["sand_rim"];   path_met[in_l_rim, 3]     = 255
-    path_met[in_l_mid, :3]     = np.where(d_pix[in_l_mid, None] > 0.50, METANO_PATH_PAL["bank_mid"], METANO_PATH_PAL["sand_rim"]); path_met[in_l_mid, 3] = 255
+    path_met[in_l_warm, :3]    = TOWN_PATH_PAL["sand_warm"];  path_met[in_l_warm, 3]    = 255
+    path_met[in_l_rim, :3]     = TOWN_PATH_PAL["sand_rim"];   path_met[in_l_rim, 3]     = 255
+    path_met[in_l_mid, :3]     = np.where(d_pix[in_l_mid, None] > 0.50, TOWN_PATH_PAL["bank_mid"], TOWN_PATH_PAL["sand_rim"]); path_met[in_l_mid, 3] = 255
 
-    path_met[in_tuft_edge, :3] = np.where(shade_bank[in_tuft_edge, None], METANO_PATH_PAL["grass_edge"], METANO_PATH_PAL["grass_dark"]); path_met[in_tuft_edge, 3] = 255
-    path_met[in_tuft_tip, :3]  = METANO_PATH_PAL["grass_dark"]; path_met[in_tuft_tip, 3]  = 255
+    path_met[in_tuft_edge, :3] = np.where(shade_bank[in_tuft_edge, None], TOWN_PATH_PAL["grass_edge"], TOWN_PATH_PAL["grass_dark"]); path_met[in_tuft_edge, 3] = 255
+    path_met[in_tuft_tip, :3]  = TOWN_PATH_PAL["grass_dark"]; path_met[in_tuft_tip, 3]  = 255
 
-    # Metano Town Water <-> Sandy Path Shore Transition (image-26.png!)
+    # Réverie Town Water <-> Sandy Path Shore Transition (image-26.png!)
     # Where water borders the sandy beach & south stepping-stone cove:
     # - North/lateral slopes overlooking water get a textured earthen-sand bank (#985828 / #B06858 / #C89850 / #E09860)
     # - South shores approaching the water from below get a scalloped wet-sand shoreline (#D88850 / #F0C078 / #F8C880)
@@ -661,23 +661,23 @@ def apply_metano_path_style(
     bank_noise = (_hash_noise(yy, xx, 199) - 0.5) * 1.4 + 0.6 * np.sin(xx * 0.45 + yy * 0.35)
     dw = d_to_water + bank_noise
 
-    # North/oblique bank walls (lateral walls of the stepping-stone channel & upper sand coves): textured Metano earth-sand bank
+    # North/oblique bank walls (lateral walls of the stepping-stone channel & upper sand coves): textured Town earth-sand bank
     top_bank_mask = w_shore_sand & ((wy_g > 0.15) | ((np.abs(wx_g) > 0.45) & (wy_g > -0.25)))
-    path_met[top_bank_mask & (dw <= 1.8), :3] = np.array([152, 88, 40], dtype=np.uint8)     # #985828 deep Metano bank earth
+    path_met[top_bank_mask & (dw <= 1.8), :3] = np.array([152, 88, 40], dtype=np.uint8)     # #985828 deep Town bank earth
     path_met[top_bank_mask & (dw > 1.8) & (dw <= 3.1), :3] = np.where(
         d_pix[top_bank_mask & (dw > 1.8) & (dw <= 3.1), None] > 0.45,
-        np.array([176, 104, 88], dtype=np.uint8),   # #B06858 Metano bank terracotta
-        np.array([200, 152, 80], dtype=np.uint8),   # #C89850 Metano warm earth
+        np.array([176, 104, 88], dtype=np.uint8),   # #B06858 Town bank terracotta
+        np.array([200, 152, 80], dtype=np.uint8),   # #C89850 Town warm earth
     )
-    path_met[top_bank_mask & (dw > 3.1) & (dw <= 4.3), :3] = METANO_PATH_PAL["bank_shade"]  # #E09860
-    path_met[top_bank_mask & (dw > 4.3) & (dw <= 5.1), :3] = METANO_PATH_PAL["bank_mid"]    # #F0C078
+    path_met[top_bank_mask & (dw > 3.1) & (dw <= 4.3), :3] = TOWN_PATH_PAL["bank_shade"]  # #E09860
+    path_met[top_bank_mask & (dw > 4.3) & (dw <= 5.1), :3] = TOWN_PATH_PAL["bank_mid"]    # #F0C078
 
-    # South beach shoreline meeting water from below (image-26.png): soft Metano wet-sand lip (#E0A868 -> #F0C078 -> #F8C880)
+    # South beach shoreline meeting water from below (image-26.png): soft Town wet-sand lip (#E0A868 -> #F0C078 -> #F8C880)
     south_bank_mask = w_shore_sand & ~top_bank_mask
     wet_sand_lip = np.array([224, 168, 104], dtype=np.uint8)  # #E0A868 warm wet sand (no harsh dark line on sunlit beach)
     path_met[south_bank_mask & (dw <= 1.4), :3] = wet_sand_lip
-    path_met[south_bank_mask & (dw > 1.4) & (dw <= 2.7), :3] = METANO_PATH_PAL["bank_mid"]   # #F0C078
-    path_met[south_bank_mask & (dw > 2.7) & (dw <= 3.8) & (d_pix > 0.35), :3] = METANO_PATH_PAL["sand_rim"]
+    path_met[south_bank_mask & (dw > 1.4) & (dw <= 2.7), :3] = TOWN_PATH_PAL["bank_mid"]   # #F0C078
+    path_met[south_bank_mask & (dw > 2.7) & (dw <= 3.8) & (d_pix > 0.35), :3] = TOWN_PATH_PAL["sand_rim"]
     return path_met
 
 
@@ -745,7 +745,7 @@ def build_reverie_pond_and_sparkles(masks: dict[str, np.ndarray], dry_mask: np.n
 
         a[d_shore <= (4.90 + 0.85 * scallop)] = (*REVERIE_WATER_PAL["swell"], 255)
         a[d_shore <= (3.20 + 0.65 * scallop)] = (*REVERIE_WATER_PAL["mid"], 255)
-        # Metano/Reverie animated shore wave glints & crest lines all around grass & sandy-path shorelines (image-26.png)
+        # Town/Reverie animated shore wave glints & crest lines all around grass & sandy-path shorelines (image-26.png)
         crest_arc = (
             (d_shore >= 2.0)
             & (d_shore <= 3.6)
@@ -1197,8 +1197,8 @@ def build_pmdo_pack(
         shutil.rmtree(STAGE)
     STAGE.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(ROOT / "whiscash_pond_metano_projet_pmdo_0812.zip") as z:
-        tpl = json.loads(z.read("whiscash_pond_metano/Data/Ground/whiscash_pond_metano.rsground").decode())
+    with zipfile.ZipFile(ROOT / "whiscash_pond_town_projet_pmdo_0812.zip") as z:
+        tpl = json.loads(z.read("whiscash_pond_town/Data/Ground/whiscash_pond_town.rsground").decode())
 
     o = tpl["Object"]
     layers_json, banks = [], []
@@ -1250,7 +1250,7 @@ def build_pmdo_pack(
         Comment=(
             f"PMDO 0.8.12. Etang du Doyen agrandi ({W}x{H}, {GW}x{GH} tuiles 8x8, 1x1 zero mixel) : "
             "herbe et falaises Reverie Town, raccords cliff-grass inspires de Canyon Camp, "
-            "chemin sableux style Metano Town (sans empreinte), eau et 3 cascades couleur Reverie Town (animations conservees), "
+            "chemin sableux style Réverie Town (sans empreinte), eau et 3 cascades couleur Reverie Town (animations conservees), "
             "plateforme complete + 4 river stones animees (8x5 ticks) + ecume canonique 3 poses."
         ),
     )
@@ -1326,14 +1326,14 @@ def build_pmdo_pack(
 """
     )
 
-    with zipfile.ZipFile(ROOT / "whiscash_pond_metano_projet_pmdo_0812.zip") as z:
-        installer_txt = z.read("whiscash_pond_metano/INSTALLER.py").decode()
+    with zipfile.ZipFile(ROOT / "whiscash_pond_town_projet_pmdo_0812.zip") as z:
+        installer_txt = z.read("whiscash_pond_town/INSTALLER.py").decode()
     (STAGE / "INSTALLER.py").write_text(installer_txt)
     (STAGE / "README_PACK.md").write_text(
         f"# Whiscash Pond — Grand Doyen ({W}x{H}, PMDO 0.8.12)\n\n"
         f"- Format `TexSize = 1` (`8x8` px), `{GW} x {GH}` tuiles, zero mixel.\n"
         "- Herbe et falaises Reverie Town + raccords cliff-grass en altitude style Canyon Camp.\n"
-        "- Chemin sableux style Metano Town (sans empreinte ni gravillons).\n"
+        "- Chemin sableux style Réverie Town (sans empreinte ni gravillons).\n"
         "- Etang et 3 cascades couleur Reverie Town (4x10 ticks + 6 scintillements 18x18, cascades 8x5 ticks + ecume 3 poses).\n"
         "- Plateforme complete + 4 river stones Reverie Town animees (8x5 ticks) + preparation nage Grand Doyen.\n"
     )
@@ -1773,7 +1773,7 @@ def main():
                 "master_ticks": 120,
                 "durations_ms": FRAME_DURATIONS_MS,
                 "water_palette_source": "Reverie Town native pond water (#80D8E0/#68C8E0/#58B0C8/#5080B8/#9CEAF6) & Reverie cascade ramp (#5787BF..#F7FFFF)",
-                "path_style_source": "Metano_Town_Base sandy path (no paw print)",
+                "path_style_source": "Town_Town_Base sandy path (no paw print)",
                 "grass_cliff_raccord_source": "Reverie_Town_Base + Reverie_Town_Cliffs + CanyonCamp elevated cliff-grass raccords",
                 "cascades_pmu": [
                     {"name": s["name"], "cx": s["cx"], "y_top": s["y_top"], "y_foot": s["y_foot"]}
@@ -1924,8 +1924,8 @@ def main():
 </head>
 <body>
 <div class="wrap">
-  <h1>Étang du Doyen — Rêverie Town × Canyon Camp × Metano ({W}×{H}, 1×1 zéro mixel)</h1>
-  <div class="sub">Zone agrandie ({GW}×{GH} tuiles 8×8) · Raccords cliff-grass en altitude style Canyon Camp · Chemin sableux Metano Town (sans patte) · Eau &amp; 3 cascades couleur Rêverie Town (animations conservées) · Plateforme &amp; 4 river stones animées (8×5 ticks) + écume canonique 3 poses</div>
+  <h1>Étang du Doyen — Rêverie Town × Canyon Camp × Town ({W}×{H}, 1×1 zéro mixel)</h1>
+  <div class="sub">Zone agrandie ({GW}×{GH} tuiles 8×8) · Raccords cliff-grass en altitude style Canyon Camp · Chemin sableux Réverie Town (sans patte) · Eau &amp; 3 cascades couleur Rêverie Town (animations conservées) · Plateforme &amp; 4 river stones animées (8×5 ticks) + écume canonique 3 poses</div>
 
   <div class="bar">
     <label>Vue :

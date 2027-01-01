@@ -12,7 +12,7 @@ Le *PMD Cutscene Guide* a servi pour organiser les pauses de lecture, le cadrage
 
 ## Sources et vérifications
 
-Le script Python utilise Pillow et NumPy et réemploie `art/dojo_dedales_trappes` ; aucune source de personnage ou de carte n’est régénérée. Depuis le dépôt :
+Le script Python utilise Pillow et NumPy et réemploie `art/dojo_dedales_trappes` ; aucune source de personnage ou de carte n’est réproduite. Depuis le dépôt :
 
 ```sh
 python tools/cinematiques_kingambit/generer.py --base . --out .
@@ -32,7 +32,7 @@ Référence explicite : [PMD Cutscene Guide](https://docs.google.com/document/d/
 - Les 18 accueils et répliques sont réécrits : français simple, accueil bon enfant, caractère du maître et défi final. Pas de conseils tactiques ambigus, de menace sinistre ou de proposition d’attendre.
 - Le partenaire réagit le premier avec `exclaim`, puis le héros avec `notice` six ticks après. Aucun acteur ne change de case. Ce décalage et les réactions d’intensité différente suivent les sections « Syncing and Desyncing Characters » et « Varying Multi Emotes » du guide.
 - Le portrait du maître utilise le pendant droit `(256,132)`, tourné vers le centre. L’accueil est prononcé à l’écran après l’entrée, et non par une voix anonyme avant la révélation. Les boîtes sont suivies de 20 ticks de respiration, conformément au repère PMDO du guide.
-- Après la réplique : woosh existant, puis `Boss Battle!.ogg`, piste **déjà présente** dans Destiny. Les métadonnées Vorbis donnent « Boss Battle! », album « Pokémon Mystery Dungeon: Explorers of Sky ». Aucun audio importé, généré ou crédit modifié.
+- Après la réplique : woosh existant, puis `Boss Battle!.ogg`, piste **déjà présente** dans Destiny. Les métadonnées Vorbis donnent « Boss Battle! », album « Pokémon Mystery Dungeon: Explorers of Sky ». Aucun audio importé, produit ou crédit modifié.
 - La musique de la carte est actualisée pour les sauvegardes/reprises ; aucun retour à `Marowak Dojo.ogg` entre le raccord et le duel. Les étages ordinaires restent inchangés.
 - `BeginBattleEvent` reste à `-5`, après l’introduction à `-9` : ni menu supplémentaire, ni boucle d’attente, ni deuxième déclenchement du combat.
 
@@ -40,9 +40,9 @@ Validation : `python tools/tests/test_dojo_kingambit_cinematiques.py` contrôle 
 
 ## Révision suivante — apparition sans coupure noire
 
-Le fondu noir supplémentaire et l’attente dans le noir ont été supprimés du script des finales (le chargement/fondu natif du moteur et le raccord blanc de précombat restent distincts). L’ancienne nappe atteignait presque l’opacité totale : retirer seulement `FadeOut` n’aurait donc pas suffi. Les **18 banques BG de signaux** sont régénérées avec une teinte de fond limitée à **36/255**, une première et une dernière pose transparentes, et des motifs lumineux locaux. Les 36 banques de trappe ne sont pas retouchées.
+Le fondu noir supplémentaire et l’attente dans le noir ont été supprimés du script des finales (le chargement/fondu natif du moteur et le raccord blanc de précombat restent distincts). L’ancienne nappe atteignait presque l’opacité totale : retirer seulement `FadeOut` n’aurait donc pas suffi. Les **18 banques BG de signaux** sont réproduites avec une teinte de fond limitée à **36/255**, une première et une dernière pose transparentes, et des motifs lumineux locaux. Les 36 banques de trappe ne sont pas retouchées.
 
-Le champ `noir` des plans devient `accueil` dans le JSON canonique, le générateur, le vérificateur et le Lua généré. Les panoramiques latéraux successifs sont remplacés par un cadrage stable pendant les entrées, pour laisser lire les gestes des trois acteurs. Les mouvements propres à chaque type (saut, marche, émergence, vol, téléportation, etc.) restent ceux des troupes existantes, maintenant visibles sans extinction préalable.
+Le champ `noir` des plans devient `accueil` dans le JSON canonique, le générateur, le vérificateur et le Lua produit. Les panoramiques latéraux successifs sont remplacés par un cadrage stable pendant les entrées, pour laisser lire les gestes des trois acteurs. Les mouvements propres à chaque type (saut, marche, émergence, vol, téléportation, etc.) restent ceux des troupes existantes, maintenant visibles sans extinction préalable.
 
 Le test Python vérifie aussi les SHA-256 des 18 banques modifiées, leur transparence initiale/finale, l’opacité de fond et la faible surface occupée par les motifs. Le test Lua interdit les appels de fondu écran et exige l’ordre **signaux → entrée → accueil visible → défi → raccord → musique de boss**. Ces contrôles techniques ne remplacent pas le visionnage dans PMDO.
 
@@ -50,4 +50,4 @@ Le test Python vérifie aussi les SHA-256 des 18 banques modifiées, leur transp
 
 Les 18 maîtres des finales portent explicitement une balise `[color=#RRGGBB]Nom[color]`, assortie à la teinte du dédale dans `Plans.json`. La couleur se ferme avant le texte : elle ne déborde ni sur les répliques ni sur le prochain interlocuteur. Le portrait conserve espèce, forme, skin et genre d’origine. Les autres interlocuteurs du dojo (Kaito, Ossatueur, sensei et élève) utilisent `UI:SetSpeaker(acteur)` : les surcharges Ground/Dungeon de PMDO passent par `GetDisplayName()`, qui colore déjà les noms. Le code natif distingue également chef et coéquipier ; aucun surnom ni crédit n’est modifié.
 
-Les tests vérifient le format des 18 couleurs, leur présence dans les données générées, le nom coloré effectivement fourni à l’UI sur les 18 scènes et le nettoyage du locuteur avant le combat.
+Les tests vérifient le format des 18 couleurs, leur présence dans les données produites, le nom coloré effectivement fourni à l’UI sur les 18 scènes et le nettoyage du locuteur avant le combat.

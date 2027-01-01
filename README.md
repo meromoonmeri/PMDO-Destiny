@@ -20,7 +20,7 @@ Ce dépôt est volontairement **sans Git LFS, sans sous-module et sans lien symb
 > clone (fait automatiquement par `tools/validate.py` et `tools/build_windows.py`). Le même script
 > régénère `game/Content/Tile/index.idx` : cet index dépasse lui aussi 100 Mio, mais il est entièrement
 > dérivé des en-têtes des planches `.tile` versionnées et reste donc ignoré par Git.
-> Phase 2 (planches des cartes falaises restaurées à l'identique) et phase 3 (les 33 cartes « générées »
+> Phase 2 (planches des cartes falaises restaurées à l'identique) et phase 3 (les 33 cartes « produites »
 > de l'atelier `projet-creation-pmdo` reconstruites par leurs `build.py` et intégrées : 28 identiques à
 > l'inventaire, 5 reconstructions déclarées) : §11 et §12 du même rapport ; `tools/build_tile_index.py`
 > regénère l'index après tout ajout ou toute modification de planche.
@@ -116,7 +116,7 @@ Le 26 octobre 2026, les créations de l'atelier
 ont été importées (228 cartes au sol + 1 carte de donjon, 1 023 banques de
 tuiles, 102 fonds/objets), après audit de provenance et déduplication par
 lieu (dernière version de chaque lieu). Elles sont rangées dans trois zones
-dédiées — `cotes_metano`, `ateliers_donjons`, `reverie` — en plus de
+dédiées — `cotes_town`, `ateliers_donjons`, `reverie` — en plus de
 `destiny_hub`, avec des scripts squelettes ; les raccordements, collisions et
 cinématiques viendront ensuite. Rapport complet :
 [`docs/IMPORT_GUILDE_TREEHOUSE.md`](docs/IMPORT_GUILDE_TREEHOUSE.md) ;

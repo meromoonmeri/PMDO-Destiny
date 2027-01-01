@@ -5,7 +5,7 @@
 ## Changements
 
 - **Réseau réduit au chemin sud→nord** : le défilé v19 validé (sol, obstacles,
-  grille régénérée et son ombre) avec Mascaïman, Crocorible et Escroco comme
+  grille réproduite et son ombre) avec Mascaïman, Crocorible et Escroco comme
   gardes devant la grille ; les lacets sont retirés du jeu (cartes, zone et
   contrôles associés nettoyés : `reverie.json`, `index.idx`, `check_088.py`,
   tests `allees`/`rive` alignés).

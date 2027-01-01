@@ -40,7 +40,7 @@ squelettes, sans transitions ni raccordements.
 | Banques de tuiles (`game/Content/Tile/*.tile`) | **1 023** (719 Mio) + `index.idx` fusionné |
 | Fonds/objets `.dir` (`game/Content/BG|Object/`) | 102 (23,7 Mio) |
 | Scripts squelettes `destiny/ground/<carte>/init.lua` | 228 |
-| Nouvelles zones | 3 (`cotes_metano` 84, `ateliers_donjons` 133, `reverie` 11) |
+| Nouvelles zones | 3 (`cotes_town` 84, `ateliers_donjons` 133, `reverie` 11) |
 | Conflits de noms de feuilles | **0** |
 | Dépendances introuvables | 5 (voir §6) |
 | Volume cartes importées | 2 507 Mio de JSON (fortement compressibles par Git) |
@@ -82,7 +82,7 @@ La zone `destiny_hub` et son index 0 sont intacts (point de départ inchangé).
 
 | Zone | GroundMaps | Contenu |
 |---|---:|---|
-| `cotes_metano` — « Côtes de Métano » | 84 | Lots `cote10_*` (24, dont les deux côtes V2 refondues), `cote20_*` (20), `v40812_*` (20), `v50812_*` (20, dont 3 entrées avec marqueur `donjon_seuil`) |
+| `cotes_town` — « Côtes de Métano » | 84 | Lots `cote10_*` (24, dont les deux côtes V2 refondues), `cote20_*` (20), `v40812_*` (20), `v50812_*` (20, dont 3 entrées avec marqueur `donjon_seuil`) |
 | `ateliers_donjons` — « Seuils, arènes et fonds de donjons » | 133 | Entrées sud→nord série E, fins série F, duos `dn1_*` (44), zones amies `vp1_fa1_*`, grotte brumeuse, arènes (Groudon, Terapagos, glace boréale, Thunder Meadow…), lots SN v3/v4, plages, Canonia, Zone Zéro, série 2 |
 | `reverie` — « Reverie Town, la guilde et la clairière » | 11 | `rvt2_*` (4), `guild_path`, `clairiere`, `pmd_petal_clearing`, zone de réveil `zrv2_*` (4) |
 
@@ -104,7 +104,7 @@ donjon qui l'utilise** : fichier inerte tant qu'aucune zone ne le référence.
 - Crédits du projet : voir [`CREDITS.md`](../CREDITS.md). Les détails techniques des ressources restent dans les notices et fichiers de licence.
 
 **Point d'attention tuiles** : la matière « Métano » provient des planches
-`Metano_Town_*` / `Vast_Steppe_*` transitant par un dépôt de référence dont la licence publique n’a pas été trouvée dans le cadre de cet audit historique.
+`Town_Town_*` / `Vast_Steppe_*` transitant par un dépôt de référence dont la licence publique n’a pas été trouvée dans le cadre de cet audit historique.
 
 ## 6. Dépendances non résolues (5)
 
@@ -132,7 +132,7 @@ espèce inconnue de la base, aucun callback script dans les cartes au sol.
   pour confirmation (et ré-enregistrée si le moteur le propose).
 - **Collisions libres** sur la plupart des bases côtières (`Tags = 0` dans
   l'atelier) : à dessiner avant tout usage jouable. Les entrées `v50812_*` ont
-  des collisions de base générées, à vérifier en mouvement.
+  des collisions de base produites, à vérifier en mouvement.
 - **`Released = false`** sur beaucoup de cartes d'atelier : ce sont des bases
   d'édition, pas des niveaux finalisés.
 - **Plages `v50812_beach_*`** : le champ `Name` y est une chaîne simple (et non
@@ -165,6 +165,6 @@ espèce inconnue de la base, aucun callback script dans les cartes au sol.
 
 Import effectué sur la branche `arena/c40fd96f-pmdo-destiny`, par domaines :
 banques de tuiles/fonds → cartes → zones/scripts → documentation/validation.
-Provenance machine (occurrences, sha256, choix de sources) : générée pendant
+Provenance machine (occurrences, sha256, choix de sources) : produite pendant
 l'atelier d'import (non versionnée : `import_work/`, régénérable par les
 scripts `audit_pipeline.py`, `select.py`, `extract.py`, `assemble.py`).

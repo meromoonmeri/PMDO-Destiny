@@ -1,0 +1,32 @@
+{
+  "version": "v1 ouverture de boîte théâtrale — Corboss",
+  "demande": "extinction progressive des lumières, projecteurs Encore qui balayent en diagonale et se croisent, Corboss dos tourné qui prépare (mystère), retournement lent face joueur avec faisceaux convergents, flash blanc final",
+  "frames": 24,
+  "duree_ms": 2710,
+  "sequence": [
+    "Corboss de face, marché noir éclairé",
+    "le joueur confirme l'ouverture…",
+    "extinction des lumières (1/5)",
+    "extinction des lumières (2/5)",
+    "extinction des lumières (3/5)",
+    "extinction des lumières (4/5)",
+    "extinction des lumières (5/5)",
+    "1er projecteur ! Corboss se retourne…",
+    "2e projecteur !",
+    "3e projecteur ! dos au joueur",
+    "il prépare quelque chose, dos tourné…",
+    "il prépare quelque chose, dos tourné…",
+    "il prépare quelque chose, dos tourné…",
+    "il prépare quelque chose, dos tourné…",
+    "il prépare quelque chose, dos tourné…",
+    "il prépare quelque chose, dos tourné…",
+    "il se retourne lentement…",
+    "il se retourne lentement…",
+    "il se retourne lentement…",
+    "RÉVÉLATION ! face au joueur, faisceaux sur lui",
+    "FLASH !",
+    "le flash s'estompe…",
+    "retour à la lumière",
+    "Corboss de face, prêt à révéler la boîte"
+  ]
+}

@@ -9,10 +9,10 @@
 - Sept leçons intégrales réparties sur quatre étages ; transitions de scénario et gestion des échecs conservées.
 
 ## Provenance et restauration
-Le ruban est adapté des références EoS/Chunsoft, pas revendiqué comme création exclusive Destiny. Les sons sont des synthèses originales ; le fond V5 est procédural. La source d’étoile antérieure générée est conservée avec sa provenance pour traçabilité et n’est pas le ruban actif. Les fichiers V3 sont préservés.
+Le ruban est adapté des références EoS/Chunsoft, pas revendiqué comme création exclusive Destiny. Les sons sont des synthèses originales ; le fond V5 est procédural. La source d’étoile antérieure produite est conservée avec sa provenance pour traçabilité et n’est pas le ruban actif. Les fichiers V3 sont préservés.
 La forêt dérive du DTEF MystifyingForest de PMDCollab/RawAsset, référence épinglée dans art/source/bois_perdus_fleurs_nocturnes. Les crédits existants ne sont pas modifiés.
 Les anciens contrats de biome sont conservés dans tools/tests/historical/bois_perdus_ancien, remplacés par des contrôles exacts de pixels, d’animation et du parcours 4+4.
-L’index Tile est régénéré par l’outil existant depuis toutes les banques ; aucun index local incomplet n’est publié.
+L’index Tile est réproduit par l’outil existant depuis toutes les banques ; aucun index local incomplet n’est publié.
 Cette modification s’applique par commit descendant de la référence fbafed44ebd15afdb82a1278ae05f0b05073ad02, sans réécriture d’historique ni suppression des autres ressources.
 
 ## Vérifications locales de ce candidat

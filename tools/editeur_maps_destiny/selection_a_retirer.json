@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-01",
+ "maps": [
+  "clairiere",
+  "reverie_marche_noir",
+  "rive_est_reverie_aube",
+  "rive_est_reverie_crepuscule",
+  "rive_est_reverie_jour",
+  "rive_est_reverie_nuit",
+  "rvt2_ne_jour",
+  "rvt2_no_jour",
+  "rvt2_no_nuit"
+ ]
+}

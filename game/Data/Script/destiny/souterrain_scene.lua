@@ -15,6 +15,58 @@ function S.make(k,defs)
  local cinematic_marche
  local grille_appliquer,grille_est_ouverte,cinematic_defile,carte
  local tick,busy,leaving=0,false,false
+ local visiteurs_nuit={}
+ local function tourner_vers_hero(cible)
+  local hero=CH('PLAYER'); if not cible or not hero then return end
+  pcall(function() GROUND:CharTurnToCharAnimated(cible,hero,8) end)
+ end
+ local function spectateur_reagit(dlg,jour)
+  if (SV.Destiny.SpectateurJour or -1)==jour then return end
+  local tp=CH('Teammate1'); if not tp then return end
+  local pool=dlg.SPECTATEUR or {}
+  if #pool==0 then return end
+  SV.Destiny.SpectateurJour=jour
+  local txt=pool[(jour%#pool)+1]
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(tp,h,6) end end)
+  local ok=pcall(function() UI:SetSpeaker(tp); UI:WaitShowDialogue(txt); UI:ResetSpeaker() end)
+  if not ok then print('[Destiny] spectateur: reaction') end
+ end
+ local function jouer_dialogue(a, ent, espece, repli)
+  -- Interruption : si ce PNJ discute avec un partenaire proche, il se
+  -- retourne vers le joueur (et son partenaire) avant la conversation.
+  pcall(function()
+   local dlg=require 'destiny.dialogues_pnj_data'
+   local hero=CH('PLAYER')
+   if hero and dlg.SCENES and hero.Position then
+    for _,sc in ipairs(dlg.SCENES) do
+     local autre=nil
+     if sc.a==ent then autre=sc.b elseif sc.b==ent then autre=sc.a end
+     if autre then
+      local oc=CH(autre)
+      if oc and oc.Position then
+       local dx=oc.Position.X-hero.Position.X; local dy=oc.Position.Y-hero.Position.Y
+       if dx*dx+dy*dy<=120*120 then tourner_vers_hero(oc) end
+      end
+     end
+    end
+   end
+  end)
+ tourner_vers_hero(a)
+ pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,a,8) end end)
+  local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
+  if ok and res and res.lignes then
+   if res.emote then pcall(function() GROUND:CharSetEmote(a, res.emote, 1); GAME:WaitFrames(10) end) end
+   UI:SetSpeaker(a)
+   for _, ln in ipairs(res.lignes) do UI:WaitShowDialogue(ln) end
+   UI:ResetSpeaker()
+   return true
+  end
+  if repli and repli ~= '' then
+   UI:SetSpeaker(a); UI:WaitShowDialogue(repli); UI:ResetSpeaker()
+   return true
+  end
+  return false
+ end
  local function stop(a,s)
   if s and s.walk then TASK:StopEntityTask(a);s.walk=false;GROUND:CharEndAnim(a) end
  end
@@ -28,6 +80,129 @@ function S.make(k,defs)
   -- Une cinématique précédente peut avoir laissé le héros sans collision.
   -- Restaurer l'état normal à chaque entrée dans ces cartes.
   if hero then hero.CollisionDisabled=false end
+  -- PNJ Marché noir : animation / emote choisies dans l'éditeur (recuit auto).
+  if k==2 then pcall(function()
+   local data=require 'destiny.marche_pnj_data'
+   for _,p in ipairs(data) do local a=CH(p.ent)
+    if a then
+     if p.anim and p.anim~='' then pcall(function() GROUND:CharSetAnim(a,p.anim,true) end) end
+     if p.emote and p.emote~='' then pcall(function() GROUND:CharSetEmote(a,p.emote,1) end) end
+    end
+   end
+  end) end
+  -- PNJ sans nom d'entite (ent = slug d'espece, crees par le recuit) :
+  -- hook d'action generique sur le catalogue de dialogues, pour ceux
+  -- sans defs (les defs gardent leur hook dedie). Visiteurs de la nuit :
+  -- les especes de la rotation du soir (dialogues_pnj_data.NUITS) sont
+  -- spawnees a l'entree sud du marche, meme patron pcall que
+  -- CrocoribleGuide ; elles parlent avec leurs variantes de nuit.
+  if k==2 then pcall(function()
+   local dlg=require 'destiny.dialogues_pnj_data'
+   local data=require 'destiny.marche_pnj_data'
+   for _,p in ipairs(data) do
+    if m[p.ent..'_Action']==nil and (dlg.ENTITES[p.ent]~=nil or dlg.ESPECES[p.ent]~=nil) then
+     local ent_nom=p.ent
+     m[ent_nom..'_Action']=function(a,hero)
+      if busy or leaving then return end
+      busy=true
+      local s=actors[ent_nom];stop(a,s)
+      jouer_dialogue(a,ent_nom,ent_nom,nil)
+      if s then s.next=tick+105 end
+      busy=false
+     end
+    end
+   end
+   local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
+   local liste=(plan and plan.visiteurs) or dlg.NUITS[dlg.NuitActuelle()] or {}
+   if plan then for _,ent_abs in ipairs(plan.absents or {}) do pcall(function() GROUND:RemoveCharacter(ent_abs) end) end end
+   SV.Destiny.Promeneur=(plan and plan.promeneur) or nil; SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=0
+   -- Echanges de la nuit : placement direct a l'ouverture (aucun
+   -- deplacement a travers la salle, aucun passage dans les murs).
+   if plan and plan.deplacements and #plan.deplacements>=2 then
+    local function ent_espece(e)
+     return (dlg.ENTITES[e] and dlg.ENTITES[e].espece) or (dlg.ENT_PAR_ESPECE and dlg.ENT_PAR_ESPECE[e]) or e
+    end
+    local function replacer(e, espece, x, y, dir)
+     pcall(function() GROUND:RemoveCharacter(e) end)
+     local ok2,act2=pcall(function()
+      local d=RogueEssence.Dungeon.CharData()
+      d.BaseForm=RogueEssence.Dungeon.MonsterID(espece,0,'normal',Gender.Male)
+      d.Nickname=(dlg.ENTITES[e] or dlg.ESPECES[espece] or {}).nom or e
+      d.Level=5
+      local act=GROUND:CreateCharacterFromCharData(e,RogueEssence.Dungeon.Character(d),x,y,dir or Direction.Down)
+      AI:DisableCharacterAI(act)
+      pcall(function() GROUND:CharSetAnim(act,'Idle',true) end)
+      return act
+     end)
+     if ok2 and act2 then return act2 end
+     return nil
+    end
+    for i=1,#plan.deplacements-1,2 do
+     local da,db=plan.deplacements[i],plan.deplacements[i+1]
+     local ca,cb=CH(da.ent),CH(db.ent)
+     if ca and cb then
+      local dir_a,dir_b=ca.Direction,cb.Direction
+      local oxa,oya=ca.Position.X,ca.Position.Y
+      local oxb,oyb=cb.Position.X,cb.Position.Y
+      local ea,eb=ent_espece(da.ent),ent_espece(db.ent)
+      if not replacer(da.ent,ea,da.x,da.y,dir_b) then replacer(da.ent,ea,oxa,oya,dir_a) end
+      if not replacer(db.ent,eb,db.x,db.y,dir_a) then replacer(db.ent,eb,oxb,oyb,dir_b) end
+     end
+    end
+   end
+   for i,v in ipairs(liste) do
+    local point=(v.x and {v.x,v.y}) or dlg.POINTS_VISITEURS[i]
+    if point then
+     local nom='VisiteurNuit'..tostring(i)
+     local ok,a=pcall(function()
+      local d=RogueEssence.Dungeon.CharData()
+      d.BaseForm=RogueEssence.Dungeon.MonsterID(v.espece,0,'normal',Gender.Male)
+      d.Nickname=v.nom
+      d.Level=5
+      local act=GROUND:CreateCharacterFromCharData(nom,RogueEssence.Dungeon.Character(d),point[1],point[2],Direction.Down)
+      AI:DisableCharacterAI(act)
+      pcall(function() GROUND:CharSetAnim(act,'Idle',true) end)
+      return act
+     end)
+     if ok and a then
+      visiteurs_nuit[#visiteurs_nuit+1]=nom
+      local espece_v=v.espece; local nom_v=nom
+      m[nom_v..'_Action']=function(acteur,hero)
+       if busy or leaving then return end
+       busy=true
+       jouer_dialogue(acteur,nom_v,espece_v,nil)
+       busy=false
+      end
+     end
+    end
+   end
+  end) end
+  -- Tableaux du Marche Noir : les deux meubles tableau_quetes poses dans
+  -- la disposition editeur (emeraude au sud-est, lierre au sud-ouest des
+  -- stands) recoivent un objet d'interaction Action invisible a leur pied.
+  -- Les deux ouvrent le meme tableau capture/vol paye en Black Tickets.
+  if k==2 then
+   local creations={
+    {'TableauMarcheNoir',RogueElements.Rect(544,184+40,64,13)},
+    {'TableauMarcheNoirB',RogueElements.Rect(112,213+41,58,13)},
+   }
+   for _,c in ipairs(creations) do
+    if not map:FindObject(c[1]) then
+     local o=RogueEssence.Ground.GroundObject()
+     o.EntName=c[1];o.Collider=c[2];o.Passable=false
+     o:SetTriggerType(RogueEssence.Ground.GroundEntity.EEntityTriggerTypes.Action)
+     o:OnMapInit();map:AddObject(o)
+    end
+   end
+  end
+  -- Tableau officiel de Reverie Town (v1 : a la porte du defile, pres
+  -- des gardes) : missions officielles (points + rang d'explorateur).
+  if k==1 and not map:FindObject('TableauReverie') then
+   local o=RogueEssence.Ground.GroundObject()
+   o.EntName='TableauReverie';o.Collider=RogueElements.Rect(240,92,64,13);o.Passable=false
+   o:SetTriggerType(RogueEssence.Ground.GroundEntity.EEntityTriggerTypes.Action)
+   o:OnMapInit();map:AddObject(o)
+  end
   if hero and GAME:GetPlayerPartyCount()>1 then
    local team=require 'destiny.equipe_scene'
    local x,y=hero.Position.X,hero.Position.Y
@@ -46,18 +221,41 @@ function S.make(k,defs)
  function m.Enter(map)
   if k==2 and cinematic_marche(map) then return end
   GAME:FadeIn(20)
+  if k==2 then pcall(function()
+   local dlg=require 'destiny.dialogues_pnj_data'
+   local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
+   -- Les échanges de la nuit sont déjà en place (Init) : aucun déplacement.
+   if plan and plan.promeneur then SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=tick end
+  end) end
  end
  function m.GameLoad(map) m.Init(map);m.Enter(map) end
  function m.GameSave(map) end
  function m.Exit(map)
   leaving=true
   for name,s in pairs(actors) do stop(CH(name),s) end
+  for _, nom in ipairs(visiteurs_nuit) do pcall(function() GROUND:RemoveCharacter(nom) end) end
+  visiteurs_nuit={}
  end
  local function hook(d)
   m[d[1]..'_Action']=function(a,hero)
    if busy or leaving then return end
    busy=true;local s=actors[d[1]];stop(a,s)
-   UI:SetSpeaker(a);UI:WaitShowDialogue(d[2]);UI:ResetSpeaker()
+   local marchand=(k==2 and (d[1]=='Ectoplasma' or d[1]=='Corboss' or d[1]=='Mimiqui'))
+   if marchand then
+    -- Comptoirs du Marche Noir : interaction devant le comptoir, paiement
+    -- en Black Tickets (boutiques_marche_noir). Repli sur le dialogue
+    -- d'origine si la boutique echoue, pour ne jamais bloquer le joueur.
+    local ok,err=pcall(function()
+     local cle=d[1]=='Mimiqui' and 'mimikyu' or string.lower(d[1])
+     require('destiny.boutiques_marche_noir').Ouvrir(a,cle,carte)
+    end)
+    if not ok then
+     print('[Destiny] boutique du Marche Noir : '..tostring(err))
+     jouer_dialogue(a,d[1],nil,d[2])
+    end
+   else
+    jouer_dialogue(a,d[1],nil,d[2])
+   end
    s.next=tick+105;busy=false
   end
  end
@@ -116,6 +314,148 @@ function S.make(k,defs)
     end
    end
   end
+  if k==2 and tick%15==0 then pcall(function()
+   local hero=CH('PLAYER')
+   if hero then
+    local dlg=require 'destiny.dialogues_pnj_data'
+    local jour=dlg.Journee()
+    for _,sc in ipairs(dlg.SCENES or {}) do
+     if not dlg.SceneDejaVue(sc.id,jour) then
+      local dx=hero.Position.X-sc.x; local dy=hero.Position.Y-sc.y
+      if dx*dx+dy*dy<=sc.rayon*sc.rayon then
+       local a1=CH(sc.a); local a2=CH(sc.b)
+       if a1 and a2 then
+        dlg.MarquerScene(sc.id,jour)
+        busy=true
+        local s1=actors[sc.a]; local s2=actors[sc.b]
+        if s1 then stop(a1,s1) end
+        if s2 then stop(a2,s2) end
+        -- Les deux PNJ remarquent le heros (et son partenaire) avant de
+        -- discuter : regards vers les ptits, petit salut, puis echange face a face.
+        tourner_vers_hero(a1)
+        tourner_vers_hero(a2)
+        pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,a1,8) end end)
+        pcall(function() GROUND:CharTurnToCharAnimated(hero,a1,8) end)
+        local ok=pcall(function()
+         if sc.intro then
+          for _,ln in ipairs(sc.intro) do
+           local spk=ln[1]=='a' and a1 or a2
+           pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
+           UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+           GAME:WaitFrames(8)
+          end
+         end
+         local version=sc.versions[(dlg.NuitActuelle()%2)+1]
+         for _,ln in ipairs(version) do
+          local spk=ln[1]=='a' and a1 or a2
+          local autre=(ln[1]=='a') and a2 or a1
+          pcall(function() GROUND:CharTurnToCharAnimated(spk,autre,4) end)
+          pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
+          UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+          GAME:WaitFrames(8)
+         end
+        end)
+        if not ok then print('[Destiny] scene PNJ: '..sc.id) end
+        if s1 then s1.next=tick+105 end
+        if s2 then s2.next=tick+105 end
+        spectateur_reagit(dlg,jour)
+        busy=false
+        break
+       end
+      end
+     end
+    end
+    -- Discussions aux tableaux des quetes/primes : le joueur approche et
+    -- ecoute la discussion des Pokemon sur place (une fois par nuit/tableau).
+    for _,tb in ipairs(dlg.SCENES_TABLES or {}) do
+     if not dlg.SceneDejaVue(tb.id,jour) then
+      local dx=hero.Position.X-tb.x; local dy=hero.Position.Y-tb.y
+      if dx*dx+dy*dy<=tb.rayon*tb.rayon then
+       local presents={}
+       for _,e in ipairs(tb.membres or {}) do local c=CH(e); if c then presents[#presents+1]={ent=e,char=c} end end
+       if #presents>=2 then
+        dlg.MarquerScene(tb.id,jour)
+        busy=true
+        for _,mm in ipairs(presents) do local s=actors[mm.ent]; if s then stop(mm.char,s) end end
+        local proche=presents[1]
+        for _,mm in ipairs(presents) do
+         local ddx=mm.char.Position.X-hero.Position.X; local ddy=mm.char.Position.Y-hero.Position.Y
+         local dex=proche.char.Position.X-hero.Position.X; local dey=proche.char.Position.Y-hero.Position.Y
+         if ddx*ddx+ddy*ddy<dex*dex+dey*dey then proche=mm end
+        end
+        -- Les PNJ du tableau remarquent les ptits : tout le monde se retourne,
+        -- le plus proche salue, puis la discussion se fait face aux visiteurs.
+        for _,mm in ipairs(presents) do tourner_vers_hero(mm.char) end
+        pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,proche.char,8) end end)
+        pcall(function() GROUND:CharTurnToCharAnimated(hero,proche.char,8) end)
+        local ok=pcall(function()
+         if tb.intro then
+          pcall(function() GROUND:CharSetEmote(proche.char,'exclaim',1) end)
+          UI:SetSpeaker(proche.char); UI:WaitShowDialogue(tb.intro); UI:ResetSpeaker()
+          GAME:WaitFrames(8)
+         end
+         local version=tb.versions[(dlg.NuitActuelle()%2)+1]
+         for _,ln in ipairs(version) do
+          local spk=CH(ln[1])
+          if spk then
+           pcall(function() GROUND:CharTurnToCharAnimated(spk,hero,4) end)
+           pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
+           UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+           GAME:WaitFrames(8)
+          end
+         end
+        end)
+        if not ok then print('[Destiny] table: '..tb.id) end
+        for _,mm in ipairs(presents) do local s=actors[mm.ent]; if s then s.next=tick+105 end end
+        spectateur_reagit(dlg,jour)
+        busy=false
+        break
+       end
+      end
+     end
+    end
+    -- Promeneur de la nuit : boucle entre les points de la salle (vie continue).
+    local PROM=SV.Destiny.Promeneur
+    if PROM and PROM.ent then
+     local pa=CH(PROM.ent)
+     if pa and not pa.IsInteracting then
+      local pts=PROM.points or {}
+      if #pts>0 then
+       local idx=SV.Destiny.PromIdx or 1
+       if idx>#pts then idx=1 end
+       local pt=pts[idx]
+       local dx=pa.Position.X-pt[1]; local dy=pa.Position.Y-pt[2]
+       if dx*dx+dy*dy<=49 then
+        SV.Destiny.PromIdx=(idx%#pts)+1
+        SV.Destiny.PromAtt=tick+180
+       elseif tick>=(SV.Destiny.PromAtt or 0) then
+        if ligne_libre(map,pa.Position.X,pa.Position.Y,pt[1],pt[2]) then
+         pcall(function() GROUND:MoveToPosition(pa,pt[1],pt[2],false,1) end)
+        else
+         SV.Destiny.PromIdx=(idx%#pts)+1; SV.Destiny.PromAtt=tick+120
+        end
+       end
+      end
+     end
+    end
+    -- Le partenaire commente la nuit, une fois par jour (à la manière de la guilde de référence).
+    if (SV.Destiny.PartenaireJour or -1)~=jour then
+     local nb=0; pcall(function() nb=GAME:GetPlayerPartyCount() end)
+     if nb and nb>1 then
+      local txt=dlg.PartenaireTexte(dlg.NuitActuelle())
+      local tp=CH('Teammate1')
+      if txt and tp then
+       SV.Destiny.PartenaireJour=jour
+       busy=true
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(tp,h,6) end end)
+       local okp=pcall(function() UI:SetSpeaker(tp); UI:WaitShowDialogue(txt); UI:ResetSpeaker() end)
+       if not okp then print('[Destiny] partenaire: commentaire de nuit') end
+       busy=false
+      end
+     end
+    end
+   end
+  end) end
  end
  local function dire_marche(locuteur, hero, emotion, texte)
   if locuteur == nil or texte == nil then return end
@@ -140,16 +480,14 @@ function S.make(k,defs)
   local g = nil
   pcall(function() g = map:FindObject('GrilleMarche') end)
   if g == nil then return nil end
+  -- Chaque étape en pcall séparé : un échec d'anim ne doit jamais
+  -- empêcher le passage (Passable + obstacles) quand la SV dit « ouverte ».
   pcall(function()
-   if ouverte then
-    GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, 15, 15, Direction.Down)
-    g.Passable = true
-    for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, 0) end end
-   else
-    GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, 0, 0, Direction.Down)
-    g.Passable = false
-    for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, 1) end end
-   end
+   GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, ouverte and 15 or 0, ouverte and 15 or 0, Direction.Down)
+  end)
+  pcall(function() g.Passable = ouverte end)
+  pcall(function()
+   for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, ouverte and 0 or 1) end end
   end)
   return g
  end
@@ -219,34 +557,54 @@ function S.make(k,defs)
     -- Scene 1 : les trois regles de Crocorible.
     cinematique.Emote(partenaire, 'notice', 'EVT_Emote_Exclaim')
     cinematique.Respirer(10)
-    dire_marche(partenaire, hero, 'Worried', "Attends... Il y a quelqu’un\ndevant cette grille.")
+    dire_marche(partenaire, hero, 'Worried', "Attends... y’a trois crocodiles\ndevant la grille !")
     cinematique.Respirer(20)
-    cinematique.Emote(croco, 'question', nil)
+    cinematique.Emote(croco, 'exclaim', 'EVT_Emote_Exclaim')
     cinematique.Respirer(14)
-    dire_marche(croco, hero, 'Normal', "Halte. Cul-de-sac, les mioches.\nDemi-tour.")
+    dire_marche(croco, hero, 'Normal', "STOP ! ...Ah, c’est toi. Bon.\nLe couloir, c’est moi qui garde.\nCirculation, les ptits !")
     cinematique.Respirer(20)
+    -- Échange croisé des gardes (données SCENES_COULOIR, version baskets) :
+    -- Escroco menace de croquer les baskets, Crocorible rappelle la règle.
+    pcall(function()
+      local dlg = require('destiny.dialogues_pnj_data')
+      local sc = nil
+      for _, s in ipairs(dlg.SCENES_COULOIR or {}) do
+        if s.id == 'couloir_crocorible_escroco' then sc = s break end
+      end
+      if sc ~= nil and sc.versions ~= nil and sc.versions[1] ~= nil then
+        for _, ln in ipairs(sc.versions[1]) do
+          local acteur = (ln[1] == 'a') and croco or escro
+          if ln[2] ~= nil and ln[2] ~= '' then cinematique.Emote(acteur, ln[2], nil) end
+          cinematique.Respirer(10)
+          dire_marche(acteur, hero, 'Normal', ln[3])
+          cinematique.Respirer(16)
+        end
+      end
+    end)
     cinematique.RegarderGroupe({
       {hero, croco, 0, 4},
       {partenaire, croco, 6, 4},
     })
     cinematique.Respirer(12)
-    dire_marche(partenaire, hero, 'Worried', "On vient de Réverie.\nOn explore, c’est tout...")
+    cinematique.Emote(partenaire, 'sweatdrop', nil)
+    cinematique.Respirer(10)
+    dire_marche(partenaire, hero, 'Worried', "On vient de [color=#F8C060]Rêverie Town[color] !\nOn explore, c’est tout...")
     cinematique.Respirer(16)
-    dire_marche(partenaire, hero, 'Normal', "Pour les Cristaux Z,\nc’est bien en bas que ça se trouve ?")
+    dire_marche(partenaire, hero, 'Normal', "Euh... les Cristaux Z,\nc’est bien en bas ?")
     cinematique.Respirer(20)
     cinematique.Emote(masc, 'question', nil)
     cinematique.Respirer(12)
-    dire_marche(croco, hero, 'Sigh', "T’as l’œil. C’est pas forcément\nune qualité, ici.")
+    dire_marche(croco, hero, 'Sigh', "T’as l’œil, toi.\nIci, ça peut coûter cher, l’œil.")
     cinematique.Respirer(20)
-    dire_marche(croco, hero, 'Normal', "Ici, on ne « regarde » pas.\nOn achète, on vend, et on oublie.")
+    dire_marche(croco, hero, 'Normal', "Ici, on achète, on vend...\net on la ferme. Simple !")
     cinematique.Respirer(24)
-    dire_marche(croco, hero, 'Normal', "Trois règles. Un : ce que vous voyez\nen bas reste en bas.")
+    dire_marche(croco, hero, 'Normal', "Trois règles. UN : ce que tu vois en bas...\nça reste en bas !")
     cinematique.Respirer(16)
-    dire_marche(croco, hero, 'Normal', "Deux : pas de bagarre.\nTrois : vous ne demandez rien à personne.")
+    dire_marche(croco, hero, 'Normal', "DEUX : pas de bagarre.\nTROIS : tu demandes rien à personne.")
     cinematique.Respirer(20)
-    cinematique.Emote(escro, 'happy', nil)
+    cinematique.Emote(escro, 'sweating', nil)
     cinematique.Respirer(10)
-    dire_marche(escro, hero, 'Normal', "Si lui décide que vous passez...\nmoi, je ne dirai rien.")
+    dire_marche(escro, hero, 'Normal', "Si le chef dit oui, vous passez...\nMoi je dis rien. Je croque rien. ...Presque rien.")
     cinematique.Respirer(16)
     cinematique.TournerGroupe({{croco, Direction.Up, 0, 5}})
     cinematique.Respirer(14)
@@ -274,20 +632,32 @@ function S.make(k,defs)
     grille_appliquer(map, true)
     cinematique.Respirer(20)
 
-    -- Crocorible s'ecarte vers l'ouest ; les gardes reagissent en decale.
+    -- Les gardes s'écartent : Crocorible vers l'ouest, Escroco vers l'est,
+    -- Mascaïman reste au poste et laisse passer (§7.3).
     executer_en_parallele({
       function()
         marcher(croco, 144, 104, 1.5)
         cinematique.TournerGroupe({{croco, Direction.DownRight, 0, 4}})
       end,
-      function() cinematique.Emote(escro, 'question', nil) end,
+      function()
+        marcher(escro, 240, 120, 1.5)
+        cinematique.TournerGroupe({{escro, Direction.DownLeft, 0, 4}})
+      end,
       function()
         GAME:WaitFrames(6)
         cinematique.Emote(masc, 'happy', nil)
+        cinematique.TournerGroupe({{masc, Direction.Down, 0, 4}})
       end,
     })
     cinematique.Respirer(20)
-    dire_marche(croco, hero, 'Normal', "Passez. Et n’oubliez pas :\nce que vous voyez en bas reste en bas.")
+    cinematique.RegarderGroupe({
+      {croco, masc, 0, 4},
+      {escro, masc, 6, 4},
+    })
+    cinematique.Respirer(10)
+    dire_marche(masc, hero, 'Normal', "La grille se lève !\nPasse... doucement.")
+    cinematique.Respirer(16)
+    dire_marche(croco, hero, 'Normal', "Et rappelle-toi :\nen bas, ça reste en bas !")
     cinematique.Respirer(20)
 
     -- Le heros passe sous la grille levee ; le partenaire hesite,
@@ -308,6 +678,10 @@ function S.make(k,defs)
 
   if not ok then
     print('[Destiny] cinematique defile : ' .. tostring(err))
+    -- État restauré proprement : si la SV grille est déjà ouverte, on
+    -- réapplique l'état (passage libre) ; sinon la grille reste baissée
+    -- et ZoneGrille_Touch rejouera la cinématique à la prochaine entrée.
+    if grille_est_ouverte() then grille_appliquer(map, true) end
     GAME:CutsceneMode(false)
     busy = false
   end
@@ -443,16 +817,20 @@ function S.make(k,defs)
     cinematique.Respirer(24)
     cinematique.Emote(partenaire, 'exclaim', 'EVT_Emote_Exclaim')
     cinematique.Respirer(10)
-    dire_marche(partenaire, hero, 'Surprised', "Wouah... Tout ça,\njuste sous Reverie Town ?")
+    dire_marche(partenaire, hero, 'Surprised', "Wouah... Tout ça,\njuste sous [color=#F8C060]Rêverie Town[color] ?!")
     cinematique.Respirer(20)
-    dire_marche(croco, hero, 'Normal', "Suivez-moi. Je vous fais les présentations.\nUne seule fois.")
+    dire_marche(croco, hero, 'Normal', "Suivez. Je vous présente tout...\nune seule fois. Écoutez bien, les ptits.")
     cinematique.Respirer(24)
 
     -- Scene 4 : Mimiqui, a l'est — objets uniques et cles speciales.
+    -- Choregraphie refaite sur les murs refaits : plus aucune diagonale a
+    -- travers les stands/brasiers/meubles du calque objets. Le guide ouvre
+    -- la marche (couloir est x=480), le heros suit (x=488), le partenaire
+    -- ferme (x=496) ; departs decales de 0/6/12 frames dans visite().
     visite(
-      {{336,360},{352,384},{488,336},{488,216},{472,216}},
-      {{328,384},{488,336},{488,216}},
-      {{352,384},{488,336},{488,216},{504,216}},
+      {{336,360},{480,360},{480,216},{472,216}},
+      {{328,384},{328,360},{488,360},{488,216}},
+      {{352,384},{352,360},{496,360},{496,216},{504,216}},
       480, 210)
     cinematique.TournerGroupe({
       {croco, Direction.UpRight, 0, 4},
@@ -464,30 +842,33 @@ function S.make(k,defs)
       cinematique.Emote(mimikyu, 'happy', nil)
     end
     cinematique.Respirer(16)
-    dire_marche(mimikyu, hero, 'Normal', "Psst... approche, approche.")
+    dire_marche(mimikyu, hero, 'Normal', "Psst... approche, approche... doucement.")
     cinematique.Respirer(14)
     cinematique.Emote(partenaire, 'question', 'EVT_Emote_Confused')
     cinematique.Respirer(14)
-    dire_marche(mimikyu, hero, 'Normal', "Toi, tu cherches des objets\nqu’on ne trouve nulle part ailleurs, pas vrai ?")
+    dire_marche(mimikyu, hero, 'Normal', "Toi... tu cherches des trucs bizarres, hein ?\nDes trucs d’en bas ?")
     cinematique.Respirer(16)
     dire_marche(partenaire, hero, 'Worried', "Des objets... de donjon ?")
     cinematique.Respirer(16)
-    dire_marche(mimikyu, hero, 'Happy', "Des objets de donjon uniques.\nDes reliques, des trésors scellés...")
+    dire_marche(mimikyu, hero, 'Happy', "Des objets de donjon uniques !\nDes reliques ! Des trésors fermés à clé !")
     cinematique.Respirer(16)
-    dire_marche(mimikyu, hero, 'Normal', "Et des clés spéciales. Elles ouvrent\ndes lieux qui ne figurent sur aucune carte.")
+    dire_marche(mimikyu, hero, 'Normal', "Et des clés spéciales ! Elles ouvrent\ndes portes même pas sur les cartes !")
     cinematique.Respirer(18)
-    dire_marche(partenaire, hero, 'Surprised', "Des lieux... avec des Cristaux Z ?")
+    dire_marche(partenaire, hero, 'Surprised', "Des portes... avec des Cristaux Z ?")
     cinematique.Respirer(16)
-    dire_marche(mimikyu, hero, 'Sigh', "Peut-être. Moi, je vends les portes.\nCe qu’il y a derrière... c’est votre problème.")
+    dire_marche(mimikyu, hero, 'Sigh', "Peut-être... Moi je vends les portes.\nDerrière... c’est votre problème. Héhé.")
     cinematique.Respirer(20)
     dire_marche(croco, hero, 'Normal', "On n’insiste pas, ici.")
     cinematique.Respirer(24)
 
     -- Scene 5 : Ectoplasma, a l'ouest — CT sur mesure.
+    -- Traversee par la bande nord y=200 (seule lane continue de x=104 a
+    -- x=576), descente par les couloirs ouest x=152/160/176 : un couloir
+    -- par acteur, aucun croisement ni meuble traverse.
     visite(
-      {{472,216},{144,216}},
-      {{488,216},{160,216}},
-      {{504,216},{176,216}},
+      {{472,216},{480,216},{480,200},{152,200},{152,216},{144,216}},
+      {{488,216},{488,200},{160,200},{160,216}},
+      {{504,216},{496,216},{496,200},{176,200},{176,216}},
       220, 210)
     cinematique.TournerGroupe({
       {croco, Direction.Up, 0, 4},
@@ -501,22 +882,24 @@ function S.make(k,defs)
     cinematique.Emote(partenaire, 'exclaim', 'EVT_Emote_Exclaim')
     cinematique.Emote(hero, 'sweatdrop', nil)
     cinematique.Respirer(14)
-    dire_marche(ecto, hero, 'Happy', "Bienvenue, bienvenue... Je vends des CT.\nPas n’importe lesquelles.")
+    dire_marche(ecto, hero, 'Happy', "Bienvenue, bienvenue ! Je vends des CT !\nPas des CT normales, hein !")
     cinematique.Respirer(16)
-    dire_marche(ecto, hero, 'Normal', "Des techniques sur mesure, dessinées\npour ce monde-ci. On n’en trouve pas ailleurs.")
+    dire_marche(ecto, hero, 'Normal', "Des techniques sur mesure ! Dessinées\npour ce monde-ci ! Nulle part ailleurs !")
     cinematique.Respirer(16)
     dire_marche(partenaire, hero, 'Worried', "Sur mesure... pour qui ?")
     cinematique.Respirer(16)
-    dire_marche(ecto, hero, 'Sigh', "Pour celui qui l’utilise ?\nLa plupart du temps.")
+    dire_marche(ecto, hero, 'Sigh', "Pour celui qui les utilise !\nLa plupart du temps. Héhé.")
     cinematique.Respirer(20)
     dire_marche(croco, hero, 'Normal', "On passe.")
     cinematique.Respirer(24)
 
     -- Scene 6 : Corboss, au nord — Mega-Gemmes et tresors sans provenance.
+    -- Retour par la meme bande nord, puis chaque acteur descend de 8 px
+    -- vers sa place face au comptoir (x=336 guide, 320 heros, 304 partenaire).
     visite(
-      {{144,216},{320,208},{336,208}},
-      {{160,216},{320,208}},
-      {{176,216},{304,208}},
+      {{144,216},{152,216},{152,200},{336,200},{336,208}},
+      {{160,216},{160,200},{320,200},{320,208}},
+      {{176,216},{176,200},{304,200},{304,208}},
       328, 190)
     cinematique.TournerGroupe({
       {croco, Direction.Up, 0, 4},
@@ -528,32 +911,32 @@ function S.make(k,defs)
       cinematique.Emote(corboss, 'question', nil)
     end
     cinematique.Respirer(16)
-    dire_marche(corboss, hero, 'Normal', "Crocorible. Tu m’amènes des enfants ?")
+    dire_marche(corboss, hero, 'Normal', "Crocorible. Tu m’amènes des ptits ?")
     cinematique.Respirer(16)
     cinematique.Emote(partenaire, 'sweatdrop', 'EVT_Emote_Sweatdrop')
     cinematique.Respirer(14)
     dire_marche(croco, hero, 'Normal', "Ils achètent. Peut-être.")
     cinematique.Respirer(16)
-    dire_marche(corboss, hero, 'Happy', "Hm. Ici, je vends certaines Méga-Gemmes.\nPas toutes. Les bonnes.")
+    dire_marche(corboss, hero, 'Happy', "Hm. Ici, je vends les bonnes Méga-Gemmes.\nPas toutes. Les bonnes.")
     cinematique.Respirer(16)
-    dire_marche(corboss, hero, 'Normal', "Et des trésors rares.\nDont personne ne demande la provenance.")
+    dire_marche(corboss, hero, 'Normal', "Et des trésors rares.\nOn ne demande pas d’où ils viennent. Jamais.")
     cinematique.Respirer(16)
     dire_marche(partenaire, hero, 'Worried', "La provenance... ?")
     cinematique.Respirer(16)
-    dire_marche(corboss, hero, 'Sigh', "La curiosité coûte cher, ici.\nPlus cher que mes gemmes.")
+    dire_marche(corboss, hero, 'Sigh', "Être curieux coûte cher, ici.\nPlus cher que mes gemmes.")
     cinematique.Respirer(16)
-    dire_marche(corboss, hero, 'Happy', "Revenez avec de quoi payer...\nou pas du tout.")
+    dire_marche(corboss, hero, 'Happy', "Revenez avec des Black Tickets...\nou ne revenez pas du tout.")
     cinematique.Respirer(24)
 
     -- Scene 7 : bilan devant Corboss, rappel de la regle numero un,
     -- puis le controle est rendu (Crocorible retire par restaurer()).
     cinematique.TournerGroupe({{croco, Direction.Down, 0, 5}})
     cinematique.Respirer(14)
-    dire_marche(croco, hero, 'Normal', "Voilà. Les portes de Mimiqui,\nles CT d’Ectoplasma, les gemmes de Corboss.")
+    dire_marche(croco, hero, 'Normal', "Voilà ! Les portes de Mimiqui,\nles CT d’Ectoplasma, les gemmes de Corboss !")
     cinematique.Respirer(18)
-    dire_marche(croco, hero, 'Normal', "Et la règle numéro un :\nce que vous voyez en bas reste en bas.")
+    dire_marche(croco, hero, 'Normal', "Et la règle numéro un :\nen bas, ça reste en bas !")
     cinematique.Respirer(18)
-    dire_marche(partenaire, hero, 'Normal', "Compris. On... on explore,\nc’est tout.")
+    dire_marche(partenaire, hero, 'Normal', "Compris ! On explore,\nc’est tout... promis !")
     cinematique.Respirer(24)
     executer_en_parallele({
       function() cinematique.Emote(partenaire, 'happy', nil) end,
@@ -591,6 +974,28 @@ function S.make(k,defs)
   if hero==nil or hero.EntName~='PLAYER' then return end
   if grille_est_ouverte and grille_est_ouverte() then return end
   if cinematic_defile then cinematic_defile(carte) end
+ end
+ function m.TableauMarcheNoir_Action(obj,hero)
+  if busy or leaving then return end
+  busy=true
+  local ok,err=pcall(function() require('destiny.missions_marche_noir').OuvrirTableau() end)
+  if not ok then print('[Destiny] Tableau du Marche Noir : '..tostring(err)) end
+  busy=false
+ end
+ m.TableauMarcheNoirB_Action=m.TableauMarcheNoir_Action
+ function m.TableauReverie_Action(obj,hero)
+  if busy or leaving then return end
+  busy=true
+  local ok,err=pcall(function() require('destiny.missions_reverie').OuvrirTableau() end)
+  if not ok then print('[Destiny] Tableau de Reverie : '..tostring(err)) end
+  pcall(function()
+   local core=require('destiny.missions_quotidiennes')
+   if core.demande_remise=='reverie' then
+    core.demande_remise=nil
+    UI:WaitShowDialogue('La remise des missions officielles se fait au comptoir de la salle des missions de la guilde, devant les deux tableaux.')
+   end
+  end)
+  busy=false
  end
  return m
 end

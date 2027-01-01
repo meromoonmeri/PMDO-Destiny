@@ -11,7 +11,7 @@ Namespace `destiny`, UUID `746CBBCD-426F-5419-A735-D50248440935`
 - **Import des cartes de l'atelier** `guilde-treehouse-pmd` : **228 cartes au
   sol + 1 carte de donjon** importées avec leurs dépendances (1 023 banques de
   tuiles, 102 fonds/objets), rangées dans trois zones dédiées
-  (`cotes_metano`, `ateliers_donjons`, `reverie`) avec scripts squelettes.
+  (`cotes_town`, `ateliers_donjons`, `reverie`) avec scripts squelettes.
   Rapport complet : `docs/IMPORT_GUILDE_TREEHOUSE.md` ; crédits :
   `CREDITS.md`. **Aucun raccordement au hub pour l'instant** (choix de
   l'auteur : import d'abord, cinématiques ensuite).
@@ -39,7 +39,7 @@ Namespace `destiny`, UUID `746CBBCD-426F-5419-A735-D50248440935`
   cinématique Pichu d'origine est volontairement inactive.
 - **Aperçus des maps** : `tools/preview_maps.py` rend hors-moteur les cartes
   au sol (fonds + calques, pose 0) dans `import_work/apercus_site/` (galerie
-  HTML, hors Git, régénérable). Galerie complète régénérée à la clôture de
+  HTML, hors Git, régénérable). Galerie complète réproduite à la clôture de
   la tâche D : 264 entrées (262 cartes + 2 écrans-titre), 0 erreur,
   0 tuile irrésolue.
 - **Validation** : `tools/validate.py` (Python + Pillow) couvre désormais
@@ -50,8 +50,8 @@ Namespace `destiny`, UUID `746CBBCD-426F-5419-A735-D50248440935`
 
 1. **Tâche D (`projet-creation-pmdo`) — terminée le 27/10/2026** : 33 cartes
    importées en 3 lots, rapport `docs/IMPORT_CREATION_PMDO.md` (exclusions
-   prouvées incluses : intérieurs `metano_gen_*`, SpindaV4, tour temporelle),
-   galerie complète régénérée. Reste l'arbitrage « pixels canoniques »
+   prouvées incluses : intérieurs `town_gen_*`, SpindaV4, tour temporelle),
+   galerie complète réproduite. Reste l'arbitrage « pixels canoniques »
    du lot 2 (réserve dans `CREDITS.md`).
 2. **Tests en jeu** PMDO Dev 0.8.12 (checklist dans
    `docs/IMPORT_GUILDE_TREEHOUSE.md` §8) — surtout les 98 cartes en

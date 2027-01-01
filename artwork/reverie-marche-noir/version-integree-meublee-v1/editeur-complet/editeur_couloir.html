@@ -42,7 +42,22 @@
   #ghost { position:absolute; pointer-events:none; display:none; opacity:.75; z-index:30; }
   #ghost img { width:100%; display:block; image-rendering:pixelated; }
   #tint { position:absolute; inset:0; pointer-events:none; z-index:40; }
+  #sceneWrap { position:relative; flex:none; line-height:0; }
+  #dayLight { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:41; animation:dayFlicker .9s linear infinite; }
+  #dayCopy { position:absolute; inset:0; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+  #dayCopy .dayBase { position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; }
+  #dayCopy .dayPortal { position:absolute; pointer-events:none; display:block; image-rendering:pixelated; }
+  #dayItems { position:absolute; inset:0; }
+  .dayItem { position:absolute; pointer-events:none; }
+  .dayItem img { width:100%; display:block; image-rendering:pixelated; }
+  #dayGlowLayer { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:42; }
+  @keyframes dayFlicker { 0%{opacity:calc(var(--restore,0) * .88)} 16.667%{opacity:calc(var(--restore,0) * .95)} 33.333%{opacity:calc(var(--restore,0) * .98)} 50%{opacity:var(--restore,0)} 66.667%{opacity:calc(var(--restore,0) * .98)} 83.333%{opacity:calc(var(--restore,0) * .95)} 100%{opacity:calc(var(--restore,0) * .88)} }
   @keyframes lumiereSync{0%{transform:scale(1);opacity:.92}16.667%{transform:scale(1.02);opacity:.95}33.333%{transform:scale(1.05);opacity:.99}50%{transform:scale(1.07);opacity:1}66.667%{transform:scale(1.05);opacity:.99}83.333%{transform:scale(1.02);opacity:.95}100%{transform:scale(1);opacity:.92}}
+  .brazier-glow { position:absolute; pointer-events:none; border-radius:50%; background:radial-gradient(circle at 50% 50%, rgba(255,190,90,.9) 0%, rgba(255,150,55,.5) 34%, rgba(255,120,40,.22) 58%, rgba(255,110,30,0) 72%); mix-blend-mode:screen; transform:translate(-50%,-50%); animation:brazierPulse .9s linear infinite; }
+  @keyframes brazierPulse { 0%{transform:translate(-50%,-50%) scale(1);opacity:calc(var(--glow,0) * .9)} 16.667%{transform:translate(-50%,-50%) scale(1.03);opacity:calc(var(--glow,0) * .97)} 33.333%{transform:translate(-50%,-50%) scale(1.05);opacity:calc(var(--glow,0) * .99)} 50%{transform:translate(-50%,-50%) scale(1.07);opacity:var(--glow,0)} 66.667%{transform:translate(-50%,-50%) scale(1.05);opacity:calc(var(--glow,0) * .99)} 83.333%{transform:translate(-50%,-50%) scale(1.03);opacity:calc(var(--glow,0) * .97)} 100%{transform:translate(-50%,-50%) scale(1);opacity:calc(var(--glow,0) * .9)} }
+  .brazier-shadow { position:absolute; pointer-events:none; animation:shadowDance .9s linear infinite; }
+  .brazier-shadow img { width:100%; height:100%; display:block; image-rendering:pixelated; }
+  @keyframes shadowDance { 0%{opacity:var(--ombre-min,.9)} 50%{opacity:1} 100%{opacity:var(--ombre-min,.9)} }
   .dirGrid { display:inline-grid; grid-template-columns:repeat(3,22px); gap:2px; vertical-align:middle; margin:0 4px; }
   .dirGrid button { padding:2px 0; font-size:12px; line-height:1.25; }
   .dirGrid button.on { background:#8a5a21; border-color:#d99a3d; color:#fff; }
@@ -93,20 +108,30 @@
       <button data-chip="pnj" class="chip">Pokémon PNJ</button>
       <button data-chip="marche" class="chip">Marché noir</button>
       <button data-chip="guilde" class="chip">Guilde</button>
-      <button data-chip="halcyon" class="chip">Halcyon</button>
+      <button data-chip="reverie" class="chip">Reverie</button>
       <button data-chip="dojo" class="chip">Dojo Ledian</button>
     </div>
     <div id="catInfo">Chargement du catalogue…</div>
     <div id="catalogue"></div>
   </aside>
   <section id="stageZone">
-    <div id="scene">
-      <img id="baseImg" alt="Map PMDO du couloir sans le portail">
-      <img id="portalImg" alt="Layer portail fermé / ouvert">
-      <div id="gridOv"></div>
-      <div id="items"></div>
-      <div id="ghost"><img alt=""></div>
-      <div id="tint"></div>
+    <div id="sceneWrap">
+      <div id="scene">
+        <img id="baseImg" alt="Map PMDO du couloir sans le portail">
+        <img id="portalImg" alt="Layer portail fermé / ouvert">
+        <div id="gridOv"></div>
+        <div id="items"></div>
+        <div id="ghost"><img alt=""></div>
+        <div id="tint"></div>
+      </div>
+      <div id="dayLight">
+        <div id="dayCopy">
+          <img class="dayBase" id="dayBaseImg" alt="">
+          <img class="dayPortal" id="dayPortalImg" alt="">
+          <div id="dayItems"></div>
+        </div>
+      </div>
+      <div id="dayGlowLayer"></div>
     </div>
     <div id="panel">
       <span class="selname" id="selName">Aucun objet sélectionné</span>
@@ -126,16 +151,16 @@
 (function(){
   "use strict";
   var W = 384, H = 672, GRID = 8;
-  var BASE_FILE = "assets/couloir-base/base_sans_portail_pmdo_adapt256.png"; // base postérisée 256 couleurs (aplats nets anti-flou IA) - portail NET
+  var BASE_FILE = "assets/couloir-base/base_sans_portail_pmdo_box.png"; // base BOX (rochers doux) - portail reste NET
   var PORTAL_LAYERS = {
     ferme:  { src: "assets/couloir-base/portail_ferme_pmdo_net.png",  x: 144, y: 44, w: 96 },
     ouvert: { src: "assets/couloir-base/portail_ouvert_pmdo_net.png", x: 144, y: 44, w: 96 }
   };
   var AMBIANCES = {
-    jour:       { label: "Jour",       filter: "none", tintBg: "transparent", tintBlend: "normal", tintOp: 0 },
-    aube:       { label: "Aube",       filter: "brightness(1.06) sepia(0.30) saturate(1.18) hue-rotate(-10deg)", tintBg: "#ff9eb5", tintBlend: "overlay", tintOp: 0.35 },
-    crepuscule: { label: "Crépuscule", filter: "brightness(0.93) sepia(0.45) saturate(1.28) hue-rotate(-18deg) contrast(1.06)", tintBg: "#ff7b33", tintBlend: "overlay", tintOp: 0.38 },
-    nuit:       { label: "Nuit",       filter: "brightness(0.60) saturate(0.75) hue-rotate(16deg) contrast(1.10)", tintBg: "#1d3260", tintBlend: "multiply", tintOp: 0.45 }
+    jour:       { label: "Jour",       filter: "none", tintBg: "transparent", tintBlend: "normal", tintOp: 0, glow: 0, restore: 0, rayon: 105, ombreMin: 0.90 },
+    aube:       { label: "Aube",       filter: "brightness(1.06) sepia(0.30) saturate(1.18) hue-rotate(-10deg)", tintBg: "#ff9eb5", tintBlend: "overlay", tintOp: 0.35, glow: 0.08, restore: 0.35, rayon: 95, ombreMin: 0.88 },
+    crepuscule: { label: "Crépuscule", filter: "brightness(0.93) sepia(0.45) saturate(1.28) hue-rotate(-18deg) contrast(1.06)", tintBg: "#ff7b33", tintBlend: "overlay", tintOp: 0.38, glow: 0.12, restore: 0.55, rayon: 100, ombreMin: 0.85 },
+    nuit:       { label: "Nuit",       filter: "brightness(0.62) saturate(0.82) hue-rotate(6deg) contrast(1.05)", tintBg: "#182242", tintBlend: "multiply", tintOp: 0.30, glow: 0.18, restore: 0.92, rayon: 105, ombreMin: 0.80 }
   };
   var CHIPS = {
     tous: function(){ return true; },
@@ -144,7 +169,7 @@
     pnj: function(e){ return e.type === "pokemon"; },
     marche: function(e){ return (e.section || "").indexOf("Marché noir") >= 0; },
     guilde: function(e){ return (e.section || "").toLowerCase().indexOf("guilde") >= 0; },
-    halcyon: function(e){ return (e.section || "").indexOf("Halcyon") >= 0; },
+    reverie: function(e){ return (e.section || "").indexOf("Reverie") >= 0; },
     dojo: function(e){ return /ledian|dojo/i.test(e.id + " " + (e.section || "")); }
   };
   var BRASERO_SKY_OFFSETS = { haut_gauche: 0, haut_droit: 2, bas_gauche: 4, bas_droit: 3 };
@@ -157,21 +182,18 @@
     ledian_dojo_anime_objet_03: "ledian_dojo_anime_objet_03_anime", ledian_dojo_anime_objet_04: "ledian_dojo_anime_objet_04_anime"
   };
   function flameAnimId(id){ return FLAME_ANIM[id] || id; }
-  // Ombre portée des braseros : meme aplat pixel que la cuisson (generer_ombre_brasero.py),
-  // ajoutee automatiquement SOUS le brasero, aucun flou / degrade.
-  var OMBRE_SRC = "assets/couloir-base/ombre_brasero_couloir.png";
-  var OMBRE_W = 56, OMBRE_H = 20, OMBRE_DX = -3, OMBRE_DY = -6;
-  var BRASERO_PREFIXES = ["brasero_", "ledian_dojo_anime_objet_02", "Guilde_PMU_DecB_294"];
-  function estBrasero(id){
-    for (var i = 0; i < BRASERO_PREFIXES.length; i++) if (id.indexOf(BRASERO_PREFIXES[i]) === 0) return true;
-    return false;
-  }
   var DIR_LABELS = ["Bas", "Bas-droite", "Droite", "Haut-droite", "Haut", "Haut-gauche", "Gauche", "Bas-gauche"];
   var scene = document.getElementById("scene");
   var baseImg = document.getElementById("baseImg");
   var portalImg = document.getElementById("portalImg");
   var gridOv = document.getElementById("gridOv");
   var itemsLayer = document.getElementById("items");
+  var sceneWrap = document.getElementById("sceneWrap");
+  var dayCopy = document.getElementById("dayCopy");
+  var dayItems = document.getElementById("dayItems");
+  var dayBaseImg = document.getElementById("dayBaseImg");
+  var dayPortalImg = document.getElementById("dayPortalImg");
+  var dayGlowLayer = document.getElementById("dayGlowLayer");
   var ghost = document.getElementById("ghost");
   var ghostImg = ghost.querySelector("img");
   var tint = document.getElementById("tint");
@@ -192,11 +214,11 @@
     return { x: Math.max(0, Math.min(W, x)), y: Math.max(0, Math.min(H, y)) };
   }
   function saveLocal(){
-    try { localStorage.setItem("couloirEditorPMDOv5", JSON.stringify({ portal: state.portal, ambiance: state.ambiance, snap: snap, viewScale: viewScale, items: state.items })); } catch(e){}
+    try { localStorage.setItem("couloirEditorPMDOv6", JSON.stringify({ portal: state.portal, ambiance: state.ambiance, snap: snap, viewScale: viewScale, items: state.items })); } catch(e){}
   }
   function loadLocal(){
     try {
-      var raw = localStorage.getItem("couloirEditorPMDOv5");
+      var raw = localStorage.getItem("couloirEditorPMDOv6");
       if (!raw) return false;
       var d = JSON.parse(raw);
       state.portal = d.portal || "ferme"; state.ambiance = d.ambiance || "jour";
@@ -232,8 +254,27 @@
     var m = best.id.match(/^brasero_(haut|bas)_(gauche|droit)_skytemple$/);
     return m ? m[1] + "_" + m[2] : null;
   }
+  function isBrazier(id){ return /^brasero_/.test(id) || id.indexOf("ledian_dojo_anime_objet_02") === 0 || id === "Guilde_PMU_DecB_294"; }
+  function brazierPhase(it){ var haut = it.y < H/2, gauche = it.x < W/2; return haut ? (gauche ? 0 : 2) : (gauche ? 4 : 3); }
+  function updateDayMask(){
+    var stops = [], ambR = (AMBIANCES[state.ambiance] || {}).rayon || 105;
+    state.items.forEach(function(it){
+      if (!isBrazier(it.id)) return;
+      var e = byId[it.id]; if (!e) return;
+      var de = byId[flameAnimId(it.id)] || e;
+      var sc = it.scale || 1, dh = de.h;
+      var R = ambR * sc * viewScale, cx = it.x * viewScale, cy = (it.y - dh * sc * 0.10) * viewScale;
+      stops.push("radial-gradient(circle " + Math.round(R) + "px at " + Math.round(cx) + "px " + Math.round(cy) + "px, #000 0%, #000 45%, transparent 100%)");
+    });
+    var m = stops.join(", ");
+    dayCopy.style.webkitMaskImage = m || "none";
+    dayCopy.style.maskImage = m || "none";
+    dayCopy.style.display = stops.length ? "" : "none";
+  }
   function renderItems(){
     itemsLayer.innerHTML = "";
+    dayItems.innerHTML = "";
+    dayGlowLayer.innerHTML = "";
     state.items.forEach(function(it, idx){
       var e = byId[it.id]; if (!e) return;
       var de = byId[flameAnimId(it.id)] || e; // affichage : toujours la version animee de la flamme
@@ -248,22 +289,6 @@
       div.className = "item" + (it.uid === state.sel ? " sel" : "");
       div.dataset.uid = it.uid;
       var wpx = dw * it.scale, hpx = dh * it.scale;
-      if (estBrasero(it.id)) {
-        var sw = OMBRE_W * it.scale, shh = OMBRE_H * it.scale;
-        var cx = it.x + OMBRE_DX * it.scale;
-        var cy = it.y + hpx / 2 + OMBRE_DY * it.scale;
-        var omb = document.createElement("div");
-        omb.className = "item";
-        omb.style.pointerEvents = "none";
-        omb.style.width = (sw * viewScale) + "px";
-        omb.style.left = ((cx - sw / 2) * viewScale) + "px";
-        omb.style.top = ((cy - shh / 2) * viewScale) + "px";
-        omb.style.zIndex = idx + 1;
-        var oi = document.createElement("img");
-        oi.src = OMBRE_SRC; oi.alt = "";
-        omb.appendChild(oi);
-        itemsLayer.appendChild(omb);   // avant le brasero : dessous dans la pile
-      }
       div.style.width = (wpx * viewScale) + "px";
       div.style.left = ((it.x - wpx / 2) * viewScale) + "px";
       div.style.top = ((it.y - hpx / 2) * viewScale) + "px";
@@ -277,13 +302,62 @@
           div.style.animationDelay = (-BRASERO_SKY_OFFSETS[sb] * 150) + "ms";
         }
       }
+      if (isBrazier(it.id)) {
+        var ph = brazierPhase(it), sc = it.scale || 1;
+        var shDiv = document.createElement("div");
+        shDiv.className = "brazier-shadow";
+        var sw2 = 56 * sc, sh2 = 20 * sc;
+        var scx = it.x - 3 * sc, scy = it.y + (dh * sc) / 2 - 6 * sc;
+        shDiv.style.width = (sw2 * viewScale) + "px";
+        shDiv.style.height = (sh2 * viewScale) + "px";
+        shDiv.style.left = ((scx - sw2 / 2) * viewScale) + "px";
+        shDiv.style.top = ((scy - sh2 / 2) * viewScale) + "px";
+        shDiv.style.zIndex = idx;
+        shDiv.style.animationDelay = (-ph * 150) + "ms";
+        var shImg = document.createElement("img");
+        shImg.src = "assets/couloir-base/ombre_brasero_couloir.png"; shImg.alt = ""; shImg.draggable = false;
+        shImg.onerror = function(){ shDiv.style.display = "none"; };
+        shDiv.appendChild(shImg);
+        itemsLayer.appendChild(shDiv);
+        var mSh = document.createElement("div");
+        mSh.className = "dayItem"; mSh.dataset.uid = it.uid + "s";
+        mSh.style.width = shDiv.style.width; mSh.style.height = shDiv.style.height;
+        mSh.style.left = shDiv.style.left; mSh.style.top = shDiv.style.top;
+        mSh.style.zIndex = idx;
+        var mShImg = document.createElement("img");
+        mShImg.src = "assets/couloir-base/ombre_brasero_couloir.png"; mShImg.alt = ""; mShImg.draggable = false;
+        mShImg.onerror = function(){ mSh.style.display = "none"; };
+        mSh.appendChild(mShImg); dayItems.appendChild(mSh);
+        var glDiv = document.createElement("div");
+        glDiv.className = "brazier-glow";
+        var gd = 150 * sc;
+        glDiv.style.width = (gd * viewScale) + "px";
+        glDiv.style.height = (gd * viewScale) + "px";
+        glDiv.style.left = (it.x * viewScale) + "px";
+        glDiv.style.top = ((it.y - dh * sc * 0.10) * viewScale) + "px";
+        glDiv.style.zIndex = idx;
+        glDiv.style.animationDelay = (-ph * 150) + "ms";
+        dayGlowLayer.appendChild(glDiv);
+      }
       var img = document.createElement("img");
       img.src = dsrc; img.alt = de.name; img.draggable = false;
+      img.onerror = function(){ div.style.display = "none"; }; // jamais de case noire : un asset manquant reste invisible
       if (dflip) img.style.transform = "scaleX(-1)";
       div.appendChild(img);
       div.addEventListener("pointerdown", onItemDown);
       itemsLayer.appendChild(div);
+      var mDiv = document.createElement("div");
+      mDiv.className = "dayItem"; mDiv.dataset.uid = it.uid;
+      mDiv.style.width = div.style.width; mDiv.style.height = div.style.height;
+      mDiv.style.left = div.style.left; mDiv.style.top = div.style.top;
+      mDiv.style.zIndex = idx + 1;
+      var mImg = document.createElement("img");
+      mImg.src = dsrc; mImg.alt = ""; mImg.draggable = false;
+      mImg.onerror = function(){ mDiv.style.display = "none"; };
+      if (dflip) mImg.style.transform = "scaleX(-1)";
+      mDiv.appendChild(mImg); dayItems.appendChild(mDiv);
     });
+    updateDayMask();
     updatePanel();
   }
   function updatePanel(){
@@ -339,6 +413,9 @@
         var wpx = e.w * drag.it.scale, hpx = e.h * drag.it.scale;
         drag.div.style.left = ((drag.it.x - wpx / 2) * viewScale) + "px";
         drag.div.style.top = ((drag.it.y - hpx / 2) * viewScale) + "px";
+        var md = dayItems.querySelector('[data-uid="' + drag.it.uid + '"]');
+        if (md) { md.style.left = drag.div.style.left; md.style.top = drag.div.style.top; }
+        updateDayMask();
       }
       return;
     }
@@ -430,6 +507,10 @@
     portalImg.style.left = (L.x * viewScale) + "px";
     portalImg.style.top = (L.y * viewScale) + "px";
     portalImg.style.width = (L.w * viewScale) + "px";
+    dayPortalImg.src = L.src;
+    dayPortalImg.style.left = (L.x * viewScale) + "px";
+    dayPortalImg.style.top = (L.y * viewScale) + "px";
+    dayPortalImg.style.width = (L.w * viewScale) + "px";
     portalImg.style.height = (L.w * viewScale) + "px";
     document.getElementById("btnFerme").classList.toggle("on", name === "ferme");
     document.getElementById("btnOuvert").classList.toggle("on", name === "ouvert");
@@ -439,6 +520,12 @@
     var a = AMBIANCES[key] || AMBIANCES.jour;
     state.ambiance = key;
     scene.style.filter = a.filter;
+    scene.style.setProperty("--glow", a.glow || 0);
+    scene.style.setProperty("--ombre-min", a.ombreMin || 0.9);
+    scene.style.setProperty("--restore", a.restore || 0);
+    sceneWrap.style.setProperty("--glow", a.glow || 0);
+    sceneWrap.style.setProperty("--restore", a.restore || 0);
+    updateDayMask();
     tint.style.background = a.tintBg;
     tint.style.mixBlendMode = a.tintBlend;
     tint.style.opacity = a.tintOp;
@@ -556,21 +643,44 @@
   if (!hadLocal) state.items = starterItems();
   document.getElementById("snapChk").checked = snap;
   baseImg.src = BASE_FILE;
+  dayBaseImg.src = BASE_FILE;
   [PORTAL_LAYERS.ferme.src, PORTAL_LAYERS.ouvert.src].forEach(function(s){ var p = new Image(); p.src = s; }); // precharge : bascule instantanee, aucun scintillement
   applyAmbiance(state.ambiance || "jour");
   applyView();
-  fetch("catalogue.json")
-    .then(function(r){ return r.json(); })
-    .then(function(cat){
-      catalogue = cat; byId = {};
-      catalogue.forEach(function(e){ byId[e.id] = e; });
-      state.items = state.items.filter(function(it){ return byId[it.id]; });
-      if (!hadLocal) state.sel = state.items.length ? state.items[0].uid : null;
-      renderCatalogue(); renderItems();
-    })
-    .catch(function(){
-      document.getElementById("catInfo").textContent = "Catalogue introuvable (serveur ?) — la map reste affichée.";
-      renderItems();
+  function chargeCatalogue(){
+    return fetch("catalogue.json")
+      .then(function(r){ return r.json(); })
+      .then(function(cat){
+        catalogue = cat; byId = {};
+        catalogue.forEach(function(e){ byId[e.id] = e; });
+        state.items = state.items.filter(function(it){ return byId[it.id]; });
+        state.sel = state.items.length ? state.items[0].uid : null;
+        renderCatalogue(); renderItems();
+      })
+      .catch(function(){
+        document.getElementById("catInfo").textContent = "Catalogue introuvable (serveur ?) — la map reste affichée.";
+        renderItems();
+      });
+  }
+  // Source de vérité : la disposition serveur, synchronisée avec le .rsground
+  // du couloir (PNJ + objets). Elle écrase l'état local éventuel au chargement.
+  fetch("disposition_couloir.json", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .catch(function(){ return null; })
+    .then(function(d){
+      if (d && d.items && d.items.length) {
+        state.portal = d.portal || state.portal;
+        state.ambiance = d.ambiance || "jour";
+        if (typeof d.snap === "boolean") snap = d.snap;
+        document.getElementById("snapChk").checked = snap;
+        state.items = d.items.map(function(it){
+          return { uid: uid++, id: flameAnimId(it.id), x: it.x, y: it.y, scale: it.scale || 1, flip: !!it.flip, pdir: (typeof it.pdir === "number" ? it.pdir : 0) };
+        });
+        applyAmbiance(state.ambiance);
+        applyPortal(state.portal);
+        saveLocal();
+      }
+      return chargeCatalogue();
     });
 })();
 </script>

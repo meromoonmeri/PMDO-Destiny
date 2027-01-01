@@ -217,9 +217,9 @@ jobs:
             data=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
             [ "$(jq -r '.head_sha' <<<"$data")" = "$TARGET" ]
             [ "$(jq -r '.name' <<<"$data")" = 'Build Windows' ]
-            [ "$(jq -r '.head_branch' <<<"$data")" = 'wip/reverie-integration-kingambit-cafe' ]
+            [ "$(jq -r '.head_branch' <<<"$data")" = 'publication/1.0.4' ]
             [ "$(jq -r '.head_repository.full_name' <<<"$data")" = "$GITHUB_REPOSITORY" ]
-            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/wip/reverie-integration-kingambit-cafe" --jq '.object.sha')" = "$TARGET" ]
+            [ "$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/publication/1.0.4" --jq '.object.sha')" = "$TARGET" ]
             if [ "$(jq -r '.status' <<<"$data")" = completed ]; then break; fi
             echo "Build Windows en cours : attente ${attempt}/90"
             sleep 20
@@ -328,7 +328,7 @@ jobs:
           for attempt in $(seq 1 180); do
             run=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
             [ "$(jq -r '.head_sha' <<<"$run")" = "$TARGET" ]
-            [ "$(jq -r '.head_branch' <<<"$run")" = 'wip/reverie-integration-kingambit-cafe' ]
+            [ "$(jq -r '.head_branch' <<<"$run")" = 'publication/1.0.4' ]
             if [ "$(jq -r '.status' <<<"$run")" = completed ]; then break; fi
             echo "Build Windows en cours : attente ${attempt}/180"
             sleep 20
@@ -336,11 +336,11 @@ jobs:
           [ "$(jq -r '.name' <<<"$run")" = 'Build Windows' ]
           [ "$(jq -r '.path' <<<"$run")" = '.github/workflows/build-windows.yml' ]
           [ "$(jq -r '.event' <<<"$run")" = 'workflow_dispatch' ]
-          [ "$(jq -r '.head_branch' <<<"$run")" = 'wip/reverie-integration-kingambit-cafe' ]
+          [ "$(jq -r '.head_branch' <<<"$run")" = 'publication/1.0.4' ]
           [ "$(jq -r '.head_sha' <<<"$run")" = "$TARGET" ]
           [ "$(jq -r '.status' <<<"$run")" = completed ]
           [ "$(jq -r '.conclusion' <<<"$run")" = success ]
-          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/wip/reverie-integration-kingambit-cafe" --jq '.[] | select(.ref == "refs/heads/wip/reverie-integration-kingambit-cafe") | .object.sha')
+          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/publication/1.0.4" --jq '.[] | select(.ref == "refs/heads/publication/1.0.4") | .object.sha')
           [ "$ref" = "$TARGET" ]
           if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v0.8.0" >/dev/null 2>&1; then
             echo 'Le tag v0.8.0 existe déjà : publication arrêtée.' >&2
@@ -401,7 +401,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/wip/reverie-integration-kingambit-cafe" --jq '.[] | select(.ref == "refs/heads/wip/reverie-integration-kingambit-cafe") | .object.sha')
+          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/heads/publication/1.0.4" --jq '.[] | select(.ref == "refs/heads/publication/1.0.4") | .object.sha')
           [ "$ref" = "$TARGET" ]
           cp docs/DESTINY_080_RELEASE.md release-notes.md
           printf '\n\nBuild vérifié : https://github.com/%s/actions/runs/%s\n' "$GITHUB_REPOSITORY" "$RUN_ID" >> release-notes.md

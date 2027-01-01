@@ -1,0 +1,125 @@
+{
+  "sujet": "Mimiqui — deux étoiles dans les yeux (corps + émote)",
+  "choix": {
+    "type_anim": "les_deux",
+    "livraison": "apercu"
+  },
+  "standard": "PMD SpriteCollab",
+  "source_corps": "assets/pokemon/mimikyu_idle_0..7.gif (0778 Idle-Anim)",
+  "cellule": [
+    32,
+    48
+  ],
+  "directions": 8,
+  "frames": 8,
+  "ticks_60fps": [
+    10,
+    6,
+    4,
+    8,
+    8,
+    4,
+    6,
+    10
+  ],
+  "duree_totale_ticks": 56,
+  "durees_gif_ms": [
+    170,
+    100,
+    70,
+    130,
+    130,
+    70,
+    100,
+    170
+  ],
+  "disposal": 2,
+  "loop": 0,
+  "corps_frames_idle": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3
+  ],
+  "rayons_etoiles": [
+    0,
+    2,
+    3,
+    4,
+    4,
+    3,
+    2,
+    0
+  ],
+  "yeux_par_direction": {
+    "0": [
+      [
+        13,
+        15
+      ],
+      [
+        19,
+        15
+      ]
+    ],
+    "1": [
+      [
+        13,
+        15
+      ],
+      [
+        18,
+        15
+      ]
+    ],
+    "2": [
+      [
+        18,
+        16
+      ]
+    ],
+    "7": [
+      [
+        13,
+        15
+      ],
+      [
+        19,
+        15
+      ]
+    ]
+  },
+  "palette_etoiles": {
+    "contour": [
+      68,
+      56,
+      48
+    ],
+    "jaune": [
+      255,
+      232,
+      60
+    ],
+    "clair": [
+      255,
+      246,
+      150
+    ],
+    "blanc": [
+      255,
+      255,
+      225
+    ],
+    "accent": [
+      255,
+      168,
+      60
+    ]
+  },
+  "emote": "2 étoiles 16×16, 8 frames, au-dessus de la tête",
+  "installation": "aucune (aperçu seul) : ni catalogue, ni éditeur, ni moteur, ni publication"
+}

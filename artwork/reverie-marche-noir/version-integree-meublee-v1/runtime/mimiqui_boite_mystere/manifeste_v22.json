@@ -1,0 +1,33 @@
+{
+  "version": "v22 entrée dans le stand, mains ténébreuses, retour vers le client",
+  "demande": "Mimikyu rentre dans son stand (marche vers l'ouverture noire sous la grande tête, absorbé par l'obscurité) ; deux étoiles jaunes apparaissent dans le noir ; des mains ténébreuses (main-griffe v17) en sortent et s'étirent avec fumée sombre ; bouffée sombre puis retour en courant vers le client avec images rémanentes ; atterrissage, étoiles sur les yeux, calme.",
+  "frames": 25,
+  "duree_ms": 2855,
+  "sequence": [
+    "de face, calme",
+    "les étoiles se dessinent",
+    "il se retourne",
+    "dos au client",
+    "il rentre dans son stand",
+    "il avance vers le noir",
+    "près de l'ouverture",
+    "l'obscurité l'absorbe…",
+    "disparu dans le noir du stand",
+    "deux étoiles jaunes dans le noir",
+    "les étoiles brillent dans l'obscurité",
+    "des mains ténébreuses en sortent !",
+    "les mains s'étirent hors du stand",
+    "les mains ténébreuses bien dehors",
+    "les mains grattent, les étoiles éclatent",
+    "POUF sombre ! il ressort…",
+    "il court vers nous !",
+    "course vers le client",
+    "course, images rémanentes",
+    "il fonce vers nous",
+    "presque arrivé !",
+    "atterrissage de face !",
+    "les étoiles reviennent sur ses yeux",
+    "ÉTOILES SUR LES YEUX, de retour !",
+    "de face, calme (il a fini)"
+  ]
+}

@@ -7,7 +7,7 @@ Les cartes comprennent 4 908 masques transparents sur le calque `Layer 4` : 487 
 La banque `Destiny_Reverie_Raccords_Verts.tile` contient 2 550 masques dédupliqués. Les coordonnées et les pixels modifiés sont consignés dans `tools/reverie_polish_manifest.json`. Les dix variantes ont les mêmes calques graphiques ; obstacles, entités et autres métadonnées sont inchangés.
 
 - `tools/tests/test_reverie_raccords_verts.py` vérifie chaque pixel de masque, son sol d'origine, toutes les phases des pistes de rive et les décors au-dessus. Il vérifie aussi les empreintes des autres calques et de l'ancien calque 4.
-- `tools/tests/test_reverie_metano.py` vérifie les dix variantes et l'absence de modifications hors des zones déclarées.
+- `tools/tests/test_reverie_town.py` vérifie les dix variantes et l'absence de modifications hors des zones déclarées.
 - Reconstruire les cartes et l'index par `python3 tools/unpack_payload.py`, puis lancer `tools/run_full_validation.py` avec les dépendances du projet.
 
 Un rendu statique et les tests ne remplacent pas une visite interactive dans le jeu, et les ressources d'inspiration Métano utilisées antérieurement doivent être vérifiées avant redistribution.

@@ -1,0 +1,35 @@
+{
+  "nom_dot_dir": "Griffes_Ombre_Fumee",
+  "methode": "PMDO native .dir, style Shadow_Claw / Shadow_Claw_Hit (Marshadow)",
+  "refs": "base/Content/Particle/Shadow_Claw.dir (violet/ombre, descente) + Shadow_Claw_Hit.dir (dispersion)",
+  "format_dir": "<int64 len(PNG)> + <PNG RGBA> + <int32 x,y,canaux,frames> ; 1 ligne",
+  "cellule": [
+    64,
+    64
+  ],
+  "frames": 18,
+  "durations_ticks_60fps": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    3,
+    2,
+    2
+  ],
+  "mouvement": "descente accélérée des griffes (convergence vers le sol) + impact + fumée dispersion + étoiles qui scintillent (interpolation = fluide)",
+  "palette": "griffes violette/ombre PMD ; fumée gris-violet ; étoiles roses ET jaunes",
+  "branchement": "HitFX.Emitter.Anim.Anim.AnimIndex = 'Griffes_Ombre_Fumee'",
+  "livraison": "apercu seul ; aucun push, aucune installation"
+}

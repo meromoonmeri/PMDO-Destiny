@@ -13,32 +13,32 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB_LIMIT = 100 * 1024 * 1024
-GENERATED_LARGE = frozenset({
+HEAVY_FILES = frozenset({
     'game/Data/Ground/WaterfallVillageCapital.rsground',
     'game/Content/Tile/index.idx',
 })
 
-def is_generated_large(rel: Path) -> bool:
-    return rel.as_posix() in GENERATED_LARGE
+def is_pack_large(rel: Path) -> bool:
+    return rel.as_posix() in HEAVY_FILES
 
 
 def main() -> None:
     errors: list[str] = []
-    def generated(rel: Path) -> bool:
+    def pack(rel: Path) -> bool:
         if '.git' in rel.parts or rel.parts[0] in {'build', 'dist'}:
             return True
         return rel.parts[0] == 'engine' and any(part in {'bin', 'obj', 'obj_core', 'publish'} for part in rel.parts)
 
-    files = [p for p in ROOT.rglob('*') if p.is_file() and not generated(p.relative_to(ROOT))]
+    files = [p for p in ROOT.rglob('*') if p.is_file() and not pack(p.relative_to(ROOT))]
     for path in ROOT.rglob('*'):
         rel = path.relative_to(ROOT)
-        if generated(rel):
+        if pack(rel):
             continue
         if path.is_symlink():
             errors.append(f'Symlink forbidden: {rel}')
         if path.name == '.gitmodules':
             errors.append(f'Submodule metadata remains: {rel}')
-        if path.is_file() and path.stat().st_size > GITHUB_LIMIT and not is_generated_large(rel):
+        if path.is_file() and path.stat().st_size > GITHUB_LIMIT and not is_pack_large(rel):
             # (Ces deux fichiers sont ignorés par git et reconstitués localement :
             # la ville depuis payload/, l'index depuis les en-têtes des .tile.)
             errors.append(f'File exceeds GitHub limit: {rel} ({path.stat().st_size} bytes)')
@@ -136,10 +136,10 @@ def main() -> None:
         return nodes
 
     # Fichiers volumineux non versionnés : la ville est livrée compressée dans
-    # payload/ et l'index des planches est régénéré depuis les .tile.
+    # payload/ et l'index des planches est réproduit depuis les .tile.
     try:
         import subprocess as _sp
-        generated_missing = [
+        pack_missing = [
             ROOT / 'game/Data/Ground/WaterfallVillageCapital.rsground',
             ROOT / 'game/Data/Ground/WaterfallVillageCapital_Dev.rsground',
             ROOT / 'game/Data/Ground/reverie_centre.rsground',
@@ -152,7 +152,7 @@ def main() -> None:
             ROOT / 'game/Data/Ground/reverie_etang_Dev.rsground',
             ROOT / 'game/Content/Tile/index.idx',
         ]
-        if any(not path.is_file() for path in generated_missing) and (ROOT / 'tools/unpack_payload.py').is_file():
+        if any(not path.is_file() for path in pack_missing) and (ROOT / 'tools/unpack_payload.py').is_file():
             _sp.run([sys.executable, str(ROOT / 'tools/unpack_payload.py')], check=False)
     except Exception as exc:
         errors.append(f'unpack_payload failed: {exc}')

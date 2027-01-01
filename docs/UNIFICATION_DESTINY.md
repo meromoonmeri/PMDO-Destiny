@@ -25,12 +25,12 @@ dans `docs/audit/assemble.py`) ; données brutes d'audit dans `docs/audit/*.json
 
 | Source | Contenu pertinent |
 |---|---|
-| `PMDO-Destiny` `arena/c40fd96f` (socle) | `game/` : 262 `.rsground`, 1 322 `.tile` + `index.idx`, 86 BG + 27 Object, zones `destiny_hub`(1) `cotes_metano`(84) `reverie`(13) `ateliers_donjons`(156) `chapitres_destiny`(8), 262 scripts squelettes `Data/Script/destiny/ground/<carte>/init.lua`, `tools/validate.py`. Importait déjà projet-pmdo (167 cartes), guilde-treehouse-pmd, 21 cartes reconstruites par pipeline, `cliffdaytest`/`cliffdaytest_nuit` (version cinématique, sans les scripts). |
+| `PMDO-Destiny` `arena/c40fd96f` (socle) | `game/` : 262 `.rsground`, 1 322 `.tile` + `index.idx`, 86 BG + 27 Object, zones `destiny_hub`(1) `cotes_town`(84) `reverie`(13) `ateliers_donjons`(156) `chapitres_destiny`(8), 262 scripts squelettes `Data/Script/destiny/ground/<carte>/init.lua`, `tools/validate.py`. Importait déjà projet-pmdo (167 cartes), guilde-treehouse-pmd, 21 cartes reconstruites par pipeline, `cliffdaytest`/`cliffdaytest_nuit` (version cinématique, sans les scripts). |
 | `projet-creation-pmdo` `arena/64113588` | Quest `quest_pmd_destiny/` : scénario complet (intro_halo → personality_test → cliffdaytest_nuit → donjon lost_wood → reveil_nuit), 87 fichiers (3 cartes, 4 zones, scripts, autotiles Lost Wood, musique, badges UI). |
-| `projet-creation-pmdo` `arena/2a041d50` | Inventaire 262 (`DESTINY_262_RECOVERY`), zip Treasure Expeditions, composant titre. 95 entrées de cet inventaire étaient absentes du socle (22 zips, 29 branches, 44 générées). |
+| `projet-creation-pmdo` `arena/2a041d50` | Inventaire 262 (`DESTINY_262_RECOVERY`), zip Treasure Expeditions, composant titre. 95 entrées de cet inventaire étaient absentes du socle (22 zips, 29 branches, 44 produites). |
 | `projet-creation-pmdo` `arena/e39626d2` | `MOD_CUTSCENE_PICHU_DAZZLING_PMDO.zip` (cinématique Pichu × Team Dazzling), `livrables_cliff_nord_centre_pmdo` (pack 10 falaises jour/nuit), `livrables_cliff_nord_nuit_pmdo` (conversions nocturnes), paquets `renders/*/package`, ~470 lots `source/*/build.py`. |
 | `projet-creation-pmdo` racine `main` | `cliffnordouesttest1.rsground` canonique (blob 51e9dd3b), cartes café Spinda, `town02/` (copie), `town02_tiles_pack_*`. |
-| `projet-pmdo` `main` | `cliffdaytest.rsground` original sans entités (cd276dab), `cotes_v2_0812_pmdo.zip`, `cote_metano_v2_pmdo.zip`. |
+| `projet-pmdo` `main` | `cliffdaytest.rsground` original sans entités (cd276dab), `cotes_v2_0812_pmdo.zip`, `cote_town_v2_pmdo.zip`. |
 | `guilde-treehouse-pmd` (82 branches) | `renders/*/*_projet_pmdo_0812.zip` (13 paquets), `exports/*` (reverie_town_v1, forest_cave_*, cliffnordouesttest1_*), `base/` = copie des cartes PMDO, `source/*/references` = cartes tierces. Aucune cinématique propre. |
 | `town02` (`main`) | Quest « New Era » (namespace namespace amont, 621 cartes) : `WaterfallVillageCapital.rsground` et `waterfall_cave_1.rsground` (Git LFS), 1 271 planches, musiques EoS (LFS). |
 | `dépôt de la référence` | Modèle d'organisation : `Data/Ground/*.rsground` à plat, `Data/Zone/*.json + index.idx`, `Data/Script/ground/<carte>/init.lua`, `Data/Script/zone/<zone>/init.lua`, `Content/Tile/*.tile + index.idx`, `Content/BG|Object/*.dir`, `Data/StartParams.xml`. En 0.8.12 les scripts sont sous `Data/Script/<namespace>/…`. |
@@ -59,16 +59,16 @@ game/
 | `destiny_hub` | 1 | clairière technique du socle (inchangée) |
 | `personality_test` | 3 | scénario : `personality_test`(0) `intro_halo`(1) `reveil_nuit`(2) — départ de partie = `intro_halo` |
 | `destiny_cliff_tests` | 5 | `cliffdaytest`(0, cinématique Dazzling) `cliffdaytest_source`(1) `cliffnordouesttest1`(2) `cliffnordouesttest1_nuit`(3) `cliffdaytest_nuit`(4, scénario) |
-| `lost_wood` | donjon 7 étages | scénario (segment généré, autotiles `lost_wood_*`) |
+| `lost_wood` | donjon 7 étages | scénario (segment produit, autotiles `lost_wood_*`) |
 | `town02_waterfallvillage` | 2 | `WaterfallVillageCapital`, `waterfall_cave_1` |
-| `cotes_metano` | 84 | socle (inchangée) |
+| `cotes_town` | 84 | socle (inchangée) |
 | `falaises_nord_centre` | 20 | pack « 10 Falaises Nord Centrées » jour/nuit |
 | `reverie` | 11 | socle moins `cliffdaytest`/`cliffdaytest_nuit` (déplacées vers `destiny_cliff_tests`, comme dans le scénario) |
 | `ateliers_donjons` | 168 | socle (156) + 12 cartes récupérées (paquets renders + tour céleste) |
 | `chapitres_destiny` | 8 | socle (inchangée) |
 | `archives` | 40 | anciennes versions / variantes conservées |
 
-Index régénérés : `Content/Tile/index.idx` (même construction que `ImportHelper.BuildTileIndex` :
+Index réproduits : `Content/Tile/index.idx` (même construction que `ImportHelper.BuildTileIndex` :
 nom + 8 octets d'en-tête + n×16 octets par planche, vérifié par `tools/validate.py`),
 `Data/Zone/index.idx` (résumés recalculés depuis les JSON de zone), `Data/AutoTile/index.idx`.
 
@@ -86,7 +86,7 @@ nom + 8 octets d'en-tête + n×16 octets par planche, vérifié par `tools/valid
 
 | Carte (AssetName) | Nom d'origine | Source | Octets | SHA-256 (12) | Remarques |
 |---|---|---|---:|---|---|
-| `cliffdaytest_source` | `cliffdaytest` | projet-pmdo main cliffdaytest.rsground (blob cd276dab) = source canonique de la cinématique (nom attendu par la zone du scénario) | 10 042 774 | `fb216699246c` | TILE MANQUANTE: v2_promontoire_jour_03; TILE MANQUANTE: 13_avancee_basse_gauche_terrain; sheet "" (texture par défaut); TILE MANQUANTE: Metano_Town_Animated; TILE MANQUANTE: 01_long_cap_jour_02; TILE MANQUANTE: Altere_Pond_Objects_Under — **résolu §11** (`Metano_Town_Animated` et `Altere_Pond_Objects_Under` étaient déjà fournies à la fin de la phase 1) |
+| `cliffdaytest_source` | `cliffdaytest` | projet-pmdo main cliffdaytest.rsground (blob cd276dab) = source canonique de la cinématique (nom attendu par la zone du scénario) | 10 042 774 | `fb216699246c` | TILE MANQUANTE: v2_promontoire_jour_03; TILE MANQUANTE: 13_avancee_basse_gauche_terrain; sheet "" (texture par défaut); TILE MANQUANTE: Town_Town_Animated; TILE MANQUANTE: 01_long_cap_jour_02; TILE MANQUANTE: Altere_Pond_Objects_Under — **résolu §11** (`Town_Town_Animated` et `Altere_Pond_Objects_Under` étaient déjà fournies à la fin de la phase 1) |
 | `cliffnordouesttest1` |  | projet-creation-pmdo main cliffnordouesttest1.rsground (blob 51e9dd3b) | 7 812 806 | `2cb10918d6bf` | INCOMPLETE: planches v2_promontoire_jour_03  terrain  terrain (2)  terrain (3)  terrain (4) introuvables dans tous les dépôts; TILE MANQUANTE: v2_promontoire_jour_03; TILE MANQUANTE: terrain; TILE MANQUANTE: terrain (4); TILE MANQUANTE: terrain (3); TILE MANQUANTE: terrain (2) — **résolu §11** |
 | `cliffnordouesttest1_nuit` |  | projet-creation-pmdo commit e6c22020 (2026-10-21 21:44) livrables_cliff_nord_nuit_pmdo — version « compatible town02 » | 5 473 377 | `2f7b49835873` |  |
 
@@ -146,28 +146,28 @@ nom + 8 octets d'en-tête + n×16 octets par planche, vérifié par `tools/valid
 
 | Carte (AssetName) | Nom d'origine | Source | Octets | SHA-256 (12) | Remarques |
 |---|---|---|---:|---|---|
-| `cote_v2_promontoire` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 11 365 746 | `14221be57911` |  |
-| `cote_v2_terrasse` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 12 083 649 | `2c1242803878` |  |
-| `v30812_01_cap_large_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 992 966 | `5d3d2dcb5bcf` |  |
-| `v30812_01_cap_large_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 993 852 | `9593a315e73f` |  |
-| `v30812_02_terrasse_croissant_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 075 998 | `293695419d56` |  |
-| `v30812_02_terrasse_croissant_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 076 742 | `edec0f53dfd0` |  |
-| `v30812_03_double_belvedere_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 637 226 | `48b21129ccc9` |  |
-| `v30812_03_double_belvedere_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 635 899 | `3d8723a05c36` |  |
-| `v30812_04_pointe_sinueuse_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 047 316 | `7649a8272fa5` |  |
-| `v30812_04_pointe_sinueuse_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 048 006 | `45b4d9ab284d` |  |
-| `v30812_05_grande_mesa_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 134 679 | `37e3a935655e` |  |
-| `v30812_05_grande_mesa_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 135 465 | `3efb61f029e0` |  |
-| `v30812_06_crique_profonde_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 791 706 | `e0a559f8eda2` |  |
-| `v30812_06_crique_profonde_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 792 197 | `51870795684b` |  |
-| `v30812_07_balcon_haut_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 709 036 | `5b60707e5563` |  |
-| `v30812_07_balcon_haut_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 709 673 | `404cca254840` |  |
-| `v30812_08_terrasses_decalees_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 598 534 | `1de527779498` |  |
-| `v30812_08_terrasses_decalees_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 599 298 | `8c4f544146ef` |  |
-| `v30812_09_cap_eventail_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 629 957 | `89394c29c6c9` |  |
-| `v30812_09_cap_eventail_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 16 630 441 | `71ddfacd9ca6` |  |
-| `v30812_10_esplanade_arrondie_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 183 073 | `99ebc4e40171` |  |
-| `v30812_10_esplanade_arrondie_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_metano_v2_pmdo.zip (sha = inventaire 262) | 17 183 701 | `cb43394dd6f0` |  |
+| `cote_v2_promontoire` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 11 365 746 | `14221be57911` |  |
+| `cote_v2_terrasse` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 12 083 649 | `2c1242803878` |  |
+| `v30812_01_cap_large_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 992 966 | `5d3d2dcb5bcf` |  |
+| `v30812_01_cap_large_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 993 852 | `9593a315e73f` |  |
+| `v30812_02_terrasse_croissant_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 075 998 | `293695419d56` |  |
+| `v30812_02_terrasse_croissant_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 076 742 | `edec0f53dfd0` |  |
+| `v30812_03_double_belvedere_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 637 226 | `48b21129ccc9` |  |
+| `v30812_03_double_belvedere_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 635 899 | `3d8723a05c36` |  |
+| `v30812_04_pointe_sinueuse_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 047 316 | `7649a8272fa5` |  |
+| `v30812_04_pointe_sinueuse_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 048 006 | `45b4d9ab284d` |  |
+| `v30812_05_grande_mesa_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 134 679 | `37e3a935655e` |  |
+| `v30812_05_grande_mesa_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 135 465 | `3efb61f029e0` |  |
+| `v30812_06_crique_profonde_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 791 706 | `e0a559f8eda2` |  |
+| `v30812_06_crique_profonde_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 792 197 | `51870795684b` |  |
+| `v30812_07_balcon_haut_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 709 036 | `5b60707e5563` |  |
+| `v30812_07_balcon_haut_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 709 673 | `404cca254840` |  |
+| `v30812_08_terrasses_decalees_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 598 534 | `1de527779498` |  |
+| `v30812_08_terrasses_decalees_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 599 298 | `8c4f544146ef` |  |
+| `v30812_09_cap_eventail_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 629 957 | `89394c29c6c9` |  |
+| `v30812_09_cap_eventail_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 16 630 441 | `71ddfacd9ca6` |  |
+| `v30812_10_esplanade_arrondie_jour` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 183 073 | `99ebc4e40171` |  |
+| `v30812_10_esplanade_arrondie_nuit` |  | projet-pmdo main cotes_v2_0812_pmdo.zip / cote_town_v2_pmdo.zip (sha = inventaire 262) | 17 183 701 | `cb43394dd6f0` |  |
 | `caféspindaaccueil` |  | projet-creation-pmdo racine caféspindaaccueil.rsground | 2 259 906 | `f1e2e67ff9b6` | MUSIC MANQUANTE: Spinda's Cafe.ogg |
 | `spindacaféétage1` |  | projet-creation-pmdo racine spindacaféétage1.rsground | 1 604 932 | `cff338a216f8` | MUSIC MANQUANTE: Spinda's Cafe.ogg |
 | `spindacaféétage1salle2` |  | projet-creation-pmdo racine spindacaféétage1salle2.rsground | 2 269 156 | `4b0a0476ea83` | MUSIC MANQUANTE: Spinda's Cafe.ogg |
@@ -182,7 +182,7 @@ nom + 8 octets d'en-tête + n×16 octets par planche, vérifié par `tools/valid
 | `etc1_tour_celeste` |  | projet-creation-pmdo commit a35f9a3d renders/tour_celeste_entree_v1/package — version antérieure de tour_celeste_entree | 35 645 154 | `c1ea66623c92` |  |
 | `cliffdaytest_nuit_v1_nord_nuit` | `cliffdaytest_nuit` | projet-creation-pmdo commit c96645d4 PACK_CLIFF_NORD_NUIT (conversion nuit v1) | 9 139 580 | `6afba323d34e` |  |
 | `cliffdaytest_nuit_v2_animee` | `cliffdaytest_nuit` | projet-creation-pmdo commit 9d95a275 (nuages animés + mer 8 phases) | 9 301 047 | `5cc53e4e0fba` |  |
-| `cliffdaytest_nuit_v3_compat_town02` | `cliffdaytest_nuit` | projet-creation-pmdo commit e6c22020 (compat town02) | 4 939 378 | `2c874e58733e` | TILE MANQUANTE: WoN_overwyh_spring; TILE MANQUANTE: GouffreMuetBord_Base; TILE MANQUANTE: D04p12a_Base; TILE MANQUANTE: D41p41a_Base; TILE MANQUANTE: Metano_Town_Animated_Night; TILE MANQUANTE: P05p03a_Base; TILE MANQUANTE: Ledian_Dojo_Ceiling; TILE MANQUANTE: GrotteEchos_Base; TILE MANQUANTE: Metano_Town_Objects_Over_Night; TILE MANQUANTE: b05p02c_Base; TILE MANQUANTE: D31p11a_Base; TILE MANQUANTE: Metano_Town_Water_Home_Base_Animated; TILE MANQUANTE: D54p11a_Base; TILE MANQUANTE: b05p02a_Base; TILE MANQUANTE: RecifGenereux_Base; TILE MANQUANTE: zone_corrigee_magenta; TILE MANQUANTE: AntreDragon_Base; TILE MANQUANTE: MarecageCacahuete_Base; TILE MANQUANTE: Metano_Town_River_Animation_3_Night; TILE MANQUANTE: WoN_overwyh_summer; TILE MANQUANTE: d21p01_DirectBase; TILE MANQUANTE: V12p01a_Base |
+| `cliffdaytest_nuit_v3_compat_town02` | `cliffdaytest_nuit` | projet-creation-pmdo commit e6c22020 (compat town02) | 4 939 378 | `2c874e58733e` | TILE MANQUANTE: WoN_overwyh_spring; TILE MANQUANTE: GouffreMuetBord_Base; TILE MANQUANTE: D04p12a_Base; TILE MANQUANTE: D41p41a_Base; TILE MANQUANTE: Town_Town_Animated_Night; TILE MANQUANTE: P05p03a_Base; TILE MANQUANTE: Ledian_Dojo_Ceiling; TILE MANQUANTE: GrotteEchos_Base; TILE MANQUANTE: Town_Town_Objects_Over_Night; TILE MANQUANTE: b05p02c_Base; TILE MANQUANTE: D31p11a_Base; TILE MANQUANTE: Town_Town_Water_Home_Base_Animated; TILE MANQUANTE: D54p11a_Base; TILE MANQUANTE: b05p02a_Base; TILE MANQUANTE: RecifGenereux_Base; TILE MANQUANTE: zone_corrigee_magenta; TILE MANQUANTE: AntreDragon_Base; TILE MANQUANTE: MarecageCacahuete_Base; TILE MANQUANTE: Town_Town_River_Animation_3_Night; TILE MANQUANTE: WoN_overwyh_summer; TILE MANQUANTE: d21p01_DirectBase; TILE MANQUANTE: V12p01a_Base |
 | `cliffnordouesttest1_nuit_v1_nord_nuit` | `cliffnordouesttest1_nuit` | projet-creation-pmdo commit c96645d4 (conversion nuit v1) | 7 373 912 | `87ed247c0214` |  |
 | `cliffnordouesttest1_nuit_v2_animee` | `cliffnordouesttest1_nuit` | projet-creation-pmdo commit 9d95a275 (nuages animés) | 7 385 725 | `f97658ecdfa3` |  |
 | `cliffnordouesttest1_compat_town02` | `cliffnordouesttest1` | projet-creation-pmdo commit e6c22020 (compat town02  blob b40eaa93) | 5 463 330 | `0551be4379da` |  |
@@ -196,7 +196,7 @@ dans l'inventaire (sortie jamais committée).
 ### 4.1 Planches et fonds ajoutés
 388 planches `.tile` et 25 fonds `.dir` ajoutés (`docs/audit/assemble_report.json`). Règle : un
 fichier déjà présent dans `game/Content` n'est jamais écrasé ; chaque homonyme a été comparé
-octet à octet (ex. `Metano_Town_Base/Cliffs/Objects/Animation_Tileset` de town02 = socle,
+octet à octet (ex. `Town_Town_Base/Cliffs/Objects/Animation_Tileset` de town02 = socle,
 `PICHU_CLIFF_*`, `CLIFF_PICHU_NUIT_*` du zip cinématique = socle). Aucun conflit de contenu.
 Les planches de town02 nécessaires aux versions « compatibles town02 » (§6) représentent
 ~140 Mo ; elles n'ont pas de dépendance au mod New Era (copiées dans la Quest).
@@ -248,7 +248,7 @@ du scénario, inutiles avec le chargement namespacé de 0.8.12 ; `Mod.xml` du sc
 | `forest_cave_render_v1` (socle) | `forest_render_v1` 5dba77d7 (version antérieure, planches FRV1), `forest_magenta_v1` | les deux → archives avec leurs planches |
 | `v50812_beach_cave_entrance_v3` (socle) | v2 e4df4aa7 | v2 → archives |
 | café Spinda | `caféspindaaccueil`, `spindacaféétage1`, `spindacaféétage1salle2`, `spindacafetest` (racine projet, planches dans le scénario 64113588) | archives (hors scénario), noms accentués d'origine conservés |
-| côtes `v30812_01..10` jour/nuit, `cote_v2_*` | zips projet-pmdo (SHA = inventaire) | archives (remplacées par `cotes_metano` dans le socle) |
+| côtes `v30812_01..10` jour/nuit, `cote_v2_*` | zips projet-pmdo (SHA = inventaire) | archives (remplacées par `cotes_town` dans le socle) |
 
 Renommages (champ `AssetName` réécrit, reste du fichier identique) : `cliffdaytest_source`,
 `cliffdaytest_nuit_v1_nord_nuit`, `cliffdaytest_nuit_v2_animee`, `cliffdaytest_nuit_v3_compat_town02`,
@@ -259,7 +259,7 @@ Renommages (champ `AssetName` réécrit, reste du fichier identique) : `cliffday
 ### 7.1 Dépendances manquantes de cartes intégrées (aucun remplacement fabriqué)
 | Carte | Ressource manquante | Détail |
 |---|---|---|
-| `cliffnordouesttest1` | planches `v2_promontoire_jour_03` (6 209 cases), `terrain` (992), `terrain (4)` (451), `terrain (3)` (130), `terrain (2)` (94) | **Résolu le 2026-10-31 (§11) : planches reconstruites à l'identique à partir de leurs PNG sources, rendu = 0 pixel d'écart.** Constat de la phase 1 : absentes de tous les commits de tous les dépôts (seuls des PNG non convertibles à l'identique existent : `guilde-treehouse-pmd sprites/cote_dix_zones/v2_promontoire/jour_00.png`). Les cases concernées s'affichent avec la texture d'erreur du moteur. Les planches `00_ciel`, `Altere_Pond_Cliffs`, `INVERSEPATHWAY`, `Metano_Altere_Transition_Base`, `Metano_Town_Animation_Tileset` sont fournies. |
+| `cliffnordouesttest1` | planches `v2_promontoire_jour_03` (6 209 cases), `terrain` (992), `terrain (4)` (451), `terrain (3)` (130), `terrain (2)` (94) | **Résolu le 2026-10-31 (§11) : planches reconstruites à l'identique à partir de leurs PNG sources, rendu = 0 pixel d'écart.** Constat de la phase 1 : absentes de tous les commits de tous les dépôts (seuls des PNG non convertibles à l'identique existent : `guilde-treehouse-pmd sprites/cote_dix_zones/v2_promontoire/jour_00.png`). Les cases concernées s'affichent avec la texture d'erreur du moteur. Les planches `00_ciel`, `Altere_Pond_Cliffs`, `INVERSEPATHWAY`, `Town_Altere_Transition_Base`, `Town_Town_Animation_Tileset` sont fournies. |
 | `cliffdaytest_source` | `v2_promontoire_jour_03`, `13_avancee_basse_gauche_terrain`, `01_long_cap_jour_02` + 12 cases de planche vide `""` | **Résolu le 2026-10-31 (§11)** pour les trois planches ; seules les 12 cases `""` (état natif) subsistent. Constat de la phase 1 : idem (version d'avant la cinématique ; la version socle est complète) |
 | `WaterfallVillageCapital` | 282 cases référencent la planche vide `""` | état natif du fichier town02 (même rendu dans New Era : texture par défaut) |
 | `v50812_beach_cave_*` (4 cartes) | musique `BGM_DUN_BeachCave` | introuvable partout (nom interne EoS) |
@@ -268,10 +268,10 @@ Renommages (champ `AssetName` réécrit, reste du fichier identique) : `cliffday
 | `destiny_hub`, `glacier_cliff_aurora_v1`, `guild_path` | `InsideHut`, `VastIceMountain`, `GuildPath`, objets `Flowerpot_*`, `Flowers_Tropical_*`, `Berry_Basket_*`, `Pot`, `House_Normal`, `Guildmaster.ogg`, `Title.ogg` | fournis par le PMDO de base (`base/Content`), pas par un mod |
 
 ### 7.2 Cartes non intégrées
-* **33 cartes « générées » sans sortie committée** — **Résolu le 2026-10-31 (§12) : les 33 cartes ont été reconstruites en exécutant leurs `build.py` ; 28 sont identiques octet pour octet aux SHA-256 de l'inventaire, 5 sont reconstruites à partir de l'état committé de leur lot avec un SHA divergent (états d'origine non committés, détail au §12.3).** Constat de la phase 1 : inventaire 262, catégorie `generated_build`, sorties dans `.cache/` jamais poussées ; seuls `source/<lot>/build.py` + bruts existent sur `arena/e39626d2` (bruts pleine taille des deux lots `caverne_cristal` sur `arena/2a041d50`).
+* **33 cartes « produites » sans sortie committée** — **Résolu le 2026-10-31 (§12) : les 33 cartes ont été reconstruites en exécutant leurs `build.py` ; 28 sont identiques octet pour octet aux SHA-256 de l'inventaire, 5 sont reconstruites à partir de l'état committé de leur lot avec un SHA divergent (états d'origine non committés, détail au §12.3).** Constat de la phase 1 : inventaire 262, catégorie `pack_build`, sorties dans `.cache/` jamais poussées ; seuls `source/<lot>/build.py` + bruts existent sur `arena/e39626d2` (bruts pleine taille des deux lots `caverne_cristal` sur `arena/2a041d50`).
 * **Grotte Météore** (`grotte_meteore_entree` 80c3cd80/9cb20154/ed349f6a, `grotte_meteore_arene` 09b24b06/5130a233/e25bb61d, `gme1_/gma1_tour_celeste`) : `.rsground` réels dans `renders/grotte_meteore_*/package`, mais leurs 10 planches `GME1_*`/`GMA1_*` sont des liens symboliques vers `.cache` (absents de git) → non intégrées.
 * **Placeholders** (blobs de 79–789 o = liens vers `.cache`) : `mer_houleuse_entree/sanctuaire`, `tour_celeste_relais`, `tour_du_temps_entree/pinacle`, `plage_pmd_sky_large`. (`rtc1_tour_celeste` = relais, intégrée.)
-* **Intérieurs générés « Metano Normal Home »** `metano_gen_{accueil,cafe,casino,salon_bas,salon_haut}` (4 blobs chacun : 3 versions 0×0 invalides, 1 version 100×75 de 65–139 planches tierces), `metano_reseau_*` (0×0), `treasure_gen_*` (planches `Treasure_*` absentes) : non intégrés (déjà exclus par le socle) ; blobs listés dans `docs/audit/candidates_manifest.json`.
+* **Intérieurs produits « Réverie Normal Home »** `town_gen_{accueil,cafe,casino,salon_bas,salon_haut}` (4 blobs chacun : 3 versions 0×0 invalides, 1 version 100×75 de 65–139 planches tierces), `town_reseau_*` (0×0), `treasure_gen_*` (planches `Treasure_*` absentes) : non intégrés (déjà exclus par le socle) ; blobs listés dans `docs/audit/candidates_manifest.json`.
 * **Cartes tierces** (références, exclusion décidée) : certaines variantes de `guild_path`, `luminous_spring(_pmdo)`, `beach`, `altere_pond`, `crooked_cavern_entrance`, `guild_second_floor`, `ledian_dojo`, `treasure_cafe`, `vast_steppe_entrance`, `spinda_cafe`, `treasure_normal_home`.
 * **Versions intermédiaires du pack falaises nord centre** : 10 mods individuels (`MOD_01..10_*.zip`, planches `Cliff0N_Canon_*`, cartes plus petites) et 4 blobs git de `cliff_centre_01_*` (0f6d8019, 0f83a791, 02b6d687, 9ea06bef) : remplacés par le PACK consolidé (`CliffCentre10_Canon_*`).
 * **Variantes de `cliffnordouesttest1`** 4633c9ab, 84c80b74, 1737733c, 65c48168 (même grille, mêmes planches manquantes ; fonds `CLIFFNW_*` des exports gtp non récupérés car les cartes ne sont pas intégrées).
@@ -340,7 +340,7 @@ pour `cliffdaytest_source` les images 1–4 ne diffèrent que par la phase des a
 
 Pistes écartées (vérifiées case par case, non identiques) : `v2_promontoire/jour_00.png` et sa
 composition (zone d'herbe différente), les images `ocean/jour_0N`, les calques `cote_v2/01_promontoire`
-(autre lot), `falaises_metano_calques`, `sprites_falaises_*`, `long_cap/jour_00|01`.
+(autre lot), `falaises_town_calques`, `sprites_falaises_*`, `long_cap/jour_00|01`.
 
 ### 11.3 Vérifications
 * Rendu `cliffnordouesttest1` (138×98) et `cliffdaytest_source` (123×99) avec les planches du dépôt
@@ -351,14 +351,14 @@ composition (zone d'herbe différente), les images `ocean/jour_0N`, les calques 
 * `docs/audit/final_dependency_problems.json` mis à jour (les deux cartes n'ont plus de manque,
   hors la planche `""`).
 
-### 11.4 Variante « Généré » (non commitée)
+### 11.4 Variante « Produit » (non commitée)
 À la demande de l'utilisateur, une variante du terrain des deux cartes a aussi été produite par la
-méthode « générateur d'images + fond magenta » (layout verrouillé sur les planches d'origine,
+méthode « outil de production du projets + fond magenta » (layout verrouillé sur les planches d'origine,
 cf. `METHODE_MAGENTA_ET_GENERATEUR.md`). Elle reste un **aperçu local** (`maps_work/variant/`,
-`maps_work/preview/apercu_falaises.html`), étiquetée « Généré », et ne remplace rien dans la Quest.
+`maps_work/preview/apercu_falaises.html`), étiquetée « Produit », et ne remplace rien dans la Quest.
 
 
-## 12. Phase 3 (2026-10-31) — reconstruction des 33 cartes « générées » et vérification de couverture
+## 12. Phase 3 (2026-10-31) — reconstruction des 33 cartes « produites » et vérification de couverture
 
 ### 12.1 Couverture de l'inventaire (224 cartes de `docs/audit/inventory_sha.json`) avant cette phase
 * **169** cartes présentes dans la Quest avec un SHA-256 identique à l'inventaire.
@@ -366,14 +366,14 @@ cf. `METHODE_MAGENTA_ET_GENERATEUR.md`). Elle reste un **aperçu local** (`maps_
   `cliffdaytest` (l'inventaire pointe le `cliffdaytest.rsground` de la racine de l'atelier, 10 042 767 o : c'est la version livrée dans la Quest sous `cliffdaytest_source`, 10 042 774 o, l'écart étant le suffixe `_source` de l'`AssetName` ; `cliffdaytest` reste la version complète de 54,5 Mo) ;
   `cliffnordouesttest1` (inventaire = version de 7 103 176 o ; la Quest garde la version complète de 7 812 806 o retenue en phase 1, plus la variante `_compat_town02` en archives) ;
   `entree_falaise_trempee_sud_nord_v1`, `entree_promontoire_nuages_sud_nord_v1`, `entree_tourbiere_piliers_sud_nord_v1`, `fin_falaise_trempee_source_v1`, `fin_promontoire_nuages_clairiere_v1` (inventaire = exports du commit c2d77959, versions antérieures 2 à 3 fois plus petites que celles de la Quest) ;
-  `agm2_arene_groudon_magma` (inventaire = sortie `.cache` 14 322 020 o introuvable, cf. `generated_002` de l'atelier ; la Quest a le rendu publié 16 860 369 o).
-* **47** absentes : 33 cartes générées (traitées ci-dessous), 9 références tierces exclues par décision de phase 1
+  `agm2_arene_groudon_magma` (inventaire = sortie `.cache` 14 322 020 o introuvable, cf. `pack_002` de l'atelier ; la Quest a le rendu publié 16 860 369 o).
+* **47** absentes : 33 cartes produites (traitées ci-dessous), 9 références tierces exclues par décision de phase 1
   (`altere_pond`, `ledian_dojo`, `vast_steppe_entrance`, `crooked_cavern_entrance`, `guild_second_floor`, `luminous_spring`, `treasure_cafe`, `spinda_cafe`, `treasure_normal_home`)
   et 5 `treasure_gen_*` dont les planches `Treasure_*` n'existent nulle part (toujours non intégrées, §7.2).
 
 ### 12.2 Méthode de reconstruction
 * Checkout partiel sans blobs de `projet-creation-pmdo` `arena/e39626d2` (commit `f9c97fc0`, dossier `source/` complet : les `build.py`
-  chargent dynamiquement ceux d'autres lots, `source/pmdo_cote/{build,INSTALLER}.py`, les planches natives `source/eau_metano/natifs/*.tile`,
+  chargent dynamiquement ceux d'autres lots, `source/pmdo_cote/{build,INSTALLER}.py`, les planches natives `source/eau_town/natifs/*.tile`,
   `cliffdaytest.rsground` à la racine…) ; les deux lots `caverne_cristal` ont été construits depuis `arena/2a041d50` (commit `586ad232`),
   seule branche portant leurs bruts en pleine taille 1200×896.
 * Images de référence racine jamais committées sur ces branches mais présentes comme blobs git (récupérées par OID, SHA-256 égal au
@@ -381,12 +381,12 @@ cf. `METHODE_MAGENTA_ET_GENERATEUR.md`). Elle reste un **aperçu local** (`maps_
   `Mystifying_Forest_entrance_TDS.png`, `Underground_Lake_shore_TDS.png`.
 * `fin_mt_thunder_v1` lit la planche *The Spriters Resource* « Dungeon Boss Rooms – Mt. Thunder » (432×498), absente de tous les dépôts :
   récupérée depuis la Wayback Machine (asset 75100, snapshots 2016 et 2023 identiques), SHA-256 `6f1dc6a9…` = valeur du manifeste committé.
-  La planche n'est pas ajoutée au dépôt (ressource tierce) ; l'URL et le SHA sont dans `docs/audit/reconstruction_generees_33.json`.
-* Gabarit `mod_metano_expeditions_pmdo_0812.zip` (absent partout) : seul le membre `v50812_01_crete_sillage_jour.rsground` est lu ;
+  La planche n'est pas ajoutée au dépôt (ressource tierce) ; l'URL et le SHA sont dans `docs/audit/reconstruction_du_packs_33.json`.
+* Gabarit `mod_town_expeditions_pmdo_0812.zip` (absent partout) : seul le membre `v50812_01_crete_sillage_jour.rsground` est lu ;
   il a été reconstitué avec le fichier de la Quest (même SHA-256 que le membre du zip `treasure_expeditions` de l'inventaire) ;
   trois reconstructions exactes en dépendent, ce qui valide le gabarit.
 * Pipeline déterministe : mêmes octets avec Python 3.13/3.12, Pillow 12.3/12.0/11.3 et des `PYTHONHASHSEED` différents.
-  Résultats, journaux et manifestes : `docs/audit/reconstruction_generees_33.json`.
+  Résultats, journaux et manifestes : `docs/audit/reconstruction_du_packs_33.json`.
 
 ### 12.3 Résultat par carte (SHA-256 comparé à `inventory_sha.json`)
 | Carte (`game/Data/Ground/`) | Lot source | Branche | Octets | SHA-256 (12) | Inventaire | Planches | Référence racine |
@@ -432,9 +432,9 @@ cf. `METHODE_MAGENTA_ET_GENERATEUR.md`). Elle reste un **aperçu local** (`maps_
   à l'état publié du lot. L'empreinte de l'inventaire provient d'un état de travail antérieur jamais committé (sorties `.cache/`). Tous les
   états historiques des sources de `fct1`, `fvc1` et `fse1` (respectivement 8, 3 et 5 commits distincts) ont été reconstruits sans retrouver le SHA ;
   pour `ekr1`/`fkr1`, les deux branches qui portent le lot donnent le même résultat. L'atelier lui-même consigne la même impossibilité
-  (`source/pmdo_cote/DESTINY_262_RECOVERY.md` : `generated_030/031/035` « sorties reconstruites aux hashes divergents », `generated_007/029`
+  (`source/pmdo_cote/DESTINY_262_RECOVERY.md` : `pack_030/031/035` « sorties reconstruites aux hashes divergents », `pack_007/029`
   « sorties originales attendues non retrouvées à hash exact, rebuilds non exacts »). Ces 5 cartes sont intégrées **comme reconstructions**
-  (étiquetées dans `docs/audit/reconstruction_generees_33.json`), pas comme copies certifiées de l'inventaire.
+  (étiquetées dans `docs/audit/reconstruction_du_packs_33.json`), pas comme copies certifiées de l'inventaire.
 
 ### 12.4 Intégration
 * 33 `.rsground` ajoutés individuellement dans `game/Data/Ground/` (aucun nom existant écrasé) ; 329 planches ajoutées dans `game/Content/Tile/`
@@ -443,10 +443,10 @@ cf. `METHODE_MAGENTA_ET_GENERATEUR.md`). Elle reste un **aperçu local** (`maps_
   le regénère et prévient si elle est dépassée).
 * Zones : les 32 entrées/fins/sanctuaires rejoignent `ateliers_donjons` (200 cartes) ; `pmd_destiny_menu_jour` (décor animé du menu-titre, pas
   une carte jouable) va dans la nouvelle zone `vitrines_menu`. `Data/Zone/index.idx` mis à jour.
-* Scripts : squelette Destiny standard (`require 'origin.common'`, fondu d'entrée) pour chaque carte ; le `init.lua` du paquet généré était une
+* Scripts : squelette Destiny standard (`require 'origin.common'`, fondu d'entrée) pour chaque carte ; le `init.lua` du paquet produit était une
   table vide, sans callback ni warp.
 * Rendu de contrôle : les 33 cartes rendues avec les planches de la Quest, aucune planche manquante (planche d'aperçu : `docs/apercus/reconstruction_33_cartes.png`).
-* Toujours non intégrés (inchangé) : les 9 références tierces exclues, `treasure_gen_*`, Grotte Météore, placeholders et intérieurs générés du §7.2.
+* Toujours non intégrés (inchangé) : les 9 références tierces exclues, `treasure_gen_*`, Grotte Météore, placeholders et intérieurs produits du §7.2.
 
 ## 13. Phase 3 (2026-11-01) — Waterfall Village étendue depuis town02-main_BACKUP
 
@@ -465,9 +465,9 @@ livré dans `payload/WaterfallVillageCapital.rsground.gz` (1 883 690 octets).
 Contenu vérifié : 200 × 500 cases, 37 calques, 25 habitants, 7 objets au
 sol, 3 décorations `Flowers_Town_1`, 2 marqueurs et 43 Tilesheets. Les
 36 Tilesheets déjà présentes sont identiques au backup ; ajout de `FORGE`,
-`Ledian_Dojo_Objects`, `Metano_Inn_Floor_Decor`,
-`Metano_Town_Normal_Home_Objects`, `kioskspinda` et `tile_0021`
-(`Metano_Town_Animated` était déjà identique), puis régénération de
+`Ledian_Dojo_Objects`, `Town_Inn_Floor_Decor`,
+`Town_Town_Normal_Home_Objects`, `kioskspinda` et `tile_0021`
+(`Town_Town_Animated` était déjà identique), puis régénération de
 `game/Content/Tile/index.idx` (2 091 planches, 95 210 861 octets).
 Dépendances d'objets/décorations récupérées : `Grassy_Bag.dir`, les 30
 overrides `game/Content/Object/*.dir` de town02 et les 74 PNG sources de

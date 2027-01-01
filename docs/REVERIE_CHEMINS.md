@@ -19,7 +19,7 @@ Les cadeaux sont uniques par partie. Si le sac est plein et que l’objet ne peu
 
 Le choix accepté charge une vraie carte de combat PMDO (zone technique `reverie_duel`, un étage). Votre équipe affronte une seule Kungfouine dans l’arène animée du Dojo Kingambit, selon les règles habituelles du moteur. L’entraînement ne rapporte pas d’EXP et ne consomme pas durablement les objets utilisés. Victoire, K.O. ou renoncement vous ramènent au lieu de la rencontre et changent la réponse de Liane. On peut la défier à nouveau. Au cas où le jeu est fermé pendant le combat, la sauvegarde préalable reprend en ville.
 
-La carte d’arène au sol demeure inchangée. Sa version 24 px est générée avec `python tools/build_duel_reverie.py --source . --out CHEMIN_NEUF`. Elle conserve les collisions du décor, les flammes, la lueur du sceau et les cristaux animés. Le seuil de victoire repose sur `BeginBattleEvent` / `map_clear_check` ; la restauration de l’équipe sur `DungeonStakes.None`. Il n’y a pas de combat simulé par des dialogues.
+La carte d’arène au sol demeure inchangée. Sa version 24 px est produite avec `python tools/build_duel_reverie.py --source . --out CHEMIN_NEUF`. Elle conserve les collisions du décor, les flammes, la lueur du sceau et les cristaux animés. Le seuil de victoire repose sur `BeginBattleEvent` / `map_clear_check` ; la restauration de l’équipe sur `DungeonStakes.None`. Il n’y a pas de combat simulé par des dialogues.
 
 ## Le café Spinda
 
@@ -34,7 +34,7 @@ La **maison ronde au toit brun**, seule sur la rive sud à l’est du pont centr
 - Les anciennes cartes contenues dans une sauvegarde se rechargent. Si le héros se trouvait dans la zone supprimée, le duo revient à la sortie sud du pont central, du même côté de la rivière. Les états du scénario et des foyers restent intacts.
 - Le chemin scénarisé de Nilo (Fosse Cascade) et les sorties d’exploration existantes ne sont pas remaniés.
 
-Le recadrage se reproduit avec `python tools/rogner_sud_reverie.py PAYLOAD_076 REPERTOIRE_NEUF`. Pour reconstruire les cartes du dépôt, `python tools/unpack_payload.py` vérifie les nouvelles empreintes et n’écrase jamais une carte déjà présente. Dans un arbre de compilation réutilisé, déplacer d’abord les anciennes cartes générées et l’ancien index de tuiles, ou construire depuis une copie propre. La planche de l’arène est déjà versionnée et l’index de tuiles se reconstruit comme d’habitude.
+Le recadrage se reproduit avec `python tools/rogner_sud_reverie.py PAYLOAD_076 REPERTOIRE_NEUF`. Pour reconstruire les cartes du dépôt, `python tools/unpack_payload.py` vérifie les nouvelles empreintes et n’écrase jamais une carte déjà présente. Dans un arbre de compilation réutilisé, déplacer d’abord les anciennes cartes produites et l’ancien index de tuiles, ou construire depuis une copie propre. La planche de l’arène est déjà versionnée et l’index de tuiles se reconstruit comme d’habitude.
 
 ## Vérification
 

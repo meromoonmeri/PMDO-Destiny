@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur des salles internes — Destiny (guilde, maisons, café Spinda, dojos)</title>
+<style>
+  :root{ --bg:#14181f; --panel:#1c222c; --panel2:#232b37; --line:#39465a; --txt:#d7e1ee; --dim:#8fa1b8; --acc:#ffb347; --acc2:#7cc4ff; --red:#ff6b5e; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:var(--bg); color:var(--txt); font-family:"Segoe UI",system-ui,sans-serif; }
+  header{ padding:10px 14px 4px; }
+  h1{ font-size:19px; margin:2px 0 2px; }
+  header p{ margin:2px 0 4px; color:var(--dim); font-size:12.5px; max-width:1100px; }
+  #toolbar{ display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; padding:8px 14px; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50; }
+  #toolbar select{ background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px 6px; max-width:300px; }
+  button{ background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:12.5px; }
+  button:hover{ border-color:var(--acc2); }
+  button.on{ background:#2e4a66; border-color:var(--acc2); color:#fff; }
+  button.warn.on{ background:#5a2d28; border-color:var(--red); }
+  button.primary{ background:#8a5a17; border-color:var(--acc); color:#fff; }
+  label.chk{ font-size:12.5px; color:var(--dim); display:inline-flex; gap:4px; align-items:center; }
+  .sep{ width:1px; height:22px; background:var(--line); }
+  #salleInfo{ font-size:12px; color:var(--dim); }
+  main{ display:flex; align-items:stretch; }
+  #stageZone{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  #stageScroll{ overflow:auto; padding:18px; background:radial-gradient(circle at 50% 30%, #1d2531, #12161d 75%); height:calc(100vh - 190px); min-height:320px; }
+  #stage{ position:relative; margin:0 auto; box-shadow:0 6px 30px rgba(0,0,0,.6); background:rgb(23,23,63); }
+  #stage img.base{ position:absolute; left:0; top:0; width:100%; height:100%; image-rendering:pixelated; }
+  #wallCanvas{ position:absolute; left:0; top:0; image-rendering:pixelated; pointer-events:none; }
+  #gridOv{ position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;
+           background-image:linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px); }
+  #itemsLayer,#collLayer{ position:absolute; left:0; top:0; width:100%; height:100%; }
+  .itm{ position:absolute; cursor:grab; }
+  .itm:active{ cursor:grabbing; }
+  .itm img{ width:100%; height:100%; display:block; image-rendering:pixelated; pointer-events:none; }
+  .itm.sel{ outline:2px solid var(--acc); outline-offset:-1px; }
+  .coll{ position:absolute; border:2px dashed rgba(255,80,60,.85); background:rgba(255,80,60,.12); pointer-events:none; }
+  .coll.libre{ border-style:solid; border-color:rgba(124,196,255,.9); background:rgba(124,196,255,.10); }
+  #rectPreview{ position:absolute; border:2px solid var(--acc2); background:rgba(124,196,255,.18); display:none; pointer-events:none; }
+  #ghost{ position:absolute; display:none; pointer-events:none; opacity:.65; image-rendering:pixelated; }
+  #status,#coords{ padding:6px 14px; font-size:12.5px; color:var(--dim); background:var(--panel); border-top:1px solid var(--line); }
+  #coords{ border-top:none; padding-top:0; }
+  aside{ width:372px; flex:0 0 372px; background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; height:calc(100vh - 118px); position:sticky; top:118px; }
+  #selPanel{ padding:10px 12px; border-bottom:1px solid var(--line); }
+  #selPanel h2{ font-size:13px; margin:0 0 6px; color:var(--acc); text-transform:uppercase; letter-spacing:.06em; }
+  #selName{ font-weight:600; font-size:13px; }
+  #selMeta{ font-size:12px; color:var(--dim); margin:3px 0 8px; word-break:break-word; }
+  .rowbtns{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+  .dirGrid{ display:inline-grid; grid-template-columns:repeat(3,26px); gap:2px; vertical-align:middle; }
+  .dirGrid button{ padding:3px 0; font-size:13px; line-height:1.25; }
+  .dirGrid .dirCenter{ display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--dim); }
+  #entiteNom{ width:100%; margin-top:6px; background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:5px 8px; font-size:12.5px; }
+  input[type=range]{ vertical-align:middle; }
+  #catZone{ display:flex; flex-direction:column; flex:1; min-height:0; padding:10px 12px; }
+  #paletteSearch{ width:100%; background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:7px 9px; font-size:13px; }
+  #chips{ display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; }
+  #chips button{ font-size:11.5px; padding:3px 8px; border-radius:20px; }
+  #catInfo{ font-size:12px; color:var(--dim); margin-bottom:6px; }
+  #palette{ overflow-y:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:7px; align-content:start; padding-right:2px; }
+  .pal{ background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:5px 4px 4px; cursor:pointer; text-align:center; }
+  .pal:hover{ border-color:var(--acc2); }
+  .pal.armed{ border-color:var(--acc); background:#3a2f1c; }
+  .pal img{ max-width:100%; height:44px; object-fit:contain; image-rendering:pixelated; display:block; margin:0 auto; }
+  .pal span{ display:block; font-size:10px; color:var(--dim); margin-top:3px; line-height:1.15; max-height:24px; overflow:hidden; }
+  footer{ padding:8px 14px 14px; color:var(--dim); font-size:12px; border-top:1px solid var(--line); background:var(--panel); }
+  footer code{ color:var(--acc2); }
+  @media (max-width:900px){ main{ flex-direction:column; } aside{ width:100%; flex:none; height:auto; position:static; } #palette{ grid-template-columns:repeat(6,1fr); } #stageScroll{ height:60vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Éditeur des salles internes — Destiny</h1>
+  <p>Même fonctionnement que l’éditeur du Marché noir (8124) et du couloir (8126), généralisé aux salles
+     intérieures des maps synchronisées Kingambit : guilde Destiny, maisons et services de Réverie,
+     Café Spinda, dojos et maison d’équipe. Clique une pièce du catalogue pour l’armer, puis clique la
+     salle pour la poser ; glisse les pièces pour les déplacer, oriente les PNJ avec le pavé de directions.
+     La sauvegarde serveur écrit le plan de la salle (<code>plans/&lt;salle&gt;.json</code> + placements Lua) sans
+     toucher au <code>.rsground</code>.</p>
+</header>
+
+<div id="toolbar">
+  <select id="salleSel" title="Salle interne"></select>
+  <span id="salleInfo"></span>
+  <span class="sep"></span>
+  <button class="zoomBtn" data-zoom="1">×1</button>
+  <button class="zoomBtn on" data-zoom="2">×2</button>
+  <button class="zoomBtn" data-zoom="3">×3</button>
+  <label class="chk"><input type="checkbox" id="snapChk" checked> Magnétisme 8 px</label>
+  <label class="chk"><input type="checkbox" id="gridChk" checked> Grille</label>
+  <label class="chk"><input type="checkbox" id="collChk" checked> Collisions</label>
+  <span class="sep"></span>
+  <button id="btnCollFree" class="warn">Placer une collision libre</button>
+  <button id="btnWallPaint" class="warn">Peindre les murs</button>
+  <button id="btnWallEraseMode" class="warn">Effacer les murs (peinture)</button>
+  <button id="btnWallClear" title="Vider tous les murs peints">Murs ✕</button>
+  <button id="btnClearColl" title="Retirer les collisions libres">Coll. libres ✕</button>
+  <span class="sep"></span>
+  <button id="btnClear">Tout effacer</button>
+  <button id="btnPNG">Exporter PNG</button>
+  <button id="btnJSON">Exporter JSON</button>
+  <button id="btnSaveServer" class="primary">Sauvegarder la disposition (serveur)</button>
+</div>
+
+<main>
+  <section id="stageZone">
+    <div id="stageScroll">
+      <div id="stage">
+        <img id="base" class="base" alt="Salle interne">
+        <canvas id="wallCanvas"></canvas>
+        <div id="gridOv"></div>
+        <div id="itemsLayer"></div>
+        <div id="collLayer"></div>
+        <div id="rectPreview"></div>
+        <img id="ghost" alt="">
+      </div>
+    </div>
+    <div id="status">Chargement…</div>
+    <div id="coords"></div>
+  </section>
+
+  <aside>
+    <div id="selPanel">
+      <h2>Sélection</h2>
+      <div id="selName">Aucun objet sélectionné</div>
+      <div id="selMeta"></div>
+      <div id="pnjControls" style="display:none">
+        <span class="dirGrid" id="dirPad" title="Direction du PNJ">
+          <button data-dir="5" title="Haut-gauche">↖</button><button data-dir="4" title="Haut">↑</button><button data-dir="3" title="Haut-droite">↗</button>
+          <button data-dir="6" title="Gauche">←</button><span class="dirCenter">PNJ</span><button data-dir="2" title="Droite">→</button>
+          <button data-dir="7" title="Bas-gauche">↙</button><button data-dir="0" title="Bas">↓</button><button data-dir="1" title="Bas-droite">↘</button>
+        </span>
+        <input id="entiteNom" type="text" placeholder="Nom d’entité du PNJ (optionnel)">
+      </div>
+      <div class="rowbtns">
+        <span id="scaleZone" style="display:none">Échelle <input type="range" id="scale" min="25" max="200" step="5" value="100"> <span id="scaleVal">100 %</span></span>
+        <button id="btnFlip">Retourner</button>
+        <button id="btnDup">Dupliquer</button>
+        <button id="btnLayerUp" title="Passer au calque supérieur">Calque ↑</button>
+        <button id="btnLayerDown" title="Passer au calque inférieur">Calque ↓</button>
+        <button id="btnDel">Supprimer</button>
+      </div>
+    </div>
+    <div id="catZone">
+      <input id="paletteSearch" type="search" placeholder="Rechercher une pièce, un Pokémon…">
+      <div id="chips"></div>
+      <div id="catInfo"></div>
+      <div id="palette"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Coordonnées exportées en pixels natifs de la map (grille × 8 px (cellule PMDO)) : <code>x/y</code> = coin haut-gauche,
+  <code>centre_x/centre_y</code>, <code>case_x/case_y</code> en cases de la grille, <code>collision</code> monde (auto ou libre),
+  <code>layer</code> forcé le cas échéant. Les murs peints sont exportés en <code>murs_peints</code> (cellules de 8 px, « cx,cy »)
+  et fusionnés en rectangles dans <code>collisions_libres</code>. Le serveur écrit <code>plans/&lt;stem&gt;.json</code> et
+  <code>plans/&lt;stem&gt;.placements.lua</code> ; aucun <code>.rsground</code> n’est modifié (même principe que le Marché noir).
+  Si un rendu pleine résolution <code>renders/&lt;stem&gt;.png</code> est déposé dans ce dossier, il remplace la vignette 512 px.
+</footer>
+
+<script>
+"use strict";
+var GRID = 8;                 // magnétisme / peinture des murs, comme le Marché noir
+var TILE = 8;                 // 1 case de grille = 8 px natifs (echelle PMDO)
+var DIR_LABELS = ["Bas","Bas-droite","Droite","Haut-droite","Haut","Haut-gauche","Gauche","Bas-gauche"];
+var LAYERS = ["sol","objet","premier_plan"];
+var LS_PREFIX = "sallesInternesEditorV1:";
+
+var stage = document.getElementById("stage");
+var stageScroll = document.getElementById("stageScroll");
+var baseImg = document.getElementById("base");
+var wallCanvas = document.getElementById("wallCanvas");
+var gridOv = document.getElementById("gridOv");
+var itemsLayer = document.getElementById("itemsLayer");
+var collLayer = document.getElementById("collLayer");
+var rectPreview = document.getElementById("rectPreview");
+var ghost = document.getElementById("ghost");
+var statusEl = document.getElementById("status");
+var coordsEl = document.getElementById("coords");
+var salleSel = document.getElementById("salleSel");
+var salleInfo = document.getElementById("salleInfo");
+var snapChk = document.getElementById("snapChk");
+var gridChk = document.getElementById("gridChk");
+var collChk = document.getElementById("collChk");
+
+var SALLES = [], bySalle = {}, CATALOG = [], byId = {};
+var salle = null;
+var items = [], libres = [], murs = new Set();
+var selUid = null, armed = null, mode = null;   // mode: "rect"|"wallpaint"|"wallerase"
+var uid = 1, seq = 1, zoom = 2, chip = "guilde";
+var fond = { w: 512, h: 384, nativeW: 1152, nativeH: 864 };  // vignette par défaut
+
+function norm(s){ return (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+function $(id){ return document.getElementById(id); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function snapV(v){ return snapChk.checked ? Math.round(v/GRID)*GRID : Math.round(v); }
+function dsX(){ return fond.w / fond.nativeW * zoom; }
+function dsY(){ return fond.h / fond.nativeH * zoom; }
+
+function entryOf(it){ return byId[it.id] || null; }
+function itW(it){ var e = entryOf(it); return Math.max(1, Math.round(((e && e.w) || 16) * (it.scale || 1))); }
+function itH(it){ var e = entryOf(it); return Math.max(1, Math.round(((e && e.h) || 16) * (it.scale || 1))); }
+function itemSrc(it){
+  var e = entryOf(it); if (!e) return "";
+  if (e.dirs){ var d = e.dirs[it.pdir || 0] || e.dirs[0]; if (d && d.src) return d.src; }
+  return e.src || "";
+}
+function origSrc(s){ return (s && s.indexOf("/assets-editeur/") === 0) ? "assets/" + s.slice("/assets-editeur/".length) : (s || ""); }
+function defaultLayer(e){
+  if (!e) return "objet";
+  var idn = norm(e.id + " " + (e.name || ""));
+  if (e.mode === "sol" || /lumiere|ombre/.test(idn)) return "sol";
+  if (e.mode === "overlay" || e.mode === "panneau") return "premier_plan";
+  return "objet";
+}
+function collAuto(it){
+  var e = entryOf(it); var w = itW(it), h = itH(it);
+  if (e && e.type === "pokemon"){
+    var cw = Math.min(16, w), ch = Math.min(16, h);
+    return { x: Math.round(it.x + (w-cw)/2), y: Math.round(it.y + h - ch), largeur: cw, hauteur: ch };
+  }
+  var modeE = (e && e.mode) || "";
+  var idn = norm(it.id + " " + ((e && e.name) || ""));
+  if (modeE === "sol" || modeE === "overlay" || modeE === "panneau" || modeE === "decoration") return null;
+  if (/lumiere|ombre|tapis|dalle|fenetre|rideau|glow|aura|miroir|toile/.test(idn)) return null;
+  var bw = Math.max(8, Math.round(w*0.7)), bh = Math.max(8, Math.round(h*0.3));
+  return { x: Math.round(it.x + (w-bw)/2), y: Math.round(it.y + h - bh), largeur: bw, hauteur: bh };
+}
+function layerRank(it){ var r = LAYERS.indexOf(it.layer || "objet"); return r < 0 ? 1 : r; }
+function sortedItems(){
+  return items.slice().sort(function(a,b){
+    return (layerRank(a) - layerRank(b)) || ((a.seq||0) - (b.seq||0));
+  });
+}
+function selItem(){
+  for (var i=0;i<items.length;i++) if (items[i].uid === selUid) return items[i];
+  return null;
+}
+
+/* ---------- rendu ---------- */
+function renderWalls(){
+  var ctx = wallCanvas.getContext("2d");
+  wallCanvas.width = fond.nativeW; wallCanvas.height = fond.nativeH;
+  ctx.clearRect(0,0,fond.nativeW,fond.nativeH);
+  ctx.fillStyle = "rgba(255,70,60,.55)";
+  murs.forEach(function(cell){
+    var p = cell.split(","), cx = +p[0], cy = +p[1];
+    ctx.fillRect(cx*GRID, cy*GRID, GRID, GRID);
+  });
+}
+function renderItems(){
+  itemsLayer.innerHTML = "";
+  var sdx = dsX(), sdy = dsY();
+  sortedItems().forEach(function(it, idx){
+    var div = document.createElement("div");
+    div.className = "itm" + (it.uid === selUid ? " sel" : "");
+    div.dataset.uid = it.uid;
+    div.style.left = (it.x*sdx) + "px";
+    div.style.top = (it.y*sdy) + "px";
+    div.style.width = Math.max(1, itW(it)*sdx) + "px";
+    div.style.height = Math.max(1, itH(it)*sdy) + "px";
+    div.style.zIndex = 10 + idx;
+    var im = document.createElement("img");
+    im.src = itemSrc(it); im.alt = ""; im.draggable = false;
+    if (it.flip) im.style.transform = "scaleX(-1)";
+    div.appendChild(im);
+    itemsLayer.appendChild(div);
+  });
+}
+function renderColl(){
+  collLayer.innerHTML = "";
+  if (!collChk.checked) return;
+  var sdx = dsX(), sdy = dsY();
+  function rect(c, cls){
+    var d = document.createElement("div");
+    d.className = "coll " + (cls || "");
+    d.style.left = (c.x*sdx) + "px"; d.style.top = (c.y*sdy) + "px";
+    d.style.width = Math.max(2, c.largeur*sdx) + "px";
+    d.style.height = Math.max(2, c.hauteur*sdy) + "px";
+    collLayer.appendChild(d);
+  }
+  libres.forEach(function(c){ rect(c, "libre"); });
+  items.forEach(function(it){ var c = collAuto(it); if (c) rect(c, ""); });
+}
+function applyView(){
+  stage.style.width = (fond.w*zoom) + "px";
+  stage.style.height = (fond.h*zoom) + "px";
+  wallCanvas.style.width = (fond.w*zoom) + "px";
+  wallCanvas.style.height = (fond.h*zoom) + "px";
+  gridOv.style.display = gridChk.checked ? "block" : "none";
+  var gx = GRID*dsX(), gy = GRID*dsY();
+  gridOv.style.backgroundSize = gx + "px " + gy + "px, " + gx + "px " + gy + "px";
+  document.querySelectorAll(".zoomBtn").forEach(function(b){
+    b.classList.toggle("on", +b.dataset.zoom === zoom);
+  });
+  renderWalls(); renderItems(); renderColl();
+}
+function status(){
+  if (!salle) { statusEl.textContent = "Chargement…"; return; }
+  var g = salle.grille || {x:"?",y:"?"};
+  var s = items.length + " objet(s) — " + salle.stem + " (" + g.x + "×" + g.y + " cases, native " +
+          fond.nativeW + "×" + fond.nativeH + " px)" +
+          (salle.plan_existe ? " — plan serveur présent" : " — aucun plan serveur") +
+          " — " + libres.length + " collision(s) libre(s), " + murs.size + " mur(s) peint(s)" +
+          (snapChk.checked ? " — magnétisme 8 px" : "");
+  if (armed) s += " · Clique la salle pour placer : " + (armed.name || armed.id) + " (Échap pour annuler)";
+  if (mode === "rect") s += " · Glisse sur la salle pour tracer la collision libre";
+  if (mode === "wallpaint") s += " · Peinture des murs… (Échap pour quitter)";
+  if (mode === "wallerase") s += " · Effacement des murs… (Échap pour quitter)";
+  statusEl.textContent = s;
+}
+function updatePanel(){
+  var it = selItem();
+  var nameEl = $("selName"), metaEl = $("selMeta");
+  var pnj = $("pnjControls"), scaleZone = $("scaleZone");
+  if (!it || !entryOf(it)){
+    nameEl.textContent = "Aucun objet sélectionné";
+    metaEl.textContent = "";
+    pnj.style.display = "none"; scaleZone.style.display = "none";
+    ["btnFlip","btnDup","btnLayerUp","btnLayerDown","btnDel"].forEach(function(id){ $(id).disabled = true; });
+    status(); return;
+  }
+  ["btnFlip","btnDup","btnLayerUp","btnLayerDown","btnDel"].forEach(function(id){ $(id).disabled = false; });
+  var e = entryOf(it);
+  nameEl.textContent = e.name + (it.flip ? " · retourné" : "");
+  metaEl.textContent = it.id + " — x " + Math.round(it.x) + ", y " + Math.round(it.y) +
+    " (centre " + Math.round(it.x + itW(it)/2) + ", " + Math.round(it.y + itH(it)/2) +
+    " · case " + (Math.round(it.x/TILE*10)/10) + ", " + (Math.round(it.y/TILE*10)/10) + ")" +
+    " · " + itW(it) + "×" + itH(it) + " px · calque " + (it.layer || "objet") +
+    (e.dirs ? " · direction : " + DIR_LABELS[it.pdir || 0] : "") +
+    (it.entite ? " · entité : " + it.entite : "");
+  pnj.style.display = e.dirs ? "block" : "none";
+  scaleZone.style.display = "inline";
+  $("scale").value = Math.round((it.scale || 1) * 100);
+  $("scaleVal").textContent = Math.round((it.scale || 1) * 100) + " %";
+  if (e.dirs){
+    $("entiteNom").value = it.entite || "";
+    document.querySelectorAll("#dirPad button[data-dir]").forEach(function(b){
+      b.classList.toggle("on", +b.dataset.dir === (it.pdir || 0));
+    });
+  }
+  status();
+}
+function refresh(){ renderItems(); renderColl(); updatePanel(); }
+
+/* ---------- persistance locale ---------- */
+function saveLocal(){
+  if (!salle) return;
+  try {
+    localStorage.setItem(LS_PREFIX + salle.stem, JSON.stringify({
+      items: items, libres: libres, murs: Array.from(murs), zoom: zoom, snap: snapChk.checked
+    }));
+  } catch(e){}
+}
+function loadLocal(stem){
+  try {
+    var raw = localStorage.getItem(LS_PREFIX + stem);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch(e){ return null; }
+}
+
+/* ---------- chargement d’état ---------- */
+function stateFromPayload(p){
+  items = []; libres = []; murs = new Set(); selUid = null;
+  uid = 1; seq = 1;
+  (p.items || []).forEach(function(src){
+    if (!byId[src.id]) return;
+    var e = byId[src.id];
+    items.push({
+      uid: uid++, seq: seq++, id: src.id,
+      x: +src.x || 0, y: +src.y || 0,
+      scale: +src.scale || 1,
+      flip: !!(src.retourne || src.flip),
+      pdir: (typeof src.pdir === "number") ? src.pdir : (typeof src.direction === "number" ? src.direction : 0),
+      entite: src.entite || src.nom_entite || "",
+      layer: LAYERS.indexOf(src.layer) >= 0 ? src.layer : defaultLayer(e)
+    });
+  });
+  (p.collisions_libres || []).forEach(function(c){
+    if (c && c.source !== "murs_peints") libres.push({ x:+c.x||0, y:+c.y||0, largeur:+c.largeur||0, hauteur:+c.hauteur||0 });
+  });
+  (p.murs_peints || []).forEach(function(c){ murs.add(String(c)); });
+  if (typeof p.zoom === "number") zoom = p.zoom;
+  if (typeof p.snap === "boolean") snapChk.checked = p.snap;
+}
+function stateFromLocal(p){
+  if (!p) return false;
+  stateFromPayload({ items: p.items || [], collisions_libres: p.libres || [], murs_peints: p.murs || [], zoom: p.zoom, snap: p.snap });
+  return true;
+}
+
+function changerSalle(stem){
+  salle = bySalle[stem] || null;
+  if (!salle) return;
+  armed = null; mode = null; selUid = null;
+  ["btnCollFree","btnWallPaint","btnWallEraseMode"].forEach(function(id){ $(id).classList.remove("on"); });
+  ghost.style.display = "none"; rectPreview.style.display = "none";
+  if (salle.grille){
+    fond.nativeW = salle.grille.x * TILE;
+    fond.nativeH = salle.grille.y * TILE;
+  }
+  var g = salle.grille || {x:"?",y:"?"};
+  salleInfo.textContent = g.x + "×" + g.y + " cases · " + (salle.nb_mapchars||0) + " MapChar · " +
+    (salle.nb_groundobjects||0) + " GroundObject · " + (salle.layers||[]).length + " calque(s)" +
+    (salle.fond_rendu ? " · fond pleine résolution" : " · fond = vignette 512 px");
+  var srcFond = salle.fond_rendu || salle.vignette || "";
+  baseImg.src = srcFond;
+  function apresChargement(){
+    if (baseImg.naturalWidth) { fond.w = baseImg.naturalWidth; fond.h = baseImg.naturalHeight; }
+    applyView(); refresh();
+  }
+  if (baseImg.complete && baseImg.naturalWidth) apresChargement();
+  else baseImg.onload = apresChargement;
+
+  items = []; libres = []; murs = new Set(); uid = 1; seq = 1;
+  fetch("/api/plan?stem=" + encodeURIComponent(stem), { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(J){
+      if (J && J.ok && J.plan && salle && salle.stem === stem){
+        stateFromPayload(J.plan);
+        salle.plan_existe = true;
+        applyView(); refresh(); saveLocal();
+        statusEl.textContent = "Plan serveur chargé pour " + stem + " (" + items.length + " objet(s)).";
+        return;
+      }
+      if (salle && salle.stem === stem && stateFromLocal(loadLocal(stem))){
+        applyView(); refresh();
+      }
+    })
+    .catch(function(){
+      if (salle && salle.stem === stem && stateFromLocal(loadLocal(stem))){
+        applyView(); refresh();
+      }
+    });
+  status();
+}
+
+/* ---------- export ---------- */
+function wallRuns(){
+  var rows = {};
+  murs.forEach(function(cell){
+    var p = cell.split(","), cx = +p[0], cy = +p[1];
+    if (!rows[cy]) rows[cy] = [];
+    rows[cy].push(cx);
+  });
+  var out = [];
+  Object.keys(rows).sort(function(a,b){ return a-b; }).forEach(function(cy){
+    var xs = rows[cy].sort(function(a,b){ return a-b; });
+    var debut = xs[0], prev = xs[0];
+    for (var i=1;i<=xs.length;i++){
+      if (i === xs.length || xs[i] !== prev + 1){
+        out.push({ x: debut*GRID, y: (+cy)*GRID, largeur: (prev-debut+1)*GRID, hauteur: GRID, source: "murs_peints" });
+        if (i < xs.length){ debut = xs[i]; }
+      }
+      if (i < xs.length) prev = xs[i];
+    }
+  });
+  return out;
+}
+function payload(){
+  var ord = sortedItems();
+  var expItems = ord.map(function(it, i){
+    var e = entryOf(it) || {};
+    var w = itW(it), h = itH(it);
+    var o = {
+      nom: e.name || it.id, id: it.id, type: e.type || "meuble",
+      section: e.section || "", fichier_complet: origSrc(e.src || ""),
+      x: Math.round(it.x), y: Math.round(it.y),
+      centre_x: Math.round(it.x + w/2), centre_y: Math.round(it.y + h/2),
+      case_x: Math.round(it.x / TILE * 10) / 10, case_y: Math.round(it.y / TILE * 10) / 10,
+      largeur: w, hauteur: h, scale: it.scale || 1,
+      retourne: !!it.flip, layer: it.layer || "objet", z: i,
+      collision: collAuto(it)
+    };
+    if (e.type === "pokemon"){
+      o.espece = e.espece || null; o.dex = (typeof e.dex === "number") ? e.dex : null;
+      o.direction = it.pdir || 0; o.direction_label = DIR_LABELS[it.pdir || 0];
+      o.entite = it.entite || "";
+      o.src = origSrc(itemSrc(it));
+    }
+    return o;
+  });
+  var expLibres = libres.map(function(c){
+    return { x: Math.round(c.x), y: Math.round(c.y), largeur: Math.round(c.largeur), hauteur: Math.round(c.hauteur), source: "libre" };
+  }).concat(wallRuns());
+  return {
+    kind: "destiny-salle-interne", version: 1,
+    source: "Editeur des salles internes (port 8127) — même catalogue que le Marche noir (8124)",
+    date: new Date().toISOString(),
+    grille_px: GRID, snap: snapChk.checked,
+    salle: {
+      stem: salle.stem, fichier: salle.fichier, chemin: salle.chemin,
+      grille: salle.grille, native: salle.native, layers: salle.layers,
+      nb_mapchars: salle.nb_mapchars, nb_groundobjects: salle.nb_groundobjects,
+      fond: salle.fond_rendu ? "rendu pleine resolution (renders/)" : "vignette 512 px (tools/editeur_maps_destiny/thumbs)"
+    },
+    items: expItems,
+    collisions_libres: expLibres,
+    murs_peints: Array.from(murs).sort(function(a,b){
+      var pa=a.split(","), pb=b.split(",");
+      return (+pa[1]-+pb[1]) || (+pa[0]-+pb[0]);
+    })
+  };
+}
+function telecharge(blob, nom){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nom;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+$("btnJSON").addEventListener("click", function(){
+  telecharge(new Blob([JSON.stringify(payload(), null, 1)], { type: "application/json" }),
+             "disposition_" + salle.stem + ".json");
+});
+$("btnSaveServer").addEventListener("click", function(){
+  var p = payload();
+  fetch("/api/disposition-salle", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ stem: salle.stem, payload: p })
+  }).then(function(r){ return r.json(); }).then(function(J){
+    if (J.ok){
+      salle.plan_existe = true;
+      statusEl.textContent = "Plan serveur sauvegardé : " + J.count + " objet(s), " +
+        J.collisions_libres + " collision(s) libre(s), " + J.murs_peints +
+        " mur(s) → plans/" + salle.stem + ".json (+ placements Lua).";
+      saveLocal();
+    } else {
+      statusEl.textContent = "Sauvegarde refusée : " + (J.error || "?");
+    }
+  }).catch(function(){
+    telecharge(new Blob([JSON.stringify(p, null, 1)], { type: "application/json" }),
+               "disposition_" + salle.stem + ".json");
+    statusEl.textContent = "Serveur injoignable : la disposition a été téléchargée en JSON (repli).";
+  });
+});
+function chargeImage(src){
+  return new Promise(function(res, rej){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.onerror = rej;
+    im.src = src;
+  });
+}
+$("btnPNG").addEventListener("click", function(){
+  var c = document.createElement("canvas");
+  c.width = fond.w; c.height = fond.h;
+  var ctx = c.getContext("2d");
+  var sx = fond.w / fond.nativeW, sy = fond.h / fond.nativeH;
+  chargeImage(baseImg.src).then(function(base){
+    ctx.drawImage(base, 0, 0, fond.w, fond.h);
+    ctx.fillStyle = "rgba(255,70,60,.55)";
+    murs.forEach(function(cell){
+      var p = cell.split(","), cx = +p[0], cy = +p[1];
+      ctx.fillRect(cx*GRID*sx, cy*GRID*sy, Math.max(1,GRID*sx), Math.max(1,GRID*sy));
+    });
+    var chaine = Promise.resolve();
+    sortedItems().forEach(function(it){
+      chaine = chaine.then(function(){
+        return chargeImage(itemSrc(it)).then(function(im){
+          var dx = it.x*sx, dy = it.y*sy, dw = itW(it)*sx, dh = itH(it)*sy;
+          ctx.save();
+          if (it.flip){ ctx.translate(dx+dw, dy); ctx.scale(-1,1); ctx.drawImage(im, 0, 0, dw, dh); }
+          else ctx.drawImage(im, dx, dy, dw, dh);
+          ctx.restore();
+        }).catch(function(){});
+      });
+    });
+    return chaine;
+  }).then(function(){
+    if (collChk.checked){
+      ctx.strokeStyle = "rgba(255,80,60,.9)"; ctx.lineWidth = 1.5; ctx.setLineDash([4,3]);
+      libres.forEach(function(cl){
+        ctx.strokeRect(cl.x*sx, cl.y*sy, cl.largeur*sx, cl.hauteur*sy);
+      });
+      items.forEach(function(it){
+        var cl = collAuto(it);
+        if (cl) ctx.strokeRect(cl.x*sx, cl.y*sy, cl.largeur*sx, cl.hauteur*sy);
+      });
+      ctx.setLineDash([]);
+    }
+    c.toBlob(function(b){ if (b) telecharge(b, salle.stem + ".png"); }, "image/png");
+  }).catch(function(){ statusEl.textContent = "Export PNG impossible (image de fond illisible)."; });
+});
+
+/* ---------- interactions sur la salle ---------- */
+function nativePos(ev){
+  var r = stage.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / dsX(), y: (ev.clientY - r.top) / dsY() };
+}
+function insideStage(p){ return p.x >= 0 && p.y >= 0 && p.x <= fond.nativeW && p.y <= fond.nativeH; }
+function clampItem(it){
+  it.x = clamp(it.x, -itW(it) + 8, fond.nativeW - 8);
+  it.y = clamp(it.y, -itH(it) + 8, fond.nativeH - 8);
+}
+function addItem(e, centre){
+  var it = {
+    uid: uid++, seq: seq++, id: e.id,
+    x: 0, y: 0, scale: 1, flip: false,
+    pdir: (e.dirs && e.anim === "sleep") ? 2 : 0,
+    entite: "", layer: defaultLayer(e)
+  };
+  it.x = snapV(centre.x - itW(it)/2);
+  it.y = snapV(centre.y - itH(it)/2);
+  clampItem(it);
+  items.push(it);
+  selUid = it.uid;
+  return it;
+}
+
+var drag = null, rectStart = null, painting = false;
+function paintCell(p){
+  var cx = Math.floor(p.x / GRID), cy = Math.floor(p.y / GRID);
+  var cell = cx + "," + cy;
+  if (mode === "wallpaint") murs.add(cell);
+  else if (mode === "wallerase") murs.delete(cell);
+  renderWalls();
+}
+stage.addEventListener("mousedown", function(ev){
+  if (ev.button !== 0) return;
+  var p = nativePos(ev);
+  if (!insideStage(p)) return;
+  if (mode === "wallpaint" || mode === "wallerase"){
+    painting = true; paintCell(p); ev.preventDefault(); return;
+  }
+  if (mode === "rect"){
+    rectStart = p;
+    rectPreview.style.display = "block";
+    ev.preventDefault(); return;
+  }
+  if (armed){
+    addItem(armed, p);
+    if (!ev.shiftKey){ armed = null; ghost.style.display = "none"; renderPalette(); }
+    refresh(); saveLocal();
+    ev.preventDefault(); return;
+  }
+  var div = ev.target.closest ? ev.target.closest(".itm") : null;
+  if (div){
+    var it = null;
+    for (var i=0;i<items.length;i++) if (items[i].uid === +div.dataset.uid) it = items[i];
+    if (it){
+      selUid = it.uid;
+      drag = { it: it, sx: p.x, sy: p.y, ox: it.x, oy: it.y };
+      refresh(); updatePanel();
+      ev.preventDefault(); return;
+    }
+  }
+  selUid = null;
+  refresh(); updatePanel();
+});
+window.addEventListener("mousemove", function(ev){
+  var p = nativePos(ev);
+  if (insideStage(p)){
+    coordsEl.textContent = "x " + Math.round(p.x) + ", y " + Math.round(p.y) +
+      " · case " + (Math.floor(p.x/TILE)) + ", " + (Math.floor(p.y/TILE)) +
+      " · cellule 8px " + Math.floor(p.x/GRID) + ", " + Math.floor(p.y/GRID);
+  }
+  if (armed && drag === null && !mode){
+    var e = armed;
+    if (ghost.dataset.src !== e.id){ ghost.dataset.src = e.id; ghost.src = e.src || ""; }
+    ghost.style.display = "block";
+    ghost.style.width = Math.max(1,(e.w||16)*dsX()) + "px";
+    ghost.style.height = Math.max(1,(e.h||16)*dsY()) + "px";
+    ghost.style.left = ((p.x - (e.w||16)/2) * dsX()) + "px";
+    ghost.style.top = ((p.y - (e.h||16)/2) * dsY()) + "px";
+  } else if (!armed) ghost.style.display = "none";
+  if (drag){
+    drag.it.x = snapV(drag.ox + (p.x - drag.sx));
+    drag.it.y = snapV(drag.oy + (p.y - drag.sy));
+    clampItem(drag.it);
+    renderItems(); renderColl(); updatePanel();
+  }
+  if (painting && insideStage(p)) paintCell(p);
+  if (rectStart){
+    var r = stage.getBoundingClientRect();
+    var x1 = rectStart.x*dsX(), y1 = rectStart.y*dsY();
+    var x2 = clamp(p.x,0,fond.nativeW)*dsX(), y2 = clamp(p.y,0,fond.nativeH)*dsY();
+    rectPreview.style.left = Math.min(x1,x2) + "px";
+    rectPreview.style.top = Math.min(y1,y2) + "px";
+    rectPreview.style.width = Math.abs(x2-x1) + "px";
+    rectPreview.style.height = Math.abs(y2-y1) + "px";
+  }
+});
+window.addEventListener("mouseup", function(ev){
+  if (drag){ drag = null; saveLocal(); }
+  if (painting){ painting = false; saveLocal(); status(); }
+  if (rectStart){
+    var p = nativePos(ev);
+    var x = snapV(Math.min(rectStart.x, p.x)), y = snapV(Math.min(rectStart.y, p.y));
+    var x2 = snapV(Math.max(rectStart.x, p.x)), y2 = snapV(Math.max(rectStart.y, p.y));
+    if (x2 - x >= GRID && y2 - y >= GRID){
+      libres.push({ x: x, y: y, largeur: x2-x, hauteur: y2-y });
+    }
+    rectStart = null;
+    rectPreview.style.display = "none";
+    setMode(null);
+    renderColl(); saveLocal(); status();
+  }
+});
+stage.addEventListener("mouseleave", function(){ ghost.style.display = "none"; });
+
+function setMode(m){
+  mode = (mode === m) ? null : m;
+  $("btnCollFree").classList.toggle("on", mode === "rect");
+  $("btnWallPaint").classList.toggle("on", mode === "wallpaint");
+  $("btnWallEraseMode").classList.toggle("on", mode === "wallerase");
+  if (mode) { armed = null; ghost.style.display = "none"; renderPalette(); }
+  status();
+}
+$("btnCollFree").addEventListener("click", function(){ setMode("rect"); });
+$("btnWallPaint").addEventListener("click", function(){ setMode("wallpaint"); });
+$("btnWallEraseMode").addEventListener("click", function(){ setMode("wallerase"); });
+$("btnWallClear").addEventListener("click", function(){
+  if (!murs.size) return;
+  if (confirm("Effacer tous les murs peints de cette salle ?")){ murs.clear(); renderWalls(); saveLocal(); status(); }
+});
+$("btnClearColl").addEventListener("click", function(){
+  if (!libres.length) return;
+  if (confirm("Retirer toutes les collisions libres de cette salle ?")){ libres = []; renderColl(); saveLocal(); status(); }
+});
+$("btnClear").addEventListener("click", function(){
+  if (!items.length && !libres.length && !murs.size) return;
+  if (confirm("Tout effacer dans cette salle (objets, collisions libres, murs peints) ?")){
+    items = []; libres = []; murs.clear(); selUid = null;
+    refresh(); renderWalls(); saveLocal(); status();
+  }
+});
+
+/* ---------- panneau de sélection ---------- */
+document.querySelectorAll("#dirPad button[data-dir]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var it = selItem(); if (!it) return;
+    it.pdir = +b.dataset.dir;
+    refresh(); saveLocal();
+  });
+});
+$("entiteNom").addEventListener("change", function(){
+  var it = selItem(); if (!it) return;
+  it.entite = this.value.trim();
+  updatePanel(); saveLocal();
+});
+$("scale").addEventListener("input", function(){
+  var it = selItem(); if (!it) return;
+  it.scale = +this.value / 100;
+  clampItem(it);
+  $("scaleVal").textContent = this.value + " %";
+  renderItems(); renderColl(); updatePanel();
+});
+$("scale").addEventListener("change", saveLocal);
+$("btnFlip").addEventListener("click", function(){
+  var it = selItem(); if (!it) return;
+  it.flip = !it.flip; refresh(); saveLocal();
+});
+$("btnDup").addEventListener("click", function(){
+  var it = selItem(); if (!it) return;
+  var cp = JSON.parse(JSON.stringify(it));
+  cp.uid = uid++; cp.seq = seq++;
+  cp.x = snapV(it.x + 16); cp.y = snapV(it.y + 16);
+  clampItem(cp);
+  items.push(cp); selUid = cp.uid;
+  refresh(); saveLocal();
+});
+function cycleLayer(delta){
+  var it = selItem(); if (!it) return;
+  var i = LAYERS.indexOf(it.layer || "objet");
+  if (i < 0) i = 1;
+  it.layer = LAYERS[clamp(i + delta, 0, LAYERS.length - 1)];
+  refresh(); saveLocal();
+}
+$("btnLayerUp").addEventListener("click", function(){ cycleLayer(1); });
+$("btnLayerDown").addEventListener("click", function(){ cycleLayer(-1); });
+$("btnDel").addEventListener("click", delSel);
+function delSel(){
+  var it = selItem(); if (!it) return;
+  items = items.filter(function(o){ return o.uid !== it.uid; });
+  selUid = null; refresh(); saveLocal();
+}
+document.querySelectorAll(".zoomBtn").forEach(function(b){
+  b.addEventListener("click", function(){ zoom = +b.dataset.zoom; applyView(); saveLocal(); });
+});
+snapChk.addEventListener("change", function(){ status(); saveLocal(); });
+gridChk.addEventListener("change", applyView);
+collChk.addEventListener("change", renderColl);
+window.addEventListener("keydown", function(ev){
+  var tag = (ev.target && ev.target.tagName) || "";
+  if (ev.key === "Escape"){
+    armed = null; ghost.style.display = "none"; renderPalette();
+    if (mode) setMode(null);
+    return;
+  }
+  if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  if ((ev.key === "Delete" || ev.key === "Backspace") && selItem()){ ev.preventDefault(); delSel(); }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s"){ ev.preventDefault(); $("btnSaveServer").click(); }
+});
+
+/* ---------- catalogue ---------- */
+var CHIPS = [
+  { id: "tous", label: "Tous" },
+  { id: "guilde", label: "Guilde / PMU", test: function(e){ return /guilde|pmu/i.test(e.section || ""); } },
+  { id: "immobilier", label: "Immobilier guilde Destiny", test: function(e){ return /guilde destiny — immobilier/i.test(e.section || ""); } },
+  { id: "reverie", label: "Réverie Town", test: function(e){ return /r[eé]verie/i.test(e.section || ""); } },
+  { id: "pokemon", label: "Pokémon PNJ", test: function(e){ return e.type === "pokemon"; } },
+  { id: "marche", label: "Marché noir", test: function(e){ return /march[eé] noir/i.test(e.section || ""); } },
+  { id: "dojo", label: "Dojo", test: function(e){ return /dojo/i.test(e.section || ""); } },
+  { id: "effets", label: "Effets & décors", test: function(e){ return /effets|quiz|d[eé]corations/i.test(e.section || ""); } }
+];
+function renderChips(){
+  var box = $("chips"); box.innerHTML = "";
+  CHIPS.forEach(function(c){
+    var b = document.createElement("button");
+    b.textContent = c.label;
+    if (c.id === chip) b.className = "on";
+    b.addEventListener("click", function(){ chip = c.id; renderChips(); renderPalette(); });
+    box.appendChild(b);
+  });
+}
+function catalogueFiltre(){
+  var q = norm($("paletteSearch").value.trim());
+  var c = CHIPS.filter(function(x){ return x.id === chip; })[0];
+  return CATALOG.filter(function(e){
+    if (q){
+      return norm((e.name||"") + " " + e.id + " " + (e.section||"") + " " + (e.espece||"")).indexOf(q) >= 0;
+    }
+    return !c || !c.test || c.test(e);
+  });
+}
+function renderPalette(){
+  var liste = catalogueFiltre();
+  var MAX = 240;
+  $("catInfo").textContent = liste.length + " pièce(s)" +
+    (liste.length > MAX ? " — " + MAX + " premières affichées, affine la recherche" : "") +
+    " · clique une pièce pour l’armer, puis clique la salle (Maj = poser plusieurs)";
+  var pal = $("palette"); pal.innerHTML = "";
+  liste.slice(0, MAX).forEach(function(e){
+    var d = document.createElement("div");
+    d.className = "pal" + ((armed && armed.id === e.id) ? " armed" : "");
+    d.title = (e.name || e.id) + " (" + (e.w||0) + "×" + (e.h||0) + ")";
+    var im = document.createElement("img");
+    im.src = e.src || ""; im.alt = ""; im.loading = "lazy"; im.draggable = false;
+    var sp = document.createElement("span");
+    sp.textContent = e.name || e.id;
+    d.appendChild(im); d.appendChild(sp);
+    d.addEventListener("click", function(){
+      armed = (armed && armed.id === e.id) ? null : e;
+      if (!armed) ghost.style.display = "none";
+      renderPalette(); status();
+    });
+    pal.appendChild(d);
+  });
+}
+$("paletteSearch").addEventListener("input", renderPalette);
+
+/* ---------- démarrage ---------- */
+salleSel.addEventListener("change", function(){ changerSalle(this.value); });
+function demarrer(){
+  renderChips();
+  Promise.all([
+    fetch("/api/salles", { cache: "no-store" }).then(function(r){ return r.json(); }),
+    fetch("/api/catalogue", { cache: "no-store" }).then(function(r){ return r.json(); })
+  ]).then(function(res){
+    SALLES = res[0].salles || [];
+    res[1].catalogue.forEach(function(e){ byId[e.id] = e; });
+    CATALOG = res[1].catalogue || [];
+    var groupes = [], parGroupe = {};
+    SALLES.forEach(function(s){
+      bySalle[s.stem] = s;
+      if (!parGroupe[s.groupe]){ parGroupe[s.groupe] = []; groupes.push(s.groupe); }
+      parGroupe[s.groupe].push(s);
+    });
+    groupes.forEach(function(g){
+      var og = document.createElement("optgroup");
+      og.label = g;
+      parGroupe[g].forEach(function(s){
+        var op = document.createElement("option");
+        op.value = s.stem;
+        var nom = s.stem.replace(/^guilde_destiny_/, "").replace(/^reverie_/, "").replace(/_/g, " ");
+        op.textContent = (g === "Guilde Destiny" ? "Guilde — " + nom : s.stem.replace(/_/g, " ")) +
+          (s.plan_existe ? "  ● plan serveur" : "");
+        og.appendChild(op);
+      });
+      salleSel.appendChild(og);
+    });
+    var defaut = bySalle["guilde_destiny_missions"] ? "guilde_destiny_missions" : (SALLES[0] && SALLES[0].stem);
+    if (defaut){ salleSel.value = defaut; changerSalle(defaut); }
+    renderPalette();
+    statusEl.textContent = SALLES.length + " salles internes · catalogue : " + CATALOG.length + " pièces (celui du Marché noir).";
+  }).catch(function(err){
+    statusEl.textContent = "Chargement impossible : " + err + " (le serveur des salles internes doit tourner sur ce port)";
+  });
+}
+demarrer();
+</script>
+</body>
+</html>

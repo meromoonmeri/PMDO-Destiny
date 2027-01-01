@@ -51,10 +51,10 @@ les cartes arrivent avec des scripts squelettes, sans raccordement au hub.
 **État du dépôt après la tâche D** : **262 cartes au sol** (+ 1 `.rsmap`),
 **1 322 banques de tuiles**, 113 `.dir`, 262 scripts squelettes, 5 zones —
 `destiny_hub` (1), `chapitres_destiny` (8, nouvelle, `SortOrder` 50),
-`cotes_metano` (84), `reverie` (13), `ateliers_donjons` (156).
+`cotes_town` (84), `reverie` (13), `ateliers_donjons` (156).
 `tools/validate.py` : **VALIDATION OK** (16 006 fichiers, 4 868,4 Mio, plus
 gros fichier `cliffdaytest.rsground` 51,98 Mio < 100 Mio).
-Galerie d'aperçus régénérée en clôture (`tools/preview_maps.py`,
+Galerie d'aperçus réproduite en clôture (`tools/preview_maps.py`,
 `import_work/apercus_site/`, hors Git).
 
 ## 3. Lot 1 — cartes construites saines (copie octet pour octet)
@@ -93,7 +93,7 @@ pour les 8 cartes `destiny_*` (sources présentes, sorties absentes).
 **Reconstruction** (même voie que le menu-titre) : sparse-checkout de
 `source/*.py`, des 21 projets et de leurs dossiers donneurs
 (`dungeon_biomes_v1` — dont `red.py`, lecteur de formats BPC/BPL/BMA de
-83 lignes —, `assets_gba_pmd_red`, `pmdo_cote`, `eau_metano`,
+83 lignes —, `assets_gba_pmd_red`, `pmdo_cote`, `eau_town`,
 `fosse_argent_sanctuaire_v1`, `amp_plains_fleurie_v1`, `great_canyon_*`,
 `magma_visqueux`, `mer_houleuse_entree_v1`, `reshiram_montagne_entree_v1`,
 `silent_chasm_entree_v1`, `sinister_woods_entree_v1`, `zekrom_*`,
@@ -101,7 +101,7 @@ pour les 8 cartes `destiny_*` (sources présentes, sorties absentes).
 `cliffdaytest.rsground`, puis exécution des 21 `build.py`
 (moteur commun `tour_celeste_moteur_nuages.build_rsground_package`).
 
-**Preuve de fidélité** : pour les 21 projets, le `zip_bytes` régénéré est
+**Preuve de fidélité** : pour les 21 projets, le `zip_bytes` réproduit est
 **identique au `metadata.json` committé** (clairière vérifiée champ par
 champ : dimensions, `walkable_tiles`, `total_unique_tiles`,
 `unique_tiles_per_sheet` — tous identiques). Audit de résolution sur les
@@ -183,7 +183,7 @@ Les 5 cartes rejoignent `ateliers_donjons` (append-only).
 
 | Contenu | Motif |
 |---|---|
-| `metano_gen_accueil/cafe/casino/salon_bas/salon_haut` (`reseau_metano_normal_v1`) | Intérieurs construits dans un environnement mod « évier » : 65–139 Sheets référencées par carte, ~99 % introuvables (138/139, 117/118, 89/90, 64/65, 99/101 manquantes), dont des provenances fermement exclues (`EoN_*`, `Altere_Pond_*`, `telechargement_6_tileset (1)`, `image (4)`, `10-PMD SKY`…). Titre commun « Metano Normal Home ». Non importables proprement sans décision de l'auteur. |
+| `town_gen_accueil/cafe/casino/salon_bas/salon_haut` (`reseau_town_normal_v1`) | Intérieurs construits dans un environnement mod « évier » : 65–139 Sheets référencées par carte, ~99 % introuvables (138/139, 117/118, 89/90, 64/65, 99/101 manquantes), dont des provenances fermement exclues (`EoN_*`, `Altere_Pond_*`, `telechargement_6_tileset (1)`, `image (4)`, `10-PMD SKY`…). Titre commun « Réverie Normal Home ». Non importables proprement sans décision de l'auteur. |
 | `SpindaV4_pack.zip` | PNG/calques seuls : aucun ground, aucune tuile. |
 | Exports tour temporelle | Fichiers `.ora` seuls (pas de ground construit). |
 | ZIPs `*_calques_png_8px` | Calques PNG sans ground. |
