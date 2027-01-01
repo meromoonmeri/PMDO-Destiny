@@ -451,16 +451,14 @@ function S.make(k,defs)
   local g = nil
   pcall(function() g = map:FindObject('GrilleMarche') end)
   if g == nil then return nil end
+  -- Chaque étape en pcall séparé : un échec d'anim ne doit jamais
+  -- empêcher le passage (Passable + obstacles) quand la SV dit « ouverte ».
   pcall(function()
-   if ouverte then
-    GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, 15, 15, Direction.Down)
-    g.Passable = true
-    for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, 0) end end
-   else
-    GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, 0, 0, Direction.Down)
-    g.Passable = false
-    for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, 1) end end
-   end
+   GROUND:ObjectSetDefaultAnim(g, 'Destiny_GrilleMarche', 60, ouverte and 15 or 0, ouverte and 15 or 0, Direction.Down)
+  end)
+  pcall(function() g.Passable = ouverte end)
+  pcall(function()
+   for gx = 19, 28 do for gy = 4, 10 do map:SetObstacle(gx, gy, ouverte and 0 or 1) end end
   end)
   return g
  end
@@ -532,10 +530,28 @@ function S.make(k,defs)
     cinematique.Respirer(10)
     dire_marche(partenaire, hero, 'Worried', "Attends... Il y a quelqu’un\ndevant cette grille.")
     cinematique.Respirer(20)
-    cinematique.Emote(croco, 'question', nil)
+    cinematique.Emote(croco, 'exclaim', 'EVT_Emote_Exclaim')
     cinematique.Respirer(14)
-    dire_marche(croco, hero, 'Normal', "Halte. Cul-de-sac, les mioches.\nDemi-tour.")
+    dire_marche(croco, hero, 'Normal', "Halte ! …Ah non, c’est toi.\nLe portail veille. Moi aussi.\nCirculation, les ptits.")
     cinematique.Respirer(20)
+    -- Échange croisé des gardes (données SCENES_COULOIR, version baskets) :
+    -- Escroco menace de croquer les baskets, Crocorible rappelle la règle.
+    pcall(function()
+      local dlg = require('destiny.dialogues_pnj_data')
+      local sc = nil
+      for _, s in ipairs(dlg.SCENES_COULOIR or {}) do
+        if s.id == 'couloir_crocorible_escroco' then sc = s break end
+      end
+      if sc ~= nil and sc.versions ~= nil and sc.versions[1] ~= nil then
+        for _, ln in ipairs(sc.versions[1]) do
+          local acteur = (ln[1] == 'a') and croco or escro
+          if ln[2] ~= nil and ln[2] ~= '' then cinematique.Emote(acteur, ln[2], nil) end
+          cinematique.Respirer(10)
+          dire_marche(acteur, hero, 'Normal', ln[3])
+          cinematique.Respirer(16)
+        end
+      end
+    end)
     cinematique.RegarderGroupe({
       {hero, croco, 0, 4},
       {partenaire, croco, 6, 4},
@@ -585,20 +601,27 @@ function S.make(k,defs)
     grille_appliquer(map, true)
     cinematique.Respirer(20)
 
-    -- Crocorible s'ecarte vers l'ouest ; les gardes reagissent en decale.
+    -- Les gardes s'écartent : Crocorible vers l'ouest, Escroco vers l'est,
+    -- Mascaïman reste au poste et laisse passer (§7.3).
     executer_en_parallele({
       function()
         marcher(croco, 144, 104, 1.5)
         cinematique.TournerGroupe({{croco, Direction.DownRight, 0, 4}})
       end,
-      function() cinematique.Emote(escro, 'question', nil) end,
+      function()
+        marcher(escro, 240, 120, 1.5)
+        cinematique.TournerGroupe({{escro, Direction.DownLeft, 0, 4}})
+      end,
       function()
         GAME:WaitFrames(6)
         cinematique.Emote(masc, 'happy', nil)
+        cinematique.TournerGroupe({{masc, Direction.Down, 0, 4}})
       end,
     })
     cinematique.Respirer(20)
-    dire_marche(croco, hero, 'Normal', "Passez. Et n’oubliez pas :\nce que vous voyez en bas reste en bas.")
+    dire_marche(masc, hero, 'Normal', "La grille se lève.\nPasse.")
+    cinematique.Respirer(16)
+    dire_marche(croco, hero, 'Normal', "Et n’oubliez pas :\nce que vous voyez en bas reste en bas.")
     cinematique.Respirer(20)
 
     -- Le heros passe sous la grille levee ; le partenaire hesite,
@@ -619,6 +642,10 @@ function S.make(k,defs)
 
   if not ok then
     print('[Destiny] cinematique defile : ' .. tostring(err))
+    -- État restauré proprement : si la SV grille est déjà ouverte, on
+    -- réapplique l'état (passage libre) ; sinon la grille reste baissée
+    -- et ZoneGrille_Touch rejouera la cinématique à la prochaine entrée.
+    if grille_est_ouverte() then grille_appliquer(map, true) end
     GAME:CutsceneMode(false)
     busy = false
   end
