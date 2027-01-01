@@ -41,28 +41,52 @@ en PMDO Dev avant tout passage en « finale ».
 §11 guilde Final Version consolidée ; §12 animations ; §13 nouvelles maps :
 elles remplacent les anciennes (aucun doublon livré).
 
-## Reste à faire / valider en PMDO Dev (§14 de la note — NON coché)
+## État §14 au 2027-01-01 (après le lancement)
 
-Rien de ce qui suit n'est « fait » tant qu'il n'est pas joué en PMDO Dev :
+Code + tests automatiques faits (reste la validation visuelle en PMDO Dev,
+que seul le jeu peut donner) :
 
-- [ ] Tableaux guilde + cinématiques de remise (missions et primes), icônes.
-- [ ] **Variante mission/prime des dialogues à générer** : actuel = 9/PNJ
-  (accueil 1 + cutscene 1 + jour 3 + nuit 2 + répétition 2 ; 53 entités vérifiées,
-  `mission` = 0). Cible note §5 : +1 = 10, avec prédicat « prime active » à ajouter
-  au générateur (`tools/generer_dialogues_pnj.py`, `contexte_ok` actuel :
-  `a_parle_a`, `a_vu_scene`, `partenaire`, `premiere_nuit`) puis régénération.
-- [ ] Cinématique d'arrivée §7 : l'existant (défilé Mascaïman/Crocorible/Escroco +
-  portail couloir) est en jeu et scripté ; la refonte « qualité Halcyon » complète
-  (interception, caméra, première vue du marché selon la nuit) reste à jouer/valider.
-- [ ] Comptoirs en jeu : achats BT, stocks quotidiens, séquences marchands, prix
-  affichés = débités ; émoticônes synchronisées ; 7 nuits jouées.
-- [ ] Tapis emblème `.dir`, torches/ombres/dalles, lianes de nuit en jeu.
-- [ ] **Grille de l'accueil** : entité + bouton à créer (aucun asset bouton existant ;
-  le lot expérimental antérieur a été reverté — ne pas le réintroduire sans validation).
-- [ ] Porte du bureau en jeu (ouverte FV Halcyon ; animée = P1).
-- [ ] IDs donjons FR à confirmer (`lost_wood`, `falaises`, `grotte_cascade`).
-- [ ] Jingle de remise : Halcyon n'a que `Shady Shop.ogg` (appel actuel en `pcall`).
-- [ ] **Sélection 8130 à revalider** : `tools/editeur_maps_destiny/selection_a_retirer.json`
-  (31/12, non commité, laissé tel quel) contient les `reverie_marche_noir_*` phasées
-  réparées le 01/01 — **ne pas l'appliquer sans relecture dans l'éditeur 8130**.
-- [ ] P1 : résiduel speckles composites 186 px → cible < 50 px ; `film.webm` réenregistré.
+- ✅ **Dialogues 10 variantes/PNJ** (`6ff68e81`) : variante mission/prime
+  générée et branchée dans `Choisir` (priorité contextes > mission >
+  nuit > jour > répétition, lecture de l'état des tableaux en SV).
+  31 entités + 22 espèces = 10 variantes chacun (530 répliques) ;
+  harnais Lua : sans prime → jour, prime sur le PNJ → mission (`exclaim`),
+  autre PNJ → inchangé, prime terminée → plus de mission.
+- ✅ **Cinématique d'arrivée §7** (`118a663d`) : interception Crocorible
+  `exclaim` (« portail veille »), échange croisé des gardes intégré
+  (données `SCENES_COULOIR`), les deux gardes s'écartent, Mascaïman
+  laisse passer, état grille restauré proprement en cas d'échec.
+- ✅ **Comptoirs** (audit code) : 48 fiches Méga-Gemmes distinctes,
+  `VERSION_STOCK = 1`, séquences des 3 marchands rejouées après paiement
+  (`pcall(animation_marchand, ...)` → dispatch par marchand),
+  ouverture depuis `souterrain_scene` après le dialogue.
+- ✅ **Grille de l'accueil** (`d589d4db`) : entité runtime + zone +
+  bouton (`.dir` levier créé) devant l'escalier nord, ouverture
+  persistée et réappliquée à chaque entrée/chargement.
+- ✅ **Tapis emblème** : 8 `.dir` présents dans `Content/Object`.
+- ✅ **Sélection 8130 revalidée** : les 4 phasées du Marché noir sortent
+  de la liste de retrait (ce sont les maps actuelles, réparées et
+  rendues à 0 case orpheline) ; la mono `reverie_marche_noir` (ancienne
+  disposition, calques très différents) reste au retrait. 9 stems au
+  total, fichier commité. Les choix rive_est/rvt2/clairière du 31/12
+  sont conservés en attendant la confirmation des zones en jeu.
+- ✅ **IDs donjons** documentés (`docs/MISSIONS_QUOTIDIENNES_DONJONS.md`) :
+  `lost_wood`, `falaises`, `grotte_cascade` — données dans la base PMDO,
+  confirmation des étages/noms FR en jeu.
+
+Reste proprement PMDO Dev (rien n'est « fait » tant que ce n'est pas joué) :
+
+- [ ] Jouer la cinématique d'arrivée refaite (une fois, grille jamais coincée).
+- [ ] Comptoirs en jeu : achats BT, stocks, prix affichés = débités,
+      séquences et émoticônes synchronisées à l'écran.
+- [ ] Dialogues : variante mission visible quand une prime vise le PNJ ;
+      7 nuits jouées conformes aux données.
+- [ ] Grille accueil en jeu : visuel sur l'arche, bouton, verrouillage
+      effectif de l'escalier tant qu'elle est baissée.
+- [ ] Tapis, torches/ombres/lianes, porte du bureau en jeu (les maps FV
+      arriveront ingame via les exports 8127 qui remplaceront les actuelles).
+- [ ] Musique de remise : **bloqueur asset** — `Content/Music` ne contient
+      que `Shady Shop.ogg` dans ce dépôt ; le jingle reste un appel en
+      `pcall` silencieux tant qu'un SE de victoire de la base PMDO n'est
+      pas confirmé en jeu.
+- [ ] P1 : résiduel speckles composites 186 px → cible < 50 px ; `film.webm`.

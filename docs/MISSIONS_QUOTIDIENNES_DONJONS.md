@@ -86,6 +86,15 @@ Reste propre a Destiny : preuves par instantanes au tableau et 1 mission
 active par tableau (Halcyon : validation dans les donjons via les missions
 COMMON du moteur, jusqu'a 8 missions prises, recompenses chez un PNJ).
 
+## IDs des donjons (confirmés dans le code)
+
+`missions_quotidiennes.lua` (`DONJONS`, en tête de fichier) référence trois
+donjons PMDO : `lost_wood` (Bois Perdu, 7 étages), `falaises` (Falaises du
+Nord, 9 étages), `grotte_cascade` (Grotte de la Cascade, 5 étages). Les
+données des donjons vivent dans la base PMDO (absentes de ce dépôt Destiny) :
+la confirmation des noms et étages affichés en jeu reste à faire en PMDO Dev
+(§14 de la note 1.0.3).
+
 ## Tests
 
 - Simulation lupa (stubs moteur) : 27 checks — migration, variété des 9
