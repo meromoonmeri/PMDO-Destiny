@@ -11,7 +11,8 @@ Le catalogue de textes (ENTITES + ESPECES + NUITS ci-dessous) est la source
 Structure d'une entrée : espece (slug catalogue), nom (affiché),
 accueil (1re rencontre), cutscene [emote, ligne] jouée juste avant
 l'accueil à la toute première conversation, jour [variantes],
-nuit [variantes visiteur de la nuit], repetition [variantes].
+nuit [variantes visiteur de la nuit], repetition [variantes],
+mission [variante prime/mission active visant ce PNJ].
 """
 import json
 from pathlib import Path
@@ -644,6 +645,41 @@ NUITS = [
 ]
 
 # ---------------------------------------------------------------- ÉMETTEUR
+# ---------------------------------------------------------------- VARIANTES MISSION/PRIME
+# 10e variante par PNJ (note 1.0.3 §5) : jouée quand une mission ou une prime
+# active du joueur vise ce PNJ (Cible = son espèce, ou NomCible = son nom).
+# Textes uniques pour les personnages clés ; repli personnalisé sinon.
+MISSIONS_PERSO = {
+"Corboss": ["Hé ! Une prime qui te vise ? Alors écoute bien : ici, les Méga-Gemmes se paient en Black Tickets, jamais en Poké. Gagne-les aux tableaux, et reviens me voir."],
+"Ectoplasma": ["Tu cours après une prime ? Dans l’ombre, les affaires se font vite… et discrètement. Un Cristal Z paie parfois mieux qu’une récompense."],
+"Mimiqui": ["T’as une prime sur la tête… de quelqu’un d’autre ? Les caisses, ça se mérite. Et les boîtes scellées aussi. Psst."],
+"Crocorible": ["Halte ! …Ah non, c’est toi. Le portail veille. Moi aussi. Si c’est ton nom sur l’affiche de prime, circulation — mais plus lentement."],
+"Escroco": ["Encore toi ? Si ton nom est sur une prime, je te croque les baskets deux fois plus fort. C’est la règle."],
+"Escroco 2": ["Le chef dit de te laisser passer. Moi, je dis que tes baskets méritent une petite morsure quand même."],
+"Baggaïd": ["Une prime, hein ? Garde la capuche basse et les poches pleines. C’est tout ce que je sais faire."],
+"Cornebre": ["Psst… une prime sur moi ? Chuuut. Ça se discute entre caisses, loin des oreilles."],
+"Roublenard": ["Une gemme contre un plan… et une prime contre des renseignements. Marché conclu ?"],
+"Scorvol": ["Si la prime parle d’un lac, méfie-toi : mon plan s’arrête toujours au milieu."],
+"Tenefix": ["Ma gemme est déjà dans ta poche ? Alors la prime aussi, sans doute."],
+"Farfuret": ["Le premier qui touche à la prime nettoie la salle. …D’accord, toi tu peux toucher. Vite."],
+"Gloupti": ["Une prime ? Si c’est pour une caisse de pommes, j’enquête. Pour goûter, surtout."],
+"CornebreGuet": ["Tu vois le tonneau ? Si ta prime le réveille, cours. Ou paie double."],
+"Fouinar": ["Je cherche la caisse qui sent la Baie Oran. Si ta prime sent pareil… on est faits pour s’entendre."],
+"Cradopaud": ["Miaouss vend des doubles des clés. Moi, j’ai changé la serrure. Ta prime, elle, entre par la porte, comme tout le monde."],
+"Miaouss": ["La clé ne tourne pas, mais regarde cette finition ! Une prime bien faite, c’est pareil : faut la tourner dans le bon sens."],
+}
+
+def _mission_defaut(nom):
+    return [f"Tu as une mission ou une prime qui me vise, {nom} ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi."]
+
+def remplir_missions():
+    for cle, e in ENTITES.items():
+        if not e.get("mission"):
+            e["mission"] = MISSIONS_PERSO.get(cle) or _mission_defaut(e.get("nom") or cle)
+    for cle, e in ESPECES.items():
+        if not e.get("mission"):
+            e["mission"] = MISSIONS_PERSO.get(cle) or _mission_defaut(e.get("nom") or cle)
+
 def lua_str(s):
     return json.dumps(str(s), ensure_ascii=False)
 
@@ -651,7 +687,7 @@ def emit_entry(e):
     parts = [f"espece = {lua_str(e['espece'])}", f"accueil = {lua_str(e['accueil'])}"]
     if e.get("cutscene"):
         parts.append(f"cutscene = {{ {lua_str(e['cutscene'][0])}, {lua_str(e['cutscene'][1])} }}")
-    for champ in ("jour", "nuit", "repetition"):
+    for champ in ("jour", "nuit", "repetition", "mission"):
         vals = e.get(champ) or []
         if vals:
             inner = ", ".join(lua_str(v) for v in vals)
@@ -682,8 +718,10 @@ end
 -- Retour : nil si aucune donnée (l'appelant garde son texte de repli),
 -- sinon { premiere = bool, emote = string|nil, lignes = {texte, ...} }.
 -- 1re conversation : ligne de cutscene (avec son emote) puis accueil.
--- Ensuite : variantes « nuit » si l'espèce est visiteuse cette nuit,
--- variantes « jour » les 4 premiers échanges, puis répétitions ;
+-- Ensuite, par priorité : contextes (topics), variante « mission » si une
+-- mission/prime active vise ce PNJ, variantes « nuit » si l'espèce est
+-- visiteuse cette nuit, variantes « jour » les 4 premiers échanges, puis
+-- répétitions ;
 -- rotation dans chaque pool : jamais deux fois la même ligne de suite.
 local function contexte_ok(c)
   local cond = c.cond
@@ -704,6 +742,22 @@ local function contexte_ok(c)
     return journee() == 0
   end
   return false
+end
+
+-- Mission/prime active visant ce PNJ : lit l'état persisté des tableaux
+-- (SV.Destiny.Missions[<cle>].Active, cf. missions_quotidiennes.lua).
+local function mission_visee(e, cle)
+  local d = SV.Destiny.Missions
+  if type(d) ~= 'table' then return nil end
+  for _, k in ipairs({ 'PrimesGuilde', 'MarcheNoir', 'Reverie' }) do
+    local tab = d[k]
+    local m = type(tab) == 'table' and tab.Active or nil
+    if type(m) == 'table' and (m.Etat == 'en_cours' or m.Etat == 'reussie') then
+      if m.Cible ~= nil and e.espece ~= nil and m.Cible == e.espece then return m end
+      if m.NomCible ~= nil and m.NomCible == cle then return m end
+    end
+  end
+  return nil
 end
 
 function dialogues.Choisir(ent, espece)
@@ -736,6 +790,10 @@ function dialogues.Choisir(ent, espece)
       end
     end
   end
+  if e.mission ~= nil and #e.mission > 0 and mission_visee(e, cle) ~= nil then
+    local poolm = e.mission
+    return { premiere = false, emote = 'exclaim', lignes = { poolm[((n - 2) % #poolm) + 1] } }
+  end
   local visiteur = dialogues.VisiteurCeSoir(e.espece)
   local pool = nil
   if visiteur and e.nuit ~= nil and #e.nuit > 0 then
@@ -756,12 +814,14 @@ end
 '''
 
 def generer_lua():
+    remplir_missions()
     out = []
     out.append("-- Produit par tools/generer_dialogues_pnj.py — NE PAS ÉDITER À LA MAIN")
     out.append("-- Textes éditables dans le générateur (catalogue ENTITES/ESPECES/NUITS).")
     out.append("-- Dialogues des PNJ du Marché noir et du couloir de Rêverie :")
     out.append("-- accueil (1re rencontre + mini-cinématique), variantes de jour,")
-    out.append("-- variantes de nuit (visiteur de la nuit), répétitions.")
+    out.append("-- variantes de nuit (visiteur de la nuit), répétitions, variante")
+    out.append("-- mission/prime (10e variante, quand une prime vise ce PNJ).")
     out.append("-- Compteurs persistés dans SV.Destiny.Dialogues ;")
     out.append("-- nuit du marché = JourneeVille % 7 + 1 (rotation NUITS ci-dessous).")
     out.append("-- Lu par souterrain_scene.lua (Marché noir) et couloir_scene.lua.")
@@ -865,7 +925,8 @@ def fmt_entree(titre, cle, e, rows):
     rows.append(f"- **Accueil (1ʳᵉ conversation)** : « {e['accueil']} »")
     for label, champ in (("Variantes de jour", "jour"),
                          ("Variantes de nuit (visiteur de la nuit)", "nuit"),
-                         ("Si on revient (répétition)", "repetition")):
+                         ("Si on revient (répétition)", "repetition"),
+                         ("Variante mission/prime (10ᵉ)", "mission")):
         vals = e.get(champ) or []
         if vals:
             rows.append(f"- **{label}** :")
@@ -874,6 +935,7 @@ def fmt_entree(titre, cle, e, rows):
     rows.append("")
 
 def generer_md():
+    remplir_missions()
     cat = {}
     catj = EDITEUR / "catalogue.json"
     if catj.exists():
@@ -901,6 +963,9 @@ def generer_md():
     rows.append("  marché** à chaque nouvelle journée (JourneeVille).")
     rows.append("- Les textes d'origine des `defs` (Marché noir) et de `couloir_pnj_data.lua`")
     rows.append("  restent en repli si une entrée est absente : le joueur n'est jamais bloqué.")
+    rows.append("- **Variante mission/prime** (10ᵉ variante) : si une mission ou une")
+    rows.append("  prime active du joueur vise ce PNJ (Cible = son espèce), il joue")
+    rows.append("  sa ligne de mission avec un emote `exclaim`, avant nuit/jour.")
     rows.append("- **Lignes de contexte** (façon topics Halcyon) : certains PNJ réagissent")
     rows.append("  à ce que tu as déjà fait — parlé à un rival 3 fois, surpris leur dispute…")
     rows.append("  C'est l'« interruption » : la conversation d'avant te reconnaît.")
@@ -1494,7 +1559,7 @@ if __name__ == "__main__":
     generer_lua()
     generer_md()
     total = sum(1 + (1 if e.get("cutscene") else 0) + len(e.get("jour") or [])
-                + len(e.get("nuit") or []) + len(e.get("repetition") or [])
+                + len(e.get("nuit") or []) + len(e.get("repetition") or []) + len(e.get("mission") or [])
                 for e in list(ENTITES.values()) + list(ESPECES.values()))
     print(f"dialogues_pnj_data.lua + DIALOGUES_PNJ_MARCHE_COULOIR.md générés : "
           f"{len(ENTITES)} entités, {len(ESPECES)} espèces, {len(NUITS)} nuits, {total} répliques")

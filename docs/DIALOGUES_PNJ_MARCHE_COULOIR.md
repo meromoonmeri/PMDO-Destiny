@@ -18,6 +18,9 @@ catalogue du générateur ; diffusion en jeu :
   marché** à chaque nouvelle journée (JourneeVille).
 - Les textes d'origine des `defs` (Marché noir) et de `couloir_pnj_data.lua`
   restent en repli si une entrée est absente : le joueur n'est jamais bloqué.
+- **Variante mission/prime** (10ᵉ variante) : si une mission ou une
+  prime active du joueur vise ce PNJ (Cible = son espèce), il joue
+  sa ligne de mission avec un emote `exclaim`, avant nuit/jour.
 - **Lignes de contexte** (façon topics Halcyon) : certains PNJ réagissent
   à ce que tu as déjà fait — parlé à un rival 3 fois, surpris leur dispute…
   C'est l'« interruption » : la conversation d'avant te reconnaît.
@@ -431,6 +434,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? La caisse n’a pas bougé, je te le jure. »
   2. « Tu collectes les secrets ? Ici, ça se paie en secrets. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Psst… une prime sur moi ? Chuuut. Ça se discute entre caisses, loin des oreilles. »
 
 ### Gloupti (gulpin, #316) — `Gloupti`
 
@@ -446,6 +451,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Tu reviens déjà ? Je n’ai pas encore digéré la dernière rumeur. »
   2. « Encore faim de secrets ? J’en ai plein l’estomac. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Une prime ? Si c’est pour une caisse de pommes, j’enquête. Pour goûter, surtout. »
 
 ### Farfuret (sneasel, #215) — `Farfuret`
 
@@ -461,6 +468,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Tu tournes en rond. Les caisses aussi, parfois. Suspect. »
   2. « Encore toi… Tu as déposé une plume quelque part ? »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Le premier qui touche à la prime nettoie la salle. …D’accord, toi tu peux toucher. Vite. »
 
 ### Roublenard (thievul, #828) — `Roublenard`
 
@@ -476,6 +485,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Je commence à croire que tu me suis. Flatteur. »
   2. « Tu reviens pour la gemme, hein ? Elle aussi te regrette. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Une gemme contre un plan… et une prime contre des renseignements. Marché conclu ? »
 
 ### Scorvol (gliscor, #472) — `Scorvol`
 
@@ -491,6 +502,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Tu reviens sous mon perchoir ? L’abonnement coûte une baie. »
   2. « Encore toi… Le lac est toujours là, le plan aussi. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Si la prime parle d’un lac, méfie-toi : mon plan s’arrête toujours au milieu. »
 
 ### Tenefix (sableye, #302) — `Tenefix`
 
@@ -506,6 +519,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Mes gemmes se souviennent de tes poches. »
   2. « Tu reviens pour la pierre qui chante ? Elle t’attendait. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Ma gemme est déjà dans ta poche ? Alors la prime aussi, sans doute. »
 
 ### Ectoplasma (gengar, #94) — `Ectoplasma`
 
@@ -521,6 +536,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà ! Ton portefeuille a murmuré mon nom, avoue. »
   2. « Encore toi… Les bonnes affaires non plus ne dorment jamais. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu cours après une prime ? Dans l’ombre, les affaires se font vite… et discrètement. Un Cristal Z paie parfois mieux qu’une récompense. »
 
 ### Corboss (honchkrow, #430) — `Corboss`
 
@@ -536,6 +553,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi. Tu commences à ressembler à un habitué. »
   2. « Reviens quand tu voudras. La règle numéro un reste la même. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Hé ! Une prime qui te vise ? Alors écoute bien : ici, les Méga-Gemmes se paient en Black Tickets, jamais en Poké. Gagne-les aux tableaux, et reviens me voir. »
 
 ### Mimiqui (mimikyu, #778) — `Mimiqui`
 
@@ -551,6 +570,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ! Tu… tu n’as pas peur de moi ? Alors reste. »
   2. « Tu reviens toujours. Le déguisement aussi. Il adore ça. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « T’as une prime sur la tête… de quelqu’un d’autre ? Les caisses, ça se mérite. Et les boîtes scellées aussi. Psst. »
 
 ### Cornebre (guet) (murkrow, #198) — `CornebreGuet`
 
@@ -566,6 +587,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Le tonneau ronflait encore à ton nom. »
   2. « Tu reviens vérifier le tonneau ? Moi, je fais semblant de ne pas regarder. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu vois le tonneau ? Si ta prime le réveille, cours. Ou paie double. »
 
 ### Fouinar (weavile, #461) — `Fouinar`
 
@@ -581,6 +604,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Tu sens la baie, toi aussi ? Non ? Dommage. »
   2. « Tu tournes autour des caisses. Je tourne autour de toi. Équitable. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Je cherche la caisse qui sent la Baie Oran. Si ta prime sent pareil… on est faits pour s’entendre. »
 
 ### Cradopaud (croagunk, #453) — `Cradopaud`
 
@@ -596,6 +621,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? La serrure te reconnaît déjà. Elle te juge, mais gentiment. »
   2. « Tu reviens pour la clé ? Elle a peur de toi, la pauvre. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Miaouss vend des doubles des clés. Moi, j’ai changé la serrure. Ta prime, elle, entre par la porte, comme tout le monde. »
 
 ### Miaouss (meowth, #52) — `Miaouss`
 
@@ -611,6 +638,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? La clé a enfin tourné. Dans ma tête. C’est déjà ça. »
   2. « Tu reviens pour la finition ? Tout le monde revient pour la finition. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « La clé ne tourne pas, mais regarde cette finition ! Une prime bien faite, c’est pareil : faut la tourner dans le bon sens. »
 
 ## Marché noir — PNJ sans nom d'entité (hook auto)
 
@@ -628,6 +657,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Ma fumée t’a reconnu avant tes pas. »
   2. « Tu reviens respirer l’ambiance ? Littéralement ? »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Smogo ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Fantominus (gastly, #92) — `gastly`
 
@@ -643,6 +674,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Tu sens le passage d’un habitué. Ou d’un fantôme bien élevé. »
   2. « Tu reviens pour le spectacle ? Je suis tout gaz, tout flamme. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Fantominus ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Spiritomb (spiritomb, #442) — `spiritomb`
 
@@ -658,6 +691,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà. Mes cent huit âmes débattent pour savoir si tu reviendras encore. »
   2. « Tu collectes les murmures ? Prends-en deux, le troisième est à moi. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Spiritomb ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Smogogo (weezing, #110) — `weezing`
 
@@ -673,6 +708,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ! La tête de gauche t’avait prédit. Celle de droite aussi. »
   2. « Tu reviens dans notre fumée ? Elle te garde au chaud. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Smogogo ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Nosferapti (zubat, #41) — `zubat`
 
@@ -688,6 +725,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ! Tes pas ont une odeur sonore reconnaissable. »
   2. « Tu reviens sous mon plafond ? Je t’y attendais, accroché. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Nosferapti ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Moufflair (skuntank, #435) — `skuntank`
 
@@ -703,6 +742,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… et tu respires encore. Quel courage, quelle fidélité. »
   2. « Tu reviens humer les secrets ? Le nez fin, toi. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Moufflair ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Téraclope (dusclops, #356) — `dusclops`
 
@@ -718,6 +759,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi. Mon œil ne fatigue jamais, mais il se lasse des mêmes questions. »
   2. « Tu reviens vers le vide ? Il a une fascination pour toi. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Téraclope ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Skelénox (duskull, #355) — `duskull`
 
@@ -733,6 +776,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Tu me pistes ou je te piste ? Mystère des deux côtés. »
   2. « Tu reviens ? Je flottais juste là. Toujours là, en fait. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Skelénox ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Ékans (ekans, #23) — `ekans`
 
@@ -748,6 +793,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi, ssss… Tu rampe mieux que tu ne le crois. »
   2. « Tu reviens vers le serpent ? Les affaires aussi rampent vers toi. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Ékans ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ## Couloir de Rêverie
 
@@ -765,6 +812,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Circulation, les ptits. Enfin… passe, passe. »
   2. « Tu repasses souvent. Le couloir commence à te connaître. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Halte ! …Ah non, c’est toi. Le portail veille. Moi aussi. Si c’est ton nom sur l’affiche de prime, circulation — mais plus lentement. »
 
 ### Baggaïd (scrafty, #560) — `Baggaïd`
 
@@ -780,6 +829,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Doucement, toujours doucement. »
   2. « Tu repasses ? Le couloir te garde une place. De marbre. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Une prime, hein ? Garde la capuche basse et les poches pleines. C’est tout ce que je sais faire. »
 
 ### Lanssorien (dragapult, #887) — `Lanssorien — endormi`
 
@@ -795,6 +846,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Zzz… encore toi… cinq minutes de plus… pour toi aussi… »
   2. « Tu repasses… je dors… tout est cohérent… Zzz. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Lanssorien ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Cizayox (scizor, #212) — `Cizayox`
 
@@ -810,6 +863,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi. Les pinces se souviennent. Les doigts aussi, paraît-il. »
   2. « Tu repasses ? La frontière t’a à l’œil. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Cizayox ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Dimoret (weavile, #461) — `Dimoret`
 
@@ -825,6 +880,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Une plume, un secret. On recommence ? »
   2. « Tu reviens négocier ? Le tarif secret a doublé. Pour toi. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Dimoret ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Escroco (krokorok, #552) — `Escroco`
 
@@ -840,6 +897,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Tu marches bien, pour un habitué du croc. »
   2. « Tu repasses ? Je garde tes baskets à l’œil. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Encore toi ? Si ton nom est sur une prime, je te croque les baskets deux fois plus fort. C’est la règle. »
 
 ### Escroco (second poste) (krokorok, #552) — `Escroco 2`
 
@@ -855,6 +914,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… L’autre poste te salue. Depuis son poste. »
   2. « Tu passes de l’un à l’autre ? Le couloir adore les retours. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Le chef dit de te laisser passer. Moi, je dis que tes baskets méritent une petite morsure quand même. »
 
 ### Mangriff (zangoose, #335) — `Mangriff`
 
@@ -870,6 +931,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Tu marches à la bonne vitesse, maintenant. »
   2. « Tu repasses ? Les griffes se rangent toutes seules, promis. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Mangriff ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Séviper (seviper, #336) — `Séviper`
 
@@ -885,6 +948,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Tu passes toujours aussi doucement. Bien. »
   2. « Tu repasses ? Le couloir te déroule le tapis. Littéralement. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Séviper ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ## Visiteurs — par espèce (spawnés la nuit ou placés par l'éditeur)
 
@@ -902,6 +967,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà ! Tu suis le même chemin que moi, on dirait. »
   2. « Encore toi… Le couloir du soir a ses habitués. Bienvenue au club. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Fouinette ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Escroco (jeune) (sandile, #552) — `sandile`
 
@@ -917,6 +984,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ! Ton talon est plus dur qu’hier. Je progresse, tu progresses. »
   2. « Tu repasses devant mon poste ? Croque obligatoire, désolé. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Escroco (jeune) ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Arbok (arbok, #24) — `arbok`
 
@@ -932,6 +1001,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi, ssss… Le motif te reconnaît. Rare honneur. »
   2. « Tu reviens vers le serpent roi ? Les affaires aussi rampent ici. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Arbok ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Coatox (toxicroak, #454) — `toxicroak`
 
@@ -947,6 +1018,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ? Tu respires encore, donc tout se passe bien. »
   2. « Tu reviens sous les sacs empoisonnés ? Ambiance garantie. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Coatox ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Tatsugiri (tatsugiri, #978) — `tatsugiri`
 
@@ -962,6 +1035,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Glou ! Encore toi. Ma bulle te reconnaît. »
   2. « Tu repasses dans mon courant ? Reste, l’eau est bonne. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Tatsugiri ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Drapion (drapion, #452) — `drapion`
 
@@ -977,6 +1052,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi. Ma queue a déjà étalonné ton pas. »
   2. « Tu reviens sous les pinces ? Elles ont pris des notes. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Drapion ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Spectrum (haunter, #93) — `haunter`
 
@@ -992,6 +1069,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà ! Ton sursaut est devenu un rituel. J’aime les rituels. »
   2. « Encore toi… Fantominus dort, moi je veille à ton arrivée. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Spectrum ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Feuforêve (misdreavus, #200) — `misdreavus`
 
@@ -1007,6 +1086,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Mes cheveux chantent encore plus fort en te voyant. »
   2. « Tu reviens écouter les secrets ? Ils te reconnaissent déjà. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Feuforêve ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Magirêve (mismagius, #429) — `mismagius`
 
@@ -1022,6 +1103,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà, petit rêveur. Le marché garde ta silhouette en mémoire. »
   2. « Encore toi… Mon chapeau te salue. Il ne salue pas tout le monde. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Magirêve ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Nosferalto (golbat, #42) — `golbat`
 
@@ -1037,6 +1120,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Chuu ! Encore toi. Tes pas résonnent dans mon plafond. »
   2. « Tu repasses sous mes ailes ? Le couloir te garde au chaud. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Nosferalto ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Nostenfer (crobat, #169) — `crobat`
 
@@ -1052,6 +1137,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà. Mon vol silencieux te reconnaît à l’odeur du pas. »
   2. « Encore toi… Le patron te laisse passer. C’est un honneur rare. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Nostenfer ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Noctunoir (dusknoir, #477) — `dusknoir`
 
@@ -1067,6 +1154,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi. Mon antenne t’a déjà guidé hier. Le chemin te connaît. »
   2. « Tu repasses entre les portes ? Je veille à ce que tu ressortes du bon côté. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Noctunoir ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Baudrive (drifloon, #425) — `drifloon`
 
@@ -1082,6 +1171,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà ! Mon filin t’a dessiné une boucle de retrouvailles. »
   2. « Encore toi… Je flotte toujours au même endroit. Par confort. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Baudrive ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Grodrive (drifblim, #426) — `drifblim`
 
@@ -1097,6 +1188,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà, petit visiteur du sol. De là-haut, je te reconnais. »
   2. « Encore toi… Baudrive aussi t’a repéré. Il flotte de joie. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Grodrive ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Charmina (medicham, #308) — `medicham`
 
@@ -1112,6 +1205,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà. Ton aura a mûri entre nos deux rencontres. Bien. »
   2. « Encore toi… La méditation du marché te reconnaît. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Charmina ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Funécire (litwick, #607) — `litwick`
 
@@ -1127,6 +1222,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ! Ma flamme te salue en bleu. C’est son bonjour officiel. »
   2. « Tu reviens te chauffer ? Les secrets aussi aiment la chaleur. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Funécire ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Mélancolux (lampent, #608) — `lampent`
 
@@ -1142,6 +1239,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Ma lampe te reconnaît à ta silhouette de client fidèle. »
   2. « Tu repasses sous ma lumière ? Elle te va très bien. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Mélancolux ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Lugulabre (chandelure, #609) — `chandelure`
 
@@ -1157,6 +1256,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà… Mes flammes se souviennent de ton hésitation. Elle a fondu entre-temps. »
   2. « Encore toi… Le lustre du marché te salue avec quatre flammes. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Lugulabre ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Armaldo (armaldo, #348) — `armaldo`
 
@@ -1172,6 +1273,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi. Ma lame t’a gravé dans la pierre des habitués. »
   2. « Tu repasses devant le fossile ? L’histoire te fait un signe de tête. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Armaldo ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Branette (banette, #353) — `banette`
 
@@ -1187,6 +1290,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi… Ma bouche cousue te reconnaît à ta démarche de curieux. »
   2. « Tu reviens vers la poupée ? Elle t’a cous un petit mot. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Branette ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Miasmax (garbodor, #569) — `garbodor`
 
@@ -1202,6 +1307,8 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Encore toi ! Ma décharge te réserve toujours un trésor. »
   2. « Tu repasses au sommet ? Turbine t’a gardé une trouvaille. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Miasmax ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
 ### Turbine (trubbish, #570) — `trubbish`
 
@@ -1217,4 +1324,6 @@ après avoir surpris leur dispute.
 - **Si on revient (répétition)** :
   1. « Te revoilà ! J’ai gardé une affaire rigolote pour toi. La voici : tu es revenu ! »
   2. « Encore toi… Ma trouvaille du jour t’attendait. Une pomme de pin. Presque. »
+- **Variante mission/prime (10ᵉ)** :
+  1. « Tu as une mission ou une prime qui me vise, Turbine ? Alors on a les yeux sur toi. Fais ton travail, et reviens me voir : je saurai si c’est réussi. »
 
