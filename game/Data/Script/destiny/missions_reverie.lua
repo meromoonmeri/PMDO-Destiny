@@ -9,10 +9,49 @@ local BOARD = 'reverie'
 
 function missions.Jour() return core.Jour() end
 function missions.OffresDuJour() return core.Offres(BOARD) end
-function missions.Actuelle() return core.Active(BOARD) end
+function missions.Actuelle()
+  local m = core.Active(BOARD)
+  -- Les scripts ville hérités lisent l'ancienne clé Zone ; le cœur expose
+  -- Donjon. Alias posé sur la mission active (table du SV).
+  if m ~= nil and m.Zone == nil then m.Zone = m.Donjon end
+  return m
+end
 function missions.Accepter(slot) return core.Accepter(BOARD, slot or 0) end
 function missions.Verifier() return core.Verifier(BOARD) end
 function missions.Reclamer() return core.Reclamer(BOARD) end
+
+-- Compatibilité avec les scripts hérités (fin de donjon, retour en ville) :
+-- Completer était appelé en sortie de donjon pour marquer la mission du
+-- tableau Rêverie accomplie. Le cœur actuel vérifie les preuves au tableau
+-- (Verifier) ; on rejoue donc la vérification au signal de réussite.
+function missions.Completer(zone, reussi)
+  local m = missions.Actuelle()
+  if m ~= nil and m.Etat == 'en_cours' and m.Donjon == zone and reussi then
+    if core.Verifier(BOARD) then
+      m.AvisRetour = true
+      return true
+    end
+  end
+  return false
+end
+
+-- Annonce héritée de retour en ville (scripts ville) : nouveautés
+-- débloquées et mission accomplie, une seule fois. La récompense reste
+-- remise uniquement au tableau (Reclamer).
+function missions.NotifierRetour()
+  local d = SV.Destiny
+  if d.AvisOuvertureFosse then
+    UI:ResetSpeaker(false)
+    UI:WaitShowDialogue('La Fosse Cascade est désormais ouverte à l’exploration libre depuis la sortie est de Réverie !')
+    d.AvisOuvertureFosse = nil
+  end
+  local m = missions.Actuelle()
+  if m ~= nil and m.Etat == 'reussie' and m.AvisRetour then
+    UI:ResetSpeaker(false)
+    UI:WaitShowDialogue('Mission accomplie ! Votre récompense vous attend au tableau des missions de Réverie.')
+    m.AvisRetour = nil
+  end
+end
 function missions.Points() return core.Points() end
 function missions.Rang() return core.Rang() end
 

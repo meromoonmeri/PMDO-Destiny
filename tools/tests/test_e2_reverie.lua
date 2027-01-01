@@ -30,7 +30,7 @@ ville.SortieExplorationE2_Touch(nil,{EntName='Teammate1'});assert(not s.dialogue
 ville.SortieExplorationE2_Touch(nil,{EntName='PLAYER'});assert(not s.unlocked.lost_wood and s.dialogue and not s.menu and not s.enter)
 s.dialogue=nil;s.asked=false;SV.Destiny.RetourAccompli=true;SV.TakenBoard={{Zone='lost_wood',Taken=true}};s.choice=nil
 ville.SortieExplorationE2_Touch();assert(s.unlocked.lost_wood and #s.menu==1 and string.find(s.menu[1].Name,'E10F',1,true) and not s.enter)
-SV.TakenBoard=nil;SV.Destiny.MissionReverie={Zone='lost_wood',Etat='en_cours'};s.asked=false;s.choice=nil;ville.SortieExplorationE2_Touch();assert(string.find(s.menu[1].Name,'E10F',1,true))
+SV.TakenBoard=nil;SV.Destiny.Missions={Reverie={Active={Donjon='lost_wood',Etat='en_cours',Type='exploration',Etage=1}}};s.asked=false;s.choice=nil;ville.SortieExplorationE2_Touch();assert(string.find(s.menu[1].Name,'E10F',1,true))
 s.asked=false;s.choice=1;s.confirm=true;SV.Destiny.DonjonHistoireCourant='lost_wood';ville.SortieExplorationE2_Touch();assert(string.find(s.menu[1].Name,'E111',1,true));assert(s.enter[1]=='lost_wood' and s.enter[2]==0 and s.enter[5]=='Risk' and s.enter[6]==true and s.enter[7]==false and SV.Destiny.ExplorationReverie==true)
 
 -- Déblocage / entrée directe de Fosse Cascade pendant et après le sauvetage
