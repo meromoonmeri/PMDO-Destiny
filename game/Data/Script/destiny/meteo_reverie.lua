@@ -59,6 +59,12 @@ local cartes_plage_sablefin = {
   crepuscule = 'plage_sablefin_crepuscule',
   nuit = 'plage_sablefin_nuit',
 }
+local cartes_marche_noir = {
+  jour = 'reverie_marche_noir',
+  aube = 'reverie_marche_noir_aube',
+  crepuscule = 'reverie_marche_noir_crepuscule',
+  nuit = 'reverie_marche_noir_nuit',
+}
 
 local carte_appliquee = nil
 local dernier_moment_applique = nil
@@ -134,6 +140,14 @@ end
 
 function meteo.CartePlageSablefin()
   return cartes_plage_sablefin[meteo.Moment()] or 'plage_sablefin_jour'
+end
+
+function meteo.CarteMarcheNoir()
+  return cartes_marche_noir[meteo.Moment()] or 'reverie_marche_noir'
+end
+
+function meteo.CarteCouloir()
+  return cartes_couloir[meteo.Moment()] or 'reverie_couloir_jour'
 end
 
 function meteo.DefinirMomentScenario(moment)

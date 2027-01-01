@@ -116,13 +116,18 @@ le ton somnolent.
 
 Le ground contient deux passages (`triggerType 2`, comme `Passage0` du
 Marché) : **PassageNord** dans l'arche (accessible seulement portail
-ouvert) et **PassageSud** en bas du couloir. Leurs destinations se
-configurent dans les **données Map PMDO** (segments/exits), pas dans le
-rsground — même mécanisme que `Passage0` et `DescenteMarche`.
-Valeurs suggérées (géographie Rêverie : le couloir est la galerie qui
-relie le sud au Marché noir) : Nord → `reverie_marche_noir`,
-Sud → `reverie_centre`. À brancher lors de la connexion des maps ;
-d'ici là, la sortie sud est le seul retour (spawn) du côté Rêverie.
+ouvert) et **PassageSud** en bas du couloir. Destinations désormais
+branchées dans la scène (`PassageNord_Touch` / `PassageSud_Touch` de
+`couloir_scene.lua`, même patron que `Passage0` du Marché) :
+Nord → `reverie_marche_noir` dans la variante d'ambiance courante
+(`meteo_reverie.CarteMarcheNoir()`, marqueur `entrance`) ;
+Sud → `reverie_centre` (zone `town02_waterfallvillage`, marqueur
+`entrance`, même destination que la sortie sud du défilé).
+L'ambiance du couloir elle-même se resynchronise comme celle du Marché
+et de l'étang (`CarteCouloir()` + passage mémorisé dans
+`SV.Destiny.PassageAmbianceCouloir`). Reste à brancher l'**entrée**
+dans le couloir depuis le flux de jeu : le dialogue d'Ophélie mène
+toujours au défilé (connexion des maps à décider).
 
 ## 7. Cuisson (regénérer les fichiers PMDO)
 

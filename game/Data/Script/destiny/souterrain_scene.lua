@@ -1,5 +1,6 @@
 local S={x=320,y=288}
 local cinematique = require 'destiny.cinematique'
+local meteo_reverie = require 'destiny.meteo_reverie'
 function S.acces(map)
  if not map or map:FindObject('DescenteMarche') then return end
  local a=RogueEssence.Ground.GroundObject()
@@ -10,12 +11,13 @@ function S.acces(map)
  a:OnMapInit();map:AddObject(a)
 end
 local ids={'reverie_defile','reverie_marche_noir'}  -- 1.0.0 : chemin v19 seul, puis la salle (lacets retirés)
-function S.make(k,defs)
+function S.make(k,defs,carte_id)
  local m,actors={},{}
  local cinematic_marche
  local grille_appliquer,grille_est_ouverte,cinematic_defile,carte
  local tick,busy,leaving=0,false,false
  local visiteurs_nuit={}
+ local carte_attendue=carte_id or ids[k]
  local function tourner_vers_hero(cible)
   local hero=CH('PLAYER'); if not cible or not hero then return end
   pcall(function() GROUND:CharTurnToCharAnimated(cible,hero,8) end)
@@ -69,6 +71,38 @@ function S.make(k,defs)
  end
  local function stop(a,s)
   if s and s.walk then TASK:StopEntityTask(a);s.walk=false;GROUND:CharEndAnim(a) end
+ end
+ local function synchroniser_ambiance_marche(avec_fondu)
+  if k~=2 or leaving then return false end
+  local attendu=meteo_reverie.CarteMarcheNoir()
+  if attendu==carte_attendue then return false end
+  local hero=CH('PLAYER')
+  if hero~=nil and (hero.Position.X>0 or hero.Position.Y>0) then
+   SV.Destiny=SV.Destiny or {}
+   SV.Destiny.PassageAmbianceMarcheNoir={carte=attendu,x=hero.Position.X,y=hero.Position.Y,dir=hero.Direction}
+  end
+  if avec_fondu then GAME:FadeOut(false,20) end
+  GAME:EnterGroundMap('reverie',attendu,'entrance')
+  return true
+ end
+ local function restaurer_passage_ambiance(map)
+  local passage=SV~=nil and SV.Destiny~=nil and SV.Destiny.PassageAmbianceMarcheNoir or nil
+  if passage==nil or passage.carte~=carte_attendue then return end
+  SV.Destiny.PassageAmbianceMarcheNoir=nil
+  local hero=CH('PLAYER')
+  if hero==nil or passage.x==nil then return end
+  GROUND:TeleportTo(hero,passage.x,passage.y,passage.dir or hero.Direction)
+  local tp=CH('Teammate1')
+  if tp~=nil then
+   local px,py=passage.x,passage.y
+   for _,v in ipairs({{16,0},{-16,0},{0,16},{0,-16}}) do
+    local u,w=passage.x+v[1],passage.y+v[2]
+    local ok=true
+    for i=math.floor(u/8),math.floor((u+15)/8) do for j=math.floor(w/8),math.floor((w+15)/8) do if map:GetObstacle(i,j)~=0 then ok=false end end end
+    if ok then px,py=u,w; break end
+   end
+   GROUND:TeleportTo(tp,px,py,passage.dir or hero.Direction)
+  end
  end
  function m.Init(map)
   carte=map
@@ -219,6 +253,8 @@ function S.make(k,defs)
   end
  end
  function m.Enter(map)
+  if k==2 and synchroniser_ambiance_marche(false) then return end
+  if k==2 then restaurer_passage_ambiance(map) end
   if k==2 and cinematic_marche(map) then return end
   GAME:FadeIn(20)
   if k==2 then pcall(function()
@@ -303,6 +339,7 @@ function S.make(k,defs)
  end
  function m.Update(map,time)
   if leaving or busy then return end
+  if k==2 and SV~=nil and SV.Destiny~=nil and SV.Destiny.MomentScenario~=nil and synchroniser_ambiance_marche(true) then return end
   tick=tick+1
   for i,d in ipairs(defs) do
    local s=actors[d[1]]
@@ -965,7 +1002,7 @@ function S.make(k,defs)
   if dest==0 then
    SV.Destiny=SV.Destiny or {};SV.Destiny.PassageQuartier={x=544,y=1400,px=568,py=1400,dir='Down'}
    GAME:EnterGroundMap('town02_waterfallvillage','reverie_centre','entrance')
-  else GAME:EnterGroundMap('reverie',ids[dest],delta==1 and 'entrance' or 'retour') end
+  else local dest_id=ids[dest]; if dest==2 then dest_id=meteo_reverie.CarteMarcheNoir() end; GAME:EnterGroundMap('reverie',dest_id,delta==1 and 'entrance' or 'retour') end
  end
  function m.Passage0_Touch(obj,hero) go(hero,-1) end
  function m.Passage1_Touch(obj,hero) go(hero,1) end

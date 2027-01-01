@@ -178,14 +178,13 @@ def main() -> None:
                     errors.append(f'Zone {zone_path.stem} declares missing ground: {g}')
         # Une seule copie d’édition, volontairement absente des zones jouables.
         editor_only_grounds = {'WaterfallVillageCapital_Dev', 'reverie_centre_Dev', 'reverie_nord_Dev', 'reverie_residentiel_Dev', 'reverie_etang_Dev'}
-        # Variantes d'ambiance cuites en 1.0.1 (Marché noir v3 + couloir) :
-        # candidats de rendu pour les 4 ambiances, jamais déclarés dans une
-        # zone. Leur AssetName désigne la planche/le ground de base partagé et
-        # le script d'init est celui du ground jouable, pas un script par
-        # variante. Les contrôles structurels ci-dessous restent intégraux.
-        ambiance_variant_grounds = {
-            f'reverie_marche_noir_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')
-        } | {f'reverie_couloir_{a}' for a in ('jour', 'aube', 'crepuscule', 'nuit')}
+        # Variantes d'ambiance du Marché noir (v3) et du couloir : depuis
+        # leur branchement au jeu (patron étang : AssetName propre =
+        # stem, init.lua par variante, déclaration dans la zone reverie
+        # et resynchronisation météo dans la scène), ce sont des grounds
+        # ordinaires — plus aucune exemption. Les contrôles structurels
+        # ci-dessous restent intégraux.
+        ambiance_variant_grounds = set()
         for stem in grounds_on_disk:
             if stem not in declared and stem not in editor_only_grounds | ambiance_variant_grounds:
                 errors.append(f'Undeclared ground on disk: {stem}')
