@@ -430,8 +430,8 @@ end
 
 function boutiques.Ouvrir(personnage, cle, map)
   -- Patron Halcyon : le marchand se retourne vers le client (et son
-  -- partenaire le regarde), puis glisse le long du comptoir jusqu'a
-  -- etre face au joueur quand la voie derriere le comptoir est libre.
+  -- partenaire le regarde), puis avance vers le joueur jusqu'a son
+  -- comptoir (pas a pas, arrete par les obstacles).
   local hero = CH('PLAYER')
   local maisonX, maisonY = 0, 0
   pcall(function() maisonX = personnage.Position.X; maisonY = personnage.Position.Y end)
@@ -439,17 +439,25 @@ function boutiques.Ouvrir(personnage, cle, map)
   pcall(function() if hero then GROUND:CharTurnToCharAnimated(personnage, hero, 8) end end)
   pcall(function() local tp = CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp, personnage, 8) end end)
   if map ~= nil and hero ~= nil and maisonX ~= 0 then
-    local tx = math.max(maisonX - 32, math.min(maisonX + 32, hero.Position.X))
-    if math.abs(tx - maisonX) >= 16 then
-      local libre = true
-      local x = maisonX
-      while math.abs(tx - x) >= 8 do
-        x = x + ((tx > x) and 8 or -8)
-        if map:GetObstacle(math.floor(x / 8), math.floor(maisonY / 8)) ~= 0 then libre = false; break end
+    -- Avance pas a pas vers le joueur (max 32 px), en s'arretant sur la
+    -- premiere case bloquee : le marchand vient jusqu'au comptoir sans
+    -- jamais le traverser, de quelque cote qu'on l'aborde.
+    local cx, cy = maisonX, maisonY
+    for _ = 1, 4 do
+      local dxh = hero.Position.X - cx
+      local dyh = hero.Position.Y - cy
+      if dxh == 0 and dyh == 0 then break end
+      local nx, ny = cx, cy
+      if math.abs(dxh) >= math.abs(dyh) then
+        nx = cx + ((dxh > 0) and 8 or -8)
+      else
+        ny = cy + ((dyh > 0) and 8 or -8)
       end
-      if libre then
-        deplace = pcall(function() GROUND:MoveToPosition(personnage, tx, maisonY, false, 1) end)
-      end
+      if map:GetObstacle(math.floor(nx / 8), math.floor(ny / 8)) ~= 0 then break end
+      cx, cy = nx, ny
+    end
+    if cx ~= maisonX or cy ~= maisonY then
+      deplace = pcall(function() GROUND:MoveToPosition(personnage, cx, cy, false, 1) end)
     end
   end
   pcall(function() if hero then GROUND:CharTurnToCharAnimated(personnage, hero, 8) end end)
