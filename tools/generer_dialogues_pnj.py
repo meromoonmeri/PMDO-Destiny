@@ -2305,9 +2305,9 @@ def plan_des_nuits(placed):
         presents = [p for p in elig if p not in absents]
         P = len(presents)
         deps = []
-        for ia, ib in (((n * 3) % P, (n * 3 + 6) % P), ((n * 3 + 9) % P, (n * 3 + 4) % P)):
-            if ia != ib:
-                A, B = presents[ia], presents[ib]
+        for ka, kb in (((n * 3) % P, (n * 3 + 6) % P), ((n * 3 + 9) % P, (n * 3 + 4) % P)):
+            if ka != kb:
+                A, B = presents[ka], presents[kb]
                 deps.append({"ent": A["ent"], "x": B["x"], "y": B["y"]})
                 deps.append({"ent": B["ent"], "x": A["x"], "y": A["y"]})
         prom = None

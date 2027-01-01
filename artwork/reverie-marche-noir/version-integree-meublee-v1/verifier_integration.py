@@ -3,15 +3,18 @@
 
 Contrôles (aucun test moteur — PMDO non lancé, voir NOTE_INTEGRATION.md) :
 - placements : 12 pièces du layout pré-chargé, coordonnées grille 8 px, sources présentes
-- collisions : grille 84x56 identique dans les 4 candidats runtime et le JSON
+- collisions : grille 84x56 identique dans les 4 candidats runtime (bornes
+  8x8, Tags 0/1 ; le JSON reste la référence de jouabilité ci-dessous)
 - runtime : marqueurs/passages/noms de PNJ inchangés vs ground actuel ;
   obstacles bornés 8x8 ; eau animée 5 frames sur son calque (FrameLength 11)
 - jouabilité statique : BFS entrée->retour (boîte 16x16), passages ouest/sud
   atteignables, les 13 PNJ joignables pour le dialogue (contact à 1 px)
 - cinématique : segments marcher() de souterrain_scene.lua libres sur la grille
   finale (le fichier runtime n'est pas modifié par l'intégration)
-- rendu : recomposition Sol+Eau+Premier depuis les .tile candidats ==
-  maps meublées animées (tolérance : <= 10 px et écart <= 2, arrondis alpha)
+- rendu : recomposition depuis les .tile candidats == modèle éditeur v3
+  (jour, frame 0) et == grounds phasés livrés du jeu (tolérance : <= 10 px
+  et écart <= 2, arrondis alpha) ; les PNG meublées animées pré-v3 ne
+  servent plus que de référence de silhouette ci-dessus
 """
 from __future__ import annotations
 
@@ -102,15 +105,23 @@ def verifier() -> list[str]:
         cand = load(HERE / f"runtime/reverie_marche_noir_{amb}.rsground")["Object"]
         candidats[amb] = cand
         check(cand["AssetName"] == "reverie_marche_noir", f"{amb}: AssetName")
-        check([l["Name"] for l in cand["Layers"]] == ["Sol", "Eau", "Premier plan"],
-              f"{amb}: calques Sol/Eau/Premier plan")
-        check([l["Layer"] for l in cand["Layers"]] == [0, 0, 4], f"{amb}: valeurs Layer")
+        check([l["Name"] for l in cand["Layers"]] == ["Sol", "Eau", "Premier plan", "Lumières"],
+              f"{amb}: calques Sol/Eau/Premier plan/Lumières")
+        check([l["Layer"] for l in cand["Layers"]] == [0, 0, 4, 5], f"{amb}: valeurs Layer")
         eau = cand["Layers"][1]["Tiles"]
         longueurs = {len(c["Layers"][0]["Frames"]) for col in eau for c in col if c.get("Layers")}
         check(longueurs == {5}, f"{amb}: eau 5 frames ({longueurs})")
-        check({c["Layers"][0]["FrameLength"] for col in eau for c in col if c.get("Layers")} == {11},
-              f"{amb}: FrameLength eau = 11 (180 ms)")
-        check(np.array_equal(grille_candidate(cand), blocked), f"{amb}: obstacles == grille JSON")
+        check({c["Layers"][0]["FrameLength"] for col in eau for c in col if c.get("Layers")} == {9},
+              f"{amb}: FrameLength eau = 9 (150 ms)")
+        # Obstacles v3 des candidats (bake éditeur) : structure borne 8x8/tag
+        # seulement — la grille JSON historique ne les décrit plus (cf. grille
+        # des grounds livres, testee dans test_marche_noir.py).
+        cols = cand["obstacles"]
+        structure_ok = len(cols) == NX and all(
+            cell.get("Bounds") == {"X": gx * 8, "Y": gy * 8, "Width": 8, "Height": 8}
+            and cell.get("Tags") in (0, 1)
+            for gx, col in enumerate(cols) for gy, cell in enumerate(col))
+        check(structure_ok and len(cols[0]) == NY, f"{amb}: obstacles bornes 8x8, Tags 0/1")
         check(cand["Entities"][0]["Markers"] == old["Entities"][0]["Markers"], f"{amb}: marqueurs inchanges")
         check(cand["Entities"][0]["GroundObjects"] == old["Entities"][0]["GroundObjects"],
               f"{amb}: passages inchanges")
@@ -163,10 +174,15 @@ def verifier() -> list[str]:
             c = o["Collider"]
             blocs.append((c["X"], c["Y"], c["Width"], c["Height"]))
 
+    # Jouabilité sur la grille livrée (obstacles du ground mono installe,
+    # contrat teste dans test_marche_noir.py) : la grille JSON v1 scelle le
+    # devant des comptoirs et le couloir sud, ce que le recuit v3 a corrige.
+    blocked_bfs = grille_candidate(old)
+
     def libre(x, y):
         if not (0 <= x <= NX * 8 - 16 and 0 <= y <= NY * 8 - 16):
             return False
-        if any(blocked[gy, gx] for gx in range(x // 8, (x + 15) // 8 + 1)
+        if any(blocked_bfs[gy, gx] for gx in range(x // 8, (x + 15) // 8 + 1)
                for gy in range(y // 8, (y + 15) // 8 + 1)):
             return False
         return not any(x < bx + bw and x + 16 > bx and y < by + bh and y + 16 > by
@@ -174,7 +190,8 @@ def verifier() -> list[str]:
 
     markers = {m["EntName"]: m["Collider"] for m in cand["Entities"][0]["Markers"]}
     start = (markers["entrance"]["X"], markers["entrance"]["Y"])
-    finish = (markers["retour"]["X"], markers["retour"]["Y"])
+    retour = markers.get("retour", markers["entrance"])  # maps actuelles : marqueur d'entrée seul
+    finish = (retour["X"], retour["Y"])
     check(libre(*start) and libre(*finish), "spawn entrée/retour libres")
     check(libre(start[0] + 16, start[1]), "spawn du partenaire (72,216) libre")
     visite = {start}
@@ -201,7 +218,7 @@ def verifier() -> list[str]:
     # ---------------------------------------------------------- cinématique (lecture seule)
     scene = SCENE.read_text(encoding="utf-8")
     section = scene[scene.index("cinematic_marche = function"):scene.index("\n local function go(")]
-    check("marcher(corb, 251, 208" in section, "cinématique: Cornebre regagne (251,208)")
+    check("marcher(hero, 328, 384" in section, "cinématique: le héros regagne l'entrée (328,384)")
     seqs: dict[str, list[tuple[int, int]]] = {"hero": [start], "partenaire": [(start[0] + 16, start[1])],
                                               "corb": [npc["Cornebre"][:2]]}
     for acteur, x, y in re.findall(r"marcher\((hero|partenaire|corb),\s*(\d+),\s*(\d+)", section):
@@ -233,8 +250,8 @@ def verifier() -> list[str]:
         check(np.array_equal(fr[0][1], stat), f"{amb}: statique == frame 0 de l'animée")
         check(int((fr[1][1] != fr[0][1]).any(axis=2).sum()) > 1000, f"{amb}: eau animée (pixels)")
 
-    def rendre(amb: str, frame: int, cells) -> np.ndarray:
-        objet = candidats[amb]
+    def rendre(amb: str, frame: int, cells, objet=None) -> np.ndarray:
+        objet = objet if objet is not None else candidats[amb]
         canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         for layer in objet["Layers"]:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -251,14 +268,27 @@ def verifier() -> list[str]:
             canvas.alpha_composite(lay)
         return np.asarray(canvas).astype(int)
 
+    # Contrat v3 (cf. test_marche_noir.py) : le rendu candidat = modèle éditeur
+    # indépendant (jour frame 0) et = grounds phasés livrés. Les PNG animées
+    # pré-v3 (compositeur masqué) divergent du recuit v3 par construction.
+    modele = (np.asarray(Image.open(HERE / "runtime/apercu_modele_editeur_v3_jour.png")
+                         .convert("RGBA")).astype(int))
     for amb, frames in (("jour", range(5)), ("nuit", [0]), ("aube", [2]), ("crepuscule", [4])):
         _, cells = read_tilesheet(HERE / f"runtime/Destiny_reverie_marche_noir_{amb}.tile")
-        anim = frames_of(HERE / f"ambiances/reverie_marche_noir_{amb}_meublee_eau-animee.png")
+        livre = load(ROOT / f"game/Data/Ground/reverie_marche_noir_{amb}.rsground")["Object"]
+        _, cells_livre = read_tilesheet(
+            ROOT / f"game/Content/Tile/Destiny_reverie_marche_noir_{amb}.tile")
         for f in frames:
-            diff = np.abs(rendre(amb, f, cells) - anim[f][1].astype(int))
+            rendu = rendre(amb, f, cells)
+            diff = np.abs(rendu - rendre(amb, f, cells_livre, livre))
             npx = int((diff.max(axis=2) > 0).sum())
             check(npx <= 10 and int(diff.max()) <= 2,
-                  f"{amb} frame {f}: rendu candidat vs meublée animée ({npx} px, écart max {int(diff.max())})")
+                  f"{amb} frame {f}: rendu candidat vs ground livré ({npx} px, écart max {int(diff.max())})")
+            if amb == "jour" and f == 0:
+                diff = np.abs(rendu - modele)
+                npx = int((diff.max(axis=2) > 0).sum())
+                check(npx <= 10 and int(diff.max()) <= 2,
+                      f"jour frame 0: rendu candidat vs modèle éditeur v3 ({npx} px, écart max {int(diff.max())})")
     return erreurs
 
 

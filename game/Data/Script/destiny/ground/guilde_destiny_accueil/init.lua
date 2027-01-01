@@ -1,4 +1,7 @@
 require 'origin.common'
+local suivi_interieurs = require 'destiny.suivi_interieurs'
+local guilde_decors = require 'destiny.guilde_destiny_decors'
+local meteo_reverie = require 'destiny.meteo_reverie'
 
 -- Accueil de la guilde (guilde_destiny_accueil, 64x48 cases) : grille de
 -- l'escalier nord (vers la salle des missions) et son bouton.
@@ -14,6 +17,7 @@ require 'origin.common'
 -- obstacles de l'empreinte, bouton presse).
 local m = {}
 local busy, leaving = false, false
+local sortie_en_cours = false
 local carte = nil
 
 local RECT_GRILLE = {216, 112, 80, 56}
@@ -146,21 +150,32 @@ function m.Init(map)
     end)
   end
   appliquer(map)
+  pcall(guilde_decors.AppliquerAmbianceEtFenetres, map, 'guilde_destiny_accueil')
+  if map ~= nil and RogueEssence ~= nil and RogueEssence.Dungeon ~= nil and RogueEssence.Dungeon.BaseMap ~= nil then
+    map.EdgeView = RogueEssence.Dungeon.BaseMap.ScrollEdge.Clamp
+  end
 end
 
 function m.Enter(map)
+  pcall(guilde_decors.AppliquerAmbianceEtFenetres, map, 'guilde_destiny_accueil')
+  suivi_interieurs.Activer(map)
+  sortie_en_cours = false; GAME:FadeIn(20)
   appliquer(map)
 end
 
 function m.GameLoad(map)
   m.Init(map)
-  m.Enter(map)
+  pcall(guilde_decors.AppliquerAmbianceEtFenetres, map, 'guilde_destiny_accueil')
+  suivi_interieurs.Activer(map)
+  sortie_en_cours = false; GAME:FadeIn(20)
+  appliquer(map)
 end
 
 function m.GameSave(map) end
 
 function m.Exit(map)
   leaving = true
+  sortie_en_cours = true
 end
 
 function m.ZoneGrilleAccueil_Touch(obj, hero)
@@ -172,6 +187,38 @@ end
 function m.BoutonGrilleAccueil_Action(obj, hero)
   if busy or leaving or est_ouverte() then return end
   ouvrir_grille(carte)
+end
+
+function m.EscalierNord_Touch(obj, activator)
+  if sortie_en_cours then return end
+  if activator == nil or activator.EntName ~= 'PLAYER' then return end
+  sortie_en_cours = true
+  GAME:FadeOut(false, 20)
+  if GAME.EnterGroundMap ~= nil then
+    GAME:EnterGroundMap('guilde_destiny_interieur', 'guilde_destiny_missions', 'ArriveeDepuisAccueilMarker', true)
+  else
+    GAME:EnterZone('guilde_destiny_interieur', -1, 1, 0)
+  end
+end
+
+function m.SortieGuilde_Touch(obj, activator)
+  if activator ~= nil and activator.EntName ~= 'PLAYER' then return end
+  if sortie_en_cours then return end
+  sortie_en_cours = true
+  if meteo_reverie ~= nil and meteo_reverie.SynchroniserZone ~= nil then
+    meteo_reverie.SynchroniserZone()
+  end
+  local carte = (meteo_reverie ~= nil and meteo_reverie.CarteGuilde ~= nil and meteo_reverie.CarteGuilde()) or 'guilde_cliff_jour'
+  local idx = (meteo_reverie ~= nil and meteo_reverie.IndexGuilde ~= nil and meteo_reverie.IndexGuilde()) or 23
+  SV.Destiny = SV.Destiny or {}
+  SV.Destiny.PassageAmbiance = {
+    carte = carte,
+    x = 232,
+    y = 282,
+    dir = (Direction ~= nil and Direction.Down) or 0,
+  }
+  GAME:FadeOut(false, 20)
+  GAME:EnterZone('town02_waterfallvillage', -1, idx, 0)
 end
 
 return m

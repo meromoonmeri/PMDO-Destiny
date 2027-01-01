@@ -13,13 +13,17 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB_LIMIT = 100 * 1024 * 1024
-HEAVY_FILES = frozenset({
+GENERATED_LARGE = frozenset({
     'game/Data/Ground/WaterfallVillageCapital.rsground',
     'game/Content/Tile/index.idx',
 })
+HEAVY_FILES = GENERATED_LARGE
+
+def is_generated_large(rel: Path) -> bool:
+    return rel.as_posix() in GENERATED_LARGE
 
 def is_pack_large(rel: Path) -> bool:
-    return rel.as_posix() in HEAVY_FILES
+    return is_generated_large(rel)
 
 
 def main() -> None:
