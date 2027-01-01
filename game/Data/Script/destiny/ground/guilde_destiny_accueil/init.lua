@@ -82,6 +82,8 @@ local function ouvrir_grille(map)
     if partenaire ~= nil then actions[#actions + 1] = {partenaire, Direction.Up, 6, 4} end
     cinematique.TournerGroupe(actions)
     cinematique.Respirer(12)
+    cinematique.Emote(partenaire, 'question', nil)
+    cinematique.Respirer(10)
     dire(partenaire, 'Worried', "Une grille… verrouillée ?\nDevant l’escalier des missions ?", hero)
     cinematique.Respirer(16)
     dire(hero, 'Normal', "Alors on l’ouvre.\nDoucement, mais on l’ouvre.", hero)

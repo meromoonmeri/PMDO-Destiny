@@ -39,11 +39,11 @@ M.SEUIL = { y_max = 172, x_half = 56 }
 -- Dialogues de la cinématique (portraits standard PMDO, \n = retour ligne).
 -- Ton aligné sur la cinématique de la grille (destiny.souterrain_scene).
 M.DIALOGUES_PORTAIL = {
-  garde = "Halte ! Le portail est scellé,\nles ptits. Règle du couloir :\non passe qu'en silence.",
+  garde = "STOP ! Le portail s'ouvre pas comme ça, les ptits !\nRègle du couloir : doucement...\net en silence !",
   garde2 = "Chef, ils ont l'air bien élevés…\nOn laisse passer ?",
   heros = "On vient en paix !\nOn veut juste traverser.",
   partenaire = "Oui ! Promis, on touche à rien !",
-  ouverture = "Alors… passez. Et que ça saute !",
+  ouverture = "Bon... passez. Mais doucement, hein !\nEt sans courir !",
 }
 
 -- Répliques génériques au clic (repli si couloir_pnj_data.lua est absent).
@@ -227,7 +227,7 @@ function M.make(defs)
       cinematique.TournerGroupe(tours)
       cinematique.Respirer(20)
       if garde1 ~= nil then
-        cinematique.Emote(garde1, 'notice', nil)
+        cinematique.Emote(garde1, 'exclaim', 'EVT_Emote_Exclaim')
         cinematique.Respirer(12)
         dire(garde1, hero, 'Normal', M.DIALOGUES_PORTAIL.garde)
         cinematique.Respirer(20)
@@ -238,6 +238,8 @@ function M.make(defs)
           dire(gardes[2], hero, 'Worried', M.DIALOGUES_PORTAIL.garde2)
           cinematique.Respirer(16)
         end
+        cinematique.Emote(garde1, 'sweating', nil)
+        cinematique.Respirer(10)
         dire(garde1, hero, 'Normal', M.DIALOGUES_PORTAIL.ouverture)
         cinematique.Respirer(20)
       end
@@ -247,6 +249,8 @@ function M.make(defs)
         dire(partenaire, hero, 'Worried', M.DIALOGUES_PORTAIL.partenaire)
         cinematique.Respirer(16)
       end
+      cinematique.Emote(hero, 'sweatdrop', nil)
+      cinematique.Respirer(10)
       dire(hero, hero, 'Normal', M.DIALOGUES_PORTAIL.heros)
       cinematique.Respirer(16)
       -- Le portail tremble, puis s'ouvre (bascule brutale de la planche).

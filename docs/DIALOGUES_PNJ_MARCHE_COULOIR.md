@@ -96,10 +96,10 @@ la scène n'a pas lieu.
 
 - **Version 1** (nuits impaires) :
   - **Smogo** (`happy`) : « Bwoum… Ton parfum et ma fumée se marchent sur les tuyaux, cousin Moufflair. »
-  - **Moufflair** (`question`) : « Cousin ? Mon odeur est un commerce, ta fumée une excuse. Nuance. »
+  - **Moufflair** (`question`) : « Cousin ?! Mon odeur, c’est un métier. Ta fumée, c’est juste de la toux. Nuance ! »
   - **Smogo** (`happy`) : « Alors partageons le couloir d’air : toi au sol, moi au plafond. Marché ? »
   - **Moufflair** (`happy`) : « Marché. Mais si je tousse, tu baisses d’un cran de soufre. »
-  - **Smogo** (`happy`) : « Cran de soufre accepté. Bwoum… deal scellé. »
+  - **Smogo** (`happy`) : « Cran de soufre accepté ! Bwoum ! Marché conclu ! »
 - **Version 2** (nuits paires) :
   - **Smogo** (`exclaim`) : « Bwo-koff ! Tu as empoisonné MON nuage, Moufflair ! »
   - **Moufflair** (`exclaim`) : « Ton nuage empoisonne mes narines depuis ce matin ! »
@@ -113,12 +113,12 @@ la scène n'a pas lieu.
   - **Branette** (`question`) : « Tu achètes des secrets cousus, fossile ? Ils datent de… presque hier. »
   - **Armaldo** (`happy`) : « Un fossile ne ment pas sur l’âge. Tes secrets, par contre, sentent la nouveauté. »
   - **Branette** (`happy`) : « Nouveauté cousue main, garantie grinçante. Parfait pour effrayer les clients. »
-  - **Armaldo** (`happy`) : « Ma lame tranche les prix, tes fils nouent les bouches. Association rentable. »
+  - **Armaldo** (`happy`) : « Ma lame coupe les prix, tes fils cousent les bouches. Équipe ! »
   - **Branette** (`happy`) : « Scellé ! Je te couds une étiquette « pièce rare »… métaphoriquement. »
 - **Version 2** (nuits paires) :
   - **Armaldo** (`exclaim`) : « Branette ! Tu as cousu ma lame dans ta robe ! »
   - **Branette** (`sweating`) : « C’est un accessoire ! Les clientes adorent les accessoires tranchants. »
-  - **Armaldo** (`question`) : « Rends la lame, poupée. Les fossiles ne sont pas des broches. »
+  - **Armaldo** (`question`) : « Rends la lame, chiffon ! Les fossiles sont pas des broches ! »
   - **Branette** (`happy`) : « Tiens. …Un fil restera scotché. C’est souvenir, souvenir. »
   - **Armaldo** (`sweating`) : « Un souvenir qui pique mes écailles. Marché de dupes. »
 
@@ -126,7 +126,7 @@ la scène n'a pas lieu.
 
 - **Version 1** (nuits impaires) :
   - **Téraclope** (`question`) : « Ton sifflement couvre mes pas, serpent. Et mes secrets ont besoin de silence. »
-  - **Ékans** (`happy`) : « Ssss… Mes sifflements sont ma signature. Silence, c’est ton département, vide. »
+  - **Ékans** (`happy`) : « Ssss... siffler bas, c’est mon travail. Regarder partout, c’est le tien, l’œil vide ! »
   - **Téraclope** (`happy`) : « Alors siffle bas, je regarderai haut. Le couloir sera gardé des deux côtés. »
   - **Ékans** (`happy`) : « Des deux côtés, ssss… Marché conclu, œil unique. »
 - **Version 2** (nuits paires) :
@@ -162,7 +162,7 @@ la scène n'a pas lieu.
   - **Cradopaud** (`question`) : « Cornebre, arrête de guetter ma serrure du coin de l’œil. »
   - **Cornebre** (`exclaim`) : « Je guette TOUT du coin de l’œil, c’est mon métier ! »
   - **Cradopaud** (`sweating`) : « Ton métier va me rendre parano. Le venin monte déjà. »
-  - **Cornebre** (`happy`) : « Parano, serrure, caisse… Ce marché est un poème. Je le récite. »
+  - **Cornebre** (`happy`) : « Parano, serrure, caisse... Moi je note tout, je récite tout ! »
   - **Cradopaud** (`happy`) : « Récite bas. Les murs ont des oreilles, ici. Et des serrures. »
 
 ### Gloupti ↔ Farfuret — `gloupti_farfuret` (environ 238,224)
@@ -198,7 +198,7 @@ la scène n'a pas lieu.
 ### Roublenard ↔ Miaouss — `roublenard_miaouss` (environ 382,203)
 
 - **Version 1** (nuits impaires) :
-  - **Roublenard** (`happy`) : « Miaouss ! Ton plan du passage contre ma gemme… enfin, contre ton écoute. »
+  - **Roublenard** (`happy`) : « Miaouss ! Mon plan du passage secret contre ta belle écoute. Marché ? »
   - **Miaouss** (`exclaim`) : « Ma clé ne tourne pas, ton plan ne mène nulle part ! Belle paire d’affaires ! »
   - **Roublenard** (`question`) : « Le plan mène à Rêverie par la galerie de gauche. Mimiqui l’a confirmé. »
   - **Miaouss** (`happy`) : « Mimiqui confirme tout le monde. Vends-moi plutôt la finition de ta gemme. »
@@ -214,7 +214,7 @@ la scène n'a pas lieu.
 
 - **Version 1** (nuits impaires) :
   - **Scorvol** (`question`) : « Tenefix ! Ton plan s’arrête au milieu du lac. Pourquoi ? Dis-moi. »
-  - **Tenefix** (`happy`) : « Parce que la gemme doit être dans TA poche pour continuer, Scorvol. »
+  - **Tenefix** (`happy`) : « Parce que la suite, c’est une gemme. Et elle doit être dans TA poche ! »
   - **Scorvol** (`exclaim`) : « Ma poche ?! Je n’ai pas de poche ! Je suis un scorpion volant, regarde ! »
   - **Tenefix** (`happy`) : « Alors mets-la dans ton cœur. C’est là que les plans continuent, paraît-il. »
   - **Scorvol** (`sweating`) : « …Je plane. Je réfléchis en planant. Ne me suis pas du regard. »
@@ -231,21 +231,21 @@ la scène n'a pas lieu.
   - **Miaouss** (`exclaim`) : « Cradopaud ! Ta serrure refuse ma clé ! C’est un complot de grenouille ! »
   - **Cradopaud** (`happy`) : « La serrure ? C’est MOI qui l’ai changée, Miaouss. Pas un complot : un artisanat. »
   - **Miaouss** (`question`) : « Un artisanat qui bloque les honnêtes clients ! Je dénonce ! »
-  - **Cradopaud** (`happy`) : « Les honnêtes clients toquent. Toi, tu forces. Nuance poétique. »
+  - **Cradopaud** (`happy`) : « Les honnêtes clients toquent. Toi, tu forces. Nuance, Miaouss. »
   - **Miaouss** (`sweating`) : « …Je toquerai. Mais la finition de cette clé… elle crie justice. »
 - **Version 2** (nuits paires) :
   - **Cradopaud** (`happy`) : « Miaouss. J’ai graissé la serrure. UNE goutte. Pour jeudi. »
   - **Miaouss** (`exclaim`) : « Jeudi ?! Ma clé trépigne depuis des lunes ! »
   - **Cradopaud** (`question`) : « Jeudi, la serrure chantera. D’ici là, la finition fera le spectacle. »
   - **Miaouss** (`happy`) : « …La finition, oui. Elle est magnifique. Tant pis pour jeudi. »
-  - **Cradopaud** (`happy`) : « Tant pis pour jeudi. Le marché adore les délais élégants. »
+  - **Cradopaud** (`happy`) : « Tant pis pour jeudi. La serrure chantera jeudi. Le marché adore attendre. »
 
 ### Corboss ↔ Roublenard — `corboss_roublenard` (environ 360,158)
 
 - **Version 1** (nuits impaires) :
   - **Roublenard** (`happy`) : « Patron ! Un client pour la gemme… enfin, pour VOTRE gemme. Je la revends, promis. »
   - **Corboss** (`question`) : « Tu revends, tu revends… Roublenard, le marché sait compter. »
-  - **Roublenard** (`sweating`) : « Je compte double, patron. Un pour vous, un pour la plume… »
+  - **Roublenard** (`sweating`) : « Je compte double, patron ! Un pour vous... et un pour ma poche. ...Je plaisante ! »
   - **Corboss** (`happy`) : « Une plume ? Cornebre te regardera compter. Il adore les chiffres. »
   - **Roublenard** (`happy`) : « Cornebre ! …Entendu, patron. La règle numéro un, toujours. »
 - **Version 2** (nuits paires) :
