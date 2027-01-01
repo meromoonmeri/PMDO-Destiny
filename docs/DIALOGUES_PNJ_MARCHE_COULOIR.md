@@ -33,13 +33,13 @@ catalogue du générateur ; diffusion en jeu :
 
 Nuit = JourneeVille % 7 + 1. Chaque nuit, ces Pokémon « passent par là » :
 
-- **Nuit 1** : Miasmax (`garbodor`), Turbine (`trubbish`), Baudrive (`drifloon`)
-- **Nuit 2** : Spectrum (`haunter`), Feuforêve (`misdreavus`), Nosferalto (`golbat`)
-- **Nuit 3** : Charmina (`medicham`), Funécire (`litwick`), Drapion (`drapion`), Nostenfer (`crobat`)
-- **Nuit 4** : Mélancolux (`lampent`), Branette (`banette`), Arbok (`arbok`)
-- **Nuit 5** : Lugulabre (`chandelure`), Armaldo (`armaldo`), Noctunoir (`dusknoir`)
-- **Nuit 6** : Magirêve (`mismagius`), Grodrive (`drifblim`), Coatox (`toxicroak`)
-- **Nuit 7** : Fouinette (`furret`), Escroco (jeune) (`sandile`), Tatsugiri (`tatsugiri`)
+- **Nuit 1** : Benne (`garbodor`), Bidon (`trubbish`), Loulou (`drifloon`)
+- **Nuit 2** : Boo (`haunter`), Luna (`misdreavus`), Vlad (`golbat`)
+- **Nuit 3** : Serena (`medicham`), Luli (`litwick`), Vic (`drapion`), Turbo (`crobat`)
+- **Nuit 4** : Lux (`lampent`), Falbala (`banette`), Sssara (`arbok`)
+- **Nuit 5** : Candela (`chandelure`), Roland (`armaldo`), Nox (`dusknoir`)
+- **Nuit 6** : Presto (`mismagius`), Baudoin (`drifblim`), Gontran (`toxicroak`)
+- **Nuit 7** : Fifi (`furret`), Dino (`sandile`), Nori (`tatsugiri`)
 
 ## Disposition des nuits — qui est là chaque nuit
 
@@ -49,13 +49,13 @@ les visiteurs de la nuit prennent les places libres ou l'entrée sud,
 et deux paires ont échangé leurs places pour la nuit (placement direct à l'ouverture, aucun déplacement à travers la salle).
 Les marchands (Ectoplasma, Corboss, Mimiqui) sont toujours là.
 
-- **Nuit 1** — absents : litwick, Cradopaud, zubat. Visiteurs : Miasmax (`garbodor`) en (243,154) — litwick; Turbine (`trubbish`) en (285,202) — Cradopaud; Baudrive (`drifloon`) en (264,376) — entrée sud. Échanges : Roublenard ↔ Branette; Moufflair ↔ Scorvol. Promeneur : Spiritomb.
-- **Nuit 2** — absents : Roublenard, Scorvol, skuntank. Visiteurs : Spectrum (`haunter`) en (393,181) — Roublenard; Feuforêve (`misdreavus`) en (439,215) — Scorvol; Nosferalto (`golbat`) en (264,376) — entrée sud. Échanges : Cradopaud ↔ Armaldo; Charmina ↔ Tenefix. Promeneur : Farfuret.
-- **Nuit 3** — absents : Gloupti, banette, dusclops. Visiteurs : Charmina (`medicham`) en (218,217) — Gloupti; Funécire (`litwick`) en (536,255) — banette; Drapion (`drapion`) en (264,376) — entrée sud; Nostenfer (`crobat`) en (408,376) — entrée sud. Échanges : Farfuret ↔ Charmina; Ékans ↔ Moufflair. Promeneur : Armaldo.
-- **Nuit 4** — absents : Miaouss, zubat, duskull. Visiteurs : Mélancolux (`lampent`) en (371,226) — Miaouss; Branette (`banette`) en (152,260) — zubat; Arbok (`arbok`) en (264,376) — entrée sud. Échanges : Armaldo ↔ Ékans; Funécire ↔ Charmina. Promeneur : Charmina.
-- **Nuit 5** — absents : Farfuret, skuntank, ekans. Visiteurs : Lugulabre (`chandelure`) en (259,232) — Farfuret; Armaldo (`armaldo`) en (124,255) — skuntank; Noctunoir (`dusknoir`) en (264,376) — entrée sud. Échanges : Téraclope ↔ Funécire; Spiritomb ↔ Smogo. Promeneur : Fantominus.
-- **Nuit 6** — absents : Tenefix, dusclops, gastly. Visiteurs : Magirêve (`mismagius`) en (408,259) — Tenefix; Grodrive (`drifblim`) en (514,278) — dusclops; Coatox (`toxicroak`) en (264,376) — entrée sud. Échanges : Ékans ↔ Gloupti; Scorvol ↔ Roublenard. Promeneur : Gloupti.
-- **Nuit 7** — absents : armaldo, duskull, Cornebre. Visiteurs : Fouinette (`furret`) en (558,252) — armaldo; Escroco (jeune) (`sandile`) en (232,306) — duskull; Tatsugiri (`tatsugiri`) en (264,376) — entrée sud. Échanges : Funécire ↔ Scorvol; Tenefix ↔ Cradopaud. Promeneur : Farfuret.
+- **Nuit 1** — absents : litwick, Cradopaud, zubat. Visiteurs : Benne (`garbodor`) en (243,154) — litwick; Bidon (`trubbish`) en (285,202) — Cradopaud; Loulou (`drifloon`) en (264,376) — entrée sud. Échanges : Roublenard ↔ Falbala; Moufflair ↔ Scorvol. Promeneur : Spiritomb.
+- **Nuit 2** — absents : Roublenard, Scorvol, skuntank. Visiteurs : Boo (`haunter`) en (393,181) — Roublenard; Luna (`misdreavus`) en (439,215) — Scorvol; Vlad (`golbat`) en (264,376) — entrée sud. Échanges : Cradopaud ↔ Roland; Serena ↔ Tenefix. Promeneur : Farfuret.
+- **Nuit 3** — absents : Gloupti, banette, dusclops. Visiteurs : Serena (`medicham`) en (218,217) — Gloupti; Luli (`litwick`) en (536,255) — banette; Vic (`drapion`) en (264,376) — entrée sud; Turbo (`crobat`) en (408,376) — entrée sud. Échanges : Farfuret ↔ Serena; Ékans ↔ Moufflair. Promeneur : Roland.
+- **Nuit 4** — absents : Miaouss, zubat, duskull. Visiteurs : Lux (`lampent`) en (371,226) — Miaouss; Falbala (`banette`) en (152,260) — zubat; Sssara (`arbok`) en (264,376) — entrée sud. Échanges : Roland ↔ Ékans; Luli ↔ Serena. Promeneur : Serena.
+- **Nuit 5** — absents : Farfuret, skuntank, ekans. Visiteurs : Candela (`chandelure`) en (259,232) — Farfuret; Roland (`armaldo`) en (124,255) — skuntank; Nox (`dusknoir`) en (264,376) — entrée sud. Échanges : Téraclope ↔ Luli; Spiritomb ↔ Smogo. Promeneur : Fantominus.
+- **Nuit 6** — absents : Tenefix, dusclops, gastly. Visiteurs : Presto (`mismagius`) en (408,259) — Tenefix; Baudoin (`drifblim`) en (514,278) — dusclops; Gontran (`toxicroak`) en (264,376) — entrée sud. Échanges : Ékans ↔ Gloupti; Scorvol ↔ Roublenard. Promeneur : Gloupti.
+- **Nuit 7** — absents : armaldo, duskull, Cornebre. Visiteurs : Fifi (`furret`) en (558,252) — armaldo; Dino (`sandile`) en (232,306) — duskull; Nori (`tatsugiri`) en (264,376) — entrée sud. Échanges : Luli ↔ Scorvol; Tenefix ↔ Cradopaud. Promeneur : Farfuret.
 
 Positions des PNJ placés (disposition de l'éditeur, source du plan) :
 
@@ -107,20 +107,20 @@ la scène n'a pas lieu.
   - **Moufflair** (`sweating`) : « …À tour de rôle. Mais lentement. Je ne veux pas finir en sauce. »
   - **Smogo** (`happy`) : « Sauce évitée. Bwoum… on signe en fumée. »
 
-### Branette ↔ Armaldo — `banette_armaldo` (environ 547,253)
+### Falbala ↔ Roland — `banette_armaldo` (environ 547,253)
 
 - **Version 1** (nuits impaires) :
-  - **Branette** (`question`) : « Tu achètes des secrets cousus, fossile ? Ils datent de… presque hier. »
-  - **Armaldo** (`happy`) : « Un fossile ne ment pas sur l’âge. Tes secrets, par contre, sentent la nouveauté. »
-  - **Branette** (`happy`) : « Nouveauté cousue main, garantie grinçante. Parfait pour effrayer les clients. »
-  - **Armaldo** (`happy`) : « Ma lame coupe les prix, tes fils cousent les bouches. Équipe ! »
-  - **Branette** (`happy`) : « Scellé ! Je te couds une étiquette « pièce rare »… métaphoriquement. »
+  - **Falbala** (`question`) : « Tu achètes des secrets cousus, fossile ? Ils datent de… presque hier. »
+  - **Roland** (`happy`) : « Un fossile ne ment pas sur l’âge. Tes secrets, par contre, sentent la nouveauté. »
+  - **Falbala** (`happy`) : « Nouveauté cousue main, garantie grinçante. Parfait pour effrayer les clients. »
+  - **Roland** (`happy`) : « Ma lame coupe les prix, tes fils cousent les bouches. Équipe ! »
+  - **Falbala** (`happy`) : « Scellé ! Je te couds une étiquette « pièce rare »… métaphoriquement. »
 - **Version 2** (nuits paires) :
-  - **Armaldo** (`exclaim`) : « Branette ! Tu as cousu ma lame dans ta robe ! »
-  - **Branette** (`sweating`) : « C’est un accessoire ! Les clientes adorent les accessoires tranchants. »
-  - **Armaldo** (`question`) : « Rends la lame, chiffon ! Les fossiles sont pas des broches ! »
-  - **Branette** (`happy`) : « Tiens. …Un fil restera scotché. C’est souvenir, souvenir. »
-  - **Armaldo** (`sweating`) : « Un souvenir qui pique mes écailles. Marché de dupes. »
+  - **Roland** (`exclaim`) : « Branette ! Tu as cousu ma lame dans ta robe ! »
+  - **Falbala** (`sweating`) : « C’est un accessoire ! Les clientes adorent les accessoires tranchants. »
+  - **Roland** (`question`) : « Rends la lame, chiffon ! Les fossiles sont pas des broches ! »
+  - **Falbala** (`happy`) : « Tiens. …Un fil restera scotché. C’est souvenir, souvenir. »
+  - **Roland** (`sweating`) : « Un souvenir qui pique mes écailles. Marché de dupes. »
 
 ### Téraclope ↔ Ékans — `dusclops_ekans` (environ 517,293)
 
@@ -136,19 +136,19 @@ la scène n'a pas lieu.
   - **Téraclope** (`happy`) : « …Bien. Tu es doué pour sentir les regards. Utile, au marché. »
   - **Ékans** (`happy`) : « Flatteur. Continue de garder, je continue de siffler bas. »
 
-### Lugulabre ↔ Skelénox — `chandelure_duskull` (environ 229,286)
+### Candela ↔ Skelénox — `chandelure_duskull` (environ 229,286)
 
 - **Version 1** (nuits impaires) :
-  - **Lugulabre** (`happy`) : « Petit Skelénox, tu suis ma flamme depuis le pilier. Elle te plaît ? »
+  - **Candela** (`happy`) : « Petit Skelénox, tu suis ma flamme depuis le pilier. Elle te plaît ? »
   - **Skelénox** (`question`) : « Je… je ne la suis pas. Je passe juste là où la lumière est. Tout le temps. »
-  - **Lugulabre** (`happy`) : « Alors passe près de moi souvent. Les lustres aiment la compagnie discrète. »
+  - **Candela** (`happy`) : « Alors passe près de moi souvent. Les lustres aiment la compagnie discrète. »
   - **Skelénox** (`happy`) : « Je… je peux rester dans ton ombre ? Elle est chaude, ton ombre. »
-  - **Lugulabre** (`happy`) : « Reste. Mais ne souffle jamais sur mes bougies. Jamais, hein. »
+  - **Candela** (`happy`) : « Reste. Mais ne souffle jamais sur mes bougies. Jamais, hein. »
 - **Version 2** (nuits paires) :
   - **Skelénox** (`exclaim`) : « Ta flamme m’a presque brûlé le crâne, Lugulabre ! »
-  - **Lugulabre** (`sweating`) : « Presque seulement ! Mon feu est poli, il ne brûle que les hésitations. »
+  - **Candela** (`sweating`) : « Presque seulement ! Mon feu est poli, il ne brûle que les hésitations. »
   - **Skelénox** (`question`) : « Mon crâne hésitait, alors. Désolé pour l’hésitation. »
-  - **Lugulabre** (`happy`) : « Excuses acceptées. Garde tes distances, petit fantôme. Et ta belle ombre. »
+  - **Candela** (`happy`) : « Excuses acceptées. Garde tes distances, petit fantôme. Et ta belle ombre. »
 
 ### Cornebre ↔ Cradopaud — `cornebre_cradopaud` (environ 268,193)
 
@@ -200,7 +200,7 @@ la scène n'a pas lieu.
 - **Version 1** (nuits impaires) :
   - **Roublenard** (`happy`) : « Miaouss ! Mon plan du passage secret contre ta belle écoute. Marché ? »
   - **Miaouss** (`exclaim`) : « Ma clé ne tourne pas, ton plan ne mène nulle part ! Belle paire d’affaires ! »
-  - **Roublenard** (`question`) : « Le plan mène à Rêverie par la galerie de gauche. Mimiqui l’a confirmé. »
+  - **Roublenard** (`question`) : « Le plan mène à [color=#F8C060]Rêverie Town[color] par la galerie de gauche. Mimiqui l’a confirmé. »
   - **Miaouss** (`happy`) : « Mimiqui confirme tout le monde. Vends-moi plutôt la finition de ta gemme. »
   - **Roublenard** (`happy`) : « Finition incluse. Marché : ton écoute contre mon plan. Sauf la fin. »
 - **Version 2** (nuits paires) :
@@ -333,23 +333,23 @@ joueur — une fois par nuit et par tableau.
 
 ### Tableau sud-est (quêtes) — `table_sud_est`
 
-- Groupe (par proximité) : Armaldo, Branette, Téraclope, Ékans
+- Groupe (par proximité) : Roland, Falbala, Téraclope, Ékans
 - Zone d'écoute : centre (576,230), rayon 115 px
 
 - **Version 1** (nuit impaire) :
-  - Armaldo (happy) : « La quête de livraisons nocturnes est libre. Trois caisses, un couloir, zéro question. »
-  - Branette (question) : « Zéro question, c'est ton genre de quête. Qu'est-ce qu'il y a DANS les caisses, Armaldo ? »
+  - Roland (happy) : « La quête de livraisons nocturnes est libre. Trois caisses, un couloir, zéro question. »
+  - Falbala (question) : « Zéro question, c'est ton genre de quête. Qu'est-ce qu'il y a DANS les caisses, Roland ? »
   - Téraclope (sweating) : « Rien qu'on doit savoir. C'est ça, le règlement du marché. »
   - Ékans (exclaim) : « Le règlement dit aussi : qui livre vite est payé double. Je pars à la tombée de la nuit. »
-  - Armaldo (happy) : « Alors on se partage ? Toi tu portes, Ékans, nous on garde les caisses. »
+  - Roland (happy) : « Alors on se partage ? Toi tu portes, Ékans, nous on garde les caisses. »
   - Téraclope (question) : « Garder les caisses… et les ouvrir, pendant que j'y suis ? »
-  - Branette (happy) : « On ouvre. Enfin — on vérifie le contenu. Pour la sécurité du client. »
+  - Falbala (happy) : « On ouvre. Enfin — on vérifie le contenu. Pour la sécurité du client. »
 - **Version 2** (nuit paire) :
-  - Armaldo (question) : « Quelqu'un a lu la nouvelle affiche ? « Ne pas nourrir les gardiens »… elle est pour qui, celle-là ? »
-  - Branette (exclaim) : « Pour nos amis du portail, évidemment. Ils ont l'air affamés, ces derniers temps. »
+  - Roland (question) : « Quelqu'un a lu la nouvelle affiche ? « Ne pas nourrir les gardiens »… elle est pour qui, celle-là ? »
+  - Falbala (exclaim) : « Pour nos amis du portail, évidemment. Ils ont l'air affamés, ces derniers temps. »
   - Téraclope (sweating) : « Moi je nourris personne. Je paye, je pars, je reviens riche. C'est mon programme. »
   - Ékans (happy) : « Programme approuvé. Et si quelqu'un demande, on n'a jamais parlé de rien du tout. »
-  - Armaldo (happy) : « Parfait. On est d'accord : rien à vendre, rien à dire, tout à oublier. »
+  - Roland (happy) : « Parfait. On est d'accord : rien à vendre, rien à dire, tout à oublier. »
 
 ## Lignes de contexte — ils se souviennent de toi
 
@@ -422,8 +422,10 @@ après avoir surpris leur dispute.
 
 ### Cornebre (murkrow, #198) — `Cornebre`
 
+- **Prénom** : `Morgane` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « Chut ! La caisse de Corboss a bougé toute seule. Je te jure ! Enfin... je crois. »
-- **Accueil (1ʳᵉ conversation)** : « Psst ! Approche-toi... plus près ! Tu as l’air de quelqu’un qui cherche un passage secret, toi. »
+- **Accueil (1ʳᵉ conversation)** : « Psst ! Moi, c’est [color=#705746]Morgane[color]... Approche-toi... plus près ! Tu as l’air de quelqu’un qui cherche un passage secret, toi. »
 - **Variantes de jour** :
   1. « Je guette les caisses. Elles bougent quand personne regarde. »
   2. « Si un tonneau ronfle, c’est qu’il y a un secret dedans. Normal. »
@@ -439,8 +441,10 @@ après avoir surpris leur dispute.
 
 ### Gloupti (gulpin, #316) — `Gloupti`
 
+- **Prénom** : `Gaston` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Mmm... ça sent la pomme, le métal... et un truc bizarre. Miam quand même. »
-- **Accueil (1ʳᵉ conversation)** : « Bonjour bonjour ! Tu veux goûter la caisse... ou juste la sentir, comme moi ? Miam. »
+- **Accueil (1ʳᵉ conversation)** : « Bonjour bonjour ! Moi, c’est [color=#A33EA1]Gaston[color] ! Tu veux goûter la caisse... ou juste la sentir, comme moi ? Miam. »
 - **Variantes de jour** :
   1. « Je goûte les pommes une par une. Pour la science. Enfin, pour miam. »
   2. « Cette caisse sent le pied. Celle-là sent super bon. Mystère. »
@@ -456,8 +460,10 @@ après avoir surpris leur dispute.
 
 ### Farfuret (sneasel, #215) — `Farfuret`
 
+- **Prénom** : `Félix` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Quoi ? Non, je surveille PAS la serrure. C’est elle qui me surveille. Vite, nettoie les miettes ! »
-- **Accueil (1ʳᵉ conversation)** : « Attention où tu marches ! Le premier qui ouvre une caisse... nettoie tout derrière ! »
+- **Accueil (1ʳᵉ conversation)** : « Attention où tu marches ! Moi, c’est [color=#705746]Félix[color] ! Le premier qui ouvre une caisse... nettoie tout derrière ! »
 - **Variantes de jour** :
   1. « Je nettoie, je range, je brosse. Le marché doit briller, point. »
   2. « Si Corboss passe, dis que je nettoyais. Comme toujours. Vite. »
@@ -473,8 +479,10 @@ après avoir surpris leur dispute.
 
 ### Roublenard (thievul, #828) — `Roublenard`
 
+- **Prénom** : `Robin` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Héhé... une gemme contre le plan du passage secret. Marché conclu ? ...Je rigole. Peut-être. »
-- **Accueil (1ʳᵉ conversation)** : « Ah ! Un client ! Ou un rival déguisé en client ? Montre-moi ta bourse, on va voir. »
+- **Accueil (1ʳᵉ conversation)** : « Ah ! Un client ! Moi, c’est [color=#705746]Robin[color]. Ou un rival déguisé en client ? Montre-moi ta bourse, on va voir. »
 - **Variantes de jour** :
   1. « Chez moi, tout s’échange. Même les secrets. Surtout les secrets. »
   2. « Cette gemme brille trop. Je la garde. Non, je la vends. Oui, je la garde. »
@@ -490,8 +498,10 @@ après avoir surpris leur dispute.
 
 ### Scorvol (gliscor, #472) — `Scorvol`
 
+- **Prénom** : `Gustave` (couleur `#E2BF65`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Pourquoi son plan s’arrête au milieu du lac, hein ? Dis... pourquoi ? »
-- **Accueil (1ʳᵉ conversation)** : « Ne regarde pas en bas... regarde en haut. Les bonnes affaires volent bas, mais lentement. »
+- **Accueil (1ʳᵉ conversation)** : « Ne regarde pas en bas... Moi, c’est [color=#E2BF65]Gustave[color]. Regarde en haut. Les bonnes affaires volent bas, mais lentement. »
 - **Variantes de jour** :
   1. « Le plan rétrécit à chaque nuit. Bientôt il tiendra sur une plume. »
   2. « Là-haut, le vent sait des choses. Je lui demande doucement. »
@@ -507,8 +517,10 @@ après avoir surpris leur dispute.
 
 ### Tenefix (sableye, #302) — `Tenefix`
 
+- **Prénom** : `Gemma` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Héhéhé ! Et pourquoi ma gemme est déjà dans TA poche ? ...Je plaisante. Ou pas. »
-- **Accueil (1ʳᵉ conversation)** : « Héhé ! Bienvenue chez les joyaux ! Attention à ta poche... et à tes cheveux. Et à tout. »
+- **Accueil (1ʳᵉ conversation)** : « Héhé ! Moi, c’est [color=#735797]Gemma[color] ! Bienvenue chez les joyaux ! Attention à ta poche... et à tes cheveux. Et à tout. »
 - **Variantes de jour** :
   1. « Je cache des gemmes partout. Même ici. Même là. Oui, même là. »
   2. « Une gemme brillante, ça rend tout le monde gentil. Surtout moi. »
@@ -524,8 +536,10 @@ après avoir surpris leur dispute.
 
 ### Ectoplasma (gengar, #94) — `Ectoplasma`
 
+- **Prénom** : `Mortimer` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Héhé... tu sens ça ? L’odeur d’un premier acheteur tout frais ! Miam... non, je rigole. »
-- **Accueil (1ʳᵉ conversation)** : « Bienvenue ! Bienvenue ! Ici on achète dans le noir, et on rigole aussi. Bouh ! ...Pardon. »
+- **Accueil (1ʳᵉ conversation)** : « Bienvenue ! Bienvenue ! Moi, c’est [color=#735797]Mortimer[color] ! Ici on achète dans le noir, et on rigole aussi. Bouh ! ...Pardon. »
 - **Variantes de jour** :
   1. « Bouh ! ...Tu as sauté ! Encore ! Encore ! »
   2. « Moi je vends des Cristaux Z. Et des frayeurs gratuites. Le prix est pareil : zéro. »
@@ -541,8 +555,10 @@ après avoir surpris leur dispute.
 
 ### Corboss (honchkrow, #430) — `Corboss`
 
+- **Prénom** : `Victor` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Hmm. Un nouveau bec dans mon marché. ...Présente-toi proprement. »
-- **Accueil (1ʳᵉ conversation)** : « Ici, on ne demande pas d’où viennent les caisses. On les ouvre. Point. »
+- **Accueil (1ʳᵉ conversation)** : « Ici, on ne demande pas d’où viennent les caisses. Moi, c’est [color=#705746]Victor[color]. On les ouvre. Point. »
 - **Variantes de jour** :
   1. « Les Méga-Gemmes ne se paient qu’en Black Tickets. Pas de monnaie, pas de gemme. »
   2. « Une caisse fermée, c’est un secret bien gardé. Garde-le. »
@@ -558,8 +574,10 @@ après avoir surpris leur dispute.
 
 ### Mimiqui (mimikyu, #778) — `Mimiqui`
 
+- **Prénom** : `Mimi` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Tu... tu me vois bien ? Le déguisement tient ? Ne réponds pas trop vite... »
-- **Accueil (1ʳᵉ conversation)** : « Psst... la galerie de gauche mène à Rêverie. Je n’ai rien dit. Tu n’as rien entendu. »
+- **Accueil (1ʳᵉ conversation)** : « Psst... moi, c’est [color=#735797]Mimi[color]... la galerie de gauche mène à [color=#F8C060]Rêverie Town[color]. Je n’ai rien dit. Tu n’as rien entendu. »
 - **Variantes de jour** :
   1. « Les caisses mystères ? Je les garde au chaud. Sous mon déguisement. Chut. »
   2. « Si la boîte scellée bouge... c’est elle qui veut s’ouvrir. Pas moi. ...Bon, un peu moi. »
@@ -575,8 +593,10 @@ après avoir surpris leur dispute.
 
 ### Cornebre (guet) (murkrow, #198) — `CornebreGuet`
 
+- **Prénom** : `Gwen` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « LE TONNEAU RONFLE ! Les tonneaux ne ronflent PAS ! Quelque chose se trame ! »
-- **Accueil (1ʳᵉ conversation)** : « Tu vois le tonneau, là ? Ce matin il était vide. Maintenant il ronfle. Normal ? NON. »
+- **Accueil (1ʳᵉ conversation)** : « Tu vois le tonneau, là ? Moi, c’est [color=#705746]Gwen[color]. Ce matin il était vide. Maintenant il ronfle. Normal ? NON. »
 - **Variantes de jour** :
   1. « Je surveille le tonneau. Il dort mieux que moi. Injuste. »
   2. « Si le tonneau bouge, je cours. Si je cours, tu cours. C’est la règle. »
@@ -592,8 +612,10 @@ après avoir surpris leur dispute.
 
 ### Fouinar (weavile, #461) — `Fouinar`
 
+- **Prénom** : `Paulin` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Tu as senti ? Non ? Alors fouille du regard. Doucement. Avec le nez. »
-- **Accueil (1ʳᵉ conversation)** : « Chut ! Je cherche la caisse qui sent la Baie Oran... pas celle qui sent les pieds. »
+- **Accueil (1ʳᵉ conversation)** : « Chut ! Moi, c’est [color=#705746]Paulin[color]... Je cherche la caisse qui sent la Baie Oran... pas celle qui sent les pieds. »
 - **Variantes de jour** :
   1. « Mon nez sait tout. Il sent les pommes, les clés, les menteurs. »
   2. « La caisse de droite sent le pied. Celle de gauche sent le secret. Choisis bien. »
@@ -609,8 +631,10 @@ après avoir surpris leur dispute.
 
 ### Cradopaud (croagunk, #453) — `Cradopaud`
 
+- **Prénom** : `Roger` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `sweating`) : « La serrure ? Changée hier. Miaouss va le découvrir demain. Suspense. »
-- **Accueil (1ʳᵉ conversation)** : « Yo. Miaouss veut me vendre un double des clés. Il a oublié un détail : c’est MOI qui ai changé la serrure. »
+- **Accueil (1ʳᵉ conversation)** : « Yo. Moi, c’est [color=#A33EA1]Roger[color]. Miaouss veut me vendre un double des clés. Il a oublié un détail : c’est MOI qui ai changé la serrure. »
 - **Variantes de jour** :
   1. « Une serrure neuve, ça se respecte. Pas de double. Pas de copié-collé. »
   2. « Miaouss et ses clés... toutes fausses. Sauf la finition. La finition est belle. »
@@ -626,8 +650,10 @@ après avoir surpris leur dispute.
 
 ### Miaouss (meowth, #52) — `Miaouss`
 
+- **Prénom** : `Mistigri` (couleur `#A8A77A`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Une clé qui ne tourne pas, c’est un mystère. Et les mystères... ça se collectionne. »
-- **Accueil (1ʳᵉ conversation)** : « La clé ne tourne pas... MAIS regarde-moi cette finition ! Une œuvre d’art ! »
+- **Accueil (1ʳᵉ conversation)** : « La clé ne tourne pas... Moi, c’est [color=#A8A77A]Mistigri[color] ! MAIS regarde-moi cette finition ! Une œuvre d’art ! »
 - **Variantes de jour** :
   1. « J’ai cent clés. Aucune ne marche. Cent chefs-d’œuvre. »
   2. « Celle-ci brille. Celle-là chante. Celle d’à côté... ne tourne pas. Parfait. »
@@ -645,8 +671,10 @@ après avoir surpris leur dispute.
 
 ### Smogo (koffing, #109) — `koffing`
 
+- **Prénom** : `Raoul` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Bwoum... tu as vu ? Ma fumée a dessiné une clé. Encore un message bizarre. »
-- **Accueil (1ʳᵉ conversation)** : « Bwoum ! ...Pardon. Ici on tousse d’abord, on parle après. C’est la politesse. »
+- **Accueil (1ʳᵉ conversation)** : « Bwoum ! ...Pardon. Moi, c’est [color=#A33EA1]Raoul[color]. Ici on tousse d’abord, on parle après. C’est la politesse. »
 - **Variantes de jour** :
   1. « Ma fumée sent la soupe quand je suis content. La soupe baveuse. »
   2. « Tousse avec moi ! Bwoum ! Voilà, on est copains. »
@@ -662,8 +690,10 @@ après avoir surpris leur dispute.
 
 ### Fantominus (gastly, #92) — `gastly`
 
+- **Prénom** : `Caspar` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « Bouh ! ...Désolé. Je m’entraîne à faire peur aux caisses. Elles ne bougent jamais. »
-- **Accueil (1ʳᵉ conversation)** : « Bwaaa... Pardon. Un fantôme qui bâille, au marché, c’est presque normal. »
+- **Accueil (1ʳᵉ conversation)** : « Bwaaa... Pardon. Moi, c’est [color=#735797]Caspar[color]. Un fantôme qui bâille, au marché, c’est presque normal. »
 - **Variantes de jour** :
   1. « Je flotte, je bâille, je flotte encore. C’est mon programme. »
   2. « Les caisses ne sursautent jamais. Même pas avec mes meilleurs bouh. »
@@ -679,8 +709,10 @@ après avoir surpris leur dispute.
 
 ### Spiritomb (spiritomb, #442) — `spiritomb`
 
+- **Prénom** : `Oscar` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Tu entends ? Mes âmes murmurent. Elles choisissent tes poches. ...Je plaisante. Peut-être. »
-- **Accueil (1ʳᵉ conversation)** : « Cent huit âmes dans ma tête... et une seule parle ce soir. Salutations, visiteur. »
+- **Accueil (1ʳᵉ conversation)** : « Cent huit âmes dans ma tête... et une seule parle ce soir. Moi, c’est [color=#735797]Oscar[color]. Salutations, visiteur. »
 - **Variantes de jour** :
   1. « Première âme : bonjour. Deuxième âme : bouh. Troisième : elle réfléchit. »
   2. « Mes clés ? Ce sont les âmes qui les ont cachées. Elles aiment les mystères. »
@@ -696,8 +728,10 @@ après avoir surpris leur dispute.
 
 ### Smogogo (weezing, #110) — `weezing`
 
+- **Prénom** : `Hector` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « La tête de gauche dit bonjour. Celle de droite dit... bonjour aussi. Miracle ! »
-- **Accueil (1ʳᵉ conversation)** : « Bwo-koff ! Deux têtes, deux avis, un seul marché. Bienvenue ! ...Et re-bienvenue ! »
+- **Accueil (1ʳᵉ conversation)** : « Bwo-koff ! Deux têtes, deux avis, un seul marché. Moi, c’est [color=#A33EA1]Hector[color] ! Bienvenue ! ...Et re-bienvenue ! »
 - **Variantes de jour** :
   1. « Tête de gauche : j’aime les caisses. Tête de droite : moi aussi. Équipe ! »
   2. « On tousse en chœur. La musique du marché. Bwoum bwoum ! »
@@ -713,8 +747,10 @@ après avoir surpris leur dispute.
 
 ### Nosferapti (zubat, #41) — `zubat`
 
+- **Prénom** : `Ulric` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Chuuu ! ...Pardon. Je teste mes cris. Les caisses adorent les échos. Surtout quand je ne dors pas. »
-- **Accueil (1ʳᵉ conversation)** : « Attention, plafond bas et grandes oreilles : je t’ai entendu arriver AVANT tes pieds ! »
+- **Accueil (1ʳᵉ conversation)** : « Attention, plafond bas et grandes oreilles : moi, c’est [color=#A33EA1]Ulric[color]... je t’ai entendu arriver AVANT tes pieds ! »
 - **Variantes de jour** :
   1. « Chuu ! Je crie dans le couloir et le couloir me répond. Copain. »
   2. « Mes oreilles entendent les serrures penser. C’est fatigant. »
@@ -730,8 +766,10 @@ après avoir surpris leur dispute.
 
 ### Moufflair (skuntank, #435) — `skuntank`
 
+- **Prénom** : `Bruno` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Tu tiens bon ? Beaucoup abandonnent au premier jet. Toi, tu es un héros du nez. »
-- **Accueil (1ʳᵉ conversation)** : « Approche... non attends, reste là. Mon parfum arrive toujours avant moi. Il est poli, lui. »
+- **Accueil (1ʳᵉ conversation)** : « Approche... non attends, reste là. Moi, c’est [color=#A33EA1]Bruno[color]. Mon parfum arrive toujours avant moi. Il est poli, lui. »
 - **Variantes de jour** :
   1. « Je sens la soupe oubliée. C’est mon parfum de fête. »
   2. « Les gens reculent quand j’arrive. C’est un accueil, ça compte. »
@@ -747,8 +785,10 @@ après avoir surpris leur dispute.
 
 ### Téraclope (dusclops, #356) — `dusclops`
 
+- **Prénom** : `Onyx` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Hmm. Ton ombre a deux secondes d’avance sur toi. La mienne a deux secondes de retard. Étrange, non ? »
-- **Accueil (1ʳᵉ conversation)** : « Mon œil voit tout. Surtout ce que tu caches. Surtout tes poches. »
+- **Accueil (1ʳᵉ conversation)** : « Mon œil voit tout. Moi, c’est [color=#735797]Onyx[color]. Surtout ce que tu caches. Surtout tes poches. »
 - **Variantes de jour** :
   1. « Je regarde les caisses toute la journée. Elles ne clignent jamais des yeux. Nous sommes pareils. »
   2. « Un œil, ça suffit pour voir les secrets. Les autres trucs, c’est du bonus. »
@@ -764,8 +804,10 @@ après avoir surpris leur dispute.
 
 ### Skelénox (duskull, #355) — `duskull`
 
+- **Prénom** : `Timmy` (couleur `#735797`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Oh ! Tu m’as vu ? Je... je m’entraînais à ne pas être vu. Raté encore. »
-- **Accueil (1ʳᵉ conversation)** : « Je... je ne te suis pas. Je flotte juste derrière toi par hasard. Tout le temps. Par hasard. »
+- **Accueil (1ʳᵉ conversation)** : « Je... je ne te suis pas. Moi, c’est [color=#735797]Timmy[color]... Je flotte juste derrière toi par hasard. Tout le temps. Par hasard. »
 - **Variantes de jour** :
   1. « Si tu me vois flotter, c’est que tu regardes derrière toi. Logique... ou pas. »
   2. « Je connais tous les coins sombres. C’est mon salon. À moi tout seul. »
@@ -781,8 +823,10 @@ après avoir surpris leur dispute.
 
 ### Ékans (ekans, #23) — `ekans`
 
+- **Prénom** : `Sibila` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Le tonneau ronfle, les caisses glissent... Tout le marché bouge quand on regarde ailleurs. »
-- **Accueil (1ʳᵉ conversation)** : « Sss... bienvenue dans les dessous. Ici, les affaires serpentent doucement. »
+- **Accueil (1ʳᵉ conversation)** : « Sss... Moi, c’est [color=#A33EA1]Sibila[color]. Bienvenue dans les dessous. Ici, les affaires serpentent doucement. »
 - **Variantes de jour** :
   1. « Sss... je serpente entre les stands. C’est plus rapide que marcher. Et plus rigolo. »
   2. « Ma queue dessine des serpentins dans la poussière. C’est ma signature. »
@@ -800,8 +844,10 @@ après avoir surpris leur dispute.
 
 ### Crocorible (krookodile, #553) — `Crocorible`
 
+- **Prénom** : `Bastos` (couleur `#E2BF65`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « LE PREMIER QUI COURT, JE LUI CROQUE LES BASKETS ! ...C’est la règle. Il n’y en a pas d’autre. »
-- **Accueil (1ʳᵉ conversation)** : « Stop ! ...Ah, c’est toi. Le couloir est à moi. Les baskets des ptits aussi. Circulation ! »
+- **Accueil (1ʳᵉ conversation)** : « Stop ! ...Ah, c’est toi. Moi, c’est [color=#E2BF65]Bastos[color], le chef du couloir. Le couloir est à moi. Les baskets des ptits aussi. Circulation ! »
 - **Variantes de jour** :
   1. « On garde. On surveille. On croque si ça court. C’est simple, hein ? »
   2. « Le portail ? Il s’ouvre pour les ptits sages. Les autres... demi-tour ! »
@@ -817,8 +863,10 @@ après avoir surpris leur dispute.
 
 ### Baggaïd (scrafty, #560) — `Baggaïd`
 
+- **Prénom** : `Kevin` (couleur `#C22E28`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Doucement, j’ai dit ! Les pierres ont des oreilles, ici. Et mon pantalon a des trous. Notez. »
-- **Accueil (1ʳᵉ conversation)** : « Yo. On garde le couloir, nous. Toi, tu passes doucement. Et tu touches à rien. Surtout pas à mon pantalon. »
+- **Accueil (1ʳᵉ conversation)** : « Yo. Moi, c’est [color=#C22E28]Kevin[color]. On garde le couloir, nous. Toi, tu passes doucement. Et tu touches à rien. Surtout pas à mon pantalon. »
 - **Variantes de jour** :
   1. « Mon pantalon, il tombe tout seul. C’est le vent. Ou la gravité. Coupable : la gravité. »
   2. « Je fais peur aux caisses. Elles tremblent toutes seules. Enfin... presque. »
@@ -834,8 +882,10 @@ après avoir surpris leur dispute.
 
 ### Lanssorien (dragapult, #887) — `Lanssorien — endormi`
 
+- **Prénom** : `Dodo` (couleur `#6F35FC`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « ...Cinq minutes... sauf si c’est important... les caisses peuvent attendre... Zzz... »
-- **Accueil (1ʳᵉ conversation)** : « Zzz... encore cinq minutes... le portail est à moi... Zzz... tu disais ? »
+- **Accueil (1ʳᵉ conversation)** : « Zzz... encore cinq minutes... Moi, c’est [color=#6F35FC]Dodo[color]... Le portail est à moi... Zzz... tu disais ? »
 - **Variantes de jour** :
   1. « Zzz... je garde le couloir en dormant. C’est plus efficace. Je crois. »
   2. « Si je ronfle, c’est que je surveille très fort. Zzz... super fort. »
@@ -851,8 +901,10 @@ après avoir surpris leur dispute.
 
 ### Cizayox (scizor, #212) — `Cizayox`
 
+- **Prénom** : `Max` (couleur `#A6B91A`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Mes pinces gardent le couloir. Elles détestent les doigts qui traînent. Et les miettes. »
-- **Accueil (1ʳᵉ conversation)** : « Touche pas aux brasiers. Ils ronflent, et ils mordent. Et tiens-toi droit. »
+- **Accueil (1ʳᵉ conversation)** : « Touche pas aux brasiers. Moi, c’est [color=#A6B91A]Max[color]. Ils ronflent, et ils mordent. Et tiens-toi droit. »
 - **Variantes de jour** :
   1. « Je range le couloir au millimètre. Une feuille ? Je la coupe. Net. »
   2. « Mes pinces coupent tout : le bois, les fils, les excuses. »
@@ -868,8 +920,10 @@ après avoir surpris leur dispute.
 
 ### Dimoret (weavile, #461) — `Dimoret`
 
+- **Prénom** : `Flash` (couleur `#705746`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Psst... t’as entendu le tonneau ? Non ? Viens, je te raconte en échange d’une plume. »
-- **Accueil (1ʳᵉ conversation)** : « Psst... une plume contre un secret, ça se négocie vite. Très vite. »
+- **Accueil (1ʳᵉ conversation)** : « Psst... Moi, c’est [color=#705746]Flash[color]... une plume contre un secret, ça se négocie vite. Très vite. »
 - **Variantes de jour** :
   1. « Les plumes, ça vaut de l’or quand elles racontent des secrets. »
   2. « Je collectionne les chuchotements. Ils valent plus que les cailloux. »
@@ -885,8 +939,10 @@ après avoir surpris leur dispute.
 
 ### Escroco (krokorok, #552) — `Escroco`
 
+- **Prénom** : `Bibi` (couleur `#E2BF65`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « Cours pas ! Je croque ! C’est mon travail ET ma passion ! Et les baskets sont mes préférées ! »
-- **Accueil (1ʳᵉ conversation)** : « Le premier qui court dans le couloir, je lui croque les baskets ! C’est moi qui ai dit ça en premier ! »
+- **Accueil (1ʳᵉ conversation)** : « Le premier qui court dans le couloir, je lui croque les baskets ! Moi, c’est [color=#E2BF65]Bibi[color] ! C’est moi qui ai dit ça en premier ! »
 - **Variantes de jour** :
   1. « Je croque les cailloux quand il y a rien à croquer. Ça fait les dents. »
   2. « Les baskets neuves sentent super bon. Je résiste. À peine. »
@@ -902,8 +958,10 @@ après avoir surpris leur dispute.
 
 ### Escroco (second poste) (krokorok, #552) — `Escroco 2`
 
+- **Prénom** : `Jojo` (couleur `#E2BF65`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Tu connais l’autre Escroco ? Non ? Lui non plus, il paraît. ...C’est moi, l’autre. Enfin, le second. »
-- **Accueil (1ʳᵉ conversation)** : « Moi aussi je croque les baskets ! Double poste, double dentition ! Position ! »
+- **Accueil (1ʳᵉ conversation)** : « Moi aussi je croque les baskets ! Moi, c’est [color=#E2BF65]Jojo[color] ! Double poste, double dentition ! Position ! »
 - **Variantes de jour** :
   1. « Le chef dit : position. Je dis : position ! ...Je copie bien, hein ? »
   2. « Je croque comme le premier. Presque aussi bien. Presque. »
@@ -919,8 +977,10 @@ après avoir surpris leur dispute.
 
 ### Mangriff (zangoose, #335) — `Mangriff`
 
+- **Prénom** : `Serge` (couleur `#A8A77A`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Attention ! ...Non, rien. C’est Séviper qui traîne dans ma tête. Il y fait des serpentins. »
-- **Accueil (1ʳᵉ conversation)** : « Si tu sens les griffes, c’est que t’as couru trop vite. ...Pardon. Réflexe. »
+- **Accueil (1ʳᵉ conversation)** : « Si tu sens les griffes, c’est que t’as couru trop vite. Moi, c’est [color=#A8A77A]Serge[color]... ...Pardon. Réflexe. »
 - **Variantes de jour** :
   1. « Mes griffes rangent le couloir. Et coupent les liens. Et les excuses. »
   2. « Séviper ? Là-bas. Non, pas là-bas. Partout. Il serpente partout. »
@@ -936,8 +996,10 @@ après avoir surpris leur dispute.
 
 ### Séviper (seviper, #336) — `Séviper`
 
+- **Prénom** : `Sissi` (couleur `#A33EA1`)
+
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Doucement... ma queue dessine des serpentins sur le sol. C’est beau, hein ? Ne marche pas dedans. »
-- **Accueil (1ʳᵉ conversation)** : « On garde le couloir. Toi, tu passes doucement. Et tu regardes pas ma queue. »
+- **Accueil (1ʳᵉ conversation)** : « On garde le couloir. Moi, c’est [color=#A33EA1]Sissi[color]. Toi, tu passes doucement. Et tu regardes pas ma queue. »
 - **Variantes de jour** :
   1. « Je serpente partout. Mangriff court partout. On se croise. On grogne. On continue. »
   2. « Ma queue sait dessiner des spirales. Mangriff, lui, sait que griffer. »
@@ -953,12 +1015,14 @@ après avoir surpris leur dispute.
 
 ## Visiteurs — par espèce (spawnés la nuit ou placés par l'éditeur)
 
-### Fouinette (furret, #162) — `furret`
+### Fifi (furret, #162) — `furret`
+
+- **Prénom** : `Fifi` (couleur `#A8A77A`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Tu sens ? Ça sent le soir et les caisses. Mon nez est en fête ! »
-- **Accueil (1ʳᵉ conversation)** : « Oh ! Un visiteur ! Moi je passe par le couloir le soir, c’est mon rituel préféré ! »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A8A77A]Fifi[color] ! Oh ! Un visiteur ! Moi je passe par le couloir le soir, c’est mon rituel préféré ! »
 - **Variantes de jour** :
-  1. « Je serpente jusqu’à Rêverie et je reviens avant la nuit. Enfin... presque toujours. »
+  1. « Je serpente jusqu’à [color=#F8C060]Rêverie Town[color] et je reviens avant la nuit. Enfin... presque toujours. »
   2. « Les passages étroits ? C’est mon terrain de jeu. Et mon raccourci. »
   3. « Mon corps est long comme un chemin. Je croise des gens partout. »
 - **Variantes de nuit (visiteur de la nuit)** :
@@ -968,12 +1032,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Tu suis le même chemin que moi, on dirait. Copain de couloir ! »
   2. « Encore toi... Le couloir du soir a ses habitués. Bienvenue au club ! »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Fouinette ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Fifi ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Escroco (jeune) (sandile, #552) — `sandile`
+### Dino (sandile, #552) — `sandile`
+
+- **Prénom** : `Dino` (couleur `#E2BF65`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « Aïe... pardon ! Je testais ton talon. Il est officiellement croqué ! »
-- **Accueil (1ʳᵉ conversation)** : « Je mords les talons pour apprendre ! Le couloir, c’est mon école ! »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#E2BF65]Dino[color] ! Je mords les talons pour apprendre ! Le couloir, c’est mon école ! »
 - **Variantes de jour** :
   1. « Je mords les talons pour apprendre. Aujourd’hui c’était le tien. Bravo, talon. »
   2. « Escroco mon grand frère garde le poste du sud. Moi, je garde les talons. »
@@ -985,12 +1051,14 @@ après avoir surpris leur dispute.
   1. « Encore toi ! Ton talon est plus dur qu’hier. Je progresse, tu progresses ! »
   2. « Re-bonjour, talon ! ...Pardon, re-bonjour toi. Le talon me distrait. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Escroco (jeune) ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Dino ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Arbok (arbok, #24) — `arbok`
+### Sssara (arbok, #24) — `arbok`
+
+- **Prénom** : `Sssara` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Mon motif change de tête quand je suis content. Là... il réfléchit. Comme moi. »
-- **Accueil (1ʳᵉ conversation)** : « Sss... le motif sur ma poitrine te salue. Nous parlons bas, mais gentiment. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A33EA1]Sssara[color] ! Sss... le motif sur ma poitrine te salue. Nous parlons bas, mais gentiment. »
 - **Variantes de jour** :
   1. « Mon motif fait semblant d’être effrayant. C’est un déguisement. Comme Mimiqui. »
   2. « Je serpente doucement. Les secrets aiment les serpents silencieux. »
@@ -1002,12 +1070,14 @@ après avoir surpris leur dispute.
   1. « Sss... te revoilà. Mon motif te reconnaît. Il change justement de tête. »
   2. « Encore toi ! Mon motif dit bonjour. Enfin... il essaie. Il est timide. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Arbok ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Sssara ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Coatox (toxicroak, #454) — `toxicroak`
+### Gontran (toxicroak, #454) — `toxicroak`
+
+- **Prénom** : `Gontran` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `sweating`) : « Touche pas aux joues ! Les sacs de venin, c’est pour les autres. ...Et les serrures. »
-- **Accueil (1ʳᵉ conversation)** : « Yo, du calme. Mon venin reste dans mes joues. Sauf pour les serrures... et les mauvais joueurs. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A33EA1]Gontran[color] ! Yo, du calme. Mon venin reste dans mes joues. Sauf pour les serrures... et les mauvais joueurs. »
 - **Variantes de jour** :
   1. « Yo. Moi je garde les portes. Et mes joues gardent le venin. Chacun son travail. »
   2. « Le venin, ça colle aux doigts. Ne touche pas aux doigts. »
@@ -1019,12 +1089,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà. Mes joues te disent yo. En silence. Elles sont pleines. »
   2. « Encore toi ! Coac ! Pardon. C’est mon bonjour officiel. Le premier aussi. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Coatox ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Gontran ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Tatsugiri (tatsugiri, #978) — `tatsugiri`
+### Nori (tatsugiri, #978) — `tatsugiri`
+
+- **Prénom** : `Nori` (couleur `#6390F0`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Glou ! Tu as vu la bulle ? Elle dit bonjour à ta place. Glou glou. »
-- **Accueil (1ʳᵉ conversation)** : « ...Glou glou. Pardon, coutume des profondeurs. Ici on se présente avec des bulles. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#6390F0]Nori[color] ! ...Glou glou. Pardon, coutume des profondeurs. Ici on se présente avec des bulles. »
 - **Variantes de jour** :
   1. « Glou... je nage dans l’air du marché. C’est comme dans l’eau, mais sans l’eau. »
   2. « Les bulles, c’est ma langue. Glou = bonjour. Glou glou = comment ça va ? »
@@ -1036,12 +1108,14 @@ après avoir surpris leur dispute.
   1. « Glou ! Encore toi. Ma bulle te reconnaît. Glou glou ! »
   2. « ...Glou... tu reviens souvent. Ma bulle grossit à chaque visite. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Tatsugiri ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Nori ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Drapion (drapion, #452) — `drapion`
+### Vic (drapion, #452) — `drapion`
+
+- **Prénom** : `Vic` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Tu as compté mes pinces ? Trois paires. Chacune a son avis. Et ma queue a le dernier. »
-- **Accueil (1ʳᵉ conversation)** : « Ne t’approche pas par derrière. Ma queue pique les surprises avant que je les voie. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A33EA1]Vic[color] ! Ne t’approche pas par derrière. Ma queue pique les surprises avant que je les voie. »
 - **Variantes de jour** :
   1. « Ma queue fait tout avant moi. Elle pique, elle teste, elle approuve. »
   2. « Les pinces, c’est pour tenir. La queue, c’est pour décider. Moi, je regarde. »
@@ -1053,12 +1127,14 @@ après avoir surpris leur dispute.
   1. « Encore toi. Ma queue approuve. C’est rare. Profite. »
   2. « Te revoilà ! Mes pinces ont compté tes visites. Elles ne se trompent jamais. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Drapion ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Vic ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Spectrum (haunter, #93) — `haunter`
+### Boo (haunter, #93) — `haunter`
+
+- **Prénom** : `Boo` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Bouh ! ...Tu sursautes bien. J’adore. Fantominus bâille, moi je ris. Chacun son talent. »
-- **Accueil (1ʳᵉ conversation)** : « Héhéhé ! Un visiteur ! Moi c’est Spectrum, la version qui rit de Fantominus. Enchanté ! »
+- **Accueil (1ʳᵉ conversation)** : « Héhéhé ! Un visiteur ! Moi, c’est [color=#735797]Boo[color], la version qui rit de Fantominus. Enchanté ! »
 - **Variantes de jour** :
   1. « Je traverse les murs pour dire bonjour. C’est plus rigolo que la porte. »
   2. « Héhé ! Les caisses tremblent quand je ris. Elles applaudissent, je crois. »
@@ -1070,12 +1146,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Héhé ! Ton sursaut me manquait. ...Je rigole, tu adores ça. »
   2. « Encore toi ! Bouh ! Raté ? Non... tu as bougé une oreille. Ça compte. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Spectrum ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Boo ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Feuforêve (misdreavus, #200) — `misdreavus`
+### Luna (misdreavus, #200) — `misdreavus`
+
+- **Prénom** : `Luna` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Chuu... Si je touche tes peurs, elles deviennent toutes douces. Tu veux essayer ? »
-- **Accueil (1ʳᵉ conversation)** : « Tu... tu me vois ? Oh tant mieux. Je flotte entre les stands pour mieux entendre. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#735797]Luna[color] ! Tu... tu me vois ? Oh tant mieux. Je flotte entre les stands pour mieux entendre. »
 - **Variantes de jour** :
   1. « Je flotte partout. Les coins sombres, c’est chez moi. »
   2. « Tes peurs ? Je les cache sous mon chapeau. Elles y dorment bien. »
@@ -1087,12 +1165,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà... Je te voyais venir en flottant. Enfin... je crois. »
   2. « Encore toi ! Mes cheveux te saluent. Ils dansent pour les copains. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Feuforêve ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Luna ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Magirêve (mismagius, #429) — `mismagius`
+### Presto (mismagius, #429) — `mismagius`
+
+- **Prénom** : `Presto` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Abracadabra... Non, je plaisante. Mais j’aurais pu. Hihi. »
-- **Accueil (1ʳᵉ conversation)** : « Bienvenue, petit rêveur ! Mon chapeau de sorcière connaît toutes les nuits du marché. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#735797]Presto[color] ! Bienvenue, petit rêveur ! Mon chapeau de sorcière connaît toutes les nuits du marché. »
 - **Variantes de jour** :
   1. « Abracadabra... et hop ! Non. Rien. Mais c’était beau, hein ? »
   2. « Mon chapeau garde les secrets. Les grands, les petits, les très petits. »
@@ -1104,12 +1184,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà, petit rêveur ! Mon chapeau te reconnaît. Il grossit de joie. »
   2. « Encore toi ! Abracadabra... et te revoilà déjà. La magie des visites. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Magirêve ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Presto ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Nosferalto (golbat, #42) — `golbat`
+### Vlad (golbat, #42) — `golbat`
+
+- **Prénom** : `Vlad` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « Chuuu ! Voilà. L’écho du couloir approuve. Les caisses tremblent doucement. »
-- **Accueil (1ʳᵉ conversation)** : « Chuu ! ...Pardon pour le cri. Nosferapti s’est fait les oreilles, moi je m’en sers fort. »
+- **Accueil (1ʳᵉ conversation)** : « Chuu ! ...Pardon pour le cri. Moi, c’est [color=#A33EA1]Vlad[color] ! Nosferapti s’est fait les oreilles, moi je m’en sers fort. »
 - **Variantes de jour** :
   1. « CHUU ! ...Pardon. Le couloir est long, je teste la longueur. Il est long. »
   2. « Mes ailes font du bruit quand je dors. Je dors en volant. Pratique. »
@@ -1121,12 +1203,14 @@ après avoir surpris leur dispute.
   1. « Chuu ! Encore toi ! Mon écho te reconnaît aussi. Il a grandi d’une visite. »
   2. « Te revoilà ! CHUU ! ...Pardon. C’est mon bonjour officiel. Le premier aussi. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Nosferalto ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Vlad ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Nostenfer (crobat, #169) — `crobat`
+### Turbo (crobat, #169) — `crobat`
+
+- **Prénom** : `Turbo` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Quatre ailes, zéro bruit. Regarde bien : je suis déjà parti... non, je rigole. Je suis là. »
-- **Accueil (1ʳᵉ conversation)** : « Le patron du ciel nocturne descend rarement. Tu as de la chance, visiteur. ...Ou pas. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A33EA1]Turbo[color] ! Le patron du ciel nocturne descend rarement. Tu as de la chance, visiteur. ...Ou pas. »
 - **Variantes de jour** :
   1. « Je vole sans bruit. Même les caisses ne m’entendent pas arriver. »
   2. « Disparaître, c’est mon jeu préféré. Réapparaître aussi. »
@@ -1138,12 +1222,14 @@ après avoir surpris leur dispute.
   1. « ...Déjà là. Tu m’as vu arriver ? C’est rare. Bravo. »
   2. « Te revoilà. Je ne bouge pas. C’est toi qui bouges. Logique. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Nostenfer ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Turbo ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Noctunoir (dusknoir, #477) — `dusknoir`
+### Nox (dusknoir, #477) — `dusknoir`
+
+- **Prénom** : `Nox` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Mon antenne capte les passages. La tienne... hésite entre deux couloirs. Choisis-le bien. »
-- **Accueil (1ʳᵉ conversation)** : « Je reviens d’un long voyage entre les portes. Ici, les portes ne mènent nulle part. J’aime. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#735797]Nox[color] ! Je reviens d’un long voyage entre les portes. Ici, les portes ne mènent nulle part. J’aime. »
 - **Variantes de jour** :
   1. « Je connais toutes les portes du marché. Celles qui s’ouvrent, celles qui ronflent. »
   2. « Mon antenne écoute les passages. Elle en entend plus que moi. »
@@ -1155,12 +1241,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà. Mon antenne t’a senti arriver. Elle hésite moins, maintenant. »
   2. « Encore toi ! Les portes te reconnaissent. Elles s’entrebâillent déjà. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Noctunoir ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Nox ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Baudrive (drifloon, #425) — `drifloon`
+### Loulou (drifloon, #425) — `drifloon`
+
+- **Prénom** : `Loulou` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Hihihi ! Mon filin... Si tu tires dessus, je pars en voyage. Tout seul. Sans moi. »
-- **Accueil (1ʳᵉ conversation)** : « Je flotte parce que le sol est loin. Tu veux que je te raconte le ciel ? »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#735797]Loulou[color] ! Je flotte parce que le sol est loin. Tu veux que je te raconte le ciel ? »
 - **Variantes de jour** :
   1. « Je suis léger comme une plume. Plus léger. Une plume avec des rêves. »
   2. « Le vent me promène partout. Aujourd’hui : ici. Hier : aussi ici, par chance. »
@@ -1172,12 +1260,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Mon filin te salue. Il flotte de joie. Enfin... il flotte. »
   2. « Encore toi ! Je suis toujours là. Le vent m’a ramené. Coïncidence ? »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Baudrive ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Loulou ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Grodrive (drifblim, #426) — `drifblim`
+### Baudoin (drifblim, #426) — `drifblim`
+
+- **Prénom** : `Baudoin` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Magnifique, non ? Le marché vu d’en haut... et Baudrive tout petit en dessous. Haha. »
-- **Accueil (1ʳᵉ conversation)** : « Je plane au-dessus des couloirs. De là-haut, les marchés ressemblent à des jouets. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#735797]Baudoin[color] ! Je plane au-dessus des couloirs. De là-haut, les marchés ressemblent à des jouets. »
 - **Variantes de jour** :
   1. « De là-haut, tout est petit. Les caisses, les stands, les soucis. »
   2. « Je plane lentement. Le vent me pousse, je me laisse pousser. »
@@ -1189,12 +1279,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà là-haut... enfin, en bas. Baudrive te salue de sa petite hauteur. »
   2. « Encore toi ! Vu d’en haut, tu as l’air content. De là-haut, tout a l’air content. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Grodrive ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Baudoin ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Charmina (medicham, #308) — `medicham`
+### Serena (medicham, #308) — `medicham`
+
+- **Prénom** : `Serena` (couleur `#F95587`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Ton aura hésite entre deux stands. Lequel t’appelle ? Écoute... il appelle fort, celui-là. »
-- **Accueil (1ʳᵉ conversation)** : « Salutations. Je sens ton aura d’ici... Elle a l’odeur des bonnes affaires. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#F95587]Serena[color] ! Salutations. Je sens ton aura d’ici... Elle a l’odeur des bonnes affaires. »
 - **Variantes de jour** :
   1. « Mon aura détecte les bonnes affaires à dix stands. Neuf stands, surtout. »
   2. « Je médite pour sentir les prix. Les prix justes sentent le miel. »
@@ -1206,12 +1298,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà. Ton aura a grandi. Elle sent toujours les bonnes affaires. »
   2. « Encore toi ! Ton aura dit bonjour avant toi. Elle est polie. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Charmina ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Serena ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Funécire (litwick, #607) — `litwick`
+### Luli (litwick, #607) — `litwick`
+
+- **Prénom** : `Luli` (couleur `#EE8130`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Miaou... je plaisante. Ma flamme danse quand les caisses sont contentes. Regarde ! »
-- **Accueil (1ʳᵉ conversation)** : « Tiens-toi près de ma flamme... Elle chauffe les mains. Et les secrets, un peu. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#EE8130]Luli[color] ! Tiens-toi près de ma flamme... Elle chauffe les mains. Et les secrets, un peu. »
 - **Variantes de jour** :
   1. « Ma flamme est petite mais courageuse. Elle éclaire tout le couloir. »
   2. « Je chauffe les mains froides. C’est mon travail. Et mon plaisir. »
@@ -1223,12 +1317,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Ma flamme danse pour toi. C’est son bonjour officiel. »
   2. « Encore toi... Ma flamme te reconnaît. Elle chauffe un peu plus fort. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Funécire ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Luli ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Mélancolux (lampent, #608) — `lampent`
+### Lux (lampent, #608) — `lampent`
+
+- **Prénom** : `Lux` (couleur `#EE8130`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Tu sens la cire chaude ? C’est mon parfum. Les âmes perdues l’adorent. »
-- **Accueil (1ʳᵉ conversation)** : « ...Les âmes perdues suivent ma lampe. Toi, tu suis les bonnes affaires. Équipe. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#EE8130]Lux[color] ! ...Les âmes perdues suivent ma lampe. Toi, tu suis les bonnes affaires. Équipe. »
 - **Variantes de jour** :
   1. « Ma lampe attire les perdus. Et les curieux. Et les papillons, parfois. »
   2. « Je suis la lampe du couloir. Les perdus me suivent, les gentils aussi. »
@@ -1240,12 +1336,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà... Ma lampe t’a vu de loin. Elle brille plus fort pour les copains. »
   2. « Encore toi ! Les âmes perdues te saluent. Elles suivent ma lampe. Et moi. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Mélancolux ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Lux ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Lugulabre (chandelure, #609) — `chandelure`
+### Candela (chandelure, #609) — `chandelure`
+
+- **Prénom** : `Candela` (couleur `#EE8130`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Regarde mes bras danser... Le marché entier retient son souffle. ...C’était une blague. Respire ! »
-- **Accueil (1ʳᵉ conversation)** : « Approchez, approchez... Mes flammes hypnotisent, mais rassurez-vous : elles sont gentilles. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#EE8130]Candela[color] ! Approchez, approchez... Mes flammes hypnotisent, mais rassurez-vous : elles sont gentilles. »
 - **Variantes de jour** :
   1. « Mes flammes dansent quand je suis content. Souvent, donc. »
   2. « Approcher mes flammes ? Doucement. Elles mordent... de rire. »
@@ -1257,12 +1355,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Mes flammes dansent pour toi. Encore. Toujours. C’est contagieux. »
   2. « Encore toi ! Approche... doucement. Mes flammes sont contentes de te voir. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Lugulabre ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Candela ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Armaldo (armaldo, #348) — `armaldo`
+### Roland (armaldo, #348) — `armaldo`
+
+- **Prénom** : `Roland` (couleur `#A6B91A`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Ma lame a cent millions d’années et toujours la même opinion. Les jeunes courent trop vite. »
-- **Accueil (1ʳᵉ conversation)** : « Un fossile au marché noir ? Les vieilles lames valent de l’or. Les jeunes... aussi, parfois. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A6B91A]Roland[color] ! Un fossile au marché noir ? Les vieilles lames valent de l’or. Les jeunes... aussi, parfois. »
 - **Variantes de jour** :
   1. « De mon temps, les caisses étaient en pierre. C’était mieux. Enfin... c’était lourd. »
   2. « Ma lame a tout vu. Les marchés, les mers, les modes qui passent. »
@@ -1274,12 +1374,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà, jeune visiteur. Ma lame te reconnaît. Elle a vu passer ton espèce. »
   2. « Encore toi ! Les vieilles lames saluent lentement. Mais elles saluent. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Armaldo ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Roland ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Branette (banette, #353) — `banette`
+### Falbala (banette, #353) — `banette`
+
+- **Prénom** : `Falbala` (couleur `#735797`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `question`) : « Tu as vu mes fermetures éclair ? Chacune pend un secret. Ne tire pas dessus. »
-- **Accueil (1ʳᵉ conversation)** : « Ma bouche cousue garde les secrets... jusqu’à ce qu’elle décide de les coudre ailleurs. »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#735797]Falbala[color] ! Ma bouche cousue garde les secrets... jusqu’à ce qu’elle décide de les coudre ailleurs. »
 - **Variantes de jour** :
   1. « Un secret cousu, c’est un secret gardé. Enfin... jusqu’à ce que je rigole. »
   2. « Ma bouche se décousue quand je ris. Les secrets s’envolent. Oups. »
@@ -1291,12 +1393,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Ma bouche cousue te reconnaît. Elle se retient de rire. Presque. »
   2. « Encore toi ! Un secret pour toi... non. Ma bouche dit non. Enfin... elle essaie. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Branette ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Falbala ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Miasmax (garbodor, #569) — `garbodor`
+### Benne (garbodor, #569) — `garbodor`
+
+- **Prénom** : `Benne` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `happy`) : « Regarde mes bras-jouets ! Un bras fait l’ascenseur, l’autre fait le coucou ! Bwaaa ! »
-- **Accueil (1ʳᵉ conversation)** : « Bwaaa ! Bienvenue au sommet de la décharge ! Ici, les déchets sont des trésors ! »
+- **Accueil (1ʳᵉ conversation)** : « Bwaaa ! Moi, c’est [color=#A33EA1]Benne[color] ! Bienvenue au sommet de la décharge ! Ici, les déchets sont des trésors ! »
 - **Variantes de jour** :
   1. « Je trie les trésors dans les poubelles. Les vieux jouets, c’est de l’or. »
   2. « Mon bras-ascenseur monte les caisses. Mon bras-coucou salue les clients. »
@@ -1308,12 +1412,14 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! Mon bras-coucou te salue ! Coucou ! Coucou ! »
   2. « Encore toi ! J’ai trouvé un trésor pour toi... dans une poubelle. Cadeau. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Miasmax ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Benne ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 
-### Turbine (trubbish, #570) — `trubbish`
+### Bidon (trubbish, #570) — `trubbish`
+
+- **Prénom** : `Bidon` (couleur `#A33EA1`)
 
 - **Cutscene 1ʳᵉ rencontre** (emote `exclaim`) : « Regarde ! J’ai trouvé une clé dans une pomme de pin ! Non... c’était une graine. Mais presque une clé ! »
-- **Accueil (1ʳᵉ conversation)** : « Coucou ! Je trie les affaires du marché. Les bonnes vont à Mimiqui, les drôles à moi ! »
+- **Accueil (1ʳᵉ conversation)** : « Moi, c’est [color=#A33EA1]Bidon[color] ! Coucou ! Je trie les affaires du marché. Les bonnes vont à Mimiqui, les drôles à moi ! »
 - **Variantes de jour** :
   1. « Je trie, je trie, je trouve des trésors partout. Même dans les ordures. Surtout dans les ordures. »
   2. « Une pomme de pin, une vis, un bouton... c’est mon magasin préféré. »
@@ -1325,5 +1431,5 @@ après avoir surpris leur dispute.
   1. « Te revoilà ! J’ai trouvé un nouveau trésor pour toi. Une vis brillante ! Cadeau ! »
   2. « Encore toi ! Ma poubelle te salue. Elle déborde de bonheur. Et de déchets. »
 - **Variante mission/prime (10ᵉ)** :
-  1. « Tu as une prime ou une mission qui me vise, Turbine ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
+  1. « Tu as une prime ou une mission qui me vise, Bidon ?! Alors cours vite... et reviens me voir après. J’aime les clients sérieux. »
 

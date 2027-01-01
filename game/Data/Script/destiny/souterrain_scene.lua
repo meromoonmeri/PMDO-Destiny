@@ -27,6 +27,7 @@ function S.make(k,defs)
   if #pool==0 then return end
   SV.Destiny.SpectateurJour=jour
   local txt=pool[(jour%#pool)+1]
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(tp,h,6) end end)
   local ok=pcall(function() UI:SetSpeaker(tp); UI:WaitShowDialogue(txt); UI:ResetSpeaker() end)
   if not ok then print('[Destiny] spectateur: reaction') end
  end
@@ -50,6 +51,8 @@ function S.make(k,defs)
     end
    end
   end)
+ tourner_vers_hero(a)
+ pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,a,8) end end)
   local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
   if ok and res and res.lignes then
    if res.emote then pcall(function() GROUND:CharSetEmote(a, res.emote, 1); GAME:WaitFrames(10) end) end
@@ -244,7 +247,7 @@ function S.make(k,defs)
     -- d'origine si la boutique echoue, pour ne jamais bloquer le joueur.
     local ok,err=pcall(function()
      local cle=d[1]=='Mimiqui' and 'mimikyu' or string.lower(d[1])
-     require('destiny.boutiques_marche_noir').Ouvrir(a,cle)
+     require('destiny.boutiques_marche_noir').Ouvrir(a,cle,carte)
     end)
     if not ok then
      print('[Destiny] boutique du Marche Noir : '..tostring(err))
@@ -327,11 +330,26 @@ function S.make(k,defs)
         local s1=actors[sc.a]; local s2=actors[sc.b]
         if s1 then stop(a1,s1) end
         if s2 then stop(a2,s2) end
+        -- Les deux PNJ remarquent le heros (et son partenaire) avant de
+        -- discuter : regards vers les ptits, petit salut, puis echange face a face.
+        tourner_vers_hero(a1)
         tourner_vers_hero(a2)
+        pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,a1,8) end end)
+        pcall(function() GROUND:CharTurnToCharAnimated(hero,a1,8) end)
         local ok=pcall(function()
+         if sc.intro then
+          for _,ln in ipairs(sc.intro) do
+           local spk=ln[1]=='a' and a1 or a2
+           pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
+           UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
+           GAME:WaitFrames(8)
+          end
+         end
          local version=sc.versions[(dlg.NuitActuelle()%2)+1]
          for _,ln in ipairs(version) do
           local spk=ln[1]=='a' and a1 or a2
+          local autre=(ln[1]=='a') and a2 or a1
+          pcall(function() GROUND:CharTurnToCharAnimated(spk,autre,4) end)
           pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
           UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
           GAME:WaitFrames(8)
@@ -365,12 +383,22 @@ function S.make(k,defs)
          local dex=proche.char.Position.X-hero.Position.X; local dey=proche.char.Position.Y-hero.Position.Y
          if ddx*ddx+ddy*ddy<dex*dex+dey*dey then proche=mm end
         end
-        tourner_vers_hero(proche.char)
+        -- Les PNJ du tableau remarquent les ptits : tout le monde se retourne,
+        -- le plus proche salue, puis la discussion se fait face aux visiteurs.
+        for _,mm in ipairs(presents) do tourner_vers_hero(mm.char) end
+        pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,proche.char,8) end end)
+        pcall(function() GROUND:CharTurnToCharAnimated(hero,proche.char,8) end)
         local ok=pcall(function()
+         if tb.intro then
+          pcall(function() GROUND:CharSetEmote(proche.char,'exclaim',1) end)
+          UI:SetSpeaker(proche.char); UI:WaitShowDialogue(tb.intro); UI:ResetSpeaker()
+          GAME:WaitFrames(8)
+         end
          local version=tb.versions[(dlg.NuitActuelle()%2)+1]
          for _,ln in ipairs(version) do
           local spk=CH(ln[1])
           if spk then
+           pcall(function() GROUND:CharTurnToCharAnimated(spk,hero,4) end)
            pcall(function() GROUND:CharSetEmote(spk,ln[2],1) end)
            UI:SetSpeaker(spk); UI:WaitShowDialogue(ln[3]); UI:ResetSpeaker()
            GAME:WaitFrames(8)
@@ -419,6 +447,7 @@ function S.make(k,defs)
       if txt and tp then
        SV.Destiny.PartenaireJour=jour
        busy=true
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(tp,h,6) end end)
        local okp=pcall(function() UI:SetSpeaker(tp); UI:WaitShowDialogue(txt); UI:ResetSpeaker() end)
        if not okp then print('[Destiny] partenaire: commentaire de nuit') end
        busy=false
@@ -559,7 +588,7 @@ function S.make(k,defs)
     cinematique.Respirer(12)
     cinematique.Emote(partenaire, 'sweatdrop', nil)
     cinematique.Respirer(10)
-    dire_marche(partenaire, hero, 'Worried', "On vient de Rêverie !\nOn explore, c’est tout...")
+    dire_marche(partenaire, hero, 'Worried', "On vient de [color=#F8C060]Rêverie Town[color] !\nOn explore, c’est tout...")
     cinematique.Respirer(16)
     dire_marche(partenaire, hero, 'Normal', "Euh... les Cristaux Z,\nc’est bien en bas ?")
     cinematique.Respirer(20)
@@ -788,7 +817,7 @@ function S.make(k,defs)
     cinematique.Respirer(24)
     cinematique.Emote(partenaire, 'exclaim', 'EVT_Emote_Exclaim')
     cinematique.Respirer(10)
-    dire_marche(partenaire, hero, 'Surprised', "Wouah... Tout ça,\njuste sous Rêverie ?!")
+    dire_marche(partenaire, hero, 'Surprised', "Wouah... Tout ça,\njuste sous [color=#F8C060]Rêverie Town[color] ?!")
     cinematique.Respirer(20)
     dire_marche(croco, hero, 'Normal', "Suivez. Je vous présente tout...\nune seule fois. Écoutez bien, les ptits.")
     cinematique.Respirer(24)

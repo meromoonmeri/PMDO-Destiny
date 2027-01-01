@@ -168,6 +168,8 @@ function M.make(defs)
   -- Le catalogue dialogues_pnj_data.lua fournit accueil/cutscene/variantes ;
   -- le texte de couloir_pnj_data.lua reste le repli.
   local function jouer_dialogue(a, ent, espece, repli)
+    pcall(function() local hero=CH('PLAYER'); if hero then GROUND:CharTurnToCharAnimated(a,hero,8) end end)
+    pcall(function() local tp=CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp,a,8) end end)
     local ok, res = pcall(function() return require('destiny.dialogues_pnj_data').Choisir(ent, espece) end)
     if ok and res and res.lignes then
       if res.emote then

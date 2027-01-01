@@ -90,7 +90,7 @@ ENTITES = {
  "Cornebre": {
   "espece": "murkrow",
   "nom": "Cornebre",
-  "accueil": "Psst ! Approche-toi... plus près ! Tu as l’air de quelqu’un qui cherche un passage secret, toi.",
+  "accueil": "Psst ! Moi, c’est [color=#705746]Morgane[color]... Approche-toi... plus près ! Tu as l’air de quelqu’un qui cherche un passage secret, toi.",
   "cutscene": [
    "exclaim",
    "Chut ! La caisse de Corboss a bougé toute seule. Je te jure ! Enfin... je crois."
@@ -112,7 +112,7 @@ ENTITES = {
  "Gloupti": {
   "espece": "gulpin",
   "nom": "Gloupti",
-  "accueil": "Bonjour bonjour ! Tu veux goûter la caisse... ou juste la sentir, comme moi ? Miam.",
+  "accueil": "Bonjour bonjour ! Moi, c’est [color=#A33EA1]Gaston[color] ! Tu veux goûter la caisse... ou juste la sentir, comme moi ? Miam.",
   "cutscene": [
    "happy",
    "Mmm... ça sent la pomme, le métal... et un truc bizarre. Miam quand même."
@@ -134,7 +134,7 @@ ENTITES = {
  "Farfuret": {
   "espece": "sneasel",
   "nom": "Farfuret",
-  "accueil": "Attention où tu marches ! Le premier qui ouvre une caisse... nettoie tout derrière !",
+  "accueil": "Attention où tu marches ! Moi, c’est [color=#705746]Félix[color] ! Le premier qui ouvre une caisse... nettoie tout derrière !",
   "cutscene": [
    "question",
    "Quoi ? Non, je surveille PAS la serrure. C’est elle qui me surveille. Vite, nettoie les miettes !"
@@ -156,7 +156,7 @@ ENTITES = {
  "Roublenard": {
   "espece": "thievul",
   "nom": "Roublenard",
-  "accueil": "Ah ! Un client ! Ou un rival déguisé en client ? Montre-moi ta bourse, on va voir.",
+  "accueil": "Ah ! Un client ! Moi, c’est [color=#705746]Robin[color]. Ou un rival déguisé en client ? Montre-moi ta bourse, on va voir.",
   "cutscene": [
    "happy",
    "Héhé... une gemme contre le plan du passage secret. Marché conclu ? ...Je rigole. Peut-être."
@@ -178,7 +178,7 @@ ENTITES = {
  "Scorvol": {
   "espece": "gliscor",
   "nom": "Scorvol",
-  "accueil": "Ne regarde pas en bas... regarde en haut. Les bonnes affaires volent bas, mais lentement.",
+  "accueil": "Ne regarde pas en bas... Moi, c’est [color=#E2BF65]Gustave[color]. Regarde en haut. Les bonnes affaires volent bas, mais lentement.",
   "cutscene": [
    "question",
    "Pourquoi son plan s’arrête au milieu du lac, hein ? Dis... pourquoi ?"
@@ -200,7 +200,7 @@ ENTITES = {
  "Tenefix": {
   "espece": "sableye",
   "nom": "Tenefix",
-  "accueil": "Héhé ! Bienvenue chez les joyaux ! Attention à ta poche... et à tes cheveux. Et à tout.",
+  "accueil": "Héhé ! Moi, c’est [color=#735797]Gemma[color] ! Bienvenue chez les joyaux ! Attention à ta poche... et à tes cheveux. Et à tout.",
   "cutscene": [
    "happy",
    "Héhéhé ! Et pourquoi ma gemme est déjà dans TA poche ? ...Je plaisante. Ou pas."
@@ -222,7 +222,7 @@ ENTITES = {
  "Ectoplasma": {
   "espece": "gengar",
   "nom": "Ectoplasma",
-  "accueil": "Bienvenue ! Bienvenue ! Ici on achète dans le noir, et on rigole aussi. Bouh ! ...Pardon.",
+  "accueil": "Bienvenue ! Bienvenue ! Moi, c’est [color=#735797]Mortimer[color] ! Ici on achète dans le noir, et on rigole aussi. Bouh ! ...Pardon.",
   "cutscene": [
    "happy",
    "Héhé... tu sens ça ? L’odeur d’un premier acheteur tout frais ! Miam... non, je rigole."
@@ -244,7 +244,7 @@ ENTITES = {
  "Corboss": {
   "espece": "honchkrow",
   "nom": "Corboss",
-  "accueil": "Ici, on ne demande pas d’où viennent les caisses. On les ouvre. Point.",
+  "accueil": "Ici, on ne demande pas d’où viennent les caisses. Moi, c’est [color=#705746]Victor[color]. On les ouvre. Point.",
   "cutscene": [
    "question",
    "Hmm. Un nouveau bec dans mon marché. ...Présente-toi proprement."
@@ -266,7 +266,7 @@ ENTITES = {
  "Mimiqui": {
   "espece": "mimikyu",
   "nom": "Mimiqui",
-  "accueil": "Psst... la galerie de gauche mène à Rêverie. Je n’ai rien dit. Tu n’as rien entendu.",
+  "accueil": "Psst... moi, c’est [color=#735797]Mimi[color]... la galerie de gauche mène à [color=#F8C060]Rêverie Town[color]. Je n’ai rien dit. Tu n’as rien entendu.",
   "cutscene": [
    "question",
    "Tu... tu me vois bien ? Le déguisement tient ? Ne réponds pas trop vite..."
@@ -288,7 +288,7 @@ ENTITES = {
  "CornebreGuet": {
   "espece": "murkrow",
   "nom": "Cornebre (guet)",
-  "accueil": "Tu vois le tonneau, là ? Ce matin il était vide. Maintenant il ronfle. Normal ? NON.",
+  "accueil": "Tu vois le tonneau, là ? Moi, c’est [color=#705746]Gwen[color]. Ce matin il était vide. Maintenant il ronfle. Normal ? NON.",
   "cutscene": [
    "exclaim",
    "LE TONNEAU RONFLE ! Les tonneaux ne ronflent PAS ! Quelque chose se trame !"
@@ -310,7 +310,7 @@ ENTITES = {
  "Fouinar": {
   "espece": "weavile",
   "nom": "Fouinar",
-  "accueil": "Chut ! Je cherche la caisse qui sent la Baie Oran... pas celle qui sent les pieds.",
+  "accueil": "Chut ! Moi, c’est [color=#705746]Paulin[color]... Je cherche la caisse qui sent la Baie Oran... pas celle qui sent les pieds.",
   "cutscene": [
    "question",
    "Tu as senti ? Non ? Alors fouille du regard. Doucement. Avec le nez."
@@ -332,7 +332,7 @@ ENTITES = {
  "Cradopaud": {
   "espece": "croagunk",
   "nom": "Cradopaud",
-  "accueil": "Yo. Miaouss veut me vendre un double des clés. Il a oublié un détail : c’est MOI qui ai changé la serrure.",
+  "accueil": "Yo. Moi, c’est [color=#A33EA1]Roger[color]. Miaouss veut me vendre un double des clés. Il a oublié un détail : c’est MOI qui ai changé la serrure.",
   "cutscene": [
    "sweating",
    "La serrure ? Changée hier. Miaouss va le découvrir demain. Suspense."
@@ -354,7 +354,7 @@ ENTITES = {
  "Miaouss": {
   "espece": "meowth",
   "nom": "Miaouss",
-  "accueil": "La clé ne tourne pas... MAIS regarde-moi cette finition ! Une œuvre d’art !",
+  "accueil": "La clé ne tourne pas... Moi, c’est [color=#A8A77A]Mistigri[color] ! MAIS regarde-moi cette finition ! Une œuvre d’art !",
   "cutscene": [
    "happy",
    "Une clé qui ne tourne pas, c’est un mystère. Et les mystères... ça se collectionne."
@@ -376,7 +376,7 @@ ENTITES = {
  "koffing": {
   "espece": "koffing",
   "nom": "Smogo",
-  "accueil": "Bwoum ! ...Pardon. Ici on tousse d’abord, on parle après. C’est la politesse.",
+  "accueil": "Bwoum ! ...Pardon. Moi, c’est [color=#A33EA1]Raoul[color]. Ici on tousse d’abord, on parle après. C’est la politesse.",
   "cutscene": [
    "question",
    "Bwoum... tu as vu ? Ma fumée a dessiné une clé. Encore un message bizarre."
@@ -398,7 +398,7 @@ ENTITES = {
  "gastly": {
   "espece": "gastly",
   "nom": "Fantominus",
-  "accueil": "Bwaaa... Pardon. Un fantôme qui bâille, au marché, c’est presque normal.",
+  "accueil": "Bwaaa... Pardon. Moi, c’est [color=#735797]Caspar[color]. Un fantôme qui bâille, au marché, c’est presque normal.",
   "cutscene": [
    "exclaim",
    "Bouh ! ...Désolé. Je m’entraîne à faire peur aux caisses. Elles ne bougent jamais."
@@ -420,7 +420,7 @@ ENTITES = {
  "spiritomb": {
   "espece": "spiritomb",
   "nom": "Spiritomb",
-  "accueil": "Cent huit âmes dans ma tête... et une seule parle ce soir. Salutations, visiteur.",
+  "accueil": "Cent huit âmes dans ma tête... et une seule parle ce soir. Moi, c’est [color=#735797]Oscar[color]. Salutations, visiteur.",
   "cutscene": [
    "question",
    "Tu entends ? Mes âmes murmurent. Elles choisissent tes poches. ...Je plaisante. Peut-être."
@@ -442,7 +442,7 @@ ENTITES = {
  "weezing": {
   "espece": "weezing",
   "nom": "Smogogo",
-  "accueil": "Bwo-koff ! Deux têtes, deux avis, un seul marché. Bienvenue ! ...Et re-bienvenue !",
+  "accueil": "Bwo-koff ! Deux têtes, deux avis, un seul marché. Moi, c’est [color=#A33EA1]Hector[color] ! Bienvenue ! ...Et re-bienvenue !",
   "cutscene": [
    "happy",
    "La tête de gauche dit bonjour. Celle de droite dit... bonjour aussi. Miracle !"
@@ -464,7 +464,7 @@ ENTITES = {
  "zubat": {
   "espece": "zubat",
   "nom": "Nosferapti",
-  "accueil": "Attention, plafond bas et grandes oreilles : je t’ai entendu arriver AVANT tes pieds !",
+  "accueil": "Attention, plafond bas et grandes oreilles : moi, c’est [color=#A33EA1]Ulric[color]... je t’ai entendu arriver AVANT tes pieds !",
   "cutscene": [
    "question",
    "Chuuu ! ...Pardon. Je teste mes cris. Les caisses adorent les échos. Surtout quand je ne dors pas."
@@ -486,7 +486,7 @@ ENTITES = {
  "skuntank": {
   "espece": "skuntank",
   "nom": "Moufflair",
-  "accueil": "Approche... non attends, reste là. Mon parfum arrive toujours avant moi. Il est poli, lui.",
+  "accueil": "Approche... non attends, reste là. Moi, c’est [color=#A33EA1]Bruno[color]. Mon parfum arrive toujours avant moi. Il est poli, lui.",
   "cutscene": [
    "happy",
    "Tu tiens bon ? Beaucoup abandonnent au premier jet. Toi, tu es un héros du nez."
@@ -508,7 +508,7 @@ ENTITES = {
  "dusclops": {
   "espece": "dusclops",
   "nom": "Téraclope",
-  "accueil": "Mon œil voit tout. Surtout ce que tu caches. Surtout tes poches.",
+  "accueil": "Mon œil voit tout. Moi, c’est [color=#735797]Onyx[color]. Surtout ce que tu caches. Surtout tes poches.",
   "cutscene": [
    "question",
    "Hmm. Ton ombre a deux secondes d’avance sur toi. La mienne a deux secondes de retard. Étrange, non ?"
@@ -530,7 +530,7 @@ ENTITES = {
  "duskull": {
   "espece": "duskull",
   "nom": "Skelénox",
-  "accueil": "Je... je ne te suis pas. Je flotte juste derrière toi par hasard. Tout le temps. Par hasard.",
+  "accueil": "Je... je ne te suis pas. Moi, c’est [color=#735797]Timmy[color]... Je flotte juste derrière toi par hasard. Tout le temps. Par hasard.",
   "cutscene": [
    "question",
    "Oh ! Tu m’as vu ? Je... je m’entraînais à ne pas être vu. Raté encore."
@@ -552,7 +552,7 @@ ENTITES = {
  "ekans": {
   "espece": "ekans",
   "nom": "Ékans",
-  "accueil": "Sss... bienvenue dans les dessous. Ici, les affaires serpentent doucement.",
+  "accueil": "Sss... Moi, c’est [color=#A33EA1]Sibila[color]. Bienvenue dans les dessous. Ici, les affaires serpentent doucement.",
   "cutscene": [
    "question",
    "Le tonneau ronfle, les caisses glissent... Tout le marché bouge quand on regarde ailleurs."
@@ -574,7 +574,7 @@ ENTITES = {
  "Crocorible": {
   "espece": "krookodile",
   "nom": "Crocorible",
-  "accueil": "Stop ! ...Ah, c’est toi. Le couloir est à moi. Les baskets des ptits aussi. Circulation !",
+  "accueil": "Stop ! ...Ah, c’est toi. Moi, c’est [color=#E2BF65]Bastos[color], le chef du couloir. Le couloir est à moi. Les baskets des ptits aussi. Circulation !",
   "cutscene": [
    "exclaim",
    "LE PREMIER QUI COURT, JE LUI CROQUE LES BASKETS ! ...C’est la règle. Il n’y en a pas d’autre."
@@ -596,7 +596,7 @@ ENTITES = {
  "Baggaïd": {
   "espece": "scrafty",
   "nom": "Baggaïd",
-  "accueil": "Yo. On garde le couloir, nous. Toi, tu passes doucement. Et tu touches à rien. Surtout pas à mon pantalon.",
+  "accueil": "Yo. Moi, c’est [color=#C22E28]Kevin[color]. On garde le couloir, nous. Toi, tu passes doucement. Et tu touches à rien. Surtout pas à mon pantalon.",
   "cutscene": [
    "question",
    "Doucement, j’ai dit ! Les pierres ont des oreilles, ici. Et mon pantalon a des trous. Notez."
@@ -618,7 +618,7 @@ ENTITES = {
  "Lanssorien — endormi": {
   "espece": "dragapult",
   "nom": "Lanssorien",
-  "accueil": "Zzz... encore cinq minutes... le portail est à moi... Zzz... tu disais ?",
+  "accueil": "Zzz... encore cinq minutes... Moi, c’est [color=#6F35FC]Dodo[color]... Le portail est à moi... Zzz... tu disais ?",
   "cutscene": [
    "question",
    "...Cinq minutes... sauf si c’est important... les caisses peuvent attendre... Zzz..."
@@ -640,7 +640,7 @@ ENTITES = {
  "Cizayox": {
   "espece": "scizor",
   "nom": "Cizayox",
-  "accueil": "Touche pas aux brasiers. Ils ronflent, et ils mordent. Et tiens-toi droit.",
+  "accueil": "Touche pas aux brasiers. Moi, c’est [color=#A6B91A]Max[color]. Ils ronflent, et ils mordent. Et tiens-toi droit.",
   "cutscene": [
    "question",
    "Mes pinces gardent le couloir. Elles détestent les doigts qui traînent. Et les miettes."
@@ -662,7 +662,7 @@ ENTITES = {
  "Dimoret": {
   "espece": "weavile",
   "nom": "Dimoret",
-  "accueil": "Psst... une plume contre un secret, ça se négocie vite. Très vite.",
+  "accueil": "Psst... Moi, c’est [color=#705746]Flash[color]... une plume contre un secret, ça se négocie vite. Très vite.",
   "cutscene": [
    "happy",
    "Psst... t’as entendu le tonneau ? Non ? Viens, je te raconte en échange d’une plume."
@@ -684,7 +684,7 @@ ENTITES = {
  "Escroco": {
   "espece": "krokorok",
   "nom": "Escroco",
-  "accueil": "Le premier qui court dans le couloir, je lui croque les baskets ! C’est moi qui ai dit ça en premier !",
+  "accueil": "Le premier qui court dans le couloir, je lui croque les baskets ! Moi, c’est [color=#E2BF65]Bibi[color] ! C’est moi qui ai dit ça en premier !",
   "cutscene": [
    "exclaim",
    "Cours pas ! Je croque ! C’est mon travail ET ma passion ! Et les baskets sont mes préférées !"
@@ -706,7 +706,7 @@ ENTITES = {
  "Escroco 2": {
   "espece": "krokorok",
   "nom": "Escroco (second poste)",
-  "accueil": "Moi aussi je croque les baskets ! Double poste, double dentition ! Position !",
+  "accueil": "Moi aussi je croque les baskets ! Moi, c’est [color=#E2BF65]Jojo[color] ! Double poste, double dentition ! Position !",
   "cutscene": [
    "happy",
    "Tu connais l’autre Escroco ? Non ? Lui non plus, il paraît. ...C’est moi, l’autre. Enfin, le second."
@@ -728,7 +728,7 @@ ENTITES = {
  "Mangriff": {
   "espece": "zangoose",
   "nom": "Mangriff",
-  "accueil": "Si tu sens les griffes, c’est que t’as couru trop vite. ...Pardon. Réflexe.",
+  "accueil": "Si tu sens les griffes, c’est que t’as couru trop vite. Moi, c’est [color=#A8A77A]Serge[color]... ...Pardon. Réflexe.",
   "cutscene": [
    "question",
    "Attention ! ...Non, rien. C’est Séviper qui traîne dans ma tête. Il y fait des serpentins."
@@ -750,7 +750,7 @@ ENTITES = {
  "Séviper": {
   "espece": "seviper",
   "nom": "Séviper",
-  "accueil": "On garde le couloir. Toi, tu passes doucement. Et tu regardes pas ma queue.",
+  "accueil": "On garde le couloir. Moi, c’est [color=#A33EA1]Sissi[color]. Toi, tu passes doucement. Et tu regardes pas ma queue.",
   "cutscene": [
    "happy",
    "Doucement... ma queue dessine des serpentins sur le sol. C’est beau, hein ? Ne marche pas dedans."
@@ -775,13 +775,13 @@ ESPECES = {
  "furret": {
   "espece": "furret",
   "nom": "Fouinette",
-  "accueil": "Oh ! Un visiteur ! Moi je passe par le couloir le soir, c’est mon rituel préféré !",
+  "accueil": "Moi, c’est [color=#A8A77A]Fifi[color] ! Oh ! Un visiteur ! Moi je passe par le couloir le soir, c’est mon rituel préféré !",
   "cutscene": [
    "happy",
    "Tu sens ? Ça sent le soir et les caisses. Mon nez est en fête !"
   ],
   "jour": [
-   "Je serpente jusqu’à Rêverie et je reviens avant la nuit. Enfin... presque toujours.",
+   "Je serpente jusqu’à [color=#F8C060]Rêverie Town[color] et je reviens avant la nuit. Enfin... presque toujours.",
    "Les passages étroits ? C’est mon terrain de jeu. Et mon raccourci.",
    "Mon corps est long comme un chemin. Je croise des gens partout."
   ],
@@ -797,7 +797,7 @@ ESPECES = {
  "sandile": {
   "espece": "sandile",
   "nom": "Escroco (jeune)",
-  "accueil": "Je mords les talons pour apprendre ! Le couloir, c’est mon école !",
+  "accueil": "Moi, c’est [color=#E2BF65]Dino[color] ! Je mords les talons pour apprendre ! Le couloir, c’est mon école !",
   "cutscene": [
    "exclaim",
    "Aïe... pardon ! Je testais ton talon. Il est officiellement croqué !"
@@ -819,7 +819,7 @@ ESPECES = {
  "arbok": {
   "espece": "arbok",
   "nom": "Arbok",
-  "accueil": "Sss... le motif sur ma poitrine te salue. Nous parlons bas, mais gentiment.",
+  "accueil": "Moi, c’est [color=#A33EA1]Sssara[color] ! Sss... le motif sur ma poitrine te salue. Nous parlons bas, mais gentiment.",
   "cutscene": [
    "question",
    "Mon motif change de tête quand je suis content. Là... il réfléchit. Comme moi."
@@ -841,7 +841,7 @@ ESPECES = {
  "toxicroak": {
   "espece": "toxicroak",
   "nom": "Coatox",
-  "accueil": "Yo, du calme. Mon venin reste dans mes joues. Sauf pour les serrures... et les mauvais joueurs.",
+  "accueil": "Moi, c’est [color=#A33EA1]Gontran[color] ! Yo, du calme. Mon venin reste dans mes joues. Sauf pour les serrures... et les mauvais joueurs.",
   "cutscene": [
    "sweating",
    "Touche pas aux joues ! Les sacs de venin, c’est pour les autres. ...Et les serrures."
@@ -863,7 +863,7 @@ ESPECES = {
  "tatsugiri": {
   "espece": "tatsugiri",
   "nom": "Tatsugiri",
-  "accueil": "...Glou glou. Pardon, coutume des profondeurs. Ici on se présente avec des bulles.",
+  "accueil": "Moi, c’est [color=#6390F0]Nori[color] ! ...Glou glou. Pardon, coutume des profondeurs. Ici on se présente avec des bulles.",
   "cutscene": [
    "happy",
    "Glou ! Tu as vu la bulle ? Elle dit bonjour à ta place. Glou glou."
@@ -885,7 +885,7 @@ ESPECES = {
  "drapion": {
   "espece": "drapion",
   "nom": "Drapion",
-  "accueil": "Ne t’approche pas par derrière. Ma queue pique les surprises avant que je les voie.",
+  "accueil": "Moi, c’est [color=#A33EA1]Vic[color] ! Ne t’approche pas par derrière. Ma queue pique les surprises avant que je les voie.",
   "cutscene": [
    "question",
    "Tu as compté mes pinces ? Trois paires. Chacune a son avis. Et ma queue a le dernier."
@@ -907,7 +907,7 @@ ESPECES = {
  "haunter": {
   "espece": "haunter",
   "nom": "Spectrum",
-  "accueil": "Héhéhé ! Un visiteur ! Moi c’est Spectrum, la version qui rit de Fantominus. Enchanté !",
+  "accueil": "Héhéhé ! Un visiteur ! Moi, c’est [color=#735797]Boo[color], la version qui rit de Fantominus. Enchanté !",
   "cutscene": [
    "happy",
    "Bouh ! ...Tu sursautes bien. J’adore. Fantominus bâille, moi je ris. Chacun son talent."
@@ -929,7 +929,7 @@ ESPECES = {
  "misdreavus": {
   "espece": "misdreavus",
   "nom": "Feuforêve",
-  "accueil": "Tu... tu me vois ? Oh tant mieux. Je flotte entre les stands pour mieux entendre.",
+  "accueil": "Moi, c’est [color=#735797]Luna[color] ! Tu... tu me vois ? Oh tant mieux. Je flotte entre les stands pour mieux entendre.",
   "cutscene": [
    "question",
    "Chuu... Si je touche tes peurs, elles deviennent toutes douces. Tu veux essayer ?"
@@ -951,7 +951,7 @@ ESPECES = {
  "mismagius": {
   "espece": "mismagius",
   "nom": "Magirêve",
-  "accueil": "Bienvenue, petit rêveur ! Mon chapeau de sorcière connaît toutes les nuits du marché.",
+  "accueil": "Moi, c’est [color=#735797]Presto[color] ! Bienvenue, petit rêveur ! Mon chapeau de sorcière connaît toutes les nuits du marché.",
   "cutscene": [
    "happy",
    "Abracadabra... Non, je plaisante. Mais j’aurais pu. Hihi."
@@ -973,7 +973,7 @@ ESPECES = {
  "golbat": {
   "espece": "golbat",
   "nom": "Nosferalto",
-  "accueil": "Chuu ! ...Pardon pour le cri. Nosferapti s’est fait les oreilles, moi je m’en sers fort.",
+  "accueil": "Chuu ! ...Pardon pour le cri. Moi, c’est [color=#A33EA1]Vlad[color] ! Nosferapti s’est fait les oreilles, moi je m’en sers fort.",
   "cutscene": [
    "exclaim",
    "Chuuu ! Voilà. L’écho du couloir approuve. Les caisses tremblent doucement."
@@ -995,7 +995,7 @@ ESPECES = {
  "crobat": {
   "espece": "crobat",
   "nom": "Nostenfer",
-  "accueil": "Le patron du ciel nocturne descend rarement. Tu as de la chance, visiteur. ...Ou pas.",
+  "accueil": "Moi, c’est [color=#A33EA1]Turbo[color] ! Le patron du ciel nocturne descend rarement. Tu as de la chance, visiteur. ...Ou pas.",
   "cutscene": [
    "question",
    "Quatre ailes, zéro bruit. Regarde bien : je suis déjà parti... non, je rigole. Je suis là."
@@ -1017,7 +1017,7 @@ ESPECES = {
  "dusknoir": {
   "espece": "dusknoir",
   "nom": "Noctunoir",
-  "accueil": "Je reviens d’un long voyage entre les portes. Ici, les portes ne mènent nulle part. J’aime.",
+  "accueil": "Moi, c’est [color=#735797]Nox[color] ! Je reviens d’un long voyage entre les portes. Ici, les portes ne mènent nulle part. J’aime.",
   "cutscene": [
    "question",
    "Mon antenne capte les passages. La tienne... hésite entre deux couloirs. Choisis-le bien."
@@ -1039,7 +1039,7 @@ ESPECES = {
  "drifloon": {
   "espece": "drifloon",
   "nom": "Baudrive",
-  "accueil": "Je flotte parce que le sol est loin. Tu veux que je te raconte le ciel ?",
+  "accueil": "Moi, c’est [color=#735797]Loulou[color] ! Je flotte parce que le sol est loin. Tu veux que je te raconte le ciel ?",
   "cutscene": [
    "happy",
    "Hihihi ! Mon filin... Si tu tires dessus, je pars en voyage. Tout seul. Sans moi."
@@ -1061,7 +1061,7 @@ ESPECES = {
  "drifblim": {
   "espece": "drifblim",
   "nom": "Grodrive",
-  "accueil": "Je plane au-dessus des couloirs. De là-haut, les marchés ressemblent à des jouets.",
+  "accueil": "Moi, c’est [color=#735797]Baudoin[color] ! Je plane au-dessus des couloirs. De là-haut, les marchés ressemblent à des jouets.",
   "cutscene": [
    "happy",
    "Magnifique, non ? Le marché vu d’en haut... et Baudrive tout petit en dessous. Haha."
@@ -1083,7 +1083,7 @@ ESPECES = {
  "medicham": {
   "espece": "medicham",
   "nom": "Charmina",
-  "accueil": "Salutations. Je sens ton aura d’ici... Elle a l’odeur des bonnes affaires.",
+  "accueil": "Moi, c’est [color=#F95587]Serena[color] ! Salutations. Je sens ton aura d’ici... Elle a l’odeur des bonnes affaires.",
   "cutscene": [
    "question",
    "Ton aura hésite entre deux stands. Lequel t’appelle ? Écoute... il appelle fort, celui-là."
@@ -1105,7 +1105,7 @@ ESPECES = {
  "litwick": {
   "espece": "litwick",
   "nom": "Funécire",
-  "accueil": "Tiens-toi près de ma flamme... Elle chauffe les mains. Et les secrets, un peu.",
+  "accueil": "Moi, c’est [color=#EE8130]Luli[color] ! Tiens-toi près de ma flamme... Elle chauffe les mains. Et les secrets, un peu.",
   "cutscene": [
    "happy",
    "Miaou... je plaisante. Ma flamme danse quand les caisses sont contentes. Regarde !"
@@ -1127,7 +1127,7 @@ ESPECES = {
  "lampent": {
   "espece": "lampent",
   "nom": "Mélancolux",
-  "accueil": "...Les âmes perdues suivent ma lampe. Toi, tu suis les bonnes affaires. Équipe.",
+  "accueil": "Moi, c’est [color=#EE8130]Lux[color] ! ...Les âmes perdues suivent ma lampe. Toi, tu suis les bonnes affaires. Équipe.",
   "cutscene": [
    "question",
    "Tu sens la cire chaude ? C’est mon parfum. Les âmes perdues l’adorent."
@@ -1149,7 +1149,7 @@ ESPECES = {
  "chandelure": {
   "espece": "chandelure",
   "nom": "Lugulabre",
-  "accueil": "Approchez, approchez... Mes flammes hypnotisent, mais rassurez-vous : elles sont gentilles.",
+  "accueil": "Moi, c’est [color=#EE8130]Candela[color] ! Approchez, approchez... Mes flammes hypnotisent, mais rassurez-vous : elles sont gentilles.",
   "cutscene": [
    "happy",
    "Regarde mes bras danser... Le marché entier retient son souffle. ...C’était une blague. Respire !"
@@ -1171,7 +1171,7 @@ ESPECES = {
  "armaldo": {
   "espece": "armaldo",
   "nom": "Armaldo",
-  "accueil": "Un fossile au marché noir ? Les vieilles lames valent de l’or. Les jeunes... aussi, parfois.",
+  "accueil": "Moi, c’est [color=#A6B91A]Roland[color] ! Un fossile au marché noir ? Les vieilles lames valent de l’or. Les jeunes... aussi, parfois.",
   "cutscene": [
    "question",
    "Ma lame a cent millions d’années et toujours la même opinion. Les jeunes courent trop vite."
@@ -1193,7 +1193,7 @@ ESPECES = {
  "banette": {
   "espece": "banette",
   "nom": "Branette",
-  "accueil": "Ma bouche cousue garde les secrets... jusqu’à ce qu’elle décide de les coudre ailleurs.",
+  "accueil": "Moi, c’est [color=#735797]Falbala[color] ! Ma bouche cousue garde les secrets... jusqu’à ce qu’elle décide de les coudre ailleurs.",
   "cutscene": [
    "question",
    "Tu as vu mes fermetures éclair ? Chacune pend un secret. Ne tire pas dessus."
@@ -1215,7 +1215,7 @@ ESPECES = {
  "garbodor": {
   "espece": "garbodor",
   "nom": "Miasmax",
-  "accueil": "Bwaaa ! Bienvenue au sommet de la décharge ! Ici, les déchets sont des trésors !",
+  "accueil": "Bwaaa ! Moi, c’est [color=#A33EA1]Benne[color] ! Bienvenue au sommet de la décharge ! Ici, les déchets sont des trésors !",
   "cutscene": [
    "happy",
    "Regarde mes bras-jouets ! Un bras fait l’ascenseur, l’autre fait le coucou ! Bwaaa !"
@@ -1237,7 +1237,7 @@ ESPECES = {
  "trubbish": {
   "espece": "trubbish",
   "nom": "Turbine",
-  "accueil": "Coucou ! Je trie les affaires du marché. Les bonnes vont à Mimiqui, les drôles à moi !",
+  "accueil": "Moi, c’est [color=#A33EA1]Bidon[color] ! Coucou ! Je trie les affaires du marché. Les bonnes vont à Mimiqui, les drôles à moi !",
   "cutscene": [
    "exclaim",
    "Regarde ! J’ai trouvé une clé dans une pomme de pin ! Non... c’était une graine. Mais presque une clé !"
@@ -1257,6 +1257,78 @@ ESPECES = {
   ]
  }
 }
+
+ENTITES["Mascaïman"] = {
+  "espece": "sandile", "nom": "Mascaïman",
+  "accueil": "Moi, c’est [color=#E2BF65]Lino[color] ! On surveille la grille. Les baskets qui courent... je les vois toutes.",
+  "cutscene": ["exclaim", "Eh ! La grille se lève devant MOI ?! ...C’est moi qui surveille, normalement !"],
+  "jour": [
+    "On surveille la grille. Rien ne passe sans échanger... ou sans croquer les baskets.",
+    "Toi, là. Doucement. Le couloir déteste les coureurs. Moi aussi.",
+    "Le chef dit STOP, tout le monde s’arrête. Même moi. Surtout moi."],
+  "nuit": [
+    "La nuit, la grille ronfle. Moi je ronfle aussi. Équipe.",
+    "Chut... les ptits dorment. Enfin, presque. Circulation douce."],
+  "repetition": [
+    "Encore toi ? La grille se souvient de tout le monde.",
+    "Tu reviens ? Doucement, hein. Toujours doucement."],
+}
+
+# ---------------------------------------------------------------- PRÉNOMS
+# Chaque PNJ reçoit un prénom fixe, introduit en couleur dans l'accueil
+# (couleur du type principal de son espèce, même palette que
+# destiny/cinematique.lua NomColore). Les visiteurs de la nuit
+# (ESPECES) prennent leur prénom comme surnom à l'apparition.
+_PRENOMS_ENTITES = {
+ 'Cornebre': 'Morgane', 'Gloupti': 'Gaston', 'Farfuret': 'Félix',
+ 'Roublenard': 'Robin', 'Scorvol': 'Gustave', 'Tenefix': 'Gemma',
+ 'Ectoplasma': 'Mortimer', 'Corboss': 'Victor', 'Mimiqui': 'Mimi',
+ 'CornebreGuet': 'Gwen', 'Fouinar': 'Paulin', 'Cradopaud': 'Roger',
+ 'Miaouss': 'Mistigri', 'koffing': 'Raoul', 'gastly': 'Caspar',
+ 'spiritomb': 'Oscar', 'weezing': 'Hector', 'zubat': 'Ulric',
+ 'skuntank': 'Bruno', 'dusclops': 'Onyx', 'duskull': 'Timmy',
+ 'ekans': 'Sibila', 'Crocorible': 'Bastos', 'Baggaïd': 'Kevin',
+ 'Lanssorien — endormi': 'Dodo', 'Cizayox': 'Max', 'Dimoret': 'Flash',
+ 'Escroco': 'Bibi', 'Escroco 2': 'Jojo', 'Mangriff': 'Serge',
+ 'Séviper': 'Sissi', 'Mascaïman': 'Lino',
+}
+_PRENOMS_ESPECES = {
+ 'furret': 'Fifi', 'sandile': 'Dino', 'arbok': 'Sssara',
+ 'toxicroak': 'Gontran', 'tatsugiri': 'Nori', 'drapion': 'Vic',
+ 'haunter': 'Boo', 'misdreavus': 'Luna', 'mismagius': 'Presto',
+ 'golbat': 'Vlad', 'crobat': 'Turbo', 'dusknoir': 'Nox',
+ 'drifloon': 'Loulou', 'drifblim': 'Baudoin', 'medicham': 'Serena',
+ 'litwick': 'Luli', 'lampent': 'Lux', 'chandelure': 'Candela',
+ 'armaldo': 'Roland', 'banette': 'Falbala', 'garbodor': 'Benne',
+ 'trubbish': 'Bidon',
+}
+_COULEURS_PRINCIPALES = {
+ 'murkrow': '#705746', 'gulpin': '#A33EA1', 'sneasel': '#705746',
+ 'thievul': '#705746', 'gliscor': '#E2BF65', 'sableye': '#735797',
+ 'gengar': '#735797', 'honchkrow': '#705746', 'mimikyu': '#735797',
+ 'krookodile': '#E2BF65', 'krokorok': '#E2BF65', 'sandile': '#E2BF65',
+ 'scrafty': '#C22E28', 'dragapult': '#6F35FC', 'scizor': '#A6B91A',
+ 'weavile': '#705746', 'croagunk': '#A33EA1', 'meowth': '#A8A77A',
+ 'koffing': '#A33EA1', 'gastly': '#735797', 'spiritomb': '#735797',
+ 'weezing': '#A33EA1', 'zubat': '#A33EA1', 'skuntank': '#A33EA1',
+ 'dusclops': '#735797', 'duskull': '#735797', 'ekans': '#A33EA1',
+ 'furret': '#A8A77A', 'arbok': '#A33EA1', 'toxicroak': '#A33EA1',
+ 'tatsugiri': '#6390F0', 'drapion': '#A33EA1', 'haunter': '#735797',
+ 'misdreavus': '#735797', 'mismagius': '#735797', 'golbat': '#A33EA1',
+ 'crobat': '#A33EA1', 'dusknoir': '#735797', 'drifloon': '#735797',
+ 'drifblim': '#735797', 'medicham': '#F95587', 'litwick': '#EE8130',
+ 'lampent': '#EE8130', 'chandelure': '#EE8130', 'armaldo': '#A6B91A',
+ 'banette': '#735797', 'garbodor': '#A33EA1', 'trubbish': '#A33EA1',
+ 'zangoose': '#A8A77A', 'seviper': '#A33EA1',
+}
+for _cle, _e in ENTITES.items():
+    _e["prenom"] = _PRENOMS_ENTITES.get(_cle)
+    _e["couleur"] = _COULEURS_PRINCIPALES.get(_e["espece"])
+for _cle, _e in ESPECES.items():
+    _e["prenom"] = _PRENOMS_ESPECES.get(_cle)
+    if _e["prenom"]:
+        _e["nom"] = _e["prenom"]
+    _e["couleur"] = _COULEURS_PRINCIPALES.get(_e["espece"])
 
 NUITS = [
  ["garbodor", "trubbish", "drifloon"],
@@ -1343,6 +1415,10 @@ def lua_str(s):
 
 def emit_entry(e):
     parts = [f"espece = {lua_str(e['espece'])}", f"accueil = {lua_str(e['accueil'])}"]
+    if e.get("prenom"):
+        parts.append(f"prenom = {lua_str(e['prenom'])}")
+    if e.get("couleur"):
+        parts.append(f"couleur = {lua_str(e['couleur'])}")
     if e.get("cutscene"):
         parts.append(f"cutscene = {{ {lua_str(e['cutscene'][0])}, {lua_str(e['cutscene'][1])} }}")
     for champ in ("jour", "nuit", "repetition", "mission"):
@@ -1550,8 +1626,12 @@ def generer_lua():
         for ver in sc["versions"]:
             lignes = ", ".join("{ %s, %s, %s }" % (lua_str(qui), lua_str(em), lua_str(tx)) for qui, em, tx in ver)
             vers.append("{ " + lignes + " }")
-        return "{ id = %s, a = %s, b = %s, x = %d, y = %d, rayon = %d, versions = { %s } }" % (
+        base = "{ id = %s, a = %s, b = %s, x = %d, y = %d, rayon = %d, versions = { %s }" % (
             lua_str(sc["id"]), lua_str(sc["a"]), lua_str(sc["b"]), sc["x"], sc["y"], sc.get("rayon", 64), ", ".join(vers))
+        if sc.get("intro"):
+            il = ", ".join("{ %s, %s, %s }" % (lua_str(q), lua_str(em), lua_str(tx)) for q, em, tx in sc["intro"])
+            base += ", intro = { " + il + " }"
+        return base + " }"
     out.append("dialogues.SCENES = {")
     for sc in scenes:
         out.append(f"  {emit_scene(sc)},")
@@ -1568,7 +1648,10 @@ def generer_lua():
             lignes = ", ".join("{ %s, %s, %s }" % (lua_str(e), lua_str(em), lua_str(tx)) for e, em, tx in ver)
             vers.append("{ " + lignes + " }")
         memb = ", ".join(lua_str(e) for e in tb["membres"])
-        out.append("  { id = %s, membres = { %s }, x = %d, y = %d, rayon = %d, versions = { %s } }," % (lua_str(tb["id"]), memb, tb["x"], tb["y"], tb["rayon"], ", ".join(vers)))
+        ligne = "  { id = %s, membres = { %s }, x = %d, y = %d, rayon = %d, versions = { %s }" % (lua_str(tb["id"]), memb, tb["x"], tb["y"], tb["rayon"], ", ".join(vers))
+        if tb.get("intro"):
+            ligne += ", intro = %s" % lua_str(tb["intro"])
+        out.append(ligne + " },")
     out.append("}")
     out.append(LUA_FONCTIONS)
     out.append(LUA_SCENE_HELPERS)
@@ -1578,6 +1661,9 @@ def generer_lua():
 def fmt_entree(titre, cle, e, rows):
     rows.append(f"### {titre} — `{cle}`")
     rows.append("")
+    if e.get("prenom"):
+        rows.append(f"- **Prénom** : `{e['prenom']}` (couleur `{e.get('couleur', '?')}`)")
+        rows.append("")
     if e.get("cutscene"):
         rows.append(f"- **Cutscene 1ʳᵉ rencontre** (emote `{e['cutscene'][0]}`) : « {e['cutscene'][1]} »")
     rows.append(f"- **Accueil (1ʳᵉ conversation)** : « {e['accueil']} »")
@@ -1881,6 +1967,11 @@ SPECTATEUR = [
  "Je fais semblant de ne rien remarquer. C'est la politesse du marché noir. Ici.",
 ]
 
+TABLE_INTROS = {
+ "primes": "Oh ! Des ptits écoutent... Toi et ton copain, là. Vous cherchez la prime, ou juste les ragots ?",
+ "quetes": "Tiens, des visiteurs ! Toi et ton copain, vous voulez des missions... ou juste écouter aux portes ?",
+}
+
 def groupes_tables(placed):
     """4 PNJ placés les plus proches de chaque tableau (ordre = proximité)."""
     out = []
@@ -1895,7 +1986,7 @@ def groupes_tables(placed):
                 vv.append((membres[idx], em, tx.format(*noms)))
             versions.append(vv)
         out.append({"id": tid, "membres": membres, "x": tb["x"], "y": tb["y"],
-                    "rayon": tb["rayon"], "versions": versions})
+                    "rayon": tb["rayon"], "versions": versions, "intro": TABLE_INTROS[tb["cles"]]})
     return out
 
 # ---------------------------------------------------------------- SCÈNES
@@ -1904,7 +1995,7 @@ def groupes_tables(placed):
 # passe à portée — une version par parité de nuit, une fois par nuit.
 # Format ligne : [qui ('a'/'b'), emote, texte].
 SCENES_MARCHE = [
-{"id": "koffing_skuntank", "a": "koffing", "b": "skuntank", "versions": [
+{"id": "koffing_skuntank", "a": "koffing", "b": "skuntank", "intro": [["a", "exclaim", "Oh ! Un ptit qui écoute entre les nuages... Toi ET ton copain ?!"], ["b", "question", "Ssss... approchez, ptits. On garde le courant d’air, pas les curieux."]], "versions": [
  [["a", "happy", "Bwoum… Ton parfum et ma fumée se marchent sur les tuyaux, cousin Moufflair."],
   ["b", "question", "Cousin ?! Mon odeur, c’est un métier. Ta fumée, c’est juste de la toux. Nuance !"],
   ["a", "happy", "Alors partageons le couloir d’air : toi au sol, moi au plafond. Marché ?"],
@@ -1915,7 +2006,7 @@ SCENES_MARCHE = [
   ["a", "question", "Échangeons : une bouffée de fumée contre un jet d’odeur, à tour de rôle ?"],
   ["b", "sweating", "…À tour de rôle. Mais lentement. Je ne veux pas finir en sauce."],
   ["a", "happy", "Sauce évitée. Bwoum… on signe en fumée."]]]},
-{"id": "banette_armaldo", "a": "banette", "b": "armaldo", "versions": [
+{"id": "banette_armaldo", "a": "banette", "b": "armaldo", "intro": [["a", "happy", "Tiens, des visiteurs ! Toi et ton copain, vous achetez des secrets ou juste des ragots ?"], ["b", "happy", "Approchez. On a des secrets, des lames... et des clients."]], "versions": [
  [["a", "question", "Tu achètes des secrets cousus, fossile ? Ils datent de… presque hier."],
   ["b", "happy", "Un fossile ne ment pas sur l’âge. Tes secrets, par contre, sentent la nouveauté."],
   ["a", "happy", "Nouveauté cousue main, garantie grinçante. Parfait pour effrayer les clients."],
@@ -1926,7 +2017,7 @@ SCENES_MARCHE = [
   ["b", "question", "Rends la lame, chiffon ! Les fossiles sont pas des broches !"],
   ["a", "happy", "Tiens. …Un fil restera scotché. C’est souvenir, souvenir."],
   ["b", "sweating", "Un souvenir qui pique mes écailles. Marché de dupes."]]]},
-{"id": "dusclops_ekans", "a": "dusclops", "b": "ekans", "versions": [
+{"id": "dusclops_ekans", "a": "dusclops", "b": "ekans", "intro": [["a", "question", "Deux visiteurs... mon œil vous a vus avant vos baskets. Vous voulez quoi ?"], ["b", "happy", "Ssss... bienvenue, ptits. Sifflez bas et tout ira bien."]], "versions": [
  [["a", "question", "Ton sifflement couvre mes pas, serpent. Et mes secrets ont besoin de silence."],
   ["b", "happy", "Ssss... siffler bas, c’est mon travail. Regarder partout, c’est le tien, l’œil vide !"],
   ["a", "happy", "Alors siffle bas, je regarderai haut. Le couloir sera gardé des deux côtés."],
@@ -1936,7 +2027,7 @@ SCENES_MARCHE = [
   ["b", "sweating", "Ssss… Je sentais bien qu’on me fliquait depuis le pilier."],
   ["a", "happy", "…Bien. Tu es doué pour sentir les regards. Utile, au marché."],
   ["b", "happy", "Flatteur. Continue de garder, je continue de siffler bas."]]]},
-{"id": "chandelure_duskull", "a": "chandelure", "b": "duskull", "versions": [
+{"id": "chandelure_duskull", "a": "chandelure", "b": "duskull", "intro": [["a", "happy", "Oh ! De la compagnie pour ma flamme ! Toi, et ton copain aussi, approchez doucement."], ["b", "question", "Je... je ne vous suivais pas. Je flotte juste près de la lumière. Tout le temps."]], "versions": [
  [["a", "happy", "Petit Skelénox, tu suis ma flamme depuis le pilier. Elle te plaît ?"],
   ["b", "question", "Je… je ne la suis pas. Je passe juste là où la lumière est. Tout le temps."],
   ["a", "happy", "Alors passe près de moi souvent. Les lustres aiment la compagnie discrète."],
@@ -1946,7 +2037,7 @@ SCENES_MARCHE = [
   ["a", "sweating", "Presque seulement ! Mon feu est poli, il ne brûle que les hésitations."],
   ["b", "question", "Mon crâne hésitait, alors. Désolé pour l’hésitation."],
   ["a", "happy", "Excuses acceptées. Garde tes distances, petit fantôme. Et ta belle ombre."]]]},
-{"id": "cornebre_cradopaud", "a": "Cornebre", "b": "Cradopaud", "versions": [
+{"id": "cornebre_cradopaud", "a": "Cornebre", "b": "Cradopaud", "intro": [["a", "exclaim", "Deux ptits ! Je note tout : costumes, baskets, tout !"], ["b", "happy", "Yo. Toi, ton copain... vous toquez avant d’entrer, c’est la règle."]], "versions": [
  [["a", "exclaim", "Cradopaud ! La caisse de Corboss a encore bougé. Tu connais la serrure, toi."],
   ["b", "happy", "La serrure ? Changée. La caisse ? Pas mon rayon. Moi, c’est les portes."],
   ["a", "question", "Une caisse qui bouge, c’est une porte qui rêve, non ?"],
@@ -1957,7 +2048,7 @@ SCENES_MARCHE = [
   ["b", "sweating", "Ton métier va me rendre parano. Le venin monte déjà."],
   ["a", "happy", "Parano, serrure, caisse... Moi je note tout, je récite tout !"],
   ["b", "happy", "Récite bas. Les murs ont des oreilles, ici. Et des serrures."]]]},
-{"id": "gloupti_farfuret", "a": "Gloupti", "b": "Farfuret", "versions": [
+{"id": "gloupti_farfuret", "a": "Gloupti", "b": "Farfuret", "intro": [["a", "happy", "Des visiteurs ! Toi et ton copain, vous voulez goûter la caisse de pommes ?"], ["b", "question", "On n’enquête pas en goûtant ! ...Enfin, lui oui. Moi je surveille."]], "versions": [
  [["a", "happy", "Farfuret ! La caisse de pommes sent le secret. Enquêtons… en goûtant."],
   ["b", "question", "On n’enquête pas en goûtant ! On nettoie, on surveille, on…"],
   ["a", "happy", "…On goûte une pomme pour vérifier, une seule. Science, Farfuret."],
@@ -1968,7 +2059,7 @@ SCENES_MARCHE = [
   ["b", "question", "Des indices qui salissent sont des indices sabotés."],
   ["a", "sweating", "…D’accord, je nettoierai. Mais les pommes, jamais."],
   ["b", "happy", "Je prends ça pour un aveu. Affaire classée."]]]},
-{"id": "gastly_tenefix", "a": "gastly", "b": "Tenefix", "versions": [
+{"id": "gastly_tenefix", "a": "gastly", "b": "Tenefix", "intro": [["a", "happy", "Bwaaa ! Des visiteurs ! Toi et ton copain, vous voulez voir briller la gemme ?"], ["b", "happy", "Approchez, ptits. Mes gemmes aiment les spectateurs. Même gazeux."]], "versions": [
  [["a", "happy", "Tenefix ! Ta gemme brille dans le noir. Je peux… flotter près ? Juste pour la lumière."],
   ["b", "happy", "Approche, gazouillis… euh, Fantominus. Mes gemmes aiment les spectateurs gazeux."],
   ["a", "exclaim", "Bouh ! …Pardon, réflexe. Ta gemme m’a fait sursauter de joie."],
@@ -1979,10 +2070,10 @@ SCENES_MARCHE = [
   ["b", "exclaim", "Ton « presque pas » a fait tousser la pierre. Remballe ton gaz."],
   ["a", "question", "Je remballe, je remballe… On partage la lumière à tour de rôle ?"],
   ["b", "happy", "À tour de rôle. Et doucement avec les bouffées, fantôme."]]]},
-{"id": "roublenard_miaouss", "a": "Roublenard", "b": "Miaouss", "versions": [
+{"id": "roublenard_miaouss", "a": "Roublenard", "b": "Miaouss", "intro": [["a", "happy", "Ah ! Des clients ! Ou des rivaux... Toi et ton copain, montrez-moi vos bourses !"], ["b", "exclaim", "Des ptits ! Enfin des gens qui savent écouter une belle finition !"]], "versions": [
  [["a", "happy", "Miaouss ! Mon plan du passage secret contre ta belle écoute. Marché ?"],
   ["b", "exclaim", "Ma clé ne tourne pas, ton plan ne mène nulle part ! Belle paire d’affaires !"],
-  ["a", "question", "Le plan mène à Rêverie par la galerie de gauche. Mimiqui l’a confirmé."],
+  ["a", "question", "Le plan mène à [color=#F8C060]Rêverie Town[color] par la galerie de gauche. Mimiqui l’a confirmé."],
   ["b", "happy", "Mimiqui confirme tout le monde. Vends-moi plutôt la finition de ta gemme."],
   ["a", "happy", "Finition incluse. Marché : ton écoute contre mon plan. Sauf la fin."]],
  [["b", "exclaim", "Roublenard ! Ta gemme est FAUSSE. Elle ne brille même pas la nuit !"],
@@ -1990,7 +2081,7 @@ SCENES_MARCHE = [
   ["b", "question", "En esprit ?!? Je ne paie pas en esprit, renard rusé !"],
   ["a", "happy", "Alors paie en secrets. J’en ai un beau, cousu par Branette."],
   ["b", "happy", "…Branette ? Vendu. Mais je vérifie le filin avant de payer."]]]},
-{"id": "scorvol_tenefix", "a": "Scorvol", "b": "Tenefix", "versions": [
+{"id": "scorvol_tenefix", "a": "Scorvol", "b": "Tenefix", "intro": [["a", "exclaim", "Deux ptits en bas ! Je descends... doucement ! Vous avez la suite du plan, hein ?"], ["b", "happy", "Approchez, ptits. La gemme continue le plan. Toujours."]], "versions": [
  [["a", "question", "Tenefix ! Ton plan s’arrête au milieu du lac. Pourquoi ? Dis-moi."],
   ["b", "happy", "Parce que la suite, c’est une gemme. Et elle doit être dans TA poche !"],
   ["a", "exclaim", "Ma poche ?! Je n’ai pas de poche ! Je suis un scorpion volant, regarde !"],
@@ -2001,7 +2092,7 @@ SCENES_MARCHE = [
   ["b", "question", "La suite est une gemme qui se mérite. En planant doucement."],
   ["a", "happy", "Je plane doucement. Je plane très doucement. Voilà."],
   ["b", "happy", "Alors la suite viendra. Au milieu du lac, comme toujours."]]]},
-{"id": "cradopaud_miaouss", "a": "Cradopaud", "b": "Miaouss", "versions": [
+{"id": "cradopaud_miaouss", "a": "Cradopaud", "b": "Miaouss", "intro": [["a", "happy", "Yo. Toi et ton copain... vous toquez, vous ? C’est la règle des serrures."], ["b", "exclaim", "Des clients ! Un ptit qui TOQUE enfin ! Bienvenue, bienvenue !"]], "versions": [
  [["b", "exclaim", "Cradopaud ! Ta serrure refuse ma clé ! C’est un complot de grenouille !"],
   ["a", "happy", "La serrure ? C’est MOI qui l’ai changée, Miaouss. Pas un complot : un artisanat."],
   ["b", "question", "Un artisanat qui bloque les honnêtes clients ! Je dénonce !"],
@@ -2012,7 +2103,7 @@ SCENES_MARCHE = [
   ["a", "question", "Jeudi, la serrure chantera. D’ici là, la finition fera le spectacle."],
   ["b", "happy", "…La finition, oui. Elle est magnifique. Tant pis pour jeudi."],
   ["a", "happy", "Tant pis pour jeudi. La serrure chantera jeudi. Le marché adore attendre."]]]},
-{"id": "corboss_roublenard", "a": "Corboss", "b": "Roublenard", "versions": [
+{"id": "corboss_roublenard", "a": "Corboss", "b": "Roublenard", "intro": [["a", "question", "Deux ptits... Crocorible t’amènes encore des enfants ? ...Montrez les tickets, on verra."], ["b", "happy", "Patron ! Des clients pour NOTRE gemme... enfin, la vôtre !"]], "versions": [
  [["b", "happy", "Patron ! Un client pour la gemme… enfin, pour VOTRE gemme. Je la revends, promis."],
   ["a", "question", "Tu revends, tu revends… Roublenard, le marché sait compter."],
   ["b", "sweating", "Je compte double, patron ! Un pour vous... et un pour ma poche. ...Je plaisante !"],
@@ -2023,7 +2114,7 @@ SCENES_MARCHE = [
   ["a", "question", "Un raccourci qui boucle sur lui-même n’est pas un raccourci. C’est un message."],
   ["b", "sweating", "…Un message de ma part, alors. Pour les clients trop pressés."],
   ["a", "happy", "Message reçu. Et noté par Cornebre, qui note tout."]]]},
-{"id": "cornebre_gloupti", "a": "Cornebre", "b": "Gloupti", "versions": [
+{"id": "cornebre_gloupti", "a": "Cornebre", "b": "Gloupti", "intro": [["a", "exclaim", "Deux ptits ! Je note : toi, ton copain, baskets impeccables. Tout !"], ["b", "happy", "Des visiteurs ! Vous voulez sentir la caisse... ou la goûter ?"]], "versions": [
  [["a", "exclaim", "Gloupti ! La caisse a éternué. JE TE JURE que je l’ai entendue !"],
   ["b", "happy", "Si c’est la caisse de pommes, je veux bien enquêter. En goûtant les éternuements."],
   ["a", "question", "Des éternuements qui sentent la pomme… C’est un indice, Gloupti !"],

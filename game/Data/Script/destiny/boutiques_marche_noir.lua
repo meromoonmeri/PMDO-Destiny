@@ -79,16 +79,16 @@ local TRESORS_CAISSE = {
 
 local annonces = {
   ectoplasma = {
-    accueil = 'Bienvenue dans l’ombre, voyageur. Cristaux Z et CT sur mesure, contre Black Tickets.',
-    infos = 'Le stock tourne chaque jour. Pas de Black Tickets ? Le tableau du Marche Noir paie les missions capture et vol.',
+    accueil = 'Moi, c’est [color=#735797]Mortimer[color] ! Bienvenue dans le noir, voyageur ! Cristaux Z et CT sur mesure, contre des Black Tickets !',
+    infos = 'Le stock tourne chaque jour ! Pas de Black Tickets ? Le tableau du Marché noir paie les missions capture et vol. Héhé.',
   },
   corboss = {
-    accueil = 'Approche, approche. Des Mega-Gemmes rares, rien que pour toi, contre Black Tickets.',
-    infos = 'Huit gemmes par jour, jamais les memes deux fois de suite. Le tableau du Marche Noir paie les missions capture et vol en Black Tickets.',
+    accueil = 'Approche, approche... Moi, c’est [color=#705746]Victor[color]. Des Méga-Gemmes rares, rien que pour toi, contre des Black Tickets !',
+    infos = 'Huit gemmes par jour, jamais les mêmes deux fois de suite ! Le tableau du Marché noir paie les missions capture et vol en Black Tickets. Le patron veille.',
   },
   mimikyu = {
-    accueil = 'Psst… Tu es venu pour les caisses ? Il y a toujours un tresor derriere mon comptoir.',
-    infos = 'Mes caisses mystere cachent des tresors, des Cristaux Z et parfois des gemmes. Je peux aussi ouvrir les boites scellees de tes donjons. Toujours en Black Tickets.',
+    accueil = 'Psst... moi, c’est [color=#735797]Mimi[color]... Tu es venu pour les caisses ? Il y a TOUJOURS un trésor derrière mon comptoir !',
+    infos = 'Mes caisses mystère cachent des trésors, des Cristaux Z, et parfois des gemmes ! Je peux aussi ouvrir tes boîtes scellées. Toujours en Black Tickets... héhé.',
   },
 }
 
@@ -252,7 +252,7 @@ local function animation_mimikyu(personnage)
   son('DUN_Dark_Pulse')
   GAME:WaitFrames(10)
   pcall(function() GROUND:CharEndAnim(personnage) end)
-  tourner(personnage, Direction.Down, 6)
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(personnage,h,8) end end)
   emote(personnage, 'happy')
 end
 
@@ -269,7 +269,7 @@ local function animation_corboss(personnage)
   GAME:WaitFrames(18)
   emote(personnage, 'exclaim')
   son('DUN_Encore_2')
-  tourner(personnage, Direction.Down, 14)
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(personnage,h,8) end end)
   GAME:FadeIn(18)
   emote(personnage, 'happy')
   son('DUN_Encore')
@@ -295,7 +295,7 @@ local function animation_ectoplasma(personnage)
   GAME:WaitFrames(8)
   pcall(function() GROUND:CharEndAnim(personnage) end)
   son('DUN_Shadow_Sneak')
-  tourner(personnage, Direction.Down, 4)
+  pcall(function() local h=CH('PLAYER'); if h then GROUND:CharTurnToCharAnimated(personnage,h,8) end end)
   emote(personnage, 'happy')
 end
 
@@ -428,7 +428,31 @@ local function boites_scellees(personnage)
   end
 end
 
-function boutiques.Ouvrir(personnage, cle)
+function boutiques.Ouvrir(personnage, cle, map)
+  -- Patron Halcyon : le marchand se retourne vers le client (et son
+  -- partenaire le regarde), puis glisse le long du comptoir jusqu'a
+  -- etre face au joueur quand la voie derriere le comptoir est libre.
+  local hero = CH('PLAYER')
+  local maisonX, maisonY = 0, 0
+  pcall(function() maisonX = personnage.Position.X; maisonY = personnage.Position.Y end)
+  local deplace = false
+  pcall(function() if hero then GROUND:CharTurnToCharAnimated(personnage, hero, 8) end end)
+  pcall(function() local tp = CH('Teammate1'); if tp then GROUND:CharTurnToCharAnimated(tp, personnage, 8) end end)
+  if map ~= nil and hero ~= nil and maisonX ~= 0 then
+    local tx = math.max(maisonX - 32, math.min(maisonX + 32, hero.Position.X))
+    if math.abs(tx - maisonX) >= 16 then
+      local libre = true
+      local x = maisonX
+      while math.abs(tx - x) >= 8 do
+        x = x + ((tx > x) and 8 or -8)
+        if map:GetObstacle(math.floor(x / 8), math.floor(maisonY / 8)) ~= 0 then libre = false; break end
+      end
+      if libre then
+        deplace = pcall(function() GROUND:MoveToPosition(personnage, tx, maisonY, false, 1) end)
+      end
+    end
+  end
+  pcall(function() if hero then GROUND:CharTurnToCharAnimated(personnage, hero, 8) end end)
   local texte = annonces[cle]
   if texte == nil then return end
   local stock = nil
@@ -466,6 +490,7 @@ function boutiques.Ouvrir(personnage, cle)
       else break end
     end
   end
+  if deplace then pcall(function() GROUND:MoveToPosition(personnage, maisonX, maisonY, false, 1) end) end
   UI:ResetSpeaker()
 end
 
