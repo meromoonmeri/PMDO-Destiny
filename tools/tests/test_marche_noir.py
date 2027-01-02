@@ -280,10 +280,14 @@ def test_marche_8124_installe() -> None:
     assert feuilles == {'Destiny_reverie_marche_noir'}
     longueurs = {l['Name']: {len(c['Layers'][0]['Frames']) for col in l['Tiles'] for c in col
                              if c.get('Layers')} for l in obj['Layers']}
-    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Premier plan': {4}}, longueurs
+    # Modèle live cuit : Sol+Eau fusionnés (5 poses d'eau natives),
+    # calque Eau vide (structure conservée), Premier plan en poses
+    # natives des meubles animés (6 poses max), FrameLength 9 = 150 ms.
+    assert longueurs['Sol'] == {5} and longueurs['Premier plan'] == {6}, longueurs
+    assert longueurs['Eau'] == set(), longueurs
     durees = {l['Name']: {c['Layers'][0]['FrameLength'] for col in l['Tiles'] for c in col
                           if c.get('Layers')} for l in obj['Layers']}
-    assert durees == {'Sol': {1}, 'Eau': {11}, 'Premier plan': {3}}, durees
+    assert durees == {'Sol': {9}, 'Eau': set(), 'Premier plan': {9}}, durees
     assert struct.unpack_from('<i', MARCHE_TILE.read_bytes(), 0)[0] == 8
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
@@ -319,14 +323,14 @@ def test_marche_8124_installe() -> None:
 
     # PNJ : noms, espèces, directions et positions de la disposition 8124.
     attendus = {
-        'Cornebre': ('murkrow', 0), 'Gloupti': ('gulpin', 6),
+        'Cornebre': ('murkrow', 0), 'Gloupti': ('gulpin', 2),
         'Farfuret': ('sneasel', 4), 'Roublenard': ('thievul', 0),
-        'Scorvol': ('gliscor', 2), 'Tenefix': ('sableye', 4),
+        'Scorvol': ('gliscor', 6), 'Tenefix': ('sableye', 4),
         'Ectoplasma': ('gengar', 0), 'Corboss': ('honchkrow', 0),
         'Mimiqui': ('mimikyu', 0), 'CornebreGuet': ('murkrow', 7),
-        'Fouinar': ('furret', 3), 'Cradopaud': ('croagunk', 3),
-        'Miaouss': ('meowth', 7),
-    }  # contrat runtime 1.0.0 inchangé par le recuit v3
+        'Fouinar': ('furret', 3), 'Cradopaud': ('croagunk', 6),
+        'Miaouss': ('meowth', 2),
+    }  # directions = celles de la disposition éditeur actuelle (recuit)
     assert len(attendus) == 13
     chars = {c['EntName']: c for c in ent['MapChars']}
     assert list(chars)[:13] == list(doc_c['pnj']), 'les 13 PNJ nommés ouvrent la liste, dans l\'ordre'
@@ -335,6 +339,25 @@ def test_marche_8124_installe() -> None:
         c = chars[name]
         assert c['Data']['BaseForm']['Species'] == espece, name
         assert c['Direction'] == direction and c['serializationDir'] == direction, name
+
+    # Directions des PNJ d'ambiance (slug) : celles fixées dans l'éditeur
+    # (champ `dir` de la disposition, appliqué par le recuit PNJ).
+    _dispo_dir = json.loads(DISPO_8124.read_text(encoding='utf-8-sig'))
+    poke_items = [i for i in _dispo_dir['items'] if i.get('type') == 'pokemon']
+
+    def _espece_item(i):
+        return i.get('espece') or i['id'].replace('pokemon_', '').replace('_sleep', '')
+
+    for it in poke_items:
+        sp = _espece_item(it)
+        cx, cy = it['x'] + it['largeur'] / 2, it['y'] + it['hauteur'] / 2
+        cands = [c for c in ent['MapChars']
+                 if c['Data']['BaseForm']['Species'] == sp]
+        assert cands, (it['id'], sp)
+        best = min(cands, key=lambda c: (c['serializationLoc']['X'] - cx) ** 2
+                   + (c['serializationLoc']['Y'] - cy) ** 2)
+        assert best['Direction'] == it['dir'] and best['serializationDir'] == it['dir'], \
+            (best['EntName'], sp, best['Direction'], it['dir'])
         pj = doc_c['pnj'][name]
         assert (c['serializationLoc']['X'], c['serializationLoc']['Y']) == (pj['x'], pj['y']), name
         assert c['Collider']['Height'] == pj['boite_h'], name
@@ -413,37 +436,13 @@ def test_marche_8124_installe() -> None:
         'tuiles installées != cuisson éditeur 8124'
 
     # Preuve moteur par ambiance : chaque ground, rendu par le pipeline
-    # RogueEssence au tick 0, égale EXACTEMENT (0 pixel différent) le
-    # composite de l'export PNG éditeur (fond sans-eau, eau avant les
-    # objets, sprites amb/<amb>/, halos lumiere_* inclus en alpha
-    # normal comme l'export) — items pokemon exclus (MapChars).
-    # Le cuiseur déplace au Premier plan les pixels d'objets situés sur
-    # l'eau et ajuste la frame 0 aux arrondis de pré-composition près.
-    def _composite_editeur(amb: str):
-        amb_spr = 'jour' if amb == 'nuit' else amb
-        img = Image.open(ART / f'editeur-complet/assets/maps/reverie_marche_noir_{amb}_sans-eau.png').convert('RGBA')
-        eau_im = Image.open(ART / f'editeur-complet/assets/maps/calque_eau_{amb}.gif')
-        if getattr(eau_im, 'n_frames', 1) > 1:
-            eau_im.seek(0)
-        eau_im = eau_im.convert('RGBA')
-        fait = False
-        for it in sorted(dispo['items'], key=lambda i: (
-                {'sol': 0, 'objets': 1, 'premier_plan': 2}[i['layer']],
-                i['y'] + i['hauteur'], i['z'])):
-            if not fait and it['layer'] != 'sol':
-                img.alpha_composite(eau_im, (0, 0))
-                fait = True
-            if it['type'] != 'meuble':
-                continue
-            spr = Image.open(ART / 'editeur-complet/assets/amb' / amb_spr / it['fichier_complet'][7:])
-            if getattr(spr, 'n_frames', 1) > 1:
-                spr.seek(0)
-            spr = spr.convert('RGBA')
-            img.alpha_composite(spr, (it['x'], it['y']))
-        if not fait:
-            img.alpha_composite(eau_im, (0, 0))
-        return img
-
+    # RogueEssence au tick 0, égale EXACTEMENT (0 pixel différent) l'aperçu
+    # LIVE de l'éditeur (pile prémultipliée, halos en fondu écran, filtre/
+    # teinte nuit, miroir jour restauré près des flammes — voir
+    # tools/preuve_moteur_marche_noir.reference_live) — items pokemon
+    # exclus (MapChars). Le cuiseur cuit ce modèle live en tuiles et
+    # ajuste la frame 0 aux arrondis de pré-composition près.
+    from preuve_moteur_marche_noir import reference_live  # noqa: E402
     for amb, stem, sheet in (
             ('jour', 'reverie_marche_noir', 'Destiny_reverie_marche_noir'),
             ('aube', 'reverie_marche_noir_aube', 'Destiny_reverie_marche_noir_aube'),
@@ -458,7 +457,7 @@ def test_marche_8124_installe() -> None:
         assert np.array_equal(obstacles_ok(o_amb), attendu_obst), f'{stem} : grille divergente'
         rendu_amb, orph_amb = renderer.rendu(renderer.prepare(o_amb), 0)
         assert orph_amb == 0, f'{stem} : {orph_amb} cases orphelines'
-        ref = _composite_editeur(amb)
+        ref, _masque_lum = reference_live(dispo, amb)
         r_px, m_px = np.asarray(ref).astype(int), np.asarray(rendu_amb.convert('RGBA')).astype(int)
         d = np.where(np.abs(r_px[:, :, 3] - m_px[:, :, 3]) > 0, 255,
                      np.abs(r_px[:, :, :3] - m_px[:, :, :3]).max(axis=2))

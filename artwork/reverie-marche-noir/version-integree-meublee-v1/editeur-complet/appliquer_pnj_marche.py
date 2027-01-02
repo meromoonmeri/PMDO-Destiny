@@ -62,14 +62,18 @@ def recuire(payload, dry_run=False):
                 "entite": bool(it.get("entite") or ex.get("entite")),
                 "panim": ex.get("panim") or it.get("animation"),
                 "pemote": ex.get("pemote") or it.get("emote") or "",
-                "pdir": ex.get("pdir") if isinstance(ex.get("pdir"), int) else None,
+                "pdir": next((v for v in (ex.get("pdir"), it.get("pdir"),
+                                          it.get("dir"), it.get("direction"))
+                             if isinstance(v, int)), None),
                 "x": it.get("x"), "y": it.get("y"),
                 "w": it.get("w") or 32, "h": it.get("h") or 32,
             })
 
     ground = json.loads(GROUND.read_text(encoding="utf-8"))
     chars = ground["Object"]["Entities"][0]["MapChars"]
-    par_nom = {c.get("EntName"): c for c in chars}
+    par_nom: dict[str, list] = {}
+    for c in chars:
+        par_nom.setdefault(c.get("EntName"), []).append(c)
     assoc = {}   # id(MapChar) -> choix éditeur
     used = set()
     crees = []
@@ -79,8 +83,16 @@ def recuire(payload, dry_run=False):
 
     for it in pnj_items:
         cible = None
-        if it["npc"] and it["npc"] in par_nom and id(par_nom[it["npc"]]) not in used:
-            cible = par_nom[it["npc"]]
+        if it["npc"] and it["npc"] in par_nom:
+            # Homonymes possibles (ex. deux gastly) : le plus proche de
+            # l'item éditeur, jamais un choix arbitraire du dict.
+            libres = [c for c in par_nom[it["npc"]] if id(c) not in used]
+            if len(libres) == 1:
+                cible = libres[0]
+            elif len(libres) > 1 and it["x"] is not None:
+                cx, cy = center(it)
+                cible = min(libres, key=lambda c: (c["serializationLoc"]["X"] - cx) ** 2
+                            + (c["serializationLoc"]["Y"] - cy) ** 2)
         if cible is None:
             cands = [c for c in chars if id(c) not in used
                      and (c.get("Data") or {}).get("BaseForm", {}).get("Species") == it["espece"]]
@@ -100,7 +112,7 @@ def recuire(payload, dry_run=False):
             modele["Direction"] = pdir
             modele["serializationDir"] = pdir
             chars.append(modele)
-            par_nom[it["npc"]] = modele
+            par_nom.setdefault(it["npc"], []).append(modele)
             cible = modele
             crees.append(it["npc"])
         if cible is not None:
