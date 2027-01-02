@@ -382,16 +382,17 @@ def test_marche_8124_installe() -> None:
     # l'égalité éditeur ↔ moteur tient désormais par les signatures du bake.
     rendu, orphelins = renderer.rendu(renderer.prepare(obj), 0)
     assert orphelins == 0, f'marché 8124 jour : cases orphelines {orphelins}'
-    # Mobilier cuit visible : chaque meuble de la disposition (hors halos
-    # lumiere_* en fondu écran, non cuits) doit différer du fond sans-eau
-    # sur la majorité de ses pixels alpha dans le rendu moteur frame 0.
+    # Mobilier cuit visible : chaque meuble de la disposition (halos
+    # lumiere_* inclus, cuits au Premier plan comme l'export PNG éditeur)
+    # doit différer du fond sans-eau sur la majorité de ses pixels alpha
+    # dans le rendu moteur frame 0.
     fond = np.asarray(Image.open(
         ART / 'editeur-complet/assets/maps/reverie_marche_noir_jour_sans-eau.png')
         .convert('RGBA')).astype(int)
     diff = (np.abs(np.asarray(rendu.convert('RGBA')).astype(int) - fond).max(axis=2) > 0)
     dispo = json.loads(DISPO_8124.read_text(encoding='utf-8-sig'))
     for it in dispo['items']:
-        if it['type'] != 'meuble' or it['id'].startswith('lumiere_'):
+        if it['type'] != 'meuble':
             continue
         spr = Image.open(ART / 'editeur-complet/assets/amb/jour' / it['fichier_complet'][7:])
         if getattr(spr, 'n_frames', 1) > 1:
@@ -412,11 +413,12 @@ def test_marche_8124_installe() -> None:
         'tuiles installées != cuisson éditeur 8124'
 
     # Preuve moteur par ambiance : chaque ground, rendu par le pipeline
-    # RogueEssence au tick 0, égale le composite de l'export PNG éditeur
-    # (fond sans-eau, eau avant les objets, sprites amb/<amb>/) — hors
-    # halos lumiere_* (fondu écran, non cuits) et items pokemon
-    # (MapChars). Écart toléré : les pixels où l'eau recouvre un objet
-    # du Sol (ordre des calques moteur inverse de l'export plat).
+    # RogueEssence au tick 0, égale EXACTEMENT (0 pixel différent) le
+    # composite de l'export PNG éditeur (fond sans-eau, eau avant les
+    # objets, sprites amb/<amb>/, halos lumiere_* inclus en alpha
+    # normal comme l'export) — items pokemon exclus (MapChars).
+    # Le cuiseur déplace au Premier plan les pixels d'objets situés sur
+    # l'eau et ajuste la frame 0 aux arrondis de pré-composition près.
     def _composite_editeur(amb: str):
         amb_spr = 'jour' if amb == 'nuit' else amb
         img = Image.open(ART / f'editeur-complet/assets/maps/reverie_marche_noir_{amb}_sans-eau.png').convert('RGBA')
@@ -424,7 +426,6 @@ def test_marche_8124_installe() -> None:
         if getattr(eau_im, 'n_frames', 1) > 1:
             eau_im.seek(0)
         eau_im = eau_im.convert('RGBA')
-        masque_lum = np.zeros((448, 672), bool)
         fait = False
         for it in sorted(dispo['items'], key=lambda i: (
                 {'sol': 0, 'objets': 1, 'premier_plan': 2}[i['layer']],
@@ -438,14 +439,10 @@ def test_marche_8124_installe() -> None:
             if getattr(spr, 'n_frames', 1) > 1:
                 spr.seek(0)
             spr = spr.convert('RGBA')
-            if it['id'].startswith('lumiere_'):
-                a = np.asarray(spr)[:, :, 3] > 10
-                masque_lum[it['y']:it['y'] + a.shape[0], it['x']:it['x'] + a.shape[1]] |= a
-                continue
             img.alpha_composite(spr, (it['x'], it['y']))
         if not fait:
             img.alpha_composite(eau_im, (0, 0))
-        return img, masque_lum
+        return img
 
     for amb, stem, sheet in (
             ('jour', 'reverie_marche_noir', 'Destiny_reverie_marche_noir'),
@@ -461,13 +458,13 @@ def test_marche_8124_installe() -> None:
         assert np.array_equal(obstacles_ok(o_amb), attendu_obst), f'{stem} : grille divergente'
         rendu_amb, orph_amb = renderer.rendu(renderer.prepare(o_amb), 0)
         assert orph_amb == 0, f'{stem} : {orph_amb} cases orphelines'
-        ref, masque_lum = _composite_editeur(amb)
+        ref = _composite_editeur(amb)
         r_px, m_px = np.asarray(ref).astype(int), np.asarray(rendu_amb.convert('RGBA')).astype(int)
         d = np.where(np.abs(r_px[:, :, 3] - m_px[:, :, 3]) > 0, 255,
                      np.abs(r_px[:, :, :3] - m_px[:, :, :3]).max(axis=2))
-        zone = (r_px[:, :, 3] > 0) & ~masque_lum
+        zone = r_px[:, :, 3] > 0
         n_diff = int((d[zone] > 0).sum())
-        assert n_diff <= 500, f'{stem} : {n_diff} px différents du composite éditeur'
+        assert n_diff == 0, f'{stem} : {n_diff} px différents du composite éditeur (exigence 100 %)'
 
 
 # ---------------------------------------------------------------------- scène
