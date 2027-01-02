@@ -1,0 +1,450 @@
+#!/usr/bin/env python3
+"""Cuiseur du Marché noir 8124 — disposition éditeur -> tuiles PMDO réelles.
+
+Lit editeur-complet/disposition_validee_8124.json (108 items) et compose,
+dans la grille 84x56 de 8 px :
+- Sol        : fond `reverie_marche_noir_jour_sans-eau.png` + meubles des
+               calques éditeur `sol` puis `objets` (ordre éditeur :
+               calque, bas d'objet, z), frame 0 pour les GIF animés ;
+- Eau        : `calque_eau_jour.gif` (5 frames, FrameLength 11) ;
+- Premier plan : meubles du calque `premier_plan` (hors `lumiere_*`, halos
+               en fondu écran de l'éditeur non cuits en tuiles) + flammes
+               animées des braseros `objets` (GIF 6 frames rééchantillonnées
+               en 4 poses, FrameLength 3, comme l'ancien bake 215630).
+
+Les items `pokemon` ne sont PAS cuits en tuiles : ce sont les MapChars
+(recuit PNJ de l'éditeur, appliqué après écriture des grounds).
+
+Obstacles : grille du ground installé (cuisson 8124, réserve sud déjà
+libérée) + empreintes « bande basse » (16 px, alpha) des meubles `objets`
+solides, ajoutées une par une seulement si la jouabilité reste prouvée
+(BFS entrée->Passage0, ouest scellé, contacts PNJ nommés, spawn du guide
+et segments de cinématique libres). Les boîtes des PNJ nommés hors
+marchands sont ensuite re-libérées.
+
+PNJ d'ambiance (MapChars slug) : repositionnés au centre de leur item
+éditeur `pokemon` correspondant (le recuit d'origine ne déplaçait pas les
+MapChars existants, d'où les gastly/spiritomb hors placement). Les 13 PNJ
+nommés gardent leurs positions du contrat runtime (doc_c / init.lua).
+
+Écrit : la banque Destiny_reverie_marche_noir.tile, les 5 grounds du jeu
+(base + 4 ambiances, même banque/grille — variantes chromatiques
+ultérieures), une copie modèle du bake dans
+editeur-complet/runtime/bake_8124_complet.rsground, puis lance le recuit
+PNJ officiel (appliquer_pnj_marche.recuire) et resynchronise les Entities
+des 4 ambiances. Aperçu de rendu dans /tmp/cuiseur_rendu.png.
+"""
+from __future__ import annotations
+
+import copy
+import io
+import json
+import re
+import sys
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "artwork/reverie-marche-noir/version-integree-meublee-v1"
+ED = ART / "editeur-complet"
+DISPO = ED / "disposition_validee_8124.json"
+MAPS = ED / "assets/maps"
+TEMPLATE = (ED / "runtime"
+            / "reverie_marche_noir.rsground.bak-avant-recuit-pnj-20261231-215630")
+BANK_OUT = ROOT / "game/Content/Tile/Destiny_reverie_marche_noir.tile"
+GROUND_DIR = ROOT / "game/Data/Ground"
+MODEL_OUT = ED / "runtime/bake_8124_complet.rsground"
+SCENE = ROOT / "game/Data/Script/destiny/souterrain_scene.lua"
+SHEET = "Destiny_reverie_marche_noir"
+STEMS = ["reverie_marche_noir", "reverie_marche_noir_jour", "reverie_marche_noir_aube",
+         "reverie_marche_noir_crepuscule", "reverie_marche_noir_nuit"]
+LAYERS_IDX = {"sol": 0, "objets": 1, "premier_plan": 2}
+NX, NY = 84, 56
+W, H = NX * 8, NY * 8
+
+sys.path.insert(0, str(ROOT / "tools"))
+from lib_tiles import write_tilesheet  # noqa: E402
+
+
+# ------------------------------------------------------------------ images
+def load_frames(path: Path) -> list[Image.Image]:
+    im = Image.open(path)
+    frames = []
+    for i in range(getattr(im, "n_frames", 1)):
+        im.seek(i)
+        frames.append(im.convert("RGBA").copy())
+    return frames
+
+
+def sprite_frames(item: dict) -> list[Image.Image]:
+    frames = load_frames(ED / item["fichier_complet"])
+    if item.get("retourne"):
+        frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
+    return frames
+
+
+def draw_key(item: dict):
+    return (LAYERS_IDX[item["layer"]], item["y"] + item["hauteur"], item["z"])
+
+
+def resample4(frames: list[Image.Image], animated: bool) -> list[Image.Image]:
+    """4 poses pour le Premier plan (contrat de l'ancien bake : 4x3)."""
+    if not animated or len(frames) == 1:
+        return [frames[0]] * 4
+    idx = [round(i * (len(frames) - 1) / 3) for i in range(4)]
+    return [frames[i] for i in idx]
+
+
+def build_layers(dispo: dict):
+    bg = Image.open(MAPS / "reverie_marche_noir_jour_sans-eau.png").convert("RGBA")
+    assert bg.size == (W, H), bg.size
+    meubles = [i for i in dispo["items"] if i["type"] == "meuble"]
+    cache = {id(i): sprite_frames(i) for i in meubles}
+
+    def is_lumiere(i):
+        return i["id"].startswith("lumiere_")
+
+    # Sol : fond + calques sol puis objets (frame 0 des animés).
+    sol = bg.copy()
+    for it in sorted((i for i in meubles if i["layer"] in ("sol", "objets")), key=draw_key):
+        sol.alpha_composite(cache[id(it)][0], (it["x"], it["y"]))
+
+    # Premier plan animé : braseros objets (flammes) puis calque premier_plan.
+    anim_objets = sorted((i for i in meubles if i["layer"] == "objets"
+                          and len(cache[id(i)]) > 1), key=draw_key)
+    premier_items = sorted((i for i in meubles if i["layer"] == "premier_plan"
+                            and not is_lumiere(i)), key=draw_key)
+    pp_frames = []
+    for k in range(4):
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for it in anim_objets:
+            im.alpha_composite(resample4(cache[id(it)], True)[k], (it["x"], it["y"]))
+        for it in premier_items:
+            fr = cache[id(it)]
+            im.alpha_composite(resample4(fr, len(fr) > 1)[k], (it["x"], it["y"]))
+        pp_frames.append(im)
+
+    # Eau : GIF natif du calque Eau (5 frames).
+    eau_frames = load_frames(MAPS / "calque_eau_jour.gif")
+    assert len(eau_frames) == 5, len(eau_frames)
+    assert all(f.size == (W, H) for f in eau_frames)
+    return sol, eau_frames, pp_frames, cache
+
+
+# ------------------------------------------------------------------ banque
+def cellule_vide() -> dict:
+    return {"AutoTileset": "", "Associates": [], "Layers": [], "NeighborCode": -1}
+
+
+class Banque:
+    """Crops 8x8 uniques -> banque .tile (même encodage que les bakes)."""
+
+    def __init__(self, sheet: str):
+        self.sheet = sheet
+        self.by_bytes: dict[bytes, tuple[int, int]] = {}
+        self.cells: dict[tuple[int, int], Image.Image] = {}
+
+    def _loc(self, crop: Image.Image) -> tuple[int, int]:
+        buf = io.BytesIO()
+        crop.save(buf, format="PNG", optimize=False)
+        raw = buf.getvalue()
+        if raw in self.by_bytes:
+            return self.by_bytes[raw]
+        idx = len(self.by_bytes)
+        loc = (idx % 64, idx // 64)
+        self.by_bytes[raw] = loc
+        self.cells[loc] = crop.copy()
+        return loc
+
+    def texloc(self, crop: Image.Image) -> tuple[int, int]:
+        if np.asarray(crop)[:, :, 3].max() == 0:
+            crop = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+        return self._loc(crop)
+
+    def calque_tiles(self, images: list[Image.Image], frame_length: int):
+        cols = []
+        for gx in range(NX):
+            col = []
+            for gy in range(NY):
+                crops = [im.crop((gx * 8, gy * 8, gx * 8 + 8, gy * 8 + 8)) for im in images]
+                if all(np.asarray(c)[:, :, 3].max() == 0 for c in crops):
+                    col.append(cellule_vide())
+                else:
+                    frames = [{"Sheet": self.sheet,
+                               "TexLoc": {"X": x, "Y": y}}
+                              for x, y in (self.texloc(c) for c in crops)]
+                    col.append({"AutoTileset": "", "Associates": [], "NeighborCode": -1,
+                                "Layers": [{"Frames": frames, "FrameLength": frame_length}]})
+            cols.append(col)
+        return cols
+
+
+# ---------------------------------------------------------------- obstacles
+def grille_template(obj: dict) -> np.ndarray:
+    g = np.zeros((NY, NX), bool)
+    for gx, col in enumerate(obj["obstacles"]):
+        for gy, cell in enumerate(col):
+            g[gy, gx] = bool(cell["Tags"])
+    return g
+
+
+def seg_libre(grille: np.ndarray, a, b) -> bool:
+    pas = max(1, max(abs(b[0] - a[0]), abs(b[1] - a[1])) // 4)
+    for i in range(pas + 1):
+        x = round(a[0] + (b[0] - a[0]) * i / pas)
+        y = round(a[1] + (b[1] - a[1]) * i / pas)
+        if grille[y // 8:(y + 15) // 8 + 1, x // 8:(x + 15) // 8 + 1].any():
+            return False
+    return True
+
+
+def segments_cinematique() -> list[tuple[tuple[int, int], tuple[int, int]]]:
+    scene = SCENE.read_text(encoding="utf-8-sig")
+    bloc = scene[scene.index("cinematic_marche = function"):scene.index(" local function go(hero,delta)")]
+    seqs = {"hero": [(328, 384)], "partenaire": [(344, 384)], "croco": [(352, 360)]}
+    for acteur, x, y in re.findall(r"marcher\((hero|partenaire),\s*(\d+),\s*(\d+)", bloc):
+        seqs[acteur].append((int(x), int(y)))
+    routes = re.findall(r"\{(?:\{\d+,\d+\},?)+\}", bloc)
+    for i, route in enumerate(routes):
+        pts = [(int(a), int(b)) for a, b in re.findall(r"\{(\d+),(\d+)\}", route)]
+        seqs[("croco", "hero", "partenaire")[i % 3]].extend(pts)
+    return [(a, b) for pts in seqs.values() for a, b in zip(pts, pts[1:])]
+
+
+def cellules_visitees(grille: np.ndarray) -> set[tuple[int, int]]:
+    start = (384 // 8, 328 // 8)  # (gy, gx) marqueur entrance
+    if grille[start]:
+        return set()
+    seen = {start}
+    q = deque([start])
+    while q:
+        gy, gx = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = gy + dy, gx + dx
+            if 0 <= nx < NX and 0 <= ny < NY and not grille[ny, nx] and (ny, nx) not in seen:
+                seen.add((ny, nx))
+                q.append((ny, nx))
+    return seen
+
+
+def jouable(grille: np.ndarray, named_boxes, segments) -> bool:
+    seen = cellules_visitees(grille)
+    if not seen:
+        return False
+    if not any((gy, gx) in seen for gy in range(52, 56) for gx in range(40, 44)):
+        return False  # Passage0
+    if (27, 1) in seen or (28, 3) in seen:
+        return False  # ouest scellé
+    for nom, (x, y, w, h) in named_boxes.items():
+        if nom == "CornebreGuet":
+            continue
+        gx0, gy0 = x // 8, y // 8
+        gx1, gy1 = (x + w - 1) // 8, (y + h - 1) // 8
+        if not any((gy, gx) in seen for gy in range(gy0 - 1, gy1 + 2)
+                   for gx in range(gx0 - 1, gx1 + 2)):
+            return False
+    if grille[360 // 8:(360 + 15) // 8 + 1, 352 // 8:(352 + 15) // 8 + 1].any():
+        return False  # spawn du guide (352,360)
+    return all(seg_libre(grille, a, b) for a, b in segments)
+
+
+EXCLUDE_FOOTPRINT_PREFIX = ("town_home_grass", "lumiere_", "tapis_", "ombre_", "ancien_tapis")
+
+
+def footprint(it: dict, frame: Image.Image) -> set[tuple[int, int]]:
+    """Cellules alpha de la bande basse (16 px) du sprite, en coordonnées grille."""
+    w, h = frame.size
+    a = frame.split()[3].tobytes()
+    out = set()
+    for yy in range(max(0, h - 16), h):
+        row = a[yy * w:(yy + 1) * w]
+        for xx, v in enumerate(row):
+            if v > 10:
+                out.add(((it["x"] + xx) // 8, (it["y"] + yy) // 8))
+    return out
+
+
+def compute_obstacles(template_obj: dict, dispo: dict, cache) -> tuple[np.ndarray, list[str], list[str]]:
+    grille = grille_template(template_obj)
+    grille[50:56, 40:44] = False  # réserve de sortie sud (le modèle 215630 la scelle)
+    chars = template_obj["Entities"][0]["MapChars"]
+    named = {}
+    for c in chars[:13]:
+        col = c.get("Collider") or {}
+        loc = c["serializationLoc"]
+        named[c["EntName"]] = (loc["X"] + col.get("X", 0), loc["Y"] + col.get("Y", 0),
+                               col.get("Width", 16), col.get("Height", 16))
+    segments = segments_cinematique()
+    assert jouable(grille, named, segments), "grille template déjà injouable (cinématique?)"
+    ajoutes, refuses = [], []
+    for it in sorted((i for i in dispo["items"] if i["type"] == "meuble" and i["layer"] == "objets"),
+                     key=draw_key):
+        if it["id"].startswith(EXCLUDE_FOOTPRINT_PREFIX):
+            continue
+        cells = footprint(it, cache[id(it)][0])
+        if not cells:
+            continue
+        trial = grille.copy()
+        for gx, gy in cells:
+            if 0 <= gx < NX and 0 <= gy < NY:
+                trial[gy, gx] = True
+        if np.array_equal(trial, grille):
+            continue
+        if jouable(trial, named, segments):
+            grille = trial
+            ajoutes.append(it["id"])
+        else:
+            refuses.append(it["id"])
+    # Re-libérations : réserve sud, entrance, spawn guide, boîtes des nommés
+    # hors marchands (les marchands restent derrière leur stand).
+    grille[50:56, 40:44] = False
+    grille[384 // 8:(384 + 15) // 8 + 1, 328 // 8:(328 + 15) // 8 + 1] = False
+    grille[360 // 8:(360 + 15) // 8 + 1, 352 // 8:(352 + 15) // 8 + 1] = False
+    for nom, (x, y, w, h) in named.items():
+        if nom in ("Ectoplasma", "Corboss", "Mimiqui"):
+            continue
+        grille[y // 8:(y + h - 1) // 8 + 1, x // 8:(x + w - 1) // 8 + 1] = False
+    assert jouable(grille, named, segments), "grille finale injouable après re-libérations"
+    return grille, ajoutes, refuses
+
+
+def obstacles_cells(grille: np.ndarray):
+    return [[{"Tags": int(bool(grille[gy, gx])),
+              "Bounds": {"X": gx * 8, "Y": gy * 8, "Width": 8, "Height": 8}}
+             for gy in range(NY)] for gx in range(NX)]
+
+
+# ---------------------------------------------------------------------- PNJ
+def boite_libre(grille: np.ndarray, x: int, y: int, w: int = 16, h: int = 16) -> bool:
+    if x < 0 or y < 0 or x + w > W or y + h > H:
+        return False
+    return not grille[y // 8:(y + h - 1) // 8 + 1, x // 8:(x + w - 1) // 8 + 1].any()
+
+
+def repositionner_ambiance(template_obj: dict, dispo: dict, grille: np.ndarray):
+    """MapChars slug (>=13) -> centre de leur item éditeur (si boîte libre)."""
+    ent = copy.deepcopy(template_obj["Entities"])
+    chars = ent[0]["MapChars"]
+    poke_items = [i for i in dispo["items"] if i["type"] == "pokemon"]
+    used: set[int] = set()
+    moves = []
+    for c in chars[13:]:
+        espece = (c.get("Data") or {}).get("BaseForm", {}).get("Species")
+        loc = c["serializationLoc"]
+        cands = [i for i in poke_items
+                 if i.get("espece") == espece and id(i) not in used]
+        if not cands:
+            continue
+        def dist(i):
+            cx, cy = i["x"] + i["largeur"] // 2, i["y"] + i["hauteur"] // 2
+            return (cx - loc["X"]) ** 2 + (cy - loc["Y"]) ** 2
+        it = min(cands, key=dist)
+        used.add(id(it))
+        if dist(it) <= 40 * 40:
+            continue  # déjà près de son emplacement éditeur : ne pas dériver
+        cx, cy = it["x"] + it["largeur"] // 2, it["y"] + it["hauteur"] // 2
+        targets = [(cx, cy), (it["x"] + 16, it["y"] + 16), (it["x"], it["y"])]
+        choix = next(((x, y) for x, y in targets if boite_libre(grille, x, y)), None)
+        if choix is None:  # spirale autour du centre, pas de 8 px
+            for r in range(1, 6):
+                for dx in range(-r, r + 1):
+                    for dy in range(-r, r + 1):
+                        if max(abs(dx), abs(dy)) != r:
+                            continue
+                        if boite_libre(grille, cx + dx * 8, cy + dy * 8):
+                            choix = (cx + dx * 8, cy + dy * 8)
+                            break
+                    if choix:
+                        break
+                if choix:
+                    break
+        if choix is None:
+            continue
+        if choix != (loc["X"], loc["Y"]):
+            moves.append(f"{c['EntName']} ({loc['X']},{loc['Y']}) -> {choix} [{it['id']}]")
+            c["serializationLoc"] = {"X": choix[0], "Y": choix[1]}
+    return ent, moves
+
+
+# --------------------------------------------------------------------- main
+def main() -> None:
+    dispo = json.loads(DISPO.read_text(encoding="utf-8-sig"))
+    template = json.loads(TEMPLATE.read_text(encoding="utf-8-sig"))["Object"]
+
+    sol, eau_frames, pp_frames, cache = build_layers(dispo)
+    bank = Banque(SHEET)
+    layers_tiles = [
+        bank.calque_tiles([sol], 1),
+        bank.calque_tiles(eau_frames, 11),
+        bank.calque_tiles(pp_frames, 3),
+    ]
+    counts = [sum(1 for col in t for c in col if c.get("Layers")) for t in layers_tiles]
+    write_tilesheet(BANK_OUT, bank.cells)
+    print(f"banque: {len(bank.cells)} tuiles uniques -> {BANK_OUT.name} "
+          f"(cellules Sol/Eau/PP = {counts})")
+
+    grille, ajoutes, refuses = compute_obstacles(template, dispo, cache)
+    print(f"obstacles: {int(grille.sum())} bloquées ; empreintes ajoutées: {ajoutes}")
+    print(f"empreintes refusées (jouabilité): {refuses}")
+
+    ent, moves = repositionner_ambiance(template, dispo, grille)
+    print("PNJ d'ambiance repositionnés (éditeur):")
+    for m in moves:
+        print("  ", m)
+
+    objs = {}
+    for stem in STEMS:
+        obj = copy.deepcopy(template)
+        obj["AssetName"] = stem
+        obj["Layers"] = [
+            {"Name": "Sol", "Layer": 0, "Visible": True, "Tiles": copy.deepcopy(layers_tiles[0])},
+            {"Name": "Eau", "Layer": 0, "Visible": True, "Tiles": copy.deepcopy(layers_tiles[1])},
+            {"Name": "Premier plan", "Layer": 4, "Visible": True, "Tiles": copy.deepcopy(layers_tiles[2])},
+        ]
+        obj["obstacles"] = obstacles_cells(grille)
+        obj["Entities"] = copy.deepcopy(ent)
+        obj["Comment"] = ("Rêverie · souterrains — cuisson complète 8124 (disposition éditeur : "
+                          "fond + meubles sol/objets cuits en tuiles, eau animée, premier plan "
+                          "et flammes de braseros animées ; PNJ d'ambiance aux emplacements éditeur)")
+        objs[stem] = obj
+        (GROUND_DIR / f"{stem}.rsground").write_text(
+            json.dumps({"Version": "0.8.12.0", "Object": obj}, ensure_ascii=False,
+                       separators=(",", ":")), encoding="utf-8")
+
+    # Recuit PNJ officiel (directions/anim/emote éditeur + marche_pnj_data.lua),
+    # puis resynchronisation des Entities dans les 4 ambiances.
+    sys.path.insert(0, str(ED))
+    import appliquer_pnj_marche as pnj_recuit  # noqa: E402
+    res = pnj_recuit.recuire(dispo)
+    print(f"recuit PNJ: associes={len(res.get('associes') or [])} crees={res.get('crees')}")
+
+    ground_base = GROUND_DIR / f"{STEMS[0]}.rsground"
+    base_doc = json.loads(ground_base.read_text(encoding="utf-8-sig"))
+    ent_final = base_doc["Object"]["Entities"]
+    for stem in STEMS[1:]:
+        p = GROUND_DIR / f"{stem}.rsground"
+        doc = json.loads(p.read_text(encoding="utf-8-sig"))
+        doc["Object"]["Entities"] = copy.deepcopy(ent_final)
+        p.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
+                     encoding="utf-8")
+    # réécriture compacte de la base (même contenu, format des autres grounds)
+    ground_base.write_text(json.dumps(base_doc, ensure_ascii=False, separators=(",", ":")),
+                           encoding="utf-8")
+    MODEL_OUT.write_text(ground_base.read_text(encoding="utf-8"), encoding="utf-8")
+    nchars = len(ent_final[0]["MapChars"])
+    print(f"MapChars finaux: {nchars} ; modèle -> {MODEL_OUT.name}")
+
+    # Aperçu de rendu (frame 0 de chaque calque) pour contrôle visuel.
+    import lib_tiles as lt
+    _, cells = lt.read_tilesheet(str(BANK_OUT))
+    nx, ny = lt.map_dims(base_doc["Object"])
+    rendu = lt.render_map(base_doc["Object"], {SHEET: cells}, nx, ny)
+    rendu.save("/tmp/cuiseur_rendu.png")
+    print("rendu -> /tmp/cuiseur_rendu.png")
+
+
+if __name__ == "__main__":
+    main()

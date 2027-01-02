@@ -19,8 +19,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 GROUND_DIR = ROOT / "game" / "Data" / "Ground"
-BAKE_SRC = (HERE / "editeur-complet" / "runtime"
-            / "reverie_marche_noir.rsground.bak-avant-recuit-pnj-20261231-215630")
+BAKE_SRC = (HERE / "editeur-complet" / "runtime" / "bake_8124_complet.rsground")
 INIT_NAMED = (ROOT / "game" / "Data" / "Script" / "destiny" / "ground"
               / "reverie_marche_noir" / "init.lua")
 STEMS = ["reverie_marche_noir", "reverie_marche_noir_jour", "reverie_marche_noir_aube",
@@ -81,14 +80,14 @@ def verifier():
             erreurs.append(f"{stem}: obstacles ({e})")
             continue
         grille_attendue = grille_bake.copy()
-        grille_attendue[50:56, 40:44] = False  # réserve de sortie sud (Passage0)
+        grille_attendue[50:56, 40:44] = False  # réserve de sortie sud (déjà libérée dans le modèle)
         check(np.array_equal(grille, grille_attendue),
-              f"{stem}: obstacles == cuisson éditeur 8124 (+ réserve sud)")
+              f"{stem}: obstacles == cuisson complète 8124 (réserve sud libérée)")
         refs[stem] = grille
 
     base = grounds["reverie_marche_noir"]
-    check(int(refs["reverie_marche_noir"].sum()) == 3448,
-          "base: 3448 cases bloquées (cuisson 8124, réserve sud libérée)")
+    check(int(refs["reverie_marche_noir"].sum()) == 3536,
+          "base: 3536 cases bloquées (cuisson complète 8124, réserve sud libérée)")
 
     ent = base["Entities"][0]
     check([(g["EntName"], g["Collider"]) for g in ent.get("GroundObjects", [])]

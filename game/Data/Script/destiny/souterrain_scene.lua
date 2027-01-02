@@ -146,10 +146,30 @@ function S.make(k,defs,carte_id)
      end
     end
    end
-   local plan=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
+   -- Plans de nuit : appliques seulement la nuit. Le jour (et aube/
+   -- crepuscule), la foule du ground reste entiere (aucun absent retire,
+   -- aucun echange) et les visiteurs spawnes ci-dessous donnent la vie
+   -- de jour aux emplacements du plan ; le promeneur marche toujours.
+   local plan_nuit=dlg.DISPOSITION_NUIT[dlg.NuitActuelle()]
+   local plan=(meteo_reverie.EstNuit() and plan_nuit) or nil
    local liste=(plan and plan.visiteurs) or dlg.NUITS[dlg.NuitActuelle()] or {}
    if plan then for _,ent_abs in ipairs(plan.absents or {}) do pcall(function() GROUND:RemoveCharacter(ent_abs) end) end end
-   SV.Destiny.Promeneur=(plan and plan.promeneur) or nil; SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=0
+   SV.Destiny.Promeneur=(plan_nuit and plan_nuit.promeneur) or nil; SV.Destiny.PromIdx=1; SV.Destiny.PromAtt=0
+   -- Spawn sur case libre : un point du plan tombe parfois dans
+   -- l'empreinte d'un meuble cuit ; on decale au plus proche libre.
+   local function case_libre(x,y)
+    for i=math.floor(x/8),math.floor((x+15)/8) do for j=math.floor(y/8),math.floor((y+15)/8) do if map:GetObstacle(i,j)~=0 then return false end end end
+    return true
+   end
+   local function place_libre(x,y)
+    if case_libre(x,y) then return x,y end
+    for rayon=8,48,8 do
+     for dx=-rayon,rayon,8 do for dy=-rayon,rayon,8 do
+      if math.max(math.abs(dx),math.abs(dy))==rayon and case_libre(x+dx,y+dy) then return x+dx,y+dy end
+     end end
+    end
+    return x,y
+   end
    -- Echanges de la nuit : placement direct a l'ouverture (aucun
    -- deplacement a travers la salle, aucun passage dans les murs).
    if plan and plan.deplacements and #plan.deplacements>=2 then
@@ -163,7 +183,8 @@ function S.make(k,defs,carte_id)
       d.BaseForm=RogueEssence.Dungeon.MonsterID(espece,0,'normal',Gender.Male)
       d.Nickname=(dlg.ENTITES[e] or dlg.ESPECES[espece] or {}).nom or e
       d.Level=5
-      local act=GROUND:CreateCharacterFromCharData(e,RogueEssence.Dungeon.Character(d),x,y,dir or Direction.Down)
+      local ux,uy=place_libre(x,y)
+      local act=GROUND:CreateCharacterFromCharData(e,RogueEssence.Dungeon.Character(d),ux,uy,dir or Direction.Down)
       AI:DisableCharacterAI(act)
       pcall(function() GROUND:CharSetAnim(act,'Idle',true) end)
       return act
@@ -193,7 +214,8 @@ function S.make(k,defs,carte_id)
       d.BaseForm=RogueEssence.Dungeon.MonsterID(v.espece,0,'normal',Gender.Male)
       d.Nickname=v.nom
       d.Level=5
-      local act=GROUND:CreateCharacterFromCharData(nom,RogueEssence.Dungeon.Character(d),point[1],point[2],Direction.Down)
+      local ux,uy=place_libre(point[1],point[2])
+      local act=GROUND:CreateCharacterFromCharData(nom,RogueEssence.Dungeon.Character(d),ux,uy,Direction.Down)
       AI:DisableCharacterAI(act)
       pcall(function() GROUND:CharSetAnim(act,'Idle',true) end)
       return act
