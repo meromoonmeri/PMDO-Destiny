@@ -393,7 +393,7 @@ def test_marche_8124_installe() -> None:
     for it in dispo['items']:
         if it['type'] != 'meuble' or it['id'].startswith('lumiere_'):
             continue
-        spr = Image.open(ART / 'editeur-complet' / it['fichier_complet'])
+        spr = Image.open(ART / 'editeur-complet/assets/amb/jour' / it['fichier_complet'][7:])
         if getattr(spr, 'n_frames', 1) > 1:
             spr.seek(0)
         spr = spr.convert('RGBA')
@@ -410,6 +410,64 @@ def test_marche_8124_installe() -> None:
         return hashlib.md5(json.dumps(x, sort_keys=True).encode()).hexdigest()
     assert [_h(l['Tiles']) for l in obj['Layers']] == [_h(l['Tiles']) for l in bake_src['Layers']], \
         'tuiles installées != cuisson éditeur 8124'
+
+    # Preuve moteur par ambiance : chaque ground, rendu par le pipeline
+    # RogueEssence au tick 0, égale le composite de l'export PNG éditeur
+    # (fond sans-eau, eau avant les objets, sprites amb/<amb>/) — hors
+    # halos lumiere_* (fondu écran, non cuits) et items pokemon
+    # (MapChars). Écart toléré : les pixels où l'eau recouvre un objet
+    # du Sol (ordre des calques moteur inverse de l'export plat).
+    def _composite_editeur(amb: str):
+        amb_spr = 'jour' if amb == 'nuit' else amb
+        img = Image.open(ART / f'editeur-complet/assets/maps/reverie_marche_noir_{amb}_sans-eau.png').convert('RGBA')
+        eau_im = Image.open(ART / f'editeur-complet/assets/maps/calque_eau_{amb}.gif')
+        if getattr(eau_im, 'n_frames', 1) > 1:
+            eau_im.seek(0)
+        eau_im = eau_im.convert('RGBA')
+        masque_lum = np.zeros((448, 672), bool)
+        fait = False
+        for it in sorted(dispo['items'], key=lambda i: (
+                {'sol': 0, 'objets': 1, 'premier_plan': 2}[i['layer']],
+                i['y'] + i['hauteur'], i['z'])):
+            if not fait and it['layer'] != 'sol':
+                img.alpha_composite(eau_im, (0, 0))
+                fait = True
+            if it['type'] != 'meuble':
+                continue
+            spr = Image.open(ART / 'editeur-complet/assets/amb' / amb_spr / it['fichier_complet'][7:])
+            if getattr(spr, 'n_frames', 1) > 1:
+                spr.seek(0)
+            spr = spr.convert('RGBA')
+            if it['id'].startswith('lumiere_'):
+                a = np.asarray(spr)[:, :, 3] > 10
+                masque_lum[it['y']:it['y'] + a.shape[0], it['x']:it['x'] + a.shape[1]] |= a
+                continue
+            img.alpha_composite(spr, (it['x'], it['y']))
+        if not fait:
+            img.alpha_composite(eau_im, (0, 0))
+        return img, masque_lum
+
+    for amb, stem, sheet in (
+            ('jour', 'reverie_marche_noir', 'Destiny_reverie_marche_noir'),
+            ('aube', 'reverie_marche_noir_aube', 'Destiny_reverie_marche_noir_aube'),
+            ('crepuscule', 'reverie_marche_noir_crepuscule',
+             'Destiny_reverie_marche_noir_crepuscule'),
+            ('nuit', 'reverie_marche_noir_nuit', 'Destiny_reverie_marche_noir_nuit')):
+        o_amb = load(ROOT / f'game/Data/Ground/{stem}.rsground')
+        f_amb = {fr['Sheet'] for l in o_amb['Layers'] for col in l['Tiles'] for c in col
+                 for tr in (c.get('Layers') or []) for fr in tr['Frames']}
+        assert f_amb == {sheet}, f'{stem} : feuilles {f_amb}'
+        assert (ROOT / f'game/Content/Tile/{sheet}.tile').is_file(), f'{sheet}.tile absente'
+        assert np.array_equal(obstacles_ok(o_amb), attendu_obst), f'{stem} : grille divergente'
+        rendu_amb, orph_amb = renderer.rendu(renderer.prepare(o_amb), 0)
+        assert orph_amb == 0, f'{stem} : {orph_amb} cases orphelines'
+        ref, masque_lum = _composite_editeur(amb)
+        r_px, m_px = np.asarray(ref).astype(int), np.asarray(rendu_amb.convert('RGBA')).astype(int)
+        d = np.where(np.abs(r_px[:, :, 3] - m_px[:, :, 3]) > 0, 255,
+                     np.abs(r_px[:, :, :3] - m_px[:, :, :3]).max(axis=2))
+        zone = (r_px[:, :, 3] > 0) & ~masque_lum
+        n_diff = int((d[zone] > 0).sum())
+        assert n_diff <= 500, f'{stem} : {n_diff} px différents du composite éditeur'
 
 
 # ---------------------------------------------------------------------- scène
