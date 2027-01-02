@@ -2,37 +2,46 @@
 """Cuiseur du Marché noir 8124 — disposition éditeur -> tuiles PMDO réelles.
 
 Lit editeur-complet/disposition_validee_8124.json (108 items) et compose,
-dans la grille 84x56 de 8 px :
-- Sol        : fond `reverie_marche_noir_jour_sans-eau.png` + meubles des
+pour CHAQUE ambiance (banque et feuilles propres par ambiance, comme les
+autres maps à variantes), dans la grille 84x56 de 8 px :
+- Sol        : fond `reverie_marche_noir_<amb>_sans-eau.png` + meubles des
                calques éditeur `sol` puis `objets` (ordre éditeur :
                calque, bas d'objet, z), frame 0 pour les GIF animés ;
-- Eau        : `calque_eau_jour.gif` (5 frames, FrameLength 11) ;
+- Eau        : `calque_eau_<amb>.gif` (5 frames, FrameLength 11) ;
 - Premier plan : meubles du calque `premier_plan` (hors `lumiere_*`, halos
                en fondu écran de l'éditeur non cuits en tuiles) + flammes
                animées des braseros `objets` (GIF 6 frames rééchantillonnées
                en 4 poses, FrameLength 3, comme l'ancien bake 215630).
 
+Sprites utilisés : les variantes pré-teintées `assets/amb/<amb>/` de
+l'éditeur (srcAmb ; la nuit réutilise les sprites jour, comme l'export
+PNG de l'éditeur — le filtre écran NUIT_FILTER n'est pas exportable en
+tuiles). Le ground de base `reverie_marche_noir` cuit l'ambiance jour
+sur la feuille Destiny_reverie_marche_noir ; `_jour`, `_aube`,
+`_crepuscule`, `_nuit` ont leurs feuilles/banques homonymes.
+
 Les items `pokemon` ne sont PAS cuits en tuiles : ce sont les MapChars
 (recuit PNJ de l'éditeur, appliqué après écriture des grounds).
 
-Obstacles : grille du ground installé (cuisson 8124, réserve sud déjà
-libérée) + empreintes « bande basse » (16 px, alpha) des meubles `objets`
-solides, ajoutées une par une seulement si la jouabilité reste prouvée
-(BFS entrée->Passage0, ouest scellé, contacts PNJ nommés, spawn du guide
+Obstacles : grille du modèle 215630 (réserve sud libérée) + empreintes
+« bande basse » (16 px, alpha) des meubles `objets` solides, ajoutées
+une par une seulement si la jouabilité reste prouvée (BFS
+entrée->Passage0, ouest scellé, contacts PNJ nommés, spawn du guide
 et segments de cinématique libres). Les boîtes des PNJ nommés hors
 marchands sont ensuite re-libérées.
 
 PNJ d'ambiance (MapChars slug) : repositionnés au centre de leur item
-éditeur `pokemon` correspondant (le recuit d'origine ne déplaçait pas les
-MapChars existants, d'où les gastly/spiritomb hors placement). Les 13 PNJ
+éditeur `pokemon` seulement s'ils en sont très éloignés (>40 px : les
+deux gastly/spiritomb hors placement du bake d'origine) ; les autres
+gardent leur position du modèle, déjà proche de l'éditeur. Les 13 PNJ
 nommés gardent leurs positions du contrat runtime (doc_c / init.lua).
 
-Écrit : la banque Destiny_reverie_marche_noir.tile, les 5 grounds du jeu
-(base + 4 ambiances, même banque/grille — variantes chromatiques
-ultérieures), une copie modèle du bake dans
+Écrit : les 5 banques .tile, les 5 grounds du jeu (même grille et mêmes
+Entities par ambiance), une copie modèle du bake dans
 editeur-complet/runtime/bake_8124_complet.rsground, puis lance le recuit
 PNJ officiel (appliquer_pnj_marche.recuire) et resynchronise les Entities
-des 4 ambiances. Aperçu de rendu dans /tmp/cuiseur_rendu.png.
+des 4 ambiances. Aperçu de rendu (base jour) dans /tmp/cuiseur_rendu.png.
+Preuve moteur comparative : tools/preuve_moteur_marche_noir.py.
 """
 from __future__ import annotations
 
@@ -54,13 +63,19 @@ DISPO = ED / "disposition_validee_8124.json"
 MAPS = ED / "assets/maps"
 TEMPLATE = (ED / "runtime"
             / "reverie_marche_noir.rsground.bak-avant-recuit-pnj-20261231-215630")
-BANK_OUT = ROOT / "game/Content/Tile/Destiny_reverie_marche_noir.tile"
+TILE_DIR = ROOT / "game/Content/Tile"
 GROUND_DIR = ROOT / "game/Data/Ground"
 MODEL_OUT = ED / "runtime/bake_8124_complet.rsground"
 SCENE = ROOT / "game/Data/Script/destiny/souterrain_scene.lua"
-SHEET = "Destiny_reverie_marche_noir"
-STEMS = ["reverie_marche_noir", "reverie_marche_noir_jour", "reverie_marche_noir_aube",
-         "reverie_marche_noir_crepuscule", "reverie_marche_noir_nuit"]
+# (stem du ground, ambiance du fond/eau, ambiance des sprites, feuille)
+AMBIANCES = [
+    ("reverie_marche_noir", "jour", "jour", "Destiny_reverie_marche_noir"),
+    ("reverie_marche_noir_jour", "jour", "jour", "Destiny_reverie_marche_noir_jour"),
+    ("reverie_marche_noir_aube", "aube", "aube", "Destiny_reverie_marche_noir_aube"),
+    ("reverie_marche_noir_crepuscule", "crepuscule", "crepuscule",
+     "Destiny_reverie_marche_noir_crepuscule"),
+    ("reverie_marche_noir_nuit", "nuit", "jour", "Destiny_reverie_marche_noir_nuit"),
+]
 LAYERS_IDX = {"sol": 0, "objets": 1, "premier_plan": 2}
 NX, NY = 84, 56
 W, H = NX * 8, NY * 8
@@ -79,8 +94,14 @@ def load_frames(path: Path) -> list[Image.Image]:
     return frames
 
 
-def sprite_frames(item: dict) -> list[Image.Image]:
-    frames = load_frames(ED / item["fichier_complet"])
+def amb_sprite_path(item: dict, amb_sprites: str) -> Path:
+    rel = item["fichier_complet"]
+    assert rel.startswith("assets/")
+    return ED / "assets/amb" / amb_sprites / rel[len("assets/"):]
+
+
+def sprite_frames(item: dict, amb_sprites: str) -> list[Image.Image]:
+    frames = load_frames(amb_sprite_path(item, amb_sprites))
     if item.get("retourne"):
         frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
     return frames
@@ -98,11 +119,12 @@ def resample4(frames: list[Image.Image], animated: bool) -> list[Image.Image]:
     return [frames[i] for i in idx]
 
 
-def build_layers(dispo: dict):
-    bg = Image.open(MAPS / "reverie_marche_noir_jour_sans-eau.png").convert("RGBA")
+def build_layers(dispo: dict, amb: str, amb_sprites: str):
+    """(sol, eau_frames, pp_frames, cache) pour une ambiance."""
+    bg = Image.open(MAPS / f"reverie_marche_noir_{amb}_sans-eau.png").convert("RGBA")
     assert bg.size == (W, H), bg.size
     meubles = [i for i in dispo["items"] if i["type"] == "meuble"]
-    cache = {id(i): sprite_frames(i) for i in meubles}
+    cache = {id(i): sprite_frames(i, amb_sprites) for i in meubles}
 
     def is_lumiere(i):
         return i["id"].startswith("lumiere_")
@@ -128,7 +150,7 @@ def build_layers(dispo: dict):
         pp_frames.append(im)
 
     # Eau : GIF natif du calque Eau (5 frames).
-    eau_frames = load_frames(MAPS / "calque_eau_jour.gif")
+    eau_frames = load_frames(MAPS / f"calque_eau_{amb}.gif")
     assert len(eau_frames) == 5, len(eau_frames)
     assert all(f.size == (W, H) for f in eau_frames)
     return sol, eau_frames, pp_frames, cache
@@ -325,7 +347,7 @@ def boite_libre(grille: np.ndarray, x: int, y: int, w: int = 16, h: int = 16) ->
 
 
 def repositionner_ambiance(template_obj: dict, dispo: dict, grille: np.ndarray):
-    """MapChars slug (>=13) -> centre de leur item éditeur (si boîte libre)."""
+    """MapChars slug (>=13) -> centre de leur item éditeur si éloignés (>40 px)."""
     ent = copy.deepcopy(template_obj["Entities"])
     chars = ent[0]["MapChars"]
     poke_items = [i for i in dispo["items"] if i["type"] == "pokemon"]
@@ -374,41 +396,47 @@ def main() -> None:
     dispo = json.loads(DISPO.read_text(encoding="utf-8-sig"))
     template = json.loads(TEMPLATE.read_text(encoding="utf-8-sig"))["Object"]
 
-    sol, eau_frames, pp_frames, cache = build_layers(dispo)
-    bank = Banque(SHEET)
-    layers_tiles = [
-        bank.calque_tiles([sol], 1),
-        bank.calque_tiles(eau_frames, 11),
-        bank.calque_tiles(pp_frames, 3),
-    ]
-    counts = [sum(1 for col in t for c in col if c.get("Layers")) for t in layers_tiles]
-    write_tilesheet(BANK_OUT, bank.cells)
-    print(f"banque: {len(bank.cells)} tuiles uniques -> {BANK_OUT.name} "
-          f"(cellules Sol/Eau/PP = {counts})")
+    # Images par ambiance (fond/eau de l'ambiance, sprites amb/<amb>/).
+    builds: dict[str, tuple] = {}
+    for amb in ("jour", "aube", "crepuscule", "nuit"):
+        amb_sprites = "jour" if amb == "nuit" else amb
+        builds[amb] = build_layers(dispo, amb, amb_sprites)
 
-    grille, ajoutes, refuses = compute_obstacles(template, dispo, cache)
+    # Obstacles / PNJ : une seule grille et un seul jeu d'Entities pour tous.
+    grille, ajoutes, refuses = compute_obstacles(template, dispo, builds["jour"][3])
     print(f"obstacles: {int(grille.sum())} bloquées ; empreintes ajoutées: {ajoutes}")
     print(f"empreintes refusées (jouabilité): {refuses}")
-
     ent, moves = repositionner_ambiance(template, dispo, grille)
     print("PNJ d'ambiance repositionnés (éditeur):")
     for m in moves:
         print("  ", m)
 
     objs = {}
-    for stem in STEMS:
+    for stem, amb, _amb_sprites, sheet in AMBIANCES:
+        sol, eau_frames, pp_frames, _cache = builds[amb]
+        bank = Banque(sheet)
+        layers_tiles = [
+            bank.calque_tiles([sol], 1),
+            bank.calque_tiles(eau_frames, 11),
+            bank.calque_tiles(pp_frames, 3),
+        ]
+        counts = [sum(1 for col in t for c in col if c.get("Layers")) for t in layers_tiles]
+        write_tilesheet(TILE_DIR / f"{sheet}.tile", bank.cells)
+        print(f"{stem}: banque {sheet}.tile ({len(bank.cells)} tuiles, "
+              f"cellules Sol/Eau/PP = {counts})")
         obj = copy.deepcopy(template)
         obj["AssetName"] = stem
         obj["Layers"] = [
-            {"Name": "Sol", "Layer": 0, "Visible": True, "Tiles": copy.deepcopy(layers_tiles[0])},
-            {"Name": "Eau", "Layer": 0, "Visible": True, "Tiles": copy.deepcopy(layers_tiles[1])},
-            {"Name": "Premier plan", "Layer": 4, "Visible": True, "Tiles": copy.deepcopy(layers_tiles[2])},
+            {"Name": "Sol", "Layer": 0, "Visible": True, "Tiles": layers_tiles[0]},
+            {"Name": "Eau", "Layer": 0, "Visible": True, "Tiles": layers_tiles[1]},
+            {"Name": "Premier plan", "Layer": 4, "Visible": True, "Tiles": layers_tiles[2]},
         ]
         obj["obstacles"] = obstacles_cells(grille)
         obj["Entities"] = copy.deepcopy(ent)
-        obj["Comment"] = ("Rêverie · souterrains — cuisson complète 8124 (disposition éditeur : "
-                          "fond + meubles sol/objets cuits en tuiles, eau animée, premier plan "
-                          "et flammes de braseros animées ; PNJ d'ambiance aux emplacements éditeur)")
+        obj["Comment"] = ("Rêverie · souterrains — cuisson complète 8124 par ambiance "
+                          f"({amb}) : disposition éditeur cuite en tuiles (fond sans-eau, "
+                          "meubles sol/objets, eau animée, premier plan et flammes de "
+                          "braseros animées)")
         objs[stem] = obj
         (GROUND_DIR / f"{stem}.rsground").write_text(
             json.dumps({"Version": "0.8.12.0", "Object": obj}, ensure_ascii=False,
@@ -421,27 +449,27 @@ def main() -> None:
     res = pnj_recuit.recuire(dispo)
     print(f"recuit PNJ: associes={len(res.get('associes') or [])} crees={res.get('crees')}")
 
-    ground_base = GROUND_DIR / f"{STEMS[0]}.rsground"
+    ground_base = GROUND_DIR / f"{AMBIANCES[0][0]}.rsground"
     base_doc = json.loads(ground_base.read_text(encoding="utf-8-sig"))
     ent_final = base_doc["Object"]["Entities"]
-    for stem in STEMS[1:]:
+    for stem, _amb, _as, _sheet in AMBIANCES[1:]:
         p = GROUND_DIR / f"{stem}.rsground"
         doc = json.loads(p.read_text(encoding="utf-8-sig"))
         doc["Object"]["Entities"] = copy.deepcopy(ent_final)
         p.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
                      encoding="utf-8")
-    # réécriture compacte de la base (même contenu, format des autres grounds)
     ground_base.write_text(json.dumps(base_doc, ensure_ascii=False, separators=(",", ":")),
                            encoding="utf-8")
     MODEL_OUT.write_text(ground_base.read_text(encoding="utf-8"), encoding="utf-8")
     nchars = len(ent_final[0]["MapChars"])
     print(f"MapChars finaux: {nchars} ; modèle -> {MODEL_OUT.name}")
 
-    # Aperçu de rendu (frame 0 de chaque calque) pour contrôle visuel.
+    # Aperçu de rendu (frame 0, ambiance jour) pour contrôle visuel rapide.
     import lib_tiles as lt
-    _, cells = lt.read_tilesheet(str(BANK_OUT))
+    _, cells = lt.read_tilesheet(str(TILE_DIR / "Destiny_reverie_marche_noir.tile"))
     nx, ny = lt.map_dims(base_doc["Object"])
-    rendu = lt.render_map(base_doc["Object"], {SHEET: cells}, nx, ny)
+    rendu = lt.render_map(base_doc["Object"],
+                          {"Destiny_reverie_marche_noir": cells}, nx, ny)
     rendu.save("/tmp/cuiseur_rendu.png")
     print("rendu -> /tmp/cuiseur_rendu.png")
 

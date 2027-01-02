@@ -25,7 +25,13 @@ INIT_NAMED = (ROOT / "game" / "Data" / "Script" / "destiny" / "ground"
 STEMS = ["reverie_marche_noir", "reverie_marche_noir_jour", "reverie_marche_noir_aube",
          "reverie_marche_noir_crepuscule", "reverie_marche_noir_nuit"]
 LAYERS_ATTENDUS = [("Sol", 0), ("Eau", 0), ("Premier plan", 4)]
-BANQUE_ATTENDUE = {"Destiny_reverie_marche_noir"}
+BANQUES_ATTENDUES = {
+    "reverie_marche_noir": {"Destiny_reverie_marche_noir"},
+    "reverie_marche_noir_jour": {"Destiny_reverie_marche_noir_jour"},
+    "reverie_marche_noir_aube": {"Destiny_reverie_marche_noir_aube"},
+    "reverie_marche_noir_crepuscule": {"Destiny_reverie_marche_noir_crepuscule"},
+    "reverie_marche_noir_nuit": {"Destiny_reverie_marche_noir_nuit"},
+}
 
 
 def _load(path):
@@ -73,7 +79,7 @@ def verifier():
               f"{stem}: calques Sol/Eau/Premier plan")
         feuilles = {fr["Sheet"] for l in obj["Layers"] for col in l["Tiles"] for c in col
                     for tr in (c.get("Layers") or []) for fr in tr["Frames"]}
-        check(feuilles == BANQUE_ATTENDUE, f"{stem}: banque {sorted(feuilles)}")
+        check(feuilles == BANQUES_ATTENDUES[stem], f"{stem}: banque {sorted(feuilles)}")
         try:
             grille = _obstacles(obj)
         except ValueError as e:
