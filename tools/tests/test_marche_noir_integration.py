@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Contrôles de l'intégration meublée v1 du Marché noir (voir le dossier
-artwork/reverie-marche-noir/version-integree-meublee-v1/). Ne remplace pas
-l'essai dans PMDO ; le ground runtime actuel n'est pas modifié par ce lot.
+"""Contrôles de la cuisson 8124 installée du Marché noir (grounds livrés
+vérifiés contre le bake éditeur et l'init.lua des PNJ nommés). Ne remplace
+pas l'essai dans PMDO ; les anciens candidats runtime v1 ne sont plus la
+référence (voir verifier_integration.py).
 """
 import importlib.util
 from pathlib import Path
@@ -21,4 +22,4 @@ def test_integration_meublee_v1():
 
 if __name__ == "__main__":
     test_integration_meublee_v1()
-    print("OK : intégration Marché noir v1 (contrôle statique uniquement).")
+    print("OK : cuisson 8124 installée du Marché noir (contrôle statique uniquement).")

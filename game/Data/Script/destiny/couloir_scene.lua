@@ -14,7 +14,7 @@
 --   pivotés vers eux, échanges dialogués, portail qui tremble puis
 --   s'ouvre (objet PortailCouloir : Passable + EndFrame, comme la
 --   grille), gardes écartés, centre libéré. Une seule fois par
---   sauvegarde (SV.Destiny.PortailCouloirOuvert == 'oui').
+--   sauvegarde (SV.Destiny.PortailCouloirOuvertV2 == 'oui').
 --
 -- Les PNJ interactifs viennent de destiny.couloir_pnj_data (produit par
 -- construire_couloir.py à partir de la disposition de l'éditeur) :
@@ -77,7 +77,7 @@ local function ligne_libre(map, x1, y1, x2, y2)
 end
 
 local function portail_ouvert_sv()
-  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.PortailCouloirOuvert == 'oui'
+  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.PortailCouloirOuvertV2 == 'oui'
 end
 
 -- Ouverture du portail : même patron que ouvrir_grille (souterrain_scene).
@@ -292,7 +292,7 @@ function M.make(defs)
     end)
     if ok then
       SV.Destiny = SV.Destiny or {}
-      SV.Destiny.PortailCouloirOuvert = 'oui'
+      SV.Destiny.PortailCouloirOuvertV2 = 'oui'
     end
     UI:ResetSpeaker()
     pcall(function()

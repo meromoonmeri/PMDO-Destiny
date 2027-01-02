@@ -66,6 +66,13 @@ local cartes_marche_noir = {
   nuit = 'reverie_marche_noir_nuit',
 }
 
+local cartes_couloir = {
+  jour = 'reverie_couloir_jour',
+  aube = 'reverie_couloir_aube',
+  crepuscule = 'reverie_couloir_crepuscule',
+  nuit = 'reverie_couloir_nuit',
+}
+
 local carte_appliquee = nil
 local dernier_moment_applique = nil
 
