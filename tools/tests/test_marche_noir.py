@@ -272,22 +272,24 @@ def test_marche_8124_installe() -> None:
     assert obj['AssetName'] == 'reverie_marche_noir' and obj['TexSize'] == 1
     assert obj['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
-    # Cuisson 8124 : 3 calques, banque partagée Destiny_reverie_marche_noir.
+    # Builder par calques (construire_marche_noir.py, comme le couloir) :
+    # 4 calques séparés, banque Destiny_reverie_marche_noir pour la base.
     assert [(l['Name'], l['Layer']) for l in obj['Layers']] == [
-        ('Sol', 0), ('Eau', 0), ('Premier plan', 4)]
+        ('Sol', 0), ('Eau', 0), ('Objets', 0), ('Premier plan', 4)]
     feuilles = {fr['Sheet'] for l in obj['Layers'] for col in l['Tiles'] for c in col
                 for tr in (c.get('Layers') or []) for fr in tr['Frames']}
     assert feuilles == {'Destiny_reverie_marche_noir'}
     longueurs = {l['Name']: {len(c['Layers'][0]['Frames']) for col in l['Tiles'] for c in col
                              if c.get('Layers')} for l in obj['Layers']}
-    # Modèle live cuit : Sol+Eau fusionnés (5 poses d'eau natives),
-    # calque Eau vide (structure conservée), Premier plan en poses
-    # natives des meubles animés (6 poses max), FrameLength 9 = 150 ms.
-    assert longueurs['Sol'] == {5} and longueurs['Premier plan'] == {6}, longueurs
-    assert longueurs['Eau'] == set(), longueurs
+    # Builder par calques (comme le couloir) : Sol fond+sol (1 pose),
+    # Eau GIF natif (5 poses), Objets poses natives (6), Premier plan
+    # (6 poses), FrameLength 9 = 150 ms sur l'animé.
+    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Objets': {6},
+                         'Premier plan': {6}}, longueurs
     durees = {l['Name']: {c['Layers'][0]['FrameLength'] for col in l['Tiles'] for c in col
                           if c.get('Layers')} for l in obj['Layers']}
-    assert durees == {'Sol': {9}, 'Eau': set(), 'Premier plan': {9}}, durees
+    assert durees == {'Sol': {1}, 'Eau': {9}, 'Objets': {9},
+                      'Premier plan': {9}}, durees
     assert struct.unpack_from('<i', MARCHE_TILE.read_bytes(), 0)[0] == 8
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
