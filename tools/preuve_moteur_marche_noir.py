@@ -10,12 +10,13 @@ Pour chaque ambiance (jour, aube, crépuscule, nuit) :
   (rejoue le pipeline de RogueEssence : Background, calques aux phases
   d'animation réelles, damier d'erreur compté) au tick 0 ;
 - écart mesuré sur le masque du composite éditeur (alpha > 0), plus une
-  variante masquant les zones des halos `lumiere_*` (fondu écran de
-  l'éditeur, volontairement non cuits en tuiles).
+  variante masquant les zones des halos `lumiere_*` (suivi séparé).
 
-Exclusions de la référence (avec le moteur, qui ne dessine que des
-tuiles) : les items `pokemon` sont des MapChars (entités, pas la map) ;
-les `lumiere_*` sont des halos en fondu écran. La nuit, l'éditeur
+Exclusion de la référence (avec le moteur, qui ne dessine que des
+tuiles) : les items `pokemon` sont des MapChars (entités, pas la map).
+Les halos `lumiere_*` sont eux aussi comparés (brut) : l'export PNG de
+l'éditeur les dessine en alpha normal et le cuiseur les cuit au Premier
+plan. La nuit, l'éditeur
 applique un filtre écran (NUIT_FILTER) que son export PNG n'applique
 pas : la référence nuit = meubles jour sur fond nuit, comme l'export.
 
@@ -89,7 +90,9 @@ def composite_editeur(dispo: dict, amb: str) -> tuple[Image.Image, np.ndarray]:
         if it["id"].startswith("lumiere_"):
             a = np.asarray(spr)[:, :, 3] > 10
             masque_lumiere[it["y"]:it["y"] + a.shape[0], it["x"]:it["x"] + a.shape[1]] |= a
-            continue  # halo écran, non cuit (voir docstring)
+            # halo dessiné normalement : l'export PNG éditeur ne connaît
+            # pas le fondu écran CSS de l'aperçu libre, et le cuiseur
+            # cuit les halos au Premier plan -> comparaison complète.
         img.alpha_composite(spr, (it["x"], it["y"]))
     if not eau_done:
         img.alpha_composite(eau, (0, 0))

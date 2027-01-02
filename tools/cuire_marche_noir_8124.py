@@ -8,8 +8,11 @@ autres maps à variantes), dans la grille 84x56 de 8 px :
                calques éditeur `sol` puis `objets` (ordre éditeur :
                calque, bas d'objet, z), frame 0 pour les GIF animés ;
 - Eau        : `calque_eau_<amb>.gif` (5 frames, FrameLength 11) ;
-- Premier plan : meubles du calque `premier_plan` (hors `lumiere_*`, halos
-               en fondu écran de l'éditeur non cuits en tuiles) + flammes
+- Premier plan : meubles du calque `premier_plan` (halos `lumiere_*`
+               inclus, comme l'export PNG de l'éditeur qui les dessine en
+               alpha normal) + flammes ; les pixels du calque `objets`
+               situés sur l'eau (fidélité export : objets au-dessus de
+               l'eau) sont retirés du Sol et cuits ici
                animées des braseros `objets` (GIF 6 frames rééchantillonnées
                en 4 poses, FrameLength 3, comme l'ancien bake 215630).
 
@@ -129,19 +132,59 @@ def build_layers(dispo: dict, amb: str, amb_sprites: str):
     def is_lumiere(i):
         return i["id"].startswith("lumiere_")
 
-    # Sol : fond + calques sol puis objets (frame 0 des animés).
-    sol = bg.copy()
-    for it in sorted((i for i in meubles if i["layer"] in ("sol", "objets")), key=draw_key):
-        sol.alpha_composite(cache[id(it)][0], (it["x"], it["y"]))
+    # Eau : GIF natif du calque Eau (5 frames) — chargée d'abord pour le
+    # masque d'union (tout pixel eau sur au moins une des 5 frames).
+    eau_frames = load_frames(MAPS / f"calque_eau_{amb}.gif")
+    assert len(eau_frames) == 5, len(eau_frames)
+    assert all(f.size == (W, H) for f in eau_frames)
+    water_union = np.zeros((H, W), bool)
+    for f in eau_frames:
+        water_union |= np.asarray(f)[:, :, 3] > 0
 
-    # Premier plan animé : braseros objets (flammes) puis calque premier_plan.
+    # Sol de base : fond sans-eau + calque sol uniquement.
+    sol_items = sorted((i for i in meubles if i["layer"] == "sol"), key=draw_key)
+    objets_items = sorted((i for i in meubles if i["layer"] == "objets"), key=draw_key)
+    sol_base = bg.copy()
+    for it in sol_items:
+        sol_base.alpha_composite(cache[id(it)][0], (it["x"], it["y"]))
+
+    # Calque objets (frame 0 des animés) sur transparent.
+    objets_img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for it in objets_items:
+        objets_img.alpha_composite(cache[id(it)][0], (it["x"], it["y"]))
+
+    # Fidélité à l'export éditeur (btnPNG) : les objets passent AU-DESSUS
+    # de l'eau. Le moteur dessine Sol -> Eau -> Premier plan : les pixels
+    # d'objets situés sur l'eau sont donc retirés du Sol et ré-injectés,
+    # masqués, en tête du Premier plan (sous flammes et bandeaux). Sans
+    # cela, l'eau du moteur teinte ces pixels (95 px d'écart aux cascades).
+    masque_eau = (np.asarray(objets_img)[:, :, 3] > 0) & water_union
+    sol = sol_base.copy()
+    sol.alpha_composite(objets_img, (0, 0))
+    img_sur_eau = None
+    if masque_eau.any():
+        arr = np.array(sol)
+        arr[masque_eau] = np.array(sol_base)[masque_eau]
+        sol = Image.fromarray(arr)
+        oa = np.array(objets_img)
+        oa[~masque_eau] = 0
+        img_sur_eau = Image.fromarray(oa)
+        print(f"  [{amb}] pixels objets sur eau -> Premier plan : "
+              f"{int(masque_eau.sum())}")
+
+    # Premier plan animé : pixels objets sur eau, braseros objets (flammes),
+    # puis calque premier_plan — halos lumiere_* INCLUS (l'export PNG de
+    # l'éditeur les dessine en alpha normal ; le fondu écran n'est qu'un
+    # effet CSS de l'aperçu libre, non exportable).
     anim_objets = sorted((i for i in meubles if i["layer"] == "objets"
                           and len(cache[id(i)]) > 1), key=draw_key)
-    premier_items = sorted((i for i in meubles if i["layer"] == "premier_plan"
-                            and not is_lumiere(i)), key=draw_key)
+    premier_items = sorted((i for i in meubles if i["layer"] == "premier_plan"),
+                           key=draw_key)
     pp_frames = []
     for k in range(4):
         im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        if img_sur_eau is not None:
+            im.alpha_composite(img_sur_eau, (0, 0))
         for it in anim_objets:
             im.alpha_composite(resample4(cache[id(it)], True)[k], (it["x"], it["y"]))
         for it in premier_items:
@@ -149,10 +192,105 @@ def build_layers(dispo: dict, amb: str, amb_sprites: str):
             im.alpha_composite(resample4(fr, len(fr) > 1)[k], (it["x"], it["y"]))
         pp_frames.append(im)
 
-    # Eau : GIF natif du calque Eau (5 frames).
-    eau_frames = load_frames(MAPS / f"calque_eau_{amb}.gif")
-    assert len(eau_frames) == 5, len(eau_frames)
-    assert all(f.size == (W, H) for f in eau_frames)
+    # Ajustement exact de la frame 0 du Premier plan. Le moteur (et sa
+    # simulation render_ground_moteur) composite chaque calque sur un
+    # fond transparent avant de le poser : cette double composition
+    # arrondit certains pixels semi-transparents à ±1 par rapport au
+    # composite séquentiel de l'éditeur. On cherche donc, pour chaque
+    # pixel divergent, la valeur du Premier plan qui — après exactement
+    # la même composition — reproduit le pixel éditeur. L'alpha
+    # d'origine est conservé tant que possible (aucun changement
+    # d'animation : les frames 1-3 restent la pré-composition standard).
+    ref = bg.copy()
+    for it in sol_items:
+        ref.alpha_composite(cache[id(it)][0], (it["x"], it["y"]))
+    ref.alpha_composite(eau_frames[0], (0, 0))
+    for it in objets_items:
+        ref.alpha_composite(cache[id(it)][0], (it["x"], it["y"]))
+    for it in premier_items:
+        fr = cache[id(it)]
+        ref.alpha_composite(resample4(fr, len(fr) > 1)[0], (it["x"], it["y"]))
+
+    def _rt(img: Image.Image) -> Image.Image:
+        """Composition sur transparent (aller-retour d'un calque moteur)."""
+        return Image.alpha_composite(
+            Image.new("RGBA", img.size, (0, 0, 0, 0)), img)
+
+    sous_pp = _rt(_rt(sol))
+    sous_pp = Image.alpha_composite(sous_pp, _rt(eau_frames[0]))
+
+    def _compose_pp(pp_img: Image.Image) -> Image.Image:
+        return Image.alpha_composite(sous_pp, _rt(pp_img))
+
+    ra = np.asarray(ref)
+    fa = np.asarray(_compose_pp(pp_frames[0]))
+    diff_mask = (ra != fa).any(axis=2)
+    n_diff = int(diff_mask.sum())
+    if n_diff:
+        ua = np.asarray(sous_pp)
+        ys, xs = np.nonzero(diff_mask)
+        cible = ra[ys, xs].copy()          # (n,4) référence éditeur
+        p_cur = np.array(pp_frames[0])[ys, xs].copy()
+        p_new = p_cur.copy()
+        resolus = np.zeros((n_diff, 3), bool)   # par canal couleur
+
+        def _sonde(idx: int | np.ndarray, p_arr: np.ndarray) -> np.ndarray:
+            """Compose (Sol+Eau)+PP pour les pixels idx, comme le moteur."""
+            u = Image.fromarray(ua[ys[idx], xs[idx]].reshape(1, -1, 4).copy())
+            p = Image.fromarray(p_arr.reshape(1, -1, 4).copy())
+            return np.asarray(Image.alpha_composite(u, _rt(p))).reshape(-1, 4)
+
+        for da in (0, 1, -1, 2, -2, 3, -3, 4, -4, 6, -6, 8, -8):
+            restants = np.nonzero(~resolus.all(axis=1))[0]
+            if restants.size == 0:
+                break
+            # Nouvel alpha candidat : les canaux résolus sous l'ancien
+            # alpha ne comptent plus (re-résolution complète ce tour).
+            resolus[restants] = False
+            a_try = np.clip(p_cur[restants, 3].astype(int) + da, 0, 255)
+            u_r = ua[ys[restants], xs[restants]].astype(float)
+            r_r = cible[restants].astype(float)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                est = np.where(a_try[:, None] > 0,
+                               (r_r * 255 - u_r * (255 - a_try[:, None]))
+                               / np.maximum(a_try[:, None], 1), 0)
+            base = np.clip(np.rint(est), 0, 255).astype(int)
+            trial = p_new[restants].copy()
+            trial[:, 3] = a_try
+            for ch in range(3):
+                for d in (0, -1, 1, -2, 2, -3, 3, -4, 4):
+                    todo = np.nonzero(~resolus[restants, ch])[0]
+                    if todo.size == 0:
+                        break
+                    essai = trial.copy()
+                    essai[todo, ch] = np.clip(base[todo, ch] + d, 0, 255)
+                    out = _sonde(restants[todo], essai[todo])
+                    ok = (out[:, ch] == cible[restants[todo], ch]) & \
+                        (out[:, 3] == cible[restants[todo], 3])
+                    lignes = restants[todo[ok]]
+                    p_new[lignes, ch] = essai[todo[ok], ch]
+                    p_new[lignes, 3] = a_try[todo[ok]]
+                    trial[todo[ok], ch] = essai[todo[ok], ch]
+                    resolus[lignes, ch] = True
+        # Repli : alpha 255, couleur = référence (composition exacte).
+        restants = np.nonzero(~resolus.all(axis=1))[0]
+        n_repli = 0
+        if restants.size:
+            essai = p_cur[restants].copy()
+            essai[:, :3] = cible[restants, :3]
+            essai[:, 3] = 255
+            out = _sonde(restants, essai)
+            ok = (out == cible[restants]).all(axis=1)
+            p_new[restants[ok]] = essai[ok]
+            resolus[restants[ok]] = True
+            n_repli = int(ok.sum())
+        pa = np.array(pp_frames[0])
+        pa[ys, xs] = p_new
+        pp_frames[0] = Image.fromarray(pa)
+        n_ok = int(resolus.all(axis=1).sum())
+        print(f"  [{amb}] frame 0 PP ajustée au pixel près : {n_diff} px "
+              f"divergents, {n_ok} résolus (dont {n_repli} en alpha 255)")
+
     return sol, eau_frames, pp_frames, cache
 
 
@@ -472,6 +610,14 @@ def main() -> None:
                           {"Destiny_reverie_marche_noir": cells}, nx, ny)
     rendu.save("/tmp/cuiseur_rendu.png")
     print("rendu -> /tmp/cuiseur_rendu.png")
+
+    # Index des planches : régénération OBLIGATOIRE après écriture des
+    # banques. Le moteur cherche chaque tuile à l'offset de l'index
+    # (TileGuide) ; un index périmé décale toutes les lectures ->
+    # erreurs BaseSheet ("Error retrieving tile ...") en jeu.
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "tools" / "build_tile_index.py")],
+                   check=True)
 
 
 if __name__ == "__main__":

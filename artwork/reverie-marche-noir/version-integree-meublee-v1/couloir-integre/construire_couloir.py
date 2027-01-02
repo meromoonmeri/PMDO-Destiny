@@ -490,6 +490,84 @@ def _pile(amb, pieces, base_pm, i, portail_pm=None):
     return _lumiere_braseros(st, amb, pieces, i, jour_pm)
 
 
+def _ajuster_portail(sol_im, cible_im, tuile_im, rect, etiquette=""):
+    """Ajustement exact des tuiles du portail (arrondis ±1 du solveur flottant).
+
+    Le moteur dessine la planche du portail EN UNE composition alpha au-dessus
+    du sol cuit. On cherche, pour chaque pixel divergent, la tuile qui —
+    après exactement cette composition (Image.alpha_composite) — reproduit
+    le pixel de la pile complète de référence. Alpha d'origine conservé
+    autant que possible ; repli alpha 255 exact sinon.
+    """
+    x0, y0 = rect
+    w, h = tuile_im.size
+    sous = sol_im.crop((x0, y0, x0 + w, y0 + h))
+    ua = np.asarray(sous)
+    ra = np.asarray(cible_im.crop((x0, y0, x0 + w, y0 + h)))
+    pa = np.array(tuile_im)
+    courant = np.asarray(Image.alpha_composite(sous, tuile_im))
+    diff = (courant != ra).any(axis=2)
+    n = int(diff.sum())
+    if not n:
+        return tuile_im
+    ys, xs = np.nonzero(diff)
+    cible = ra[ys, xs].copy()
+    p_cur = pa[ys, xs].copy()
+    p_new = p_cur.copy()
+    resolus = np.zeros((n, 3), bool)
+
+    def sonde(idx, p_arr):
+        u = Image.fromarray(ua[ys[idx], xs[idx]].reshape(1, -1, 4).copy())
+        p = Image.fromarray(p_arr.reshape(1, -1, 4).copy())
+        return np.asarray(Image.alpha_composite(u, p)).reshape(-1, 4)
+
+    for da in (0, 1, -1, 2, -2, 3, -3, 4, -4, 6, -6, 8, -8):
+        restants = np.nonzero(~resolus.all(axis=1))[0]
+        if restants.size == 0:
+            break
+        resolus[restants] = False  # nouvel alpha : tout re-résoudre
+        a_try = np.clip(p_cur[restants, 3].astype(int) + da, 0, 255)
+        u_r = ua[ys[restants], xs[restants]].astype(float)
+        r_r = cible[restants].astype(float)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            est = np.where(a_try[:, None] > 0,
+                           (r_r * 255 - u_r * (255 - a_try[:, None]))
+                           / np.maximum(a_try[:, None], 1), 0)
+        base = np.clip(np.rint(est), 0, 255).astype(int)
+        trial = p_new[restants].copy()
+        trial[:, 3] = a_try
+        for ch in range(3):
+            for d in (0, -1, 1, -2, 2, -3, 3, -4, 4):
+                todo = np.nonzero(~resolus[restants, ch])[0]
+                if todo.size == 0:
+                    break
+                essai = trial.copy()
+                essai[todo, ch] = np.clip(base[todo, ch] + d, 0, 255)
+                out = sonde(restants[todo], essai[todo])
+                ok = (out[:, ch] == cible[restants[todo], ch]) & \
+                    (out[:, 3] == cible[restants[todo], 3])
+                lignes = restants[todo[ok]]
+                p_new[lignes, ch] = essai[todo[ok], ch]
+                p_new[lignes, 3] = a_try[todo[ok]]
+                trial[todo[ok], ch] = essai[todo[ok], ch]
+                resolus[lignes, ch] = True
+    restants = np.nonzero(~resolus.all(axis=1))[0]
+    n_repli = 0
+    if restants.size:
+        essai = p_cur[restants].copy()
+        essai[:, :3] = cible[restants, :3]
+        essai[:, 3] = 255
+        out = sonde(restants, essai)
+        ok = (out == cible[restants]).all(axis=1)
+        p_new[restants[ok]] = essai[ok]
+        resolus[restants[ok]] = True
+        n_repli = int(ok.sum())
+    pa[ys, xs] = p_new
+    print(f"  portail {etiquette}: {n} px ajustés ({int(resolus.all(axis=1).sum())} "
+          f"résolus, dont {n_repli} en alpha 255)")
+    return Image.fromarray(pa)
+
+
 def composer(amb: str, pieces: list[dict], n_frames: int, base_img: Image.Image):
     """(sol_frames, tuiles_portail) — sol = pile complète SANS le portail ;
     tuiles_portail[etat] = image 96x96 résolue pour reproduire la pile
@@ -510,6 +588,11 @@ def composer(amb: str, pieces: list[dict], n_frames: int, base_img: Image.Image)
         ct = np.where(at > 0, (tgt[:, :, :3] - (1.0 - at) * bd[:, :, :3]) / np.maximum(at, 1e-6), 0.0)
         tuiles[etat] = Image.fromarray(
             np.clip(np.floor(np.dstack([ct, at[:, :, 0]]) * 255.0 + 0.5), 0, 255).astype(np.uint8), "RGBA")
+        # Écart toléré : zéro. Ajustement exact (±1 du solveur flottant)
+        # pour que la composition moteur (sol cuit + planche) retombe
+        # pixel pour pixel sur la pile complète de référence.
+        tuiles[etat] = _ajuster_portail(sol[0], _straight(cible), tuiles[etat],
+                                        PORTAIL_RECT, f"{amb}/{etat}")
     return sol, tuiles
 
 
@@ -771,6 +854,16 @@ def main() -> int:
         p["x"], p["y"] = x, y
         for gx, gy in cells_of(x, y, 16, 16):
             blocked[gy, gx] = True
+
+    # Rectangle du portail LIBRE dans la grille : c'est l'objet
+    # PortailCouloir (collider non passable tant qu'il est fermé) qui
+    # bloque le passage, pas les Tuiles d'obstacles. Sans cette libération,
+    # la grille de base (flood-fill depuis le spawn, poche du portail
+    # inatteignable dans l'image de base) marque tout le rectangle bloqué
+    # et PassageNord reste intouchable même portail ouvert.
+    for gx, gy in cells_of(PORTAIL_COLLIDER["X"], PORTAIL_COLLIDER["Y"],
+                           PORTAIL_COLLIDER["Width"], PORTAIL_COLLIDER["Height"]):
+        blocked[gy, gx] = False
 
     n_frames = 1
     for p in pieces:
