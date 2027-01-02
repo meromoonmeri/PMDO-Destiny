@@ -2,23 +2,19 @@
 """Preuve moteur : les maps du Marché noir installées == l'éditeur 8124.
 
 Pour chaque ambiance (jour, aube, crépuscule, nuit) :
-- référence ÉDITEUR : composite reconstruit pixel pour pixel comme
-  l'export PNG de l'éditeur (btnPNG : fond sans-eau de l'ambiance,
-  calque eau frame 0 inséré avant les objets, puis les items dans
-  l'ordre de l'éditeur avec les sprites `assets/amb/<ambiance>/`) ;
+- référence ÉDITEUR : aperçu LIVE de l'éditeur reconstruit en pile
+  prémultipliée float (background sans-eau, sol, eau frame 0, objets,
+  premier plan ; nuit : + filtre NUIT + vitres + teinte ; aube/crépuscule/
+  nuit : + miroir jour restauré près des flammes ; halos `lumiere_*` en
+  fondu écran) — PAS l'export PNG plat, qui ignore ces effets ;
 - rendu MOTEUR : ground installé rendu par tools/render_ground_moteur.py
   (rejoue le pipeline de RogueEssence : Background, calques aux phases
   d'animation réelles, damier d'erreur compté) au tick 0 ;
-- écart mesuré sur le masque du composite éditeur (alpha > 0), plus une
+- écart mesuré sur le masque de la référence (alpha > 0), plus une
   variante masquant les zones des halos `lumiere_*` (suivi séparé).
 
 Exclusion de la référence (avec le moteur, qui ne dessine que des
 tuiles) : les items `pokemon` sont des MapChars (entités, pas la map).
-Les halos `lumiere_*` sont eux aussi comparés (brut) : l'export PNG de
-l'éditeur les dessine en alpha normal et le cuiseur les cuit au Premier
-plan. La nuit, l'éditeur
-applique un filtre écran (NUIT_FILTER) que son export PNG n'applique
-pas : la référence nuit = meubles jour sur fond nuit, comme l'export.
 
 Sorties : /home/user/preuve_moteur_marche_noir.png (montage comparatif)
 et .txt (chiffres), à côté du dépôt. Usage :
@@ -70,33 +66,190 @@ def draw_key(item: dict):
     return (LAYERS_IDX[item["layer"]], item["y"] + item["hauteur"], item["z"])
 
 
-def composite_editeur(dispo: dict, amb: str) -> tuple[Image.Image, np.ndarray]:
-    """Export PNG éditeur reconstruit + masque des halos lumiere_*."""
-    amb_sprites = "jour" if amb == "nuit" else amb
-    img = Image.open(ED / f"assets/maps/reverie_marche_noir_{amb}_sans-eau.png").convert("RGBA")
-    eau = load_frame0(ED / f"assets/maps/calque_eau_{amb}.gif")
-    items = sorted(dispo["items"], key=draw_key)
-    masque_lumiere = np.zeros((H, W), bool)
-    eau_done = False
-    for it in items:
-        if not eau_done and LAYERS_IDX[it["layer"]] > 0:
-            img.alpha_composite(eau, (0, 0))
-            eau_done = True
-        if it["type"] != "meuble":
-            continue  # pokemon = MapChars, pas des tuiles
-        spr = load_frame0(amb_path(it, amb_sprites))
+# ------------------------------------------------------------------ modèle live
+# Référence = aperçu LIVE de l'éditeur (index.html), pas l'export PNG plat :
+# pile de l'ambiance (assets pré-teintés ; nuit = pile jour) -> filtre
+# NUIT_FILTER + vitres + teinte #182242 (nuit) -> miroir jour restauré près
+# des flammes (aube/crépuscule/nuit) -> halos lumiere_* en fondu écran.
+# Mêmes formules que le cuiseur (tools/cuire_marche_noir_8124.py,
+# _finaliser_ambiance / _reference_live) : garder synchronisées.
+RESTORE_BY_AMB = {"jour": 0.0, "aube": 0.35, "crepuscule": 0.55, "nuit": 0.92}
+RAYON_BY_AMB = {"jour": 105, "aube": 95, "crepuscule": 100, "nuit": 110}
+RESTORE_FLICKER = 0.95
+NUIT_TINT = np.array([0x18, 0x22, 0x42], dtype=np.float64) / 255.0
+MAPS_DIR = ED / "assets/maps"
+
+
+def _pm(img: Image.Image) -> np.ndarray:
+    """PIL RGBA -> float64 prémultiplié (H, W, 4), composantes 0..1."""
+    a = np.asarray(img).astype(np.float64)
+    al = a[:, :, 3:4] / 255.0
+    return np.dstack([a[:, :, :3] / 255.0 * al, al])
+
+
+def _straight_u8(pm: np.ndarray) -> Image.Image:
+    al = pm[:, :, 3:4]
+    rgb = np.where(al > 1e-9, pm[:, :, :3] / np.maximum(al, 1e-9), 0.0)
+    out = np.dstack([np.clip(rgb, 0, 1), np.clip(al, 0, 1)]) * 255.0
+    return Image.fromarray(np.rint(out).astype(np.uint8))
+
+
+def _sur_plein(dst_pm: np.ndarray, src_pm: np.ndarray) -> np.ndarray:
+    sa = src_pm[:, :, 3:4]
+    dst_pm[:, :, :3] = src_pm[:, :, :3] + dst_pm[:, :, :3] * (1.0 - sa)
+    dst_pm[:, :, 3:4] = src_pm[:, :, 3:4] + dst_pm[:, :, 3:4] * (1.0 - sa)
+    return dst_pm
+
+
+def _tamponner(canvas_pm: np.ndarray, sprite: Image.Image, x: int, y: int) -> None:
+    sp = _pm(sprite)
+    h, w = sp.shape[:2]
+    reg = canvas_pm[y:y + h, x:x + w]
+    sa = sp[:, :, 3:4]
+    reg[:, :, :3] = sp[:, :, :3] + reg[:, :, :3] * (1.0 - sa)
+    reg[:, :, 3:4] = sp[:, :, 3:4] + reg[:, :, 3:4] * (1.0 - sa)
+
+
+def _ecran_sur(canvas_pm: np.ndarray, halo: Image.Image, x: int, y: int):
+    """Fondu écran du halo sur la pile ; retourne (teinte écran, alpha halo)."""
+    w, h = halo.size
+    reg = canvas_pm[y:y + h, x:x + w]
+    arr = np.asarray(halo).astype(np.float64)
+    ha = arr[:, :, 3:4] / 255.0
+    hrgb = arr[:, :, :3] / 255.0
+    ba = reg[:, :, 3:4]
+    brgb = np.where(ba > 1e-9, reg[:, :, :3] / np.maximum(ba, 1e-9), 0.0)
+    scr = 1.0 - (1.0 - brgb) * (1.0 - hrgb)
+    out_rgb = (1.0 - ha) * brgb + ha * scr
+    out_a = ha + ba * (1.0 - ha)
+    reg[:, :, :3] = out_rgb * out_a
+    reg[:, :, 3:4] = out_a
+    return scr, ha
+
+
+def _filtre_nuit_pm(pm: np.ndarray) -> np.ndarray:
+    """NUIT_FILTER CSS : brightness(.62) saturate(.82) hue-rotate(6deg) contrast(1.05)."""
+    a = pm[:, :, 3:4]
+    rgb = np.where(a > 1e-9, pm[:, :, :3] / np.maximum(a, 1e-9), 0.0)
+    rgb = rgb * 0.62
+    s = 0.82
+    sat = np.array([[0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s],
+                    [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s],
+                    [0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s]])
+    rgb = rgb @ sat.T
+    t = np.radians(6.0)
+    c, sn = np.cos(t), np.sin(t)
+    hue = np.array([[0.213 + 0.787 * c - 0.213 * sn, 0.715 - 0.715 * c - 0.715 * sn,
+                     0.072 - 0.072 * c + 0.928 * sn],
+                    [0.213 - 0.213 * c + 0.143 * sn, 0.715 + 0.285 * c + 0.140 * sn,
+                     0.072 - 0.072 * c - 0.283 * sn],
+                    [0.213 - 0.213 * c - 0.787 * sn, 0.715 - 0.715 * c + 0.715 * sn,
+                     0.072 + 0.928 * c + 0.072 * sn]])
+    rgb = rgb @ hue.T
+    rgb = np.clip((rgb - 0.5) * 1.05 + 0.5, 0.0, 1.0)
+    out = pm.copy()
+    out[:, :, :3] = rgb * a
+    return out
+
+
+def _teinte_nuit_pm(pm: np.ndarray) -> np.ndarray:
+    """nightTint : #182242 en multiply à 30 % (prémultiplié : facteur direct)."""
+    out = pm.copy()
+    out[:, :, :3] = out[:, :, :3] * (0.70 + 0.30 * NUIT_TINT)
+    return out
+
+
+_VITRES = {}
+
+
+def _vitres_pm(pm: np.ndarray) -> np.ndarray:
+    """Vitres des fenêtres : fond nuit à travers le masque (windowMirror)."""
+    if "fond" not in _VITRES:
+        _VITRES["fond"] = _pm(Image.open(
+            MAPS_DIR / "reverie_marche_noir_nuit_sans-eau.png").convert("RGBA"))
+        masq = Image.open(MAPS_DIR / "fenetre_vitres_masque.png").convert("RGBA")
+        _VITRES["m"] = (np.asarray(masq)[:, :, 3:4].astype(np.float64) / 255.0)
+    m = _VITRES["m"]
+    fond = _VITRES["fond"]
+    out = pm.copy()
+    out[:, :, :3] = fond[:, :, :3] * m + pm[:, :, :3] * (1.0 - m)
+    out[:, :, 3:4] = m + pm[:, :, 3:4] * (1.0 - m)
+    return out
+
+
+def _poids_restauration(dispo: dict, amb: str, tailles: dict) -> np.ndarray:
+    """Poids du miroir jour (H, W) : RESTORE × masque radial des flammes."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
+    w = np.zeros((H, W))
+    for it in dispo["items"]:
+        if it.get("type") != "meuble":
+            continue
+        if not (str(it["id"]).startswith("brasero_")
+                or str(it["id"]).startswith("town_home_fire_06")):
+            continue
+        iw, ih = tailles[id(it)]
+        cx, cy = it["x"] + iw / 2, it["y"] + ih * 0.40
+        rayon = RAYON_BY_AMB[amb] * (0.55 if str(it["id"]).startswith(
+            "town_home_fire_06") else 1.0)
+        d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+        w = np.maximum(w, np.clip((rayon - d) / (0.55 * rayon), 0.0, 1.0))
+    return w * RESTORE_BY_AMB[amb] * RESTORE_FLICKER
+
+
+def reference_live(dispo: dict, amb: str) -> tuple[Image.Image, np.ndarray]:
+    """Aperçu LIVE éditeur reconstruit (frame 0) + masque des halos.
+
+    Pile float prémultipliée : fond -> sol -> eau frame 0 -> objets ->
+    premier plan (hors halos) ; nuit : filtre + vitres + teinte ;
+    aube/crépuscule/nuit : restauration jour près des flammes ; halos
+    lumiere_* en fondu écran. Les items pokemon (MapChars) sont exclus.
+    """
+    amb_eff = "jour" if amb == "nuit" else amb
+    meubles = [i for i in dispo["items"] if i.get("type") == "meuble"]
+    sprites: dict[int, Image.Image] = {}
+    tailles: dict[int, tuple[int, int]] = {}
+    for it in meubles:
+        spr = load_frame0(amb_path(it, amb_eff))
         if it.get("retourne"):
             spr = spr.transpose(Image.FLIP_LEFT_RIGHT)
-        if it["id"].startswith("lumiere_"):
-            a = np.asarray(spr)[:, :, 3] > 10
-            masque_lumiere[it["y"]:it["y"] + a.shape[0], it["x"]:it["x"] + a.shape[1]] |= a
-            # halo dessiné normalement : l'export PNG éditeur ne connaît
-            # pas le fondu écran CSS de l'aperçu libre, et le cuiseur
-            # cuit les halos au Premier plan -> comparaison complète.
-        img.alpha_composite(spr, (it["x"], it["y"]))
-    if not eau_done:
-        img.alpha_composite(eau, (0, 0))
-    return img, masque_lumiere
+        sprites[id(it)] = spr
+        tailles[id(it)] = spr.size
+
+    def pile(amb_assets: str) -> np.ndarray:
+        if amb_assets == amb_eff:
+            sprs = sprites
+        else:  # pile jour (miroir de restauration)
+            sprs = {}
+            for it in meubles:
+                s = load_frame0(amb_path(it, "jour"))
+                if it.get("retourne"):
+                    s = s.transpose(Image.FLIP_LEFT_RIGHT)
+                sprs[id(it)] = s
+        bg = Image.open(MAPS_DIR / f"reverie_marche_noir_{amb_assets}_sans-eau.png").convert("RGBA")
+        c = _pm(bg)
+        for layer in ("sol", "objets", "premier_plan"):
+            for it in sorted((i for i in meubles if i["layer"] == layer
+                              and not i["id"].startswith("lumiere_")), key=draw_key):
+                _tamponner(c, sprs[id(it)], it["x"], it["y"])
+            if layer == "sol":
+                eau = load_frame0(MAPS_DIR / f"calque_eau_{amb_assets}.gif")
+                _sur_plein(c, _pm(eau))
+        return c
+
+    u = pile(amb_eff)
+    if amb == "nuit":
+        u = _teinte_nuit_pm(_vitres_pm(_filtre_nuit_pm(u)))
+    if amb != "jour":
+        j = pile("jour")
+        w = _poids_restauration(dispo, amb, tailles)[:, :, None]
+        u = u * (1.0 - w) + j * w
+    masque_lumiere = np.zeros((H, W), bool)
+    for it in sorted((i for i in meubles if i["id"].startswith("lumiere_")), key=draw_key):
+        spr = sprites[id(it)]
+        a = np.asarray(spr)[:, :, 3] > 10
+        masque_lumiere[it["y"]:it["y"] + a.shape[0], it["x"]:it["x"] + a.shape[1]] |= a
+        _ecran_sur(u, spr, it["x"], it["y"])
+    return _straight_u8(u), masque_lumiere
 
 
 def metrics(ref: Image.Image, rendu: Image.Image, masque_lumiere: np.ndarray) -> dict:
@@ -161,7 +314,7 @@ def main() -> None:
     for amb, stem in AMBIANCES:
         obj = json.loads((GROUND_DIR / f"{stem}.rsground")
                          .read_text(encoding="utf-8-sig"))["Object"]
-        ref, masque_lumiere = composite_editeur(dispo, amb)
+        ref, masque_lumiere = reference_live(dispo, amb)
         prep = moteur.prepare(obj)
         rendu0, orphelins0 = moteur.rendu(prep, 0)
         rendu_anim, orphelins_anim = moteur.rendu(prep, 1320)
@@ -172,7 +325,7 @@ def main() -> None:
         frac_min, pire = visibilite_min(dispo, amb, rendu0)
         b, h = st["brut"], st["hors_lumiere"]
         lignes.append(
-            f"[{amb}] ground {stem} — moteur tick 0 vs composite éditeur\n"
+            f"[{amb}] ground {stem} — moteur tick 0 vs aperçu live éditeur\n"
             f"  orphelins (cases hors banque) : {orphelins0} (tick 0), {orphelins_anim} (tick animé)\n"
             f"  pixels du masque référence : {b['px']}\n"
             f"  identiques : {h['identiques_%']:.3f} % hors halos lumiere_* "
@@ -198,9 +351,9 @@ def main() -> None:
     sheet = Image.new("RGBA", (col_w * 3, titre_h + (row_h + label_h) * len(panneaux)),
                       (22, 22, 26, 255))
     dr = ImageDraw.Draw(sheet)
-    dr.text((14, 8), "Marché noir 8124 — Éditeur (export PNG reconstruit) | "
+    dr.text((14, 8), "Marché noir 8124 — Éditeur (aperçu live reconstruit) | "
                      "MOTEUR PMDO (render_ground_moteur, tick 0) | Écart ×8 "
-                     "(violet = halos lumiere_* non cuits)",
+                     "(violet = zones halos lumiere_*)",
             fill=(255, 255, 160, 255), font=font)
     y = titre_h
     for amb, stem, ref, rendu0, diff_im, st in panneaux:
@@ -220,15 +373,15 @@ def main() -> None:
     print(f"montage -> {OUT_PNG} ({sheet.size})")
 
     rapport = (
-        "PREUVE MOTEUR — Marché noir 8124 : maps installées vs éditeur\n"
-        "Méthode : référence = export PNG de l'éditeur reconstruit (btnPNG : fond "
-        "sans-eau <amb>, eau frame 0 avant les objets, sprites assets/amb/<amb>/, "
-        "nuit = sprites jour comme l'export) ; rendu = ground installé via "
-        "tools/render_ground_moteur.py (pipeline RogueEssence, tick 0). "
+        "PREUVE MOTEUR — Marché noir 8124 : maps installées vs éditeur (aperçu live)\n"
+        "Méthode : référence = aperçu LIVE de l'éditeur reconstruit en pile "
+        "prémultipliée float (fond sans-eau, sol, eau frame 0, objets, premier plan ; "
+        "nuit : filtre NUIT + vitres + teinte ; aube/crépuscule/nuit : miroir jour "
+        "restauré près des flammes ; halos lumiere_* en fondu écran) ; rendu = ground "
+        "installé via tools/render_ground_moteur.py (pipeline RogueEssence, tick 0). "
         "Comparaison sur alpha(éditeur) > 0. Exclus des deux côtés : pokemon "
-        "(MapChars) ; halos lumiere_* exclus de la référence mais comptés à part "
-        "(version « brut ») et montrés en violet dans le montage. Le ground _jour "
-        "est la copie jour du ground de base (même cuisson, feuille _jour).\n\n"
+        "(MapChars) ; halos inclus au brut et masqués en violet dans le montage. "
+        "Le ground _jour est la copie jour du ground de base (même cuisson, feuille _jour).\n\n"
         + "\n\n".join(lignes) + "\n")
     OUT_TXT.write_text(rapport, encoding="utf-8")
     print(f"rapport -> {OUT_TXT}")
