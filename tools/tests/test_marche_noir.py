@@ -288,16 +288,16 @@ def test_marche_8124_installe() -> None:
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
 
-    # Obstacles = ceux de la cuisson éditeur 8124 (bake horodaté), installée
-    # telle quelle ; collisions_marche_noir_8124.json est l'ancienne snapshot
-    # (2835 bloquées) qui ne correspond plus à la disposition finale.
-    bake_src = json.loads((ART / 'editeur-complet/runtime/'
-                           'reverie_marche_noir.rsground.bak-avant-recuit-pnj-20261231-215630')
+    # Obstacles = grille du cuiseur complet 8124 (tools/cuire_marche_noir_8124.py :
+    # template 215630 + réserve sud libérée + empreintes bande basse des
+    # meubles solides validées par jouabilité). collisions_marche_noir_8124.json
+    # est régénérée depuis cette grille.
+    bake_src = json.loads((ART / 'editeur-complet/runtime/bake_8124_complet.rsground')
                           .read_text(encoding='utf-8-sig'))['Object']
     attendu_obst = obstacles_ok(bake_src)
-    attendu_obst[50:56, 40:44] = False  # réserve de sortie sud : la cuisson scelle Passage0, on la libère
+    attendu_obst[50:56, 40:44] = False  # réserve de sortie sud (déjà libérée dans le modèle)
     assert np.array_equal(blocked, attendu_obst)
-    assert int(blocked.sum()) == 3448
+    assert int(blocked.sum()) == 3536
     doc_c = json.loads(COLLISIONS_8124.read_text(encoding='utf-8'))
 
     # Chaîne 1.0.0 + cinématique : entrée/sortie au sud uniquement (le
@@ -382,6 +382,29 @@ def test_marche_8124_installe() -> None:
     # l'égalité éditeur ↔ moteur tient désormais par les signatures du bake.
     rendu, orphelins = renderer.rendu(renderer.prepare(obj), 0)
     assert orphelins == 0, f'marché 8124 jour : cases orphelines {orphelins}'
+    # Mobilier cuit visible : chaque meuble de la disposition (hors halos
+    # lumiere_* en fondu écran, non cuits) doit différer du fond sans-eau
+    # sur la majorité de ses pixels alpha dans le rendu moteur frame 0.
+    fond = np.asarray(Image.open(
+        ART / 'editeur-complet/assets/maps/reverie_marche_noir_jour_sans-eau.png')
+        .convert('RGBA')).astype(int)
+    diff = (np.abs(np.asarray(rendu.convert('RGBA')).astype(int) - fond).max(axis=2) > 0)
+    dispo = json.loads(DISPO_8124.read_text(encoding='utf-8-sig'))
+    for it in dispo['items']:
+        if it['type'] != 'meuble' or it['id'].startswith('lumiere_'):
+            continue
+        spr = Image.open(ART / 'editeur-complet' / it['fichier_complet'])
+        if getattr(spr, 'n_frames', 1) > 1:
+            spr.seek(0)
+        spr = spr.convert('RGBA')
+        if it['retourne']:
+            spr = spr.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        a = np.asarray(spr)[:, :, 3] > 20
+        if not a.any():
+            continue
+        region = diff[it['y']:it['y'] + a.shape[0], it['x']:it['x'] + a.shape[1]]
+        frac = float(region[a].mean())
+        assert frac >= 0.5, f"{it['id']}: mobilier invisible ({frac:.0%} px différents du fond)"
     import hashlib
     def _h(x):
         return hashlib.md5(json.dumps(x, sort_keys=True).encode()).hexdigest()
