@@ -506,11 +506,11 @@ function S.make(k,defs,carte_id)
 
  -- Grille du marche noir (defile) : objet anime Destiny_GrilleMarche.
  -- Fermee par defaut (frame 0, obstacles bloques). Une fois ouverte
- -- (MarcheNoirGrilleOuverte dans la sauvegarde), la frame 15 transparente
+ -- (MarcheNoirGrilleOuverteV2 dans la sauvegarde), la frame 15 transparente
  -- est l'animation par defaut, l'objet devient passant et les obstacles
  -- de la grille sont retires a chaque entree dans le defile.
  grille_est_ouverte = function()
-  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirGrilleOuverte == true
+  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirGrilleOuverteV2 == true
  end
  grille_appliquer = function(map, ouverte)
   if map == nil then return nil end
@@ -665,7 +665,7 @@ function S.make(k,defs,carte_id)
     GROUND:MoveScreen(RogueEssence.Content.ScreenMover(0, 2, 20))
     cinematique.Respirer(16)
     SV.Destiny = SV.Destiny or {}
-    SV.Destiny.MarcheNoirGrilleOuverte = true
+    SV.Destiny.MarcheNoirGrilleOuverteV2 = true
     grille_appliquer(map, true)
     cinematique.Respirer(20)
 
@@ -748,7 +748,7 @@ function S.make(k,defs,carte_id)
     data.BaseForm = RogueEssence.Dungeon.MonsterID('krookodile', 0, 'normal', Gender.Male)
     data.Nickname = 'Crocorible'
     data.Level = 5
-    local a = GROUND:CreateCharacterFromCharData('CrocoribleGuide', RogueEssence.Dungeon.Character(data), 336, 360, Direction.Down)
+    local a = GROUND:CreateCharacterFromCharData('CrocoribleGuide', RogueEssence.Dungeon.Character(data), 352, 360, Direction.Down)
     AI:DisableCharacterAI(a)
     a.CollisionDisabled = true
     return a
@@ -865,9 +865,9 @@ function S.make(k,defs,carte_id)
     -- la marche (couloir est x=480), le heros suit (x=488), le partenaire
     -- ferme (x=496) ; departs decales de 0/6/12 frames dans visite().
     visite(
-      {{336,360},{480,360},{480,216},{472,216}},
-      {{328,384},{328,360},{488,360},{488,216}},
-      {{352,384},{352,360},{496,360},{496,216},{504,216}},
+      {{336,360},{336,312},{424,312},{424,360},{472,360},{424,360},{424,264},{432,264},{432,256},{440,256},{440,248},{448,248},{448,216},{480,216},{472,216}},
+      {{328,384},{328,360},{328,312},{424,312},{424,360},{472,360},{424,360},{424,264},{432,264},{432,256},{440,256},{440,248},{448,248},{448,216},{488,216}},
+      {{352,384},{352,360},{352,312},{424,312},{424,360},{472,360},{424,360},{424,264},{432,264},{432,256},{440,256},{440,248},{448,248},{448,216},{496,216},{504,216}},
       480, 210)
     cinematique.TournerGroupe({
       {croco, Direction.UpRight, 0, 4},
@@ -903,8 +903,8 @@ function S.make(k,defs,carte_id)
     -- x=576), descente par les couloirs ouest x=152/160/176 : un couloir
     -- par acteur, aucun croisement ni meuble traverse.
     visite(
-      {{472,216},{480,216},{480,200},{152,200},{152,216},{144,216}},
-      {{488,216},{488,200},{160,200},{160,216}},
+      {{472,216},{480,216},{480,200},{152,200},{152,200},{144,200}},
+      {{488,216},{488,200},{160,200},{168,200},{168,216}},
       {{504,216},{496,216},{496,200},{176,200},{176,216}},
       220, 210)
     cinematique.TournerGroupe({
@@ -934,8 +934,8 @@ function S.make(k,defs,carte_id)
     -- Retour par la meme bande nord, puis chaque acteur descend de 8 px
     -- vers sa place face au comptoir (x=336 guide, 320 heros, 304 partenaire).
     visite(
-      {{144,216},{152,216},{152,200},{336,200},{336,208}},
-      {{160,216},{160,200},{320,200},{320,208}},
+      {{144,200},{152,200},{152,200},{336,200},{336,208}},
+      {{168,216},{168,200},{160,200},{320,200},{320,208}},
       {{176,216},{176,200},{304,200},{304,208}},
       328, 190)
     cinematique.TournerGroupe({

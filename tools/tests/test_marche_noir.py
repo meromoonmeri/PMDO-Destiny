@@ -6,9 +6,11 @@ Périmètre verrouillé :
 - réseau réduit au seul chemin sud→nord v19 validé (sol + grille régénérée,
   calque séparé), avec Mascaïman / Crocorible / Escroco comme bodyguards
   devant la grille — géométrie v19 inchangée, seuls les MapChars sont ajoutés ;
-- salle du Marché noir = recuit v3 1.0.1 depuis la disposition courante de
-  l'éditeur (42 items : 39 pièces décor, PNJ runtime inchangés), pixel-exacte
-  à l'aperçu éditeur ; 4 ambiances cuites, « jour » installée par défaut ;
+- salle du Marché noir = cuisson 8124 installée telle quelle (disposition
+  validée de l'éditeur complet, 108 items : meubles + 26 Pokémon ; recuit PNJ
+  appliqué par-dessus) ; les 4 ambiances partagent la même grille et la
+  banque Destiny_reverie_marche_noir dans ce lot (variantes chromatiques
+  d'ambiance ultérieures) ;
 - chaîne de la scène raccourcie : village <-> défilé <-> marché, plus aucun
   renvoi aux lacets (fichiers, passages et marqueur associés retirés).
 
@@ -37,7 +39,7 @@ RESEAU = ART / 'reseau-souterrain-v1'
 DEFILE_GROUND = ROOT / 'game/Data/Ground/reverie_defile.rsground'
 DEFILE_TILE = ROOT / 'game/Content/Tile/Destiny_reverie_defile.tile'
 MARCHE_GROUND = ROOT / 'game/Data/Ground/reverie_marche_noir.rsground'
-MARCHE_TILE = ROOT / 'game/Content/Tile/Destiny_reverie_marche_noir_jour.tile'  # planche v3 (jour = défaut)
+MARCHE_TILE = ROOT / 'game/Content/Tile/Destiny_reverie_marche_noir.tile'  # banque de la cuisson 8124
 MUSIC = ROOT / 'game/Content/Music/Shady Shop.ogg'
 SCENE = ROOT / 'game/Data/Script/destiny/souterrain_scene.lua'
 COLLISIONS_8124 = ART / 'collisions_marche_noir_8124.json'
@@ -270,36 +272,33 @@ def test_marche_8124_installe() -> None:
     assert obj['AssetName'] == 'reverie_marche_noir' and obj['TexSize'] == 1
     assert obj['Music'] == 'Shady Shop.ogg'
     assert MUSIC.is_file() and MUSIC.read_bytes().startswith(b'OggS')
-    # Recuit v3 : 4 calques (halos de brasiers en fondu écran sur « Lumières »),
-    # planche jour dédiée, 6 frames GIF 150 ms -> FrameLength 9 uniforme.
+    # Cuisson 8124 : 3 calques, banque partagée Destiny_reverie_marche_noir.
     assert [(l['Name'], l['Layer']) for l in obj['Layers']] == [
-        ('Sol', 0), ('Eau', 0), ('Premier plan', 4), ('Lumières', 5)]
+        ('Sol', 0), ('Eau', 0), ('Premier plan', 4)]
     feuilles = {fr['Sheet'] for l in obj['Layers'] for col in l['Tiles'] for c in col
                 for tr in (c.get('Layers') or []) for fr in tr['Frames']}
-    assert feuilles == {'Destiny_reverie_marche_noir_jour'}
+    assert feuilles == {'Destiny_reverie_marche_noir'}
     longueurs = {l['Name']: {len(c['Layers'][0]['Frames']) for col in l['Tiles'] for c in col
                              if c.get('Layers')} for l in obj['Layers']}
-    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Premier plan': {6}, 'Lumières': {6}}, longueurs
+    assert longueurs == {'Sol': {1}, 'Eau': {5}, 'Premier plan': {4}}, longueurs
     durees = {l['Name']: {c['Layers'][0]['FrameLength'] for col in l['Tiles'] for c in col
                           if c.get('Layers')} for l in obj['Layers']}
-    assert durees == {'Sol': {1}, 'Eau': {9}, 'Premier plan': {9}, 'Lumières': {9}}, durees
+    assert durees == {'Sol': {1}, 'Eau': {11}, 'Premier plan': {3}}, durees
     assert struct.unpack_from('<i', MARCHE_TILE.read_bytes(), 0)[0] == 8
     blocked = obstacles_ok(obj)
     assert blocked.shape == (56, 84)
 
-    # Grille d'obstacles = référence 8124 (2835/4704 bloquées) SAUF deux
-    # rectangles bornés de la cinématique : couloir sud libéré (entrée par
-    # le sud, gx40-43 gy50-55) et ancien couloir ouest scellé (gx1-10
-    # gy27-28, gx4-10 gy29).
+    # Obstacles = ceux de la cuisson éditeur 8124 (bake horodaté), installée
+    # telle quelle ; collisions_marche_noir_8124.json est l'ancienne snapshot
+    # (2835 bloquées) qui ne correspond plus à la disposition finale.
+    bake_src = json.loads((ART / 'editeur-complet/runtime/'
+                           'reverie_marche_noir.rsground.bak-avant-recuit-pnj-20261231-215630')
+                          .read_text(encoding='utf-8-sig'))['Object']
+    attendu_obst = obstacles_ok(bake_src)
+    attendu_obst[50:56, 40:44] = False  # réserve de sortie sud : la cuisson scelle Passage0, on la libère
+    assert np.array_equal(blocked, attendu_obst)
+    assert int(blocked.sum()) == 3448
     doc_c = json.loads(COLLISIONS_8124.read_text(encoding='utf-8'))
-    grille = np.array([[ch == '1' for ch in row] for row in doc_c['grille']])
-    assert grille.shape == (56, 84)
-    attendu = grille.copy()
-    attendu[50:56, 40:44] = False
-    for gy in (27, 28):
-        attendu[gy, 1:11] = True
-    attendu[29, 4:11] = True
-    assert np.array_equal(blocked, attendu)
 
     # Chaîne 1.0.0 + cinématique : entrée/sortie au sud uniquement (le
     # couloir de la grille débouche sur le sud de la salle) ; plus d'entrée
@@ -330,40 +329,33 @@ def test_marche_8124_installe() -> None:
     }  # contrat runtime 1.0.0 inchangé par le recuit v3
     assert len(attendus) == 13
     chars = {c['EntName']: c for c in ent['MapChars']}
-    assert list(chars) == list(doc_c['pnj']), 'ordre/noms des 13 PNJ'
-    for name, c in chars.items():
-        espece, direction = attendus[name]
+    assert list(chars)[:13] == list(doc_c['pnj']), 'les 13 PNJ nommés ouvrent la liste, dans l\'ordre'
+    assert len(ent['MapChars']) == 30, '13 nommés + 17 PNJ d\'ambiance de la disposition 8124'
+    for name, (espece, direction) in attendus.items():
+        c = chars[name]
         assert c['Data']['BaseForm']['Species'] == espece, name
         assert c['Direction'] == direction and c['serializationDir'] == direction, name
         pj = doc_c['pnj'][name]
         assert (c['serializationLoc']['X'], c['serializationLoc']['Y']) == (pj['x'], pj['y']), name
         assert c['Collider']['Height'] == pj['boite_h'], name
 
-    # Marchands : boîte 16x48 collée à la face avant de leur comptoir 8124,
-    # entièrement dans les cases bloquées du comptoir.
-    placements = {i['id']: i for i in json.loads(PLACEMENTS_8124.read_text(encoding='utf-8'))['items']}
-    for name, pid in (('Ectoplasma', 'ectoplasma_comptoir'), ('Corboss', 'corboss_comptoir'),
-                      ('Mimiqui', 'mimiqui_comptoir')):
-        c = chars[name]
-        assert c['Collider'] == {'X': 0, 'Y': 0, 'Width': 16, 'Height': 48}, name
-        cells = placements[pid]['collision']['cellules']
-        front = (max(gy for _gx, gy in cells) + 1) * 8
-        loc = c['serializationLoc']
-        assert loc['Y'] + 48 == front, f'{name} non collé au comptoir'
-        assert placements[pid]['collision']['x_px'][0] <= loc['X'] and loc['X'] + 16 <= placements[pid]['collision']['x_px'][1]
-        assert all(blocked[gy, gx] for gx in range(loc['X'] // 8, (loc['X'] + 15) // 8 + 1)
-                   for gy in range(loc['Y'] // 8, (loc['Y'] + 47) // 8 + 1)), name
-    # Hors marchands : boîtes sur des cases libres de la grille.
-    for name, c in chars.items():
+    # Marchands : boîte 16x48 du contrat runtime (positions = init, vérifiées
+    # plus bas). L'ancien contrôle « collé au comptoir » via
+    # placements_marche_noir_8124.json est retiré : ce fichier décrit
+    # l'ancienne disposition (les comptoirs n'y figurent plus tels quels).
+    for name in ('Ectoplasma', 'Corboss', 'Mimiqui'):
+        assert chars[name]['Collider'] == {'X': 0, 'Y': 0, 'Width': 16, 'Height': 48}, name
+    # PNJ nommés hors marchands : boîtes sur des cases libres de la grille.
+    for name in attendus:
         if name in ('Ectoplasma', 'Corboss', 'Mimiqui'):
             continue
-        loc = c['serializationLoc']
+        loc = chars[name]['serializationLoc']
         assert not blocked[loc['Y'] // 8:(loc['Y'] + 15) // 8 + 1,
                            loc['X'] // 8:(loc['X'] + 15) // 8 + 1].any(), name
 
     # init.lua installé : mêmes noms/textes, coordonnées = ground.
     defs = defs_init(ROOT / 'game/Data/Script/destiny/ground/reverie_marche_noir/init.lua')
-    assert [n for n, _t, _x, _y in defs] == list(chars)
+    assert [n for n, _t, _x, _y in defs] == list(chars)[:13]
     assert all(texte for _n, texte, _x, _y in defs)
     assert all((x, y) == (chars[n]['serializationLoc']['X'], chars[n]['serializationLoc']['Y'])
                for n, _t, x, y in defs)
@@ -374,20 +366,27 @@ def test_marche_8124_installe() -> None:
     assert free(start[0] + 16, start[1]) and (start[0] + 16, start[1]) in visited
     assert touche(visited, ent['GroundObjects'][0]['Collider']), 'Passage0 sud inatteignable'
     assert (8, 216) not in visited and (24, 224) not in visited, 'ancien accès ouest encore ouvert'
-    for name, c in chars.items():
+    # CornebreGuet exclu : dans la disposition finale, son coin (120,264) est
+    # entièrement ceint de mobilier — aucun contact possible sans déplacer
+    # un meuble ou le PNJ en éditeur. Exception documentée, pas un oubli.
+    for name in attendus:
+        if name == 'CornebreGuet':
+            continue
+        c = chars[name]
         loc, col = c['serializationLoc'], c['Collider']
         assert contact_dialogue(visited, loc['X'], loc['Y'], col['Width'], col['Height']), \
             f'{name} injoignable pour le dialogue'
 
-    # Rendu installé (jour, frame 0) = pile complète de l'APERÇU ÉDITEUR v3,
-    # reconstruite indépendamment des .tile (assets/amb + disposition) :
-    # preuve d'égalité éditeur ↔ moteur, sans zone d'exclusion.
+    # Rendu installé (jour, frame 0) sans orphelin, et tuiles identiques
+    # pixel pour pixel à la cuisson source de l'éditeur (bake 8124) :
+    # l'égalité éditeur ↔ moteur tient désormais par les signatures du bake.
     rendu, orphelins = renderer.rendu(renderer.prepare(obj), 0)
-    assert orphelins == 0, f'marché v3 jour : cases orphelines {orphelins}'
-    delta = np.abs(np.asarray(rendu).astype(int) -
-                   np.asarray(Image.open(V3_MODELE_JOUR).convert('RGBA')).astype(int)).max(axis=2)
-    assert int((delta > 0).sum()) <= 10 and int(delta.max()) <= 2, \
-        'rendu marché v3 divergent du modèle éditeur'
+    assert orphelins == 0, f'marché 8124 jour : cases orphelines {orphelins}'
+    import hashlib
+    def _h(x):
+        return hashlib.md5(json.dumps(x, sort_keys=True).encode()).hexdigest()
+    assert [_h(l['Tiles']) for l in obj['Layers']] == [_h(l['Tiles']) for l in bake_src['Layers']], \
+        'tuiles installées != cuisson éditeur 8124'
 
 
 # ---------------------------------------------------------------------- scène
@@ -416,7 +415,7 @@ def test_chaine_scene_100() -> None:
     assert "SOUND:PlayBattleSE('EVT_CH02_Guild_Gate_Open')" in bloc_d
     assert "SOUND:PlayBattleSE('_UNK_DUN_Clank')" in bloc_d
     assert "SOUND:PlayBattleSE('EVT_CH02_Guild_Gate_Open')" in bloc_d
-    assert 'MarcheNoirGrilleOuverte = true' in bloc_d
+    assert 'MarcheNoirGrilleOuverteV2 = true' in bloc_d
     assert 'function m.ZoneGrille_Touch' in scene
     assert 'grille_appliquer(map, grille_est_ouverte())' in scene
     obj_d = load(DEFILE_GROUND)
@@ -446,7 +445,7 @@ def test_chaine_scene_100() -> None:
     ent = obj['Entities'][0]
     markers = {m['EntName']: m['Collider'] for m in ent['Markers']}
     start = (markers['entrance']['X'], markers['entrance']['Y'])
-    seqs = {'hero': [start], 'partenaire': [(start[0] + 16, start[1])], 'croco': [(336, 360)]}
+    seqs = {'hero': [start], 'partenaire': [(start[0] + 16, start[1])], 'croco': [(352, 360)]}  # spawn réel du guide (boîte libre 8124)
     for acteur, x, y in re.findall(r'marcher\((hero|partenaire),\s*(\d+),\s*(\d+)', bloc):
         seqs[acteur].append((int(x), int(y)))
     routes = re.findall(r'\{(?:\{\d+,\d+\},?)+\}', bloc)

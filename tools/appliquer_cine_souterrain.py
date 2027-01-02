@@ -14,11 +14,11 @@ orig = src
 
 GRILLE_LUA = r''' -- Grille du marche noir (defile) : objet anime Destiny_GrilleMarche.
  -- Fermee par defaut (frame 0, obstacles bloques). Une fois ouverte
- -- (MarcheNoirGrilleOuverte dans la sauvegarde), la frame 15 transparente
+ -- (MarcheNoirGrilleOuverteV2 dans la sauvegarde), la frame 15 transparente
  -- est l'animation par defaut, l'objet devient passant et les obstacles
  -- de la grille sont retires a chaque entree dans le defile.
  grille_est_ouverte = function()
-  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirGrilleOuverte == true
+  return SV ~= nil and SV.Destiny ~= nil and SV.Destiny.MarcheNoirGrilleOuverteV2 == true
  end
  grille_appliquer = function(map, ouverte)
   if map == nil then return nil end
@@ -148,7 +148,7 @@ GRILLE_LUA = r''' -- Grille du marche noir (defile) : objet anime Destiny_Grille
     GROUND:ObjectSetAnim(grille, 5, 0, 15, Direction.Down, 1)
     GAME:WaitFrames(88)
     SV.Destiny = SV.Destiny or {}
-    SV.Destiny.MarcheNoirGrilleOuverte = true
+    SV.Destiny.MarcheNoirGrilleOuverteV2 = true
     grille_appliquer(map, true)
     cinematique.Respirer(20)
 
@@ -482,6 +482,6 @@ doit(src != orig, 'aucun changement')
 open(P, 'w', encoding='utf-8').write(src)
 print('souterrain_scene.lua mis a jour:', len(src.splitlines()), 'lignes')
 for key in ('cinematic_defile', 'ZoneGrille_Touch', 'ObjectSetAnim', 'ScreenMover', 'EVT_CH02_Guild_Gate_Open',
-            'CreateCharacterFromCharData', 'CrocoribleGuide', 'MarcheNoirGrilleOuverte', "MarcheNoirPremiereVisite = 'terminee'"):
+            'CreateCharacterFromCharData', 'CrocoribleGuide', 'MarcheNoirGrilleOuverteV2', "MarcheNoirPremiereVisite = 'terminee'"):
     print(f'  {key}: {src.count(key)} occurrence(s)')
 print('  anisotropic ancien bloc (Cornebre guide) restant:', src.count("corb, hero, 'Happy', 'Tiens, tiens"))
