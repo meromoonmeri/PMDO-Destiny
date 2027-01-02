@@ -720,7 +720,7 @@ def construire_runtime(amb: str, sol_frames, blocked, chars,
                        "EntOrder": 0, "InteractOrder": 0, "triggerType": 0,
                        "Collider": dict(ENTRANCE_COLLIDER)}]
     ent["Spawners"] = []
-    obj["AssetName"] = "reverie_couloir"
+    obj["AssetName"] = f"reverie_couloir_{amb}"
     obj["Name"] = {"DefaultText": "Couloir de Rêverie",
                    "LocalTexts": {"fr": "Couloir de Rêverie"}}
     obj["Comment"] = (f"Rêverie · souterrains — couloir cuit depuis l'éditeur "

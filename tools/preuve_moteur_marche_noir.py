@@ -199,10 +199,17 @@ def _poids_restauration(dispo: dict, amb: str, tailles: dict) -> np.ndarray:
 def reference_live(dispo: dict, amb: str) -> tuple[Image.Image, np.ndarray]:
     """Aperçu LIVE éditeur reconstruit (frame 0) + masque des halos.
 
-    Pile float prémultipliée : fond -> sol -> eau frame 0 -> objets ->
-    premier plan (hors halos) ; nuit : filtre + vitres + teinte ;
-    aube/crépuscule/nuit : restauration jour près des flammes ; halos
-    lumiere_* en fondu écran. Les items pokemon (MapChars) sont exclus.
+    Empilement DOM/z de l'éditeur (index.html) :
+    - jour/aube/crépuscule : fond -> sol -> eau -> objets -> premier plan,
+      halos en fondu écran sur la pile ; aube/crépuscule : restauration
+      jour (dayMirror : pile jour complète, halos écran inclus) près des
+      flammes ;
+    - nuit : fond JOUR filtré (NUIT_FILTER) -> vitres de fenêtres (fond
+      nuit, NON filtré, SOUS les items) -> groupe items filtré (sol,
+      objets, premier plan, halos en fondu NORMAL — le filtre sur
+      itemsLayer isole le groupe) -> eau filtrée par-dessus (z-index) ->
+      teinte #182242 multiply 30 % -> restauration jour.
+    Les items pokemon (MapChars) sont exclus.
     """
     amb_eff = "jour" if amb == "nuit" else amb
     meubles = [i for i in dispo["items"] if i.get("type") == "meuble"]
@@ -215,40 +222,75 @@ def reference_live(dispo: dict, amb: str) -> tuple[Image.Image, np.ndarray]:
         sprites[id(it)] = spr
         tailles[id(it)] = spr.size
 
-    def pile(amb_assets: str) -> np.ndarray:
+    def sprs_pour(amb_assets: str) -> dict:
         if amb_assets == amb_eff:
-            sprs = sprites
-        else:  # pile jour (miroir de restauration)
-            sprs = {}
-            for it in meubles:
-                s = load_frame0(amb_path(it, "jour"))
-                if it.get("retourne"):
-                    s = s.transpose(Image.FLIP_LEFT_RIGHT)
-                sprs[id(it)] = s
-        bg = Image.open(MAPS_DIR / f"reverie_marche_noir_{amb_assets}_sans-eau.png").convert("RGBA")
-        c = _pm(bg)
+            return sprites
+        sprs = {}
+        for it in meubles:
+            s = load_frame0(amb_path(it, "jour"))
+            if it.get("retourne"):
+                s = s.transpose(Image.FLIP_LEFT_RIGHT)
+            sprs[id(it)] = s
+        return sprs
+
+    def fond(amb_assets: str) -> np.ndarray:
+        return _pm(Image.open(MAPS_DIR / f"reverie_marche_noir_{amb_assets}_sans-eau.png").convert("RGBA"))
+
+    def eau_pm(amb_assets: str) -> np.ndarray:
+        return _pm(load_frame0(MAPS_DIR / f"calque_eau_{amb_assets}.gif"))
+
+    def empile(amb_assets: str, layers, inclure_lumiere: bool) -> np.ndarray:
+        sprs = sprs_pour(amb_assets)
+        c = np.zeros((H, W, 4))
+        for layer in layers:
+            for it in sorted((i for i in meubles if i["layer"] == layer
+                              and (inclure_lumiere or not i["id"].startswith("lumiere_"))),
+                             key=draw_key):
+                _tamponner(c, sprs[id(it)], it["x"], it["y"])
+        return c
+
+    def pile(amb_assets: str) -> np.ndarray:
+        c = fond(amb_assets)
+        sprs = sprs_pour(amb_assets)
         for layer in ("sol", "objets", "premier_plan"):
             for it in sorted((i for i in meubles if i["layer"] == layer
                               and not i["id"].startswith("lumiere_")), key=draw_key):
                 _tamponner(c, sprs[id(it)], it["x"], it["y"])
             if layer == "sol":
-                eau = load_frame0(MAPS_DIR / f"calque_eau_{amb_assets}.gif")
-                _sur_plein(c, _pm(eau))
+                _sur_plein(c, eau_pm(amb_assets))
         return c
 
-    u = pile(amb_eff)
+    def halos_ecran(u: np.ndarray, sprs: dict) -> None:
+        for it in sorted((i for i in meubles if i["id"].startswith("lumiere_")), key=draw_key):
+            _ecran_sur(u, sprs[id(it)], it["x"], it["y"])
+
+    masque_lumiere = np.zeros((H, W), bool)
+    for it in meubles:
+        if not it["id"].startswith("lumiere_"):
+            continue
+        a = np.asarray(sprites[id(it)])[:, :, 3] > 10
+        masque_lumiere[it["y"]:it["y"] + a.shape[0], it["x"]:it["x"] + a.shape[1]] |= a
+
     if amb == "nuit":
-        u = _teinte_nuit_pm(_vitres_pm(_filtre_nuit_pm(u)))
-    if amb != "jour":
         j = pile("jour")
+        halos_ecran(j, sprs_pour("jour"))
+        base = _vitres_pm(_filtre_nuit_pm(fond("jour")))
+        base = _sur_plein(base, _filtre_nuit_pm(empile("jour", ["sol"], False)))
+        base = _sur_plein(base, _filtre_nuit_pm(
+            empile("jour", ["objets", "premier_plan"], True)))
+        base = _sur_plein(base, _filtre_nuit_pm(eau_pm("jour")))
+        u = _teinte_nuit_pm(base)
         w = _poids_restauration(dispo, amb, tailles)[:, :, None]
         u = u * (1.0 - w) + j * w
-    masque_lumiere = np.zeros((H, W), bool)
-    for it in sorted((i for i in meubles if i["id"].startswith("lumiere_")), key=draw_key):
-        spr = sprites[id(it)]
-        a = np.asarray(spr)[:, :, 3] > 10
-        masque_lumiere[it["y"]:it["y"] + a.shape[0], it["x"]:it["x"] + a.shape[1]] |= a
-        _ecran_sur(u, spr, it["x"], it["y"])
+        return _straight_u8(u), masque_lumiere
+
+    u = pile(amb_eff)
+    if amb != "jour":
+        j = pile("jour")
+        halos_ecran(j, sprs_pour("jour"))
+        w = _poids_restauration(dispo, amb, tailles)[:, :, None]
+        u = u * (1.0 - w) + j * w
+    halos_ecran(u, sprites)
     return _straight_u8(u), masque_lumiere
 
 
