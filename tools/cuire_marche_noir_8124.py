@@ -212,8 +212,10 @@ def build_layers(dispo: dict, amb: str, amb_sprites: str):
 
 # Déphasage (en poses de 150 ms) de chaque brasero skytemple animé — même
 # table que l'éditeur (BRASERO_SKY_OFFSETS).
-SKY_OFFSETS = {"brasero_haut_gauche_skytemple": 0, "brasero_haut_droit_skytemple": 2,
-               "brasero_bas_gauche_skytemple": 4, "brasero_bas_droit_skytemple": 3}
+# NB : aucun déphasage appliqué à la pose k (l'éditeur démarre toutes les
+# flammes GIF en frame 0 ; les offsets skytemple ne concernent que la
+# pulsation des halos en aperçu, pas la pose des flammes).
+SKY_OFFSETS = {}
 
 
 def frame_k(frames: list[Image.Image], k: int, item: dict) -> Image.Image:
@@ -379,14 +381,21 @@ def _halo_dans_premix(premix_pm: np.ndarray, scr: np.ndarray, ha: np.ndarray,
 
 
 def _reference_live(amb_label: str, dispo: dict, builds: dict) -> Image.Image:
-    """Pile complète de référence (modèle live, eau frame 0, halos écran)."""
+    """Pile complète de référence (modèle live, eau frame 0)."""
     amb_eff = "jour" if amb_label == "nuit" else amb_label
-    u = _pile_reference(builds[amb_eff])
+    jour_u = _pile_reference(builds["jour"])
+    for lum in builds["jour"]["lumiere_items"]:
+        _ecran_sur(jour_u, builds["jour"]["cache"][id(lum)][0],
+                   lum["x"], lum["y"])
     if amb_label == "nuit":
-        u = _teinte_nuit_pm(_vitres_pm(_filtre_nuit_pm(u)))
+        u = _cible_nuit_pm(builds["jour"], 0, _grp_sol_pm(builds["jour"]))
+        w = _poids_restauration(dispo, amb_label, builds["jour"])[:, :, None]
+        u = u * (1.0 - w) + jour_u * w
+        return _straight_u8(u)
+    u = _pile_reference(builds[amb_eff])
     if amb_label != "jour":
         w = _poids_restauration(dispo, amb_label, builds["jour"])[:, :, None]
-        u = u * (1.0 - w) + _pile_reference(builds["jour"]) * w
+        u = u * (1.0 - w) + jour_u * w
     for lum in builds[amb_eff]["lumiere_items"]:
         _ecran_sur(u, builds[amb_eff]["cache"][id(lum)][0], lum["x"], lum["y"])
     return _straight_u8(u)
@@ -400,47 +409,96 @@ def _merged_raw(build: dict, j: int) -> np.ndarray:
 
 
 def _pp_avec_halos(build: dict, k: int, merged_raw0: np.ndarray):
-    """Prémix Premier plan (flottant) de la pose k, halos écran appliqués
-    sur la pile brute complète (merged_raw0 + prémix). Retourne le prémix."""
+    """Prémix Premier plan (flottant) de la pose k, halos écran (pose k,
+    synchronisés comme les flammes) appliqués sur la pile brute complète
+    (merged_raw0 + prémix). Retourne le prémix."""
     premix = _pm(build["pp_frames"][k])
     u = _sur_plein(merged_raw0.copy(), premix.copy())
     for lum in build["lumiere_items"]:
-        scr, ha = _ecran_sur(u, build["cache"][id(lum)][0], lum["x"], lum["y"])
+        halo = frame_k(build["cache"][id(lum)], k, lum)
+        scr, ha = _ecran_sur(u, halo, lum["x"], lum["y"])
         _halo_dans_premix(premix, scr, ha, lum["x"], lum["y"])
     return premix
+
+
+def _grp_sol_pm(build: dict) -> np.ndarray:
+    """Calque sol seul (items du calque sol, frame 0) sur transparent."""
+    c = np.zeros((H, W, 4))
+    for it in build["sol_items"]:
+        _tamponner(c, build["cache"][id(it)][0], it["x"], it["y"])
+    return c
+
+
+def _premix_nuit(build_jour: dict, k: int) -> np.ndarray:
+    """Groupe items de nuit (objets + premier plan + halos en fondu
+    NORMAL) : à la nuit, itemsLayer filtrée (NUIT_FILTER) forme un
+    groupe isolé — les halos écran de la journée y deviennent un fondu
+    normal sur les items inférieurs, puis le groupe est filtré."""
+    premix = np.zeros((H, W, 4))
+    for it in build_jour["objets_items"] + build_jour["premier_items"]:
+        _tamponner(premix, frame_k(build_jour["cache"][id(it)], k, it),
+                   it["x"], it["y"])
+    for lum in build_jour["lumiere_items"]:
+        _tamponner(premix, frame_k(build_jour["cache"][id(lum)], k, lum),
+                   lum["x"], lum["y"])
+    return premix
+
+
+def _sous_nuit_pm(build_jour: dict, j: int, grp_sol: np.ndarray) -> np.ndarray:
+    """Sous-pile de nuit (fond filtré -> vitres -> sol filtré -> eau
+    filtrée -> teinte), pose d'eau j. Ordre DOM/z de l'éditeur :
+    mapImg filtrée, windowMirror non filtrée sous les items, eau z=14
+    au-dessus du groupe items filtré, nightTint sur le tout."""
+    base = _vitres_pm(_filtre_nuit_pm(_pm(build_jour["bg"])))
+    base = _sur_plein(base, _filtre_nuit_pm(grp_sol))
+    base = _sur_plein(base, _filtre_nuit_pm(_pm(build_jour["eau_frames"][j])))
+    return _teinte_nuit_pm(base)
+
+
+def _cible_nuit_pm(build_jour: dict, k: int, grp_sol: np.ndarray) -> np.ndarray:
+    """Pile de nuit complète (avant restauration jour), pose pp k,
+    eau frame 0 : comme _sous_nuit_pm avec le groupe items (objets +
+    premier plan + halos normaux) filtré entre le sol et l'eau."""
+    base = _vitres_pm(_filtre_nuit_pm(_pm(build_jour["bg"])))
+    base = _sur_plein(base, _filtre_nuit_pm(grp_sol))
+    base = _sur_plein(base, _filtre_nuit_pm(_premix_nuit(build_jour, k)))
+    base = _sur_plein(base, _filtre_nuit_pm(_pm(build_jour["eau_frames"][0])))
+    return _teinte_nuit_pm(base)
 
 
 def _finaliser_ambiance(amb_label: str, build: dict, jour_build: dict,
                         dispo: dict, builds: dict):
     """Cuisson fidèle au modèle live, en deux calques cuits :
 
-    - Sol+Eau fusionnés (5 poses d'eau) : composite opaque transformé
-      directement (filtre/teinte/vitres la nuit, restauration jour près
-      des flammes) — exact, comme le calque unique du couloir ;
-    - Premier plan : prémix transformé par COMPENSATION prémultiplée —
-      chaque pixel est résolu pour que la composition moteur sur le
-      Sol+Eau transformé retombe sur la pile live complète de référence
-      (filtre/restauration/halos écran inclus). La frame 0 est ensuite
-      ajustée au pixel près par _ajuster_frame0.
+    - Sol+Eau fusionnés (5 poses d'eau) : composite transformé directement
+      (la nuit : pile DOM de l'éditeur — fond filtré, vitres SOUS les
+      items, groupe sol filtré, eau filtrée au-dessus, teinte ;
+      restauration jour près des flammes) ;
+    - Premier plan : prémix compensé en prémultiplié pour que la
+      composition moteur sur le Sol+Eau retombe sur la pile live complète
+      (à la nuit, prémix = groupe objets/premier/halons normaux filtré).
+      La frame 0 est ensuite ajustée au pixel près (_ajuster_frame0).
 
     Retourne (sol_eau_frames, pp_frames) en images PIL.
     """
     nuit = amb_label == "nuit"
-
-    def transforme(pm: np.ndarray) -> np.ndarray:
-        if nuit:
-            pm = _teinte_nuit_pm(_vitres_pm(_filtre_nuit_pm(pm)))
-        return pm
-
-    # --- Calque Sol+Eau fusionné, transformé par pose d'eau.
     w = None
     if amb_label != "jour":
         w = _poids_restauration(dispo, amb_label, jour_build)[:, :, None]
+    grp_sol_jour = _grp_sol_pm(jour_build) if nuit else None
+
+    # --- Calque Sol+Eau fusionné, transformé par pose d'eau.
     sol_eau = []
     for j in range(5):
-        m = transforme(_merged_raw(build, j))
-        if w is not None:
-            m = m * (1.0 - w) + _merged_raw(jour_build, j) * w
+        if nuit:
+            m = _sous_nuit_pm(jour_build, j, grp_sol_jour)
+            sous_jour = _sur_plein(_pm(jour_build["sol_base"]),
+                                   _pm(jour_build["eau_frames"][j]))
+            m = m * (1.0 - w) + sous_jour * w
+        else:
+            m = _merged_raw(build, j)
+            if w is not None:
+                m = m * (1.0 - w) + _merged_raw(jour_build, j) * w
         sol_eau.append(m)
 
     # --- Premier plan compensé par pose (référence : eau frame 0).
@@ -448,9 +506,12 @@ def _finaliser_ambiance(amb_label: str, build: dict, jour_build: dict,
     merged_jour0 = _merged_raw(jour_build, 0)
     pp_imgs = []
     for k in range(len(build["pp_frames"])):
-        premix = _pp_avec_halos(build, k, merged0)
-        # Pile live complète de référence (cette pose, eau frame 0).
-        cible = transforme(_sur_plein(merged0.copy(), premix.copy()))
+        if nuit:
+            premix = _premix_nuit(jour_build, k)
+            cible = _cible_nuit_pm(jour_build, k, grp_sol_jour)
+        else:
+            premix = _pp_avec_halos(build, k, merged0)
+            cible = _sur_plein(merged0.copy(), premix.copy())
         if w is not None:
             kj = min(k, len(jour_build["pp_frames"]) - 1)
             premix_j = _pp_avec_halos(jour_build, kj, merged_jour0)
